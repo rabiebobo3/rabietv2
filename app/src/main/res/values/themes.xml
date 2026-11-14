@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<style name="RabieGoldTheme" parent="Theme.AppCompat.NoActionBar">
+<item name="colorPrimary">@color/gold_primary</item>
+<item name="colorPrimaryDark">@color/gold_navy_deep</item>
+<item name="colorAccent">@color/gold_primary</item>
+<item name="android:windowBackground">@color/gold_bg_navy</item>
+<item name="android:colorBackground">@color/gold_bg_navy</item>
+<item name="android:alertDialogTheme">@style/RabieGoldDialog</item>
+<item name="alertDialogTheme">@style/RabieGoldDialog</item>
+<item name="colorControlActivated">@color/gold_primary</item>
+<item name="colorControlNormal">@color/gold_soft</item>
+</style>
+<style name="RabieGoldDialog" parent="Theme.AppCompat.Dialog.Alert">
+<item name="colorAccent">@color/gold_primary</item>
+<item name="colorControlActivated">@color/gold_primary</item>
+<item name="colorControlNormal">@color/gold_soft</item>
+<item name="android:windowBackground">@drawable/bg_dialog_gold</item>
+<item name="android:textColorPrimary">#F2F6FC</item>
+</style>
+</resources>
