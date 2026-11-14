@@ -11,8 +11,8 @@
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 110,
-      "versionName": "5.77-shadow-exp",
+      "versionCode": 112,
+      "versionName": "5.79-xserver-exp",
       "outputFile": "resources-debug.ap_"
     }
   ],

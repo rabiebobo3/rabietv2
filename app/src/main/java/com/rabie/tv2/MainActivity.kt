@@ -1540,11 +1540,10 @@ try {
 var code: Int = con.getResponseCode()
 if (code == 200) {
 var sb9: java.lang.StringBuilder = java.lang.StringBuilder()
-var rd: java.io.BufferedReader = java.io.BufferedReader(java.io.InputStreamReader(con.getInputStream(), "UTF-8"))
-var ln9: String
+var rd9: java.io.BufferedReader = java.io.BufferedReader(java.io.InputStreamReader(con.getInputStream(), "UTF-8"))
 var tot9: Int = 0
-while (((rd.readLine()) also { ln9 = it }) != null) { sb9.append(ln9); tot9 += ln9.length; if (tot9 > 3000000) break }
-try { rd.close() } catch (eR9: Exception) {}
+while (true) { var ln9: String = rd9.readLine() ?: break; sb9.append(ln9); tot9 += ln9.length; if (tot9 > 3000000) break }
+try { rd9.close() } catch (eR9: Exception) {}
 var bd: String = sb9.toString()
 if (bd.startsWith("[")) {
 var arr: org.json.JSONArray = org.json.JSONArray(bd)
