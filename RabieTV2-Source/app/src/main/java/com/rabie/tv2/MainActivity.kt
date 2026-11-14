@@ -1514,6 +1514,15 @@ if (my == novaSeq9 && c3 != null) novaFetchLink9(c3, false)
 
 private fun novaFail9(msg: String) {
 try {
+if (novaShadowI9 < novaShadowQ9.size) {
+var sh: Ch = novaShadowQ9.get(novaShadowI9)
+novaShadowI9++
+try { Toast.makeText(this@MainActivity, "📺 بديل ظلي: " + (sh.n ?: ""), Toast.LENGTH_SHORT).show() } catch (eTS9: Exception) {}
+playNovaPlay(sh, novaPosI9)
+return
+}
+} catch (eSH: Exception) {}
+try {
 novaOn9 = false
 novaStopGuard9()
 try { novaStartRun9?.let { handler.removeCallbacks(it) } } catch (eX1: Exception) {}
@@ -1559,6 +1568,7 @@ try { var uu9: android.net.Uri = android.net.Uri.parse(realCmd); hH9 = (if (uu9.
 if (hH9.isEmpty()) hH9 = "البوابة"
 try { Toast.makeText(this@MainActivity, "📡 السرفر: " + hH9 + " — " + (if (c.n != null) c.n else ""), Toast.LENGTH_SHORT).show() } catch (eT10: Exception) {}
 novaBuildQueries9(realCmd)
+try { fetchNovaServerInfo9(realCmd) } catch (eFS9: Exception) {}
 try { novaPhase9 = "تحضير البث (مصدر 1/" + novaQ9.size + ")" } catch (eP3: Exception) {}
 novaCand9 = 0
 novaResolve9()
@@ -1573,12 +1583,93 @@ requestQueue.add(rq)
 }
 
 /** macPlayQueries حرفياً: الأصلي أولاً · البديل m3u8 آخراً (لا يبدأ بالبديل أبداً) */
+private fun fetchNovaServerInfo9(realCmd: String) {
+try {
+if (novaHiddenHost9.isNotEmpty()) return
+var m: kotlin.text.MatchResult? = Regex("/live/([^/]+)/([^/]+)/").find(realCmd)
+if (m == null) return
+var user: String = m.groupValues[1]
+var pass: String = m.groupValues[2]
+var origin: String = realCmd.substringAfter("://").substringBefore('/')
+var url: String = "http://" + origin + "/player_api.php?username=" + Uri.encode(user) + "&password=" + Uri.encode(pass)
+var rq: StringRequest = object : StringRequest(Request.Method.GET, url, Response.Listener<String> { response ->
+try {
+var o: org.json.JSONObject = org.json.JSONObject(response)
+var si: org.json.JSONObject? = o.optJSONObject("server_info")
+if (si != null) {
+var su: String = si.optString("url", "")
+var sp: Int = si.optInt("port", 0)
+if (su.isNotEmpty() && sp > 0) {
+var cand: String = su + ":" + sp
+if (cand != origin && !cand.startsWith("192.168")) novaHiddenHost9 = cand
+}
+}
+var ui: org.json.JSONObject? = o.optJSONObject("user_info")
+if (ui != null) { var ed: Long = ui.optLong("exp_date", 0L); if (ed > 0) novaExpStr9 = ed }
+} catch (e2: Exception) {}
+}, Response.ErrorListener { }) { override fun getHeaders(): Map<String, String> { var h: MutableMap<String, String> = HashMap(stalkerHeaders); h.put("Cookie", stalkerCookie); return h } }
+rq.setRetryPolicy(DefaultRetryPolicy(8000, 0, 1f))
+rq.setTag(REQUEST_TAG)
+requestQueue.add(rq)
+} catch (e: Exception) {}
+}
+
+private fun buildShadow9(c: Ch) {
+try {
+var nm: String = c.n ?: return
+var pre: String = nm.uppercase(java.util.Locale.US)
+var idxD: Int = -1
+var i: Int = pre.length - 1
+while (i >= 0) { var ch: Char = pre[i]; if (ch in '0'..'9') { idxD = i } else if (idxD >= 0) { break }; i-- }
+if (idxD <= 0) return
+var fam: String = pre.substring(0, idxD).trim()
+if (fam.length < 4) return
+if (fam == novaShadowFam9 && novaShadowQ9.size > 0) return
+novaShadowFam9 = fam
+novaShadowQ9.clear()
+novaShadowI9 = 0
+try {
+for ((_, lst) in live) {
+for (x in lst) {
+if (novaShadowQ9.size >= 3) break
+var xn: String = x.n ?: continue
+var xu: String = xn.uppercase(java.util.Locale.US)
+if (xu == pre) continue
+if (xu.startsWith(fam) && x.u != null && !x.u.isEmpty()) {
+var dup: Boolean = false
+for (s in novaShadowQ9) if (s.n == x.n) dup = true
+if (!dup) novaShadowQ9.add(x)
+}
+}
+}
+} catch (eS2: Exception) {}
+} catch (eS1: Exception) {}
+}
+
 private fun novaBuildQueries9(cmd: String) {
 try {
 novaQ9.clear()
 novaQ9.add(cmd)
 var alt: String = swapStreamFmt(cmd)
 if (alt != null && !alt.isEmpty() && alt != cmd) novaQ9.add(alt)
+try {
+if (cmd.startsWith("http://")) {
+var au: String = cmd.substring(7)
+var sl: Int = au.indexOf('/')
+var hp: String = if (sl >= 0) au.substring(0, sl) else au
+var rest: String = if (sl >= 0) au.substring(sl) else ""
+var cl: Int = hp.lastIndexOf(':')
+var bare: String = if (cl > 0) hp.substring(0, cl) else hp
+var h2: String = "https://" + bare + rest
+if (h2 != cmd && novaQ9.indexOf(h2) < 0) novaQ9.add(h2)
+}
+} catch (eV1: Exception) {}
+try {
+if (novaHiddenHost9.isNotEmpty()) {
+var h3: String = cmd.replaceFirst(Regex("^https?://[^/]+/"), "http://" + novaHiddenHost9 + "/")
+if (h3 != cmd && novaQ9.indexOf(h3) < 0) novaQ9.add(h3)
+}
+} catch (eV2: Exception) {}
 } catch (eBQ: Exception) {}
 }
 
@@ -1686,6 +1777,13 @@ if (this@MainActivity::fullChLogo.isInitialized) Glide.with(this).load(c.l).plac
 updateFavIcon()
 updateFavPanelButton()
 } catch (eLB9: Exception) {}
+try { buildShadow9(c) } catch (eBSh: Exception) {}
+try {
+if (novaExpStr9 > 0L) {
+var days: Long = (novaExpStr9 - System.currentTimeMillis()) / 86400000L
+if (days < 7L) { try { Toast.makeText(this@MainActivity, "🔔 اشتراك السيرفر ينتهي بعد " + days + " يوم", Toast.LENGTH_LONG).show() } catch (eEX9: Exception) {} }
+}
+} catch (eEX0: Exception) {}
 try { switchQuietUntil = System.currentTimeMillis() + 2500L } catch (eP9: Exception) {}
 novaStopAll9()
 showLoading(true)
@@ -1695,6 +1793,11 @@ handler.postDelayed({ -> try { if (myP == novaSeq9) novaFetchLink9(c, false) } c
 }
 
 var novaRetryN9: Int = 0
+var novaHiddenHost9: String = ""
+var novaExpStr9: Long = 0L
+var novaShadowQ9: MutableList<Ch> = ArrayList<Ch>()
+var novaShadowI9: Int = 0
+var novaShadowFam9: String = ""
 var oldFailN9: Int = 0
 var oldLastErr9: String = ""
 var oldReportShown9: Boolean = false
