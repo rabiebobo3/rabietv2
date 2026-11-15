@@ -1146,7 +1146,7 @@ ScrollView sc = new ScrollView(this); sc.setBackgroundColor(NAVY); sc.setFillVie
 LinearLayout co = new LinearLayout(this); co.setOrientation(LinearLayout.VERTICAL); co.setPadding(dp(16), dp(16), dp(16), dp(24)); sc.addView(co);
 Button back = makeBtn("⬅️ رجوع للوحة المدير", false);
 back.setOnClickListener(v -> buildPanel()); co.addView(back);
-co.addView(sectionTitle("🛟 الروابط الاحتياطية — سرفر المنقذ"));
+TextView rttl = makeLabel("🛟 الروابط الاحتياطية — سرفر المنقذ", GOLD, 16, true); rttl.setLayoutParams(rowParams(10)); co.addView(rttl);
 TextView hint = makeLabel("لكل قناة حتى 4 روابط مرتبة — التطبيق يجلبها آلياً عند توقف سرفر المشترك. ترتيب الأقسام هنا = ترتيبها في التطبيق.", GRAY, 12, false);
 hint.setPadding(0, dp(4), 0, dp(10)); co.addView(hint);
 Button addSec = makeBtn("➕ إضافة قسم جديد", true); addSec.setLayoutParams(rowParams(6));
@@ -1252,7 +1252,7 @@ ScrollView sc = new ScrollView(this); sc.setBackgroundColor(NAVY); sc.setFillVie
 LinearLayout co = new LinearLayout(this); co.setOrientation(LinearLayout.VERTICAL); co.setPadding(dp(16), dp(16), dp(16), dp(24)); sc.addView(co);
 Button back = makeBtn("⬅️ " + secLogo + " " + secName + " — رجوع للأقسام", false);
 back.setOnClickListener(v -> buildRescueRoot()); co.addView(back);
-co.addView(sectionTitle("📺 قنوات قسم: " + secName));
+TextView rttl2 = makeLabel("📺 قنوات قسم: " + secName, GOLD, 16, true); rttl2.setLayoutParams(rowParams(10)); co.addView(rttl2);
 TextView hint = makeLabel("ترتيب القنوات هنا = أولوية العرض. لكل قناة 4 خانات روابط (الأساسي + 3 احتياطية).", GRAY, 12, false); hint.setPadding(0, dp(4), 0, dp(10)); co.addView(hint);
 Button addCh = makeBtn("➕ إضافة قناة لهذا القسم", true); addCh.setLayoutParams(rowParams(6));
 addCh.setOnClickListener(v -> rescueChForm(secKey, null)); co.addView(addCh);
