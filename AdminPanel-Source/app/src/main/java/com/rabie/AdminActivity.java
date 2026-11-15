@@ -101,6 +101,7 @@ if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
 return t;
 }
 private LinearLayout row() { LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.HORIZONTAL); l.setGravity(Gravity.CENTER_VERTICAL); return l; }
+private LinearLayout.LayoutParams blp() { LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f); lp.setMargins(dp(3), 0, dp(3), 0); return lp; }
 private LinearLayout.LayoutParams rowParams(int topMargin) {
 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
 lp.setMargins(0, dp(topMargin), 0, 0);
@@ -1180,14 +1181,16 @@ final JSONObject s = byK.get(k);
 final String nm = s.optString("name", k); final String lg = s.optString("logo", "📁");
 LinearLayout rw = row();
 Button open = makeBtn(lg + "  " + nm, false);
-LinearLayout.LayoutParams olp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f); olp.setMargins(dp(4), 0, dp(4), 0); open.setLayoutParams(olp);
+open.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 open.setOnClickListener(v -> rescueChannels(k, nm, lg));
 rw.addView(open);
-Button up = makeBtn("▲", false); up.setOnClickListener(v -> rescueMoveSec(k, -1)); rw.addView(up);
-Button dn = makeBtn("▼", false); dn.setOnClickListener(v -> rescueMoveSec(k, 1)); rw.addView(dn);
-Button ed = makeBtn("✏️", false); ed.setOnClickListener(v -> rescueSecForm(k)); rw.addView(ed);
-Button de = makeBtn("🗑️", false); de.setOnClickListener(v -> rescueDeleteSec(k, nm)); rw.addView(de);
 rescueBox.addView(rw);
+LinearLayout rw2 = row();
+Button up = makeBtn("▲", false); up.setLayoutParams(blp()); up.setOnClickListener(v -> rescueMoveSec(k, -1)); rw2.addView(up);
+Button dn = makeBtn("▼", false); dn.setLayoutParams(blp()); dn.setOnClickListener(v -> rescueMoveSec(k, 1)); rw2.addView(dn);
+Button ed = makeBtn("✏️", false); ed.setLayoutParams(blp()); ed.setOnClickListener(v -> rescueSecForm(k)); rw2.addView(ed);
+Button de = makeBtn("🗑️", false); de.setLayoutParams(blp()); de.setOnClickListener(v -> rescueDeleteSec(k, nm)); rw2.addView(de);
+rescueBox.addView(rw2);
 }
 } catch (Exception e) { rescueBox.addView(makeLabel("❌ " + e.getMessage(), 0xFFFF7B7B, 12, false)); }
 });
@@ -1287,13 +1290,16 @@ final String nm = s.optString("name", k); final String lg = s.optString("logo", 
 int links = 0; for (int L = 1; L <= 4; L++) if (!s.optString("l" + L, "").trim().isEmpty()) links++;
 LinearLayout rw = row();
 Button open = makeBtn(lg + "  " + nm + "   📡×" + links, false);
-LinearLayout.LayoutParams olp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f); olp.setMargins(dp(4), 0, dp(4), 0); open.setLayoutParams(olp);
+open.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 open.setOnClickListener(v -> rescueChForm(sec, k));
 rw.addView(open);
-Button up = makeBtn("▲", false); up.setOnClickListener(v -> rescueMoveCh(sec, k, -1)); rw.addView(up);
-Button dn = makeBtn("▼", false); dn.setOnClickListener(v -> rescueMoveCh(sec, k, 1)); rw.addView(dn);
-Button de = makeBtn("🗑️", false); de.setOnClickListener(v -> rescueDeleteCh(sec, k, nm)); rw.addView(de);
 rescueChBox.addView(rw);
+LinearLayout rw2 = row();
+Button up = makeBtn("▲", false); up.setLayoutParams(blp()); up.setOnClickListener(v -> rescueMoveCh(sec, k, -1)); rw2.addView(up);
+Button dn = makeBtn("▼", false); dn.setLayoutParams(blp()); dn.setOnClickListener(v -> rescueMoveCh(sec, k, 1)); rw2.addView(dn);
+Button ed = makeBtn("✏️", false); ed.setLayoutParams(blp()); ed.setOnClickListener(v -> rescueChForm(sec, k)); rw2.addView(ed);
+Button de = makeBtn("🗑️", false); de.setLayoutParams(blp()); de.setOnClickListener(v -> rescueDeleteCh(sec, k, nm)); rw2.addView(de);
+rescueChBox.addView(rw2);
 }
 } catch (Exception e) { rescueChBox.addView(makeLabel("❌ " + e.getMessage(), 0xFFFF7B7B, 12, false)); }
 });
