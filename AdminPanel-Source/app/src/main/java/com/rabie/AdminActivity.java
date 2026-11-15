@@ -1152,6 +1152,8 @@ TextView hint = makeLabel("لكل قناة حتى 4 روابط مرتبة — ا
 hint.setPadding(0, dp(4), 0, dp(10)); co.addView(hint);
 Button addSec = makeBtn("➕ إضافة قسم جديد", true); addSec.setLayoutParams(rowParams(6));
 addSec.setOnClickListener(v -> rescueSecForm(null)); co.addView(addSec);
+Button genBtn = makeBtn("⬇️ توليد سرفر m3u_plus (نسخ أو مشاركة)", false); genBtn.setLayoutParams(rowParams(6));
+genBtn.setOnClickListener(v -> rescueGenM3u()); co.addView(genBtn);
 rescueBox = new LinearLayout(this); rescueBox.setOrientation(LinearLayout.VERTICAL); co.addView(rescueBox);
 setContentView(sc);
 rescueReload();
@@ -1376,6 +1378,93 @@ new AlertDialog.Builder(this).setTitle("🗑️ حذف القناة").setMessage
 .setPositiveButton("🗑️ حذف", (d, w) -> {
 rest("DELETE", "/rescue/channels/" + sec + "/" + key, null, (ok2, b2) -> { toast(ok2 ? "🗑️ تم الحذف" : "❌ تعذر الحذف"); if (ok2) rescueChReload(); });
 }).setNegativeButton("إلغاء", null).show();
+}
+
+// ═══════════ ⬇️ توليد سرفر m3u_plus من المنقذ ═══════════
+private void rescueGenM3u() {
+final android.app.ProgressDialog pd = new android.app.ProgressDialog(this);
+pd.setMessage("⏳ توليد الملف من أقسامك…"); pd.setCancelable(false); pd.show();
+final StringBuilder m3u = new StringBuilder("#EXTM3U\n");
+rest("GET", "/rescue/sections", null, (okS, bodyS) -> {
+try {
+java.util.ArrayList<String> secKeys = new java.util.ArrayList<>();
+java.util.HashMap<String, JSONObject> secBy = new java.util.HashMap<>();
+if (okS && bodyS != null && !bodyS.equals("null") && !bodyS.isEmpty()) {
+JSONObject o = new JSONObject(bodyS);
+java.util.Iterator<String> it = o.keys();
+while (it.hasNext()) { String k = it.next(); secKeys.add(k); secBy.put(k, o.getJSONObject(k)); }
+}
+java.util.Collections.sort(secKeys, (a, b2) -> Long.compare(secBy.get(a).optLong("order", 0), secBy.get(b2).optLong("order", 0)));
+final int total = secKeys.size();
+if (total == 0) { runOnUiThread(() -> { try { pd.dismiss(); } catch (Exception e) {} toast("لا أقسام بعد — أضف قنوات أولاً"); }); return; }
+final int[] done = {0};
+for (int i = 0; i < total; i++) {
+final String sk = secKeys.get(i);
+final JSONObject sObj = secBy.get(sk);
+final String secName = sObj.optString("name", sk);
+rest("GET", "/rescue/channels/" + sk, null, (okC, bodyC) -> {
+try {
+if (okC && bodyC != null && !bodyC.equals("null") && !bodyC.isEmpty()) {
+JSONObject o = new JSONObject(bodyC);
+java.util.ArrayList<String> chKeys = new java.util.ArrayList<>();
+java.util.HashMap<String, JSONObject> chBy = new java.util.HashMap<>();
+java.util.Iterator<String> it2 = o.keys();
+while (it2.hasNext()) { String k2 = it2.next(); chKeys.add(k2); chBy.put(k2, o.getJSONObject(k2)); }
+java.util.Collections.sort(chKeys, (a, b2) -> Long.compare(chBy.get(a).optLong("order", 0), chBy.get(b2).optLong("order", 0)));
+for (int j = 0; j < chKeys.size(); j++) {
+JSONObject c = chBy.get(chKeys.get(j));
+String cn = c.optString("name", ""); String lg = c.optString("logo", "");
+String l1 = c.optString("l1", "").trim(); String l2 = c.optString("l2", "").trim(); String l3 = c.optString("l3", "").trim(); String l4 = c.optString("l4", "").trim();
+java.util.ArrayList<String> ls = new java.util.ArrayList<>();
+if (!l1.isEmpty()) ls.add(l1); if (!l2.isEmpty()) ls.add(l2); if (!l3.isEmpty()) ls.add(l3); if (!l4.isEmpty()) ls.add(l4);
+for (int L = 0; L < ls.size(); L++) {
+m3u.append("#EXTINF:-1");
+if (!lg.isEmpty()) m3u.append(" tvg-logo=\"").append(lg).append("\"");
+m3u.append(" group-title=\"").append(secName).append("\",").append(cn);
+if (L > 0) m3u.append(" · ").append(L + 1);
+m3u.append("\n").append(ls.get(L)).append("\n");
+}
+}
+}
+} catch (Exception ignored) {}
+done[0]++;
+if (done[0] >= total) {
+runOnUiThread(() -> {
+try { pd.dismiss(); } catch (Exception e) {}
+String out = m3u.toString();
+int chans = 0; for (int x = 0; x < out.length(); ) { int q = out.indexOf("#EXTINF", x); if (q < 0) break; chans++; x = q + 7; }
+showM3uDialog(out, chans);
+});
+}
+});
+}
+} catch (Exception e) { runOnUiThread(() -> { try { pd.dismiss(); } catch (Exception e2) {} toast("❌ " + e.getMessage()); }); }
+});
+}
+
+private void showM3uDialog(final String content, final int chans) {
+LinearLayout box = new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL); box.setPadding(dp(18), dp(10), dp(18), 0);
+TextView info = makeLabel("تم توليد سرفر m3u_plus من أقسامك: " + chans + " مدخل (كل رابط مستقل مرقّم).\n\n📤 «مشاركة» = أرسل الملف لنفسك (واتساب/تيليجرام) واحفظه ثم ارفعه لأي مشغل، أو استعمل «نسخ الكل» ولصقه في تبويبة M3U URL.", TXT, 13, false);
+info.setPadding(0, dp(6), 0, dp(10)); box.addView(info);
+new AlertDialog.Builder(this)
+.setTitle("⬇️ سرفر m3u_plus جاهز")
+.setView(box)
+.setPositiveButton("📤 مشاركة الملف", (d, w) -> {
+try {
+java.io.File f = new java.io.File(getExternalFilesDir(null), "rabie-rescue.m3u");
+java.io.FileOutputStream fo = new java.io.FileOutputStream(f); fo.write(content.getBytes("UTF-8")); fo.close();
+android.net.Uri uri = androidx.core.content.FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", f);
+android.content.Intent it = new android.content.Intent(android.content.Intent.ACTION_SEND);
+it.setType("text/plain"); it.putExtra(android.content.Intent.EXTRA_STREAM, uri);
+it.putExtra(android.content.Intent.EXTRA_SUBJECT, "Rabie Rescue m3u_plus");
+it.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+startActivity(android.content.Intent.createChooser(it, "مشاركة ملف m3u_plus"));
+} catch (Exception e) { toast("❌ مشاركة: " + e.getMessage()); }
+})
+.setNeutralButton("📋 نسخ الكل", (d, w) -> {
+try { android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE); cm.setPrimaryClip(android.content.ClipData.newPlainText("m3u", content)); toast("✅ نُسخ الملف كاملاً — الصقه في أي مشغل"); } catch (Exception e) { toast("❌ نسخ"); }
+})
+.setNegativeButton("إغلاق", null).show();
 }
 
 }
