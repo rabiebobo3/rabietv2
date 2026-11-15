@@ -1625,6 +1625,35 @@ try { Toast.makeText(this@MainActivity, "⛔ " + msg + " — " + nmF, Toast.LENG
 }
 
 /** create_link جديد — القديم ميت قبل الطلب دائماً · قراءة الرد حرفياً كما في playStalkerLive */
+private fun novaPreload9(anchor: Ch) {
+try {
+if (stalkerBasePath == null || stalkerBasePath.isEmpty()) return
+var lst: MutableList<Ch> = ArrayList<Ch>()
+try { for ((_, l2) in live) { if (lst.size >= 2) break; for (x in l2) { var xg: String = x.g ?: ""; var ag: String = anchor.g ?: ""; if (xg == ag && x.n != anchor.n && (x.id != null && !x.id.isEmpty())) { var dup9: Boolean = false; for (z in lst) if (z.n == x.n) dup9 = true; if (!dup9) lst.add(x); if (lst.size >= 2) break } } } } catch (eL9: Exception) {}
+for (p9 in lst) {
+try {
+var cmdP9: String = (if (p9.cmd != null && !p9.cmd!!.isEmpty()) p9.cmd else p9.u) ?: ""
+if (cmdP9.isEmpty()) continue
+var urlP9: String = stalkerBasePath + "/server/load.php?type=itv&action=create_link&cmd=" + Uri.encode(cmdP9) + "&JsHttpRequest=1-xml"
+var rqP9: StringRequest = object : StringRequest(Request.Method.GET, urlP9, Response.Listener<String> { response ->
+try {
+var realP9: String = ""
+var obP9: org.json.JSONObject = org.json.JSONObject(response)
+if (obP9.has("js")) { var jsP9: Any = obP9.get("js"); if (jsP9 is String) realP9 = jsP9 as String; else if (jsP9 is org.json.JSONObject) { var joP9: org.json.JSONObject = jsP9 as org.json.JSONObject; realP9 = if (joP9.has("cmd")) joP9.optString("cmd") else "" } }
+if (realP9.startsWith("ffmpeg ")) realP9 = realP9.substring(7).trim()
+if (!realP9.isEmpty()) { putCachedLink("lv:" + ((if (p9.id != null && !p9.id.isEmpty()) p9.id else cmdP9)), realP9); try { Toast.makeText(this@MainActivity, "⚡ حُضّر مسبقاً: " + (if (p9.n != null) p9.n else ""), Toast.LENGTH_SHORT).show() } catch (eT9p: Exception) {} }
+} catch (eP9: Exception) {}
+}, Response.ErrorListener { error -> }) {
+override fun getHeaders(): Map<String, String> { var h: MutableMap<String, String> = java.util.HashMap(stalkerHeaders); h.put("Cookie", stalkerCookie); return h }
+}
+rqP9.setTag(REQUEST_TAG)
+rqP9.setRetryPolicy(DefaultRetryPolicy(15000, 0, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT))
+requestQueue.add(rqP9)
+} catch (eQ9: Exception) {}
+}
+} catch (eA9: Exception) {}
+}
+
 private fun novaFetchLink9(c: Ch, quiet: Boolean) {
 try {
 var sinceG: Long = if (novaClosedAt9 > 0L) System.currentTimeMillis() - novaClosedAt9 else 60001L
@@ -1640,6 +1669,31 @@ if (myG == novaSeq9 && cG != null) { novaRefillBusy9 = false; novaFetchLink9(cG,
 } catch (ePG2: Exception) {}
 }, remG + 300L)
 return
+}
+if (!quiet) {
+try {
+var lkC9: String = (if (c.cmd != null && !c.cmd!!.isEmpty()) c.cmd else c.u) ?: ""
+var lk9: String = "lv:" + ((if (c.id != null && !c.id.isEmpty()) c.id else lkC9))
+var cu9: String? = getCachedLink(lk9)
+if (cu9 != null && !cu9.isEmpty()) {
+novaSeq9++
+novaRefillBusy9 = false
+try { novaPhase9 = "⚡ رابط محضّر مسبقاً — تشغيل فوري" } catch (eP9x: Exception) {}
+try { Toast.makeText(this@MainActivity, "⚡ جاهز مسبقاً — تشغيل فوري", Toast.LENGTH_SHORT).show() } catch (eT9x: Exception) {}
+try {
+var realCmd9: String = cu9
+var hH9x: String = ""
+try { var uu9x: android.net.Uri = android.net.Uri.parse(realCmd9); hH9x = (if (uu9x.host != null) uu9x.host else "") ?: "" } catch (eH9x: Exception) {}
+if (hH9x.isEmpty()) hH9x = "الكاش"
+try { Toast.makeText(this@MainActivity, "📡 السرفر: " + hH9x + " — " + (if (c.n != null) c.n else ""), Toast.LENGTH_SHORT).show() } catch (eT9y: Exception) {}
+novaBuildQueries9(realCmd9)
+try { novaPhase9 = "تحضير البث (مصدر 1/" + novaQ9.size + ")" } catch (eP9z: Exception) {}
+novaCand9 = 0
+novaResolve9()
+} catch (e9x: Exception) { novaFail9("كاش غير صالح") }
+return
+}
+} catch (eLK9: Exception) {}
 }
 var my: Int = ++novaSeq9
 novaRefillBusy9 = false
@@ -1658,6 +1712,8 @@ var hH9: String = ""
 try { var uu9: android.net.Uri = android.net.Uri.parse(realCmd); hH9 = (if (uu9.host != null) uu9.host else "") ?: "" } catch (eH9: Exception) {}
 if (hH9.isEmpty()) hH9 = "البوابة"
 try { Toast.makeText(this@MainActivity, "📡 السرفر: " + hH9 + " — " + (if (c.n != null) c.n else ""), Toast.LENGTH_SHORT).show() } catch (eT10: Exception) {}
+try { putCachedLink("lv:" + ((if (c.id != null && !c.id.isEmpty()) c.id else cmdRaw)), realCmd) } catch (ePC9: Exception) {}
+try { handler.postDelayed({ -> try { if (novaOn9 && novaCh9 != null && (novaCh9!!.n == c.n)) novaPreload9(c) } catch (eTR9: Exception) {} }, 5000L) } catch (eTR0: Exception) {}
 novaBuildQueries9(realCmd)
 try { fetchNovaServerInfo9(realCmd) } catch (eFS9: Exception) {}
 try { novaPhase9 = "تحضير البث (مصدر 1/" + novaQ9.size + ")" } catch (eP3: Exception) {}
