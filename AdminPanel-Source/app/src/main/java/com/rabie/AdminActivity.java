@@ -314,6 +314,7 @@ content.addView(rescue);
 
 setContentView(scroll);
 loadAll();
+checkPanelUpdate();
 }
 
 private TextView sectionTitle(String s) {
@@ -1465,6 +1466,73 @@ startActivity(android.content.Intent.createChooser(it, "مشاركة ملف m3u_
 try { android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE); cm.setPrimaryClip(android.content.ClipData.newPlainText("m3u", content)); toast("✅ نُسخ الملف كاملاً — الصقه في أي مشغل"); } catch (Exception e) { toast("❌ نسخ"); }
 })
 .setNegativeButton("إغلاق", null).show();
+}
+
+// ═══════════ 🔄 فاحص التحديث الذاتي للوحة (v1.8.4) ═══════════
+private static final String PANEL_UPD_NODE = "updates/rabie_admin";
+private android.app.ProgressDialog panelPd;
+
+private void checkPanelUpdate() {
+try {
+android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+final int cur = pi.versionCode;
+rest("GET", "/" + PANEL_UPD_NODE + "/meta", null, (ok, body) -> {
+try {
+if (!ok || body == null || body.equals("null") || body.isEmpty()) return;
+JSONObject o = new JSONObject(body);
+int rc = Integer.parseInt(o.optString("versionCode", "0").trim());
+if (rc <= cur) return;
+String msg = o.optString("msg", "");
+String partsS = o.optString("parts", "0").trim();
+String sizeS = o.optString("size", "0").trim();
+long sz = 0; try { sz = Long.parseLong(sizeS); } catch (Exception e) {}
+new AlertDialog.Builder(this)
+.setTitle("🔄 تحديث اللوحة متوفر")
+.setMessage("الإصدار الجديد: vc" + rc + " (المثبت عندك: vc" + cur + ")\n\n" + msg + "\n\nالحجم: " + (sz / 1024 / 1024) + " م.ب\n\nتثبيت الآن؟")
+.setPositiveButton("📥 تثبيت", (d, w) -> {
+panelPd = new android.app.ProgressDialog(this);
+panelPd.setMessage("⏳ تنزيل التحديث…"); panelPd.setCancelable(false); panelPd.show();
+downloadPanelUpdate(0, Integer.parseInt(partsS), new StringBuilder());
+})
+.setNegativeButton("لاحقاً", null).show();
+} catch (Exception ignored) {}
+});
+} catch (Exception e) {}
+}
+
+private void downloadPanelUpdate(final int i, final int parts, final StringBuilder acc) {
+if (i >= parts) {
+try {
+byte[] gz = android.util.Base64.decode(acc.toString(), android.util.Base64.NO_WRAP);
+java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+java.util.zip.GZIPInputStream gi = new java.util.zip.GZIPInputStream(new java.io.ByteArrayInputStream(gz));
+byte[] buf = new byte[65536]; int n;
+while ((n = gi.read(buf)) > 0) out.write(buf, 0, n);
+gi.close();
+byte[] apk = out.toByteArray();
+java.io.File f = new java.io.File(getCacheDir(), "panel-update.apk");
+java.io.FileOutputStream fo = new java.io.FileOutputStream(f); fo.write(apk); fo.close();
+try { if (panelPd != null) { panelPd.dismiss(); panelPd = null; } } catch (Exception e2) {}
+if (android.os.Build.VERSION.SDK_INT >= 26) {
+try { if (!getPackageManager().canRequestPackageInstalls()) { toast("⚠️ فعّل «تثبيت التطبيقات غير المعروفة» لهذه اللوحة ثم أعد المحاولة"); startActivity(new android.content.Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, android.net.Uri.parse("package:" + getPackageName()))); return; } } catch (Exception ig) {} }
+}
+android.net.Uri uri = androidx.core.content.FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", f);
+android.content.Intent it = new android.content.Intent(android.content.Intent.ACTION_INSTALL_PACKAGE);
+it.setDataAndType(uri, "application/vnd.android.package-archive");
+it.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION | android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+startActivity(it);
+} catch (Exception e) { try { if (panelPd != null) { panelPd.dismiss(); panelPd = null; } } catch (Exception e2) {} toast("❌ تجهيز التثبيت: " + e.getMessage()); }
+return;
+}
+rest("GET", "/" + PANEL_UPD_NODE + "/part_" + i, null, (ok, body) -> {
+if (!ok || body == null) { try { if (panelPd != null) { panelPd.dismiss(); panelPd = null; } } catch (Exception e2) {} toast("❌ فشل تنزيل الجزء " + (i + 1)); return; }
+String p = body.trim();
+if (p.startsWith("\"")) p = p.substring(1);
+if (p.endsWith("\"")) p = p.substring(0, p.length() - 1);
+acc.append(p.replace("\\\"", "\""));
+try { if (panelPd != null) panelPd.setMessage("⏳ تنزيل التحديث: " + (i + 1) + "/" + parts); } catch (Exception e3) {}
+downloadPanelUpdate(i + 1, parts, acc);
+});
 }
 
 }
