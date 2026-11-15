@@ -1515,7 +1515,7 @@ java.io.FileOutputStream fo = new java.io.FileOutputStream(f); fo.write(apk); fo
 try { if (panelPd != null) { panelPd.dismiss(); panelPd = null; } } catch (Exception e2) {}
 if (android.os.Build.VERSION.SDK_INT >= 26) {
 try { if (!getPackageManager().canRequestPackageInstalls()) { toast("⚠️ فعّل «تثبيت التطبيقات غير المعروفة» لهذه اللوحة ثم أعد المحاولة"); startActivity(new android.content.Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, android.net.Uri.parse("package:" + getPackageName()))); return; } } catch (Exception ig) {} }
-}
+
 android.net.Uri uri = androidx.core.content.FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", f);
 android.content.Intent it = new android.content.Intent(android.content.Intent.ACTION_INSTALL_PACKAGE);
 it.setDataAndType(uri, "application/vnd.android.package-archive");
