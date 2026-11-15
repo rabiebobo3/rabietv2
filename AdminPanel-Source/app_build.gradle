@@ -8,8 +8,8 @@ defaultConfig {
 applicationId "com.rabie.admin"
 minSdk 21
 targetSdk 34
-versionCode 14
-versionName "1.8.4-Rescue"
+versionCode 15
+versionName "1.8.5-Rescue"
 }
 
 signingConfigs {

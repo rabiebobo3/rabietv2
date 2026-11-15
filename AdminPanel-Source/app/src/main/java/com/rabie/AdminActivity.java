@@ -1174,7 +1174,7 @@ java.util.HashMap<String, JSONObject> byK = new java.util.HashMap<>();
 if (body != null && !body.equals("null") && !body.isEmpty()) {
 JSONObject o = new JSONObject(body);
 java.util.Iterator<String> it = o.keys();
-while (it.hasNext()) { String k = it.next(); keys.add(k); byK.put(k, o.getJSONObject(k)); }
+while (it.hasNext()) { String k = it.next(); try { JSONObject kv = o.getJSONObject(k); keys.add(k); byK.put(k, kv); } catch (Exception eSkip) {} }
 }
 if (keys.isEmpty()) { rescueBox.addView(makeLabel("لا أقسام بعد — اضغط «➕ إضافة قسم جديد»", GRAY, 13, false)); return; }
 java.util.Collections.sort(keys, (a, b2) -> Long.compare(byK.get(a).optLong("order", 0), byK.get(b2).optLong("order", 0)));
@@ -1208,14 +1208,14 @@ java.util.HashMap<String, Long> ord = new java.util.HashMap<>();
 if (body != null && !body.equals("null") && !body.isEmpty()) {
 JSONObject o = new JSONObject(body);
 java.util.Iterator<String> it = o.keys();
-while (it.hasNext()) { String k = it.next(); keys.add(k); ord.put(k, o.getJSONObject(k).optLong("order", 0)); }
+while (it.hasNext()) { String k = it.next(); try { keys.add(k); ord.put(k, o.getJSONObject(k).optLong("order", 0)); } catch (Exception eSkip4) {} }
 }
 if (keys.size() < 2) return;
 java.util.Collections.sort(keys, (a, b2) -> Long.compare(ord.get(a), ord.get(b2)));
 int i = keys.indexOf(key); int j = i + dir;
 if (j < 0 || j >= keys.size()) return;
 final String other = keys.get(j);
-JSONObject m = new JSONObject(); m.put(key, ord.get(other)); m.put(other, ord.get(key));
+JSONObject m = new JSONObject(); m.put(key + "/order", ord.get(other)); m.put(other + "/order", ord.get(key));
 rest("PATCH", "/rescue/sections", m.toString(), (ok2, b2) -> { toast(ok2 ? "✅ تم الترتيب" : "❌ تعذر الترتيب"); if (ok2) rescueReload(); });
 } catch (Exception e) { toast("❌ " + e.getMessage()); }
 });
@@ -1282,7 +1282,7 @@ java.util.HashMap<String, JSONObject> byK = new java.util.HashMap<>();
 if (body != null && !body.equals("null") && !body.isEmpty()) {
 JSONObject o = new JSONObject(body);
 java.util.Iterator<String> it = o.keys();
-while (it.hasNext()) { String k = it.next(); keys.add(k); byK.put(k, o.getJSONObject(k)); }
+while (it.hasNext()) { String k = it.next(); try { JSONObject kv = o.getJSONObject(k); keys.add(k); byK.put(k, kv); } catch (Exception eSkip3) {} }
 }
 if (keys.isEmpty()) { rescueChBox.addView(makeLabel("لا قنوات بعد — اضغط «➕ إضافة قناة»", GRAY, 13, false)); return; }
 java.util.Collections.sort(keys, (a, b2) -> Long.compare(byK.get(a).optLong("order", 0), byK.get(b2).optLong("order", 0)));
@@ -1318,14 +1318,14 @@ java.util.HashMap<String, JSONObject> byK = new java.util.HashMap<>();
 if (body != null && !body.equals("null") && !body.isEmpty()) {
 JSONObject o = new JSONObject(body);
 java.util.Iterator<String> it = o.keys();
-while (it.hasNext()) { String k = it.next(); keys.add(k); byK.put(k, o.getJSONObject(k)); ord.put(k, o.getJSONObject(k).optLong("order", 0)); }
+while (it.hasNext()) { String k = it.next(); try { JSONObject kv = o.getJSONObject(k); keys.add(k); byK.put(k, kv); ord.put(k, kv.optLong("order", 0)); } catch (Exception eSkip5) {} }
 }
 if (keys.size() < 2) return;
 java.util.Collections.sort(keys, (a, b2) -> Long.compare(ord.get(a), ord.get(b2)));
 int i = keys.indexOf(key); int j = i + dir;
 if (j < 0 || j >= keys.size()) return;
 final String other = keys.get(j);
-JSONObject m = new JSONObject(); m.put(key, ord.get(other)); m.put(other, ord.get(key));
+JSONObject m = new JSONObject(); m.put(key + "/order", ord.get(other)); m.put(other + "/order", ord.get(key));
 rest("PATCH", "/rescue/channels/" + sec, m.toString(), (ok2, b2) -> { toast(ok2 ? "✅ تم الترتيب" : "❌ تعذر الترتيب"); if (ok2) rescueChReload(); });
 } catch (Exception e) { toast("❌ " + e.getMessage()); }
 });
@@ -1410,7 +1410,7 @@ JSONObject o = new JSONObject(bodyC);
 java.util.ArrayList<String> chKeys = new java.util.ArrayList<>();
 java.util.HashMap<String, JSONObject> chBy = new java.util.HashMap<>();
 java.util.Iterator<String> it2 = o.keys();
-while (it2.hasNext()) { String k2 = it2.next(); chKeys.add(k2); chBy.put(k2, o.getJSONObject(k2)); }
+while (it2.hasNext()) { String k2 = it2.next(); try { JSONObject kv2 = o.getJSONObject(k2); chKeys.add(k2); chBy.put(k2, kv2); } catch (Exception eSkip2) {} }
 java.util.Collections.sort(chKeys, (a, b2) -> Long.compare(chBy.get(a).optLong("order", 0), chBy.get(b2).optLong("order", 0)));
 for (int j = 0; j < chKeys.size(); j++) {
 JSONObject c = chBy.get(chKeys.get(j));
