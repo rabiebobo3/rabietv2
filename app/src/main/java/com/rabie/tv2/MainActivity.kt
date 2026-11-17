@@ -1477,7 +1477,6 @@ if (novaRefillN9 >= 4) { try { novaFail9("تعذّر التشغيل بعد كل 
 novaRefillBusy9 = true
 novaRefillAt9 = now
 novaRefillN9++
-try { Toast.makeText(this@MainActivity, "تعثّر البث — تجديد الوصلة (" + novaRefillN9 + "/3)", Toast.LENGTH_SHORT).show() } catch (eT4: Exception) {}
 novaFetchLink9(novaCh9!!, true)
 } catch (eNF: Exception) { novaRefillBusy9 = false }
 }
@@ -1495,11 +1494,10 @@ if (step == 1) {
 if (novaCand9 + 1 < novaQ9.size) { novaCand9++; novaResolve9() }
 else { novaStallStep9 = 2; novaRecover9("لا بديل") }
 } else if (step == 2) {
-try { Toast.makeText(this@MainActivity, "تعثّر البث — تجديد الجلسة", Toast.LENGTH_SHORT).show() } catch (eT5: Exception) {}
 try { reconnectStalkerIfNeeded() } catch (eR4: Exception) {}
 novaFetchLink9(novaCh9!!, true)
 } else {
-try { Toast.makeText(this@MainActivity, "تعثّر البث — إعادة الاتصال خلال 3 ثوانٍ", Toast.LENGTH_SHORT).show() } catch (eT6: Exception) {}
+
 var my: Int = novaSeq9
 var c3: Ch? = novaCh9
 handler.postDelayed({ ->
@@ -1518,7 +1516,7 @@ var c9: Ch = if (novaCh9 != null) novaCh9!! else { runOnUiThread { try { novaXbu
 var nm9: String = if (c9.n != null) c9.n.trim() else ""
 var memSrv9: String = ""
 try { var mk0: String = cleanChName(nm9); var joM0: org.json.JSONObject = org.json.JSONObject(settingsPref.getString("shadow_mem9", "{}") ?: "{}"); memSrv9 = joM0.optString(mk0, "") } catch (eM0: Exception) {}
-if (!memSrv9.isEmpty()) { try { Toast.makeText(this@MainActivity, "🧠 الذاكرة: " + memSrv9 + " أولاً", Toast.LENGTH_SHORT).show() } catch (eM1: Exception) {} }
+if (!memSrv9.isEmpty()) { }
 Thread {
 var found: Int = 0
 try {
@@ -1584,7 +1582,7 @@ try { con.disconnect() } catch (eD9: Exception) {}
 runOnUiThread {
 try {
 novaXbusy9 = false
-try { if (found > 0) Toast.makeText(this@MainActivity, "🔎 لقينا " + found + " سرفر فيه بديل — نجرب…", Toast.LENGTH_SHORT).show() } catch (eTF9: Exception) {}
+
 novaFail9(msg)
 } catch (eU9: Exception) {}
 }
@@ -1661,7 +1659,6 @@ var sinceG: Long = if (novaClosedAt9 > 0L) System.currentTimeMillis() - novaClos
 if (sinceG < 0L) {
 var remG: Long = 60000L - sinceG
 try { novaPhase9 = "صبر " + (remG / 1000L) + "ث — السرفر يحرس الاتصال القديم" } catch (ePG: Exception) {}
-try { Toast.makeText(this@MainActivity, "⏳ السرفر يحرس الاتصال القديم — المحاولة بعد " + (remG / 1000L) + " ث", Toast.LENGTH_SHORT).show() } catch (eTG: Exception) {}
 var myG: Int = novaSeq9
 var cG: Ch? = c
 handler.postDelayed({ ->
@@ -1712,7 +1709,6 @@ if (realCmd.isEmpty()) { novaFail9("البوابة لم ترجع رابطاً");
 var hH9: String = ""
 try { var uu9: android.net.Uri = android.net.Uri.parse(realCmd); hH9 = (if (uu9.host != null) uu9.host else "") ?: "" } catch (eH9: Exception) {}
 if (hH9.isEmpty()) hH9 = "البوابة"
-try { Toast.makeText(this@MainActivity, "📡 السرفر: " + hH9 + " — " + (if (c.n != null) c.n else ""), Toast.LENGTH_SHORT).show() } catch (eT10: Exception) {}
 try { putCachedLink("lv:" + ((if (c.id != null && !c.id.isEmpty()) c.id else cmdRaw)), realCmd) } catch (ePC9: Exception) {}
 try { handler.postDelayed({ -> try { if (novaOn9 && novaCh9 != null && (novaCh9!!.n == c.n)) novaPreload9(c) } catch (eTR9: Exception) {} }, 5000L) } catch (eTR0: Exception) {}
 novaBuildQueries9(realCmd)
@@ -1996,7 +1992,6 @@ private fun tryBackupForCurrent(): Boolean {
         if (backupUrls116.isEmpty()) {
             if (backupIdx116 > 0) return false
             backupBusy116 = true
-            try { Toast.makeText(this, "🛟 جاري البحث عن روابط بديلة للقناة...", Toast.LENGTH_SHORT).show() } catch (eT11: Exception) {}
             var refB = com.google.firebase.database.FirebaseDatabase.getInstance().getReference("backup_links")
             var doneB: java.util.concurrent.atomic.AtomicBoolean = java.util.concurrent.atomic.AtomicBoolean(false)
             refB.get().addOnSuccessListener({ snapB ->
@@ -2017,12 +2012,11 @@ private fun tryBackupForCurrent(): Boolean {
                     }
                 } catch (eP11: Exception) {}
                 backupBusy116 = false
-                if (backupUrls116.isEmpty()) { try { Toast.makeText(this, "🛟 لا روابط بديلة مسجلة لهذه القناة", Toast.LENGTH_SHORT).show() } catch (eT12: Exception) {} }
-                else { try { Toast.makeText(this, "🛟 وجدت " + backupUrls116.size + " رابط بديل — جاري التجربة", Toast.LENGTH_SHORT).show() } catch (eT13: Exception) {} ; playBackupAt116() }
+                if (backupUrls116.isEmpty()) { }
+                else { ; playBackupAt116() }
             }).addOnFailureListener({ eF11 ->
                 backupBusy116 = false
-                try { Toast.makeText(this, "🛟 تعذر قراءة الروابط البديلة", Toast.LENGTH_SHORT).show() } catch (eT14: Exception) {}
-            })
+                })
             return true
         }
         if (backupIdx116 < backupUrls116.size) { playBackupAt116(); return true }
@@ -2032,9 +2026,8 @@ private fun tryBackupForCurrent(): Boolean {
 
 private fun playBackupAt116() {
     try {
-        if (backupIdx116 >= backupUrls116.size) { try { Toast.makeText(this, "🛟 البدائل نفدت — رجوع للسرفر الأصلي", Toast.LENGTH_SHORT).show() } catch (eT15: Exception) {} ; backupUrls116.clear(); backupIdx116 = 0; return }
+        if (backupIdx116 >= backupUrls116.size) { ; backupUrls116.clear(); backupIdx116 = 0; return }
         var uB: String = backupUrls116.get(backupIdx116); backupIdx116++
-        try { Toast.makeText(this, "🛟 المنقذ: الرابط البديل " + backupIdx116 + "/" + backupUrls116.size, Toast.LENGTH_LONG).show() } catch (eT16: Exception) {}
         var bc: Ch = Ch()
         bc.n = currentCh.n; bc.u = uB; bc.cmd = uB; bc.g = currentCh.g; bc.l = currentCh.l
         bc.id = currentCh.id; bc.pid = currentCh.pid; bc.isF = currentCh.isF; bc.streamType = currentCh.streamType
@@ -2122,7 +2115,7 @@ try { oldFailN9++ } catch (eOF9: Exception) {}
 if (System.currentTimeMillis() < switchQuietUntil) return;
 if (failoverEarliestAt > 0 && System.currentTimeMillis() < failoverEarliestAt) return;
 failoverEarliestAt = System.currentTimeMillis() + 60000L
-try { Toast.makeText(this, "⏳ طلب رابط جديد من البوابة...", Toast.LENGTH_SHORT).show() } catch (eT0: Exception) {}
+
 reprepareCurrent()
 } catch (e: Exception) {}
 }
@@ -2136,7 +2129,7 @@ var tHost: String = (if (target.url != null) target.url.trim() else "")
 var tMac: String = (if (target.mac != null) target.mac.trim() else "")
 var tFile: String = (if (target.filePath != null) target.filePath.trim() else "")
 if (tHost.isEmpty() && tMac.isEmpty() && tFile.isEmpty()) {
-if (!failoverSilent) Toast.makeText(this, "⏭️ " + target.name + " بلا عنوان — تجاوز", Toast.LENGTH_SHORT).show();
+
 var nxt: Int = idx + 1
 if (nxt >= failoverServers.size) { Toast.makeText(this, "⚠️ لا يوجد سيرفر بديل صالح — كلهم بلا عنوان", Toast.LENGTH_LONG).show(); return; }
 failoverTo(nxt, label); return;
@@ -2177,8 +2170,8 @@ synchronized(database) {
 for (c in database) { if (c.isDeleted || !getT(c).equals(type)) continue; var n: String = c.n.toLowerCase().replace(" ", "").replace("|", ""); if (n.equals(normS)) { best = c; break } }
 if (best == null) { for (c in database) { if (c.isDeleted || !getT(c).equals(type)) continue; var n: String = c.n.toLowerCase().replace(" ", "").replace("|", ""); if ((!n.isEmpty() && (n.contains(normS) || normS.contains(n)))) { best = c; break } } }
 }
-if (best != null) { if (!failoverSilent) Toast.makeText(this, "✅ استئناف على السيرفر البديل: " + best!!.n, Toast.LENGTH_SHORT).show(); actuallyPlayChannel(best!!, -1, false, pos); }
-else { if (!failoverSilent) Toast.makeText(this, "⚠️ المحتوى غير موجود على السيرفر البديل — اختر من القوائم", Toast.LENGTH_LONG).show(); else failoverNext("القناة غير موجودة على البديل"); }
+if (best != null) {  actuallyPlayChannel(best!!, -1, false, pos); }
+else { failoverNext("القناة غير موجودة على البديل"); }
 } catch (e: Exception) {}
 }
 
@@ -2336,7 +2329,7 @@ exoPlayer!!.addListener(object : Player.Listener {
 var v: Int = (if ((s == Player.STATE_BUFFERING)) View.VISIBLE else View.GONE)
 if (this@MainActivity::ps.isInitialized) ps.setVisibility(v);
 if (this@MainActivity::pf.isInitialized) pf.setVisibility(v);
-if (s == Player.STATE_READY) { try { applyResizeN() } catch (eRR: Exception) {}; try { if (novaOn9) { novaStarted9 = true; novaRefillN9 = 0; novaQuick9 = 0; novaJumpN9 = 0; novaRecoverBusy9 = false; novaRetryN9 = 0; novaPhase9 = "تعمل ✓"; novaLastErr9 = "" } } catch (eNRD: Exception) {}; try { if (!novaOn9 && oldFailN9 > 0) { try { Toast.makeText(this@MainActivity, "✅ خدمت بعد " + oldFailN9 + " محاولة فشل", Toast.LENGTH_SHORT).show() } catch (eT20: Exception) {} ; oldFailN9 = 0 } } catch (eNR3: Exception) {}; bufferingStartTime = 0; stallCount = 0; refillN9 = 0; quick429 = 0; fmtSwapped9 = false; showLoading(false); if (pendingResumePos > 0 && exoPlayer != null) { try { exoPlayer!!.seekTo(pendingResumePos); } catch (e: Exception) {}; pendingResumePos = 0; } }
+if (s == Player.STATE_READY) { try { applyResizeN() } catch (eRR: Exception) {}; try { if (novaOn9) { novaStarted9 = true; novaRefillN9 = 0; novaQuick9 = 0; novaJumpN9 = 0; novaRecoverBusy9 = false; novaRetryN9 = 0; novaPhase9 = "تعمل ✓"; novaLastErr9 = "" } } catch (eNRD: Exception) {}; try { if (!novaOn9 && oldFailN9 > 0) { ; oldFailN9 = 0 } } catch (eNR3: Exception) {}; bufferingStartTime = 0; stallCount = 0; refillN9 = 0; quick429 = 0; fmtSwapped9 = false; showLoading(false); if (pendingResumePos > 0 && exoPlayer != null) { try { exoPlayer!!.seekTo(pendingResumePos); } catch (e: Exception) {}; pendingResumePos = 0; } }
 }
  public override fun onIsPlayingChanged(p: Boolean) {if (this@MainActivity::btnPP.isInitialized) btnPP.setImageResource((if (p) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play)); }
  public override fun onVideoSizeChanged(vS: androidx.media3.common.VideoSize) { try { applyResizeN() } catch (eVS9: Exception) {} }
@@ -2348,7 +2341,7 @@ var httpC9: Int = -1
 try { var nmE9: String = error.errorCodeName; var mkE9: String = (if (this@MainActivity::currentCh.isInitialized) currentCh.n else "");  } catch (eD9: Exception) {}
 try { httpC9 = (error.cause as? androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException)?.responseCode ?: -1 } catch (eHC: Exception) {}
 if (httpC9 == 458 && isStalkerServer()) { try { Toast.makeText(this@MainActivity, "🔑 انتهت جلسة البوابة — تجديد وإعادة...", Toast.LENGTH_SHORT).show() } catch (eT5: Exception) {}; handler.postDelayed({ -> try { reconnectStalkerIfNeeded(); if (this@MainActivity::currentCh.isInitialized) reprepareCurrent() } catch (eR5: Exception) {} }, 900); return }
-if (httpC9 == 429) { if (quick429 < 2) { quick429++; var s429: Int = (if (quick429 == 1) 3 else 5); try { Toast.makeText(this@MainActivity, "⏳ حدّ الاتصالات — إعادة خلال " + s429 + " ثوانٍ", Toast.LENGTH_SHORT).show() } catch (eT6: Exception) {}; handler.postDelayed({ -> try { if (this@MainActivity::currentCh.isInitialized) reprepareCurrent() } catch (eR6: Exception) {} }, (s429 * 1000L)); return } else { quick429 = 0 } }
+if (httpC9 == 429) { if (quick429 < 2) { quick429++; var s429: Int = (if (quick429 == 1) 3 else 5); handler.postDelayed({ -> try { if (this@MainActivity::currentCh.isInitialized) reprepareCurrent() } catch (eR6: Exception) {} }, (s429 * 1000L)); return } else { quick429 = 0 } }
 if (System.currentTimeMillis() < switchQuietUntil) { errRetryCount = 0; handler.postDelayed({ -> try { if (exoPlayer != null && this@MainActivity::currentCh.isInitialized) reprepareCurrent() } catch (eQ9: Exception) {} }, 800); return }
 if (isStalkerServer() && !fmtSwapped9 && this@MainActivity::currentCh.isInitialized) { fmtSwapped9 = true; errRetryCount = 0; var swE9: String = swapStreamFmt(currentCh.u); if (swE9 != null && !swE9.equals(currentCh.u)) { try { currentCh.u = swE9 } catch (eC9: Exception) {}; prepareSmart(swE9, 0); return } }
 if (errRetryCount >= 1) { try { if (tryBackupForCurrent()) return } catch (eB21: Exception) {} }
@@ -2496,7 +2489,7 @@ private fun fetchStalkerProfile(base: String, mac: String, attempt: Int) { var p
 private fun fetchStalkerSettings(base: String, mac: String) { var settingsUrl: String = base +       "/server/load.php?type=stb&action=get_settings&JsHttpRequest=1-xml"      ; var req: StringRequest = object : StringRequest(Request.Method.GET, settingsUrl, Response.Listener<String> { response ->  if (stalkerReconnectOnly) { stalkerReconnectOnly = false; finishStalkerReconnect(); return@Listener; }; fetchStalkerContent(base, mac); }, Response.ErrorListener { error ->  if (stalkerReconnectOnly) { stalkerReconnectOnly = false; finishStalkerReconnect(); return@ErrorListener; }; fetchStalkerContent(base, mac); }) {override fun getHeaders(): Map<String, String> { var h: MutableMap<String, String> = HashMap(stalkerHeaders); h.put(      "Cookie"      , stalkerCookie); return h; } }; req.setTag(REQUEST_TAG); req.setRetryPolicy(DefaultRetryPolicy(300000, 1, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT)); requestQueue.add(req); }
 private fun fetchStalkerContent(basePath: String, mac: String) {
 if (failoverSilent) { loadingCounter.set(1); fetchStalkerGenres(basePath, { -> fetchStalkerLive(basePath, { -> runOnUiThread({ try { if (loadingCounter.decrementAndGet() == 0) { showLoading(false); try { saveSmartCache(); } catch (e: Exception) {}; loadedThisSession = true; setModeAfterLoad(); } } catch (e: Exception) {} }); handler.postDelayed({ try { saveSmartCache(); } catch (e: Exception) {}; loadStalkerMovieCategories(basePath, { -> handler.post({ try { saveSmartCache(); } catch (e: Exception) {}; loadStalkerSeriesCategories(basePath, { -> try { saveSmartCache(); } catch (e: Exception) {} }) }) }) }, 1500) }) }); return; }
-var stStage: AtomicInteger = AtomicInteger(0); var stNames: Array<String> = arrayOf("جاري تحميل القنوات...","جاري تحميل الأفلام...","جاري تحميل المسلسلات..."); loadingCounter.set(3); var checkComplete: Runnable = Runnable { runOnUiThread({ -> try { var siS: Int = stStage.getAndIncrement(); if (siS < 3 && this@MainActivity::catLoadLabel.isInitialized) catLoadLabel.setText(stNames.get(siS)) } catch (eL9: Exception) {}; try { if (loadingCounter.decrementAndGet() == 0) { var total: Int = live.size + stalkerMovieCategories.size + stalkerSeriesCategories.size; showLoading(false); if (total > 0) { cleanAllNames(); saveSmartCache(); loadedThisSession = true; setModeAfterLoad(); if (!failoverSilent) Toast.makeText(this,       "✅ تم التحميل: "       + total +       " عنصر"      , Toast.LENGTH_SHORT).show(); } else { if (!failoverSilent) Toast.makeText(this,       "⚠️ لم يتم جلب محتوى — تحقق من الحساب"      , Toast.LENGTH_LONG).show(); failoverNext("السيرفر لا يعطي محتوى"); } } } catch (e: Exception) {} }) }; fetchStalkerGenres(basePath, { ->  fetchStalkerLive(basePath, { ->  try { saveSmartCache(); } catch (e: Exception) {}; try { var cntS116: Int = 0; synchronized (live) { for (l in live.values) cntS116 += l.size }; if (cntS116 > 0 && !loadedThisSession) { loadedThisSession = true; runOnUiThread({ -> try { showLoading(false); Toast.makeText(this@MainActivity, "✅ القنوات جاهزة (" + cntS116 + " قناة) — الباقي تكمّل بالخلفية", Toast.LENGTH_LONG).show() } catch (eT32: Exception) {} }); setModeAfterLoad(); } } catch (eU116: Exception) {}; checkComplete.run(); loadStalkerMovieCategories(basePath, { ->  try { saveSmartCache(); } catch (e: Exception) {}; checkComplete.run(); loadStalkerSeriesCategories(basePath, { ->  checkComplete.run(); }); }); }); }); }
+var stStage: AtomicInteger = AtomicInteger(0); var stNames: Array<String> = arrayOf("جاري تحميل القنوات...","جاري تحميل الأفلام...","جاري تحميل المسلسلات..."); loadingCounter.set(3); var checkComplete: Runnable = Runnable { runOnUiThread({ -> try { var siS: Int = stStage.getAndIncrement(); if (siS < 3 && this@MainActivity::catLoadLabel.isInitialized) catLoadLabel.setText(stNames.get(siS)) } catch (eL9: Exception) {}; try { if (loadingCounter.decrementAndGet() == 0) { var total: Int = live.size + stalkerMovieCategories.size + stalkerSeriesCategories.size; showLoading(false); if (total > 0) { cleanAllNames(); saveSmartCache(); loadedThisSession = true; setModeAfterLoad();  } else { if (!failoverSilent) Toast.makeText(this,       "⚠️ لم يتم جلب محتوى — تحقق من الحساب"      , Toast.LENGTH_LONG).show(); failoverNext("السيرفر لا يعطي محتوى"); } } } catch (e: Exception) {} }) }; fetchStalkerGenres(basePath, { ->  fetchStalkerLive(basePath, { ->  try { saveSmartCache(); } catch (e: Exception) {}; try { var cntS116: Int = 0; synchronized (live) { for (l in live.values) cntS116 += l.size }; if (cntS116 > 0 && !loadedThisSession) { loadedThisSession = true; runOnUiThread({ -> try { showLoading(false); } catch (eT32: Exception) {} }); setModeAfterLoad(); } } catch (eU116: Exception) {}; checkComplete.run(); loadStalkerMovieCategories(basePath, { ->  try { saveSmartCache(); } catch (e: Exception) {}; checkComplete.run(); loadStalkerSeriesCategories(basePath, { ->  checkComplete.run(); }); }); }); }); }
 
 private fun rvOf(v: View): RecyclerView? { try { var pp: android.view.ViewParent = v.getParent(); while (pp != null) { if (pp is RecyclerView) return pp as RecyclerView; pp = pp.getParent(); } } catch (e: Exception) {}; return null; }
 private fun moveListFocus(rv: RecyclerView, dir: Int): Boolean { try { if (rv == null || rv.getAdapter()!! == null) return false; var f: View = rv.getFocusedChild(); if (f == null) return false; var pos: Int = rv.getChildAdapterPosition(f); if (pos == RecyclerView.NO_POSITION) return false; var target: Int = pos + dir; var count: Int = rv.getAdapter()!!.getItemCount(); if (target < 0 || target >= count) return false; var vh: RecyclerView.ViewHolder? = rv.findViewHolderForAdapterPosition(target); if (vh != null) { vh.itemView.requestFocus(); } else { rv.scrollToPosition(target); var ft: Int = target; rv.postDelayed({ ->  try { var v2: RecyclerView.ViewHolder? = rv.findViewHolderForAdapterPosition(ft); if (v2 != null) v2.itemView.requestFocus(); } catch (e: Exception) {} }, 90); }; return true; } catch (e: Exception) { return false; } }
@@ -2604,7 +2597,7 @@ try { playNovaPlay(c, pos) } catch (eNv: Exception) { try { playChannel(c, pos, 
 private  var gatePendCh: Ch? = null
 private  var gatePendPos: Int = 0
 private  var gatePendDbl: Boolean = false
-fun playSmart(ch: Ch, pos: Int, dbl: Boolean) { try { if (!serverVerifiedOk && System.currentTimeMillis() - lastVerifyAt > 60000L) { gatePendCh = ch; gatePendPos = pos; gatePendDbl = dbl; Toast.makeText(this, "⏳ جارٍ التحقق من السيرفر...", Toast.LENGTH_SHORT).show(); startLiveVerify(false); return } } catch (eG: Exception) {} ; try { if (isStalkerServer() && getT(ch).equals("live") && !"movie".equals(ch.streamType) && !"episode".equals(ch.streamType)) { playStalkerLive(ch, pos, dbl); return } } catch (e: Exception) {} ; playChannel(ch, pos, dbl) }
+fun playSmart(ch: Ch, pos: Int, dbl: Boolean) { try { if (!serverVerifiedOk && System.currentTimeMillis() - lastVerifyAt > 60000L) { try { startLiveVerify(false) } catch (eVG: Exception) {} } } catch (eG: Exception) {} ; try { if (isStalkerServer() && getT(ch).equals("live") && !"movie".equals(ch.streamType) && !"episode".equals(ch.streamType)) { playStalkerLive(ch, pos, dbl); return } } catch (e: Exception) {} ; playChannel(ch, pos, dbl) }
 
 private fun playChannel(c: Ch, pos: Int, doubleClick: Boolean) {acquireSmartLocks();
 if (c == null || c.u == null || c.u.isEmpty()) { Toast.makeText(this,       "❌ لا يوجد رابط"      , Toast.LENGTH_SHORT).show(); return; }
@@ -2628,7 +2621,7 @@ actuallyPlayChannel(c, pos, doubleClick, 0);
 
 private fun actuallyPlayChannel(c: Ch, pos: Int, doubleClick: Boolean, forcedPos: Long) {
 try { novaOn9 = false; novaStopGuard9(); oldFailN9 = 0; oldReportShown9 = false; oldLastErr9 = "" } catch (eNV9: Exception) {}
-try { var hO9: String = ""; try { var uo9: android.net.Uri = android.net.Uri.parse(c.u); hO9 = (if (uo9.host != null) uo9.host else "") ?: "" } catch (eH8: Exception) {}; if (hO9.isEmpty()) hO9 = "البوابة"; try { Toast.makeText(this@MainActivity, "📡 السرفر: " + hO9, Toast.LENGTH_SHORT).show() } catch (eT9: Exception) {} } catch (eTZ9: Exception) {}
+try { var hO9: String = ""; try { var uo9: android.net.Uri = android.net.Uri.parse(c.u); hO9 = (if (uo9.host != null) uo9.host else "") ?: "" } catch (eH8: Exception) {}; if (hO9.isEmpty()) hO9 = "البوابة"; } catch (eTZ9: Exception) {}
 try { showLoading(true); } catch (e: Exception) {}
 try { switchQuietUntil = System.currentTimeMillis() + 2500L; stallCount = 0; stallStage = 0; bufferingStartTime = 0; smartLowStreak = 0 } catch (eQ8: Exception) {}
 freezeStart9()
@@ -3054,7 +3047,7 @@ private fun loadAllXtreamContent() {
 vodReady116 = false; seriesReady116 = false
 runOnUiThread({ -> try { startCatLoading("جاري تحميل القنوات...") } catch (eL0: Exception) {} })
 // ═══ v117: جلب مثل Ultimate — القنوات أولاً ثم الأفلام/المسلسلات بالخلفية (متسلسل لضمان الأسماء) ═══
-fetchXtreamApi("get_live_categories", null, object : XtreamCallback {override fun onSuccess(res: String?) { parseXtreamCategories(res, xtLiveCats); fetchXtreamApi("get_live_streams", null, object : XtreamCallback {override fun onSuccess(res2: String?) { parseXtreamLiveStreams(res2); runOnUiThread({ -> try { var cnt116: Int = 0; synchronized (live) { for (l in live.values) cnt116 += l.size }; showLoading(false); try { saveSmartCache() } catch (eSC30: Exception) {}; loadedThisSession = true; setModeAfterLoad(); try { Toast.makeText(this@MainActivity, "✅ القنوات جاهزة (" + cnt116 + " قناة) — الأفلام والمسلسلات تكمّل بالخلفية", Toast.LENGTH_LONG).show() } catch (eT30: Exception) {} } catch (eD30: Exception) {} }); }; public override fun onError(err: String?){ runOnUiThread({ -> try { showLoading(false) } catch (eS30: Exception) {} }); } }); }; public override fun onError(err: String?){ runOnUiThread({ -> try { showLoading(false) } catch (eS31: Exception) {} }); } })
+fetchXtreamApi("get_live_categories", null, object : XtreamCallback {override fun onSuccess(res: String?) { parseXtreamCategories(res, xtLiveCats); fetchXtreamApi("get_live_streams", null, object : XtreamCallback {override fun onSuccess(res2: String?) { parseXtreamLiveStreams(res2); runOnUiThread({ -> try { var cnt116: Int = 0; synchronized (live) { for (l in live.values) cnt116 += l.size }; showLoading(false); try { saveSmartCache() } catch (eSC30: Exception) {}; loadedThisSession = true; setModeAfterLoad(); } catch (eD30: Exception) {} }); }; public override fun onError(err: String?){ runOnUiThread({ -> try { showLoading(false) } catch (eS30: Exception) {} }); } }); }; public override fun onError(err: String?){ runOnUiThread({ -> try { showLoading(false) } catch (eS31: Exception) {} }); } })
 fetchXtreamApi("get_vod_categories", null, object : XtreamCallback {override fun onSuccess(res: String?) { parseXtreamCategories(res, xtVodCats); fetchXtreamApi("get_vod_streams", null, object : XtreamCallback {override fun onSuccess(res2: String?) { parseXtreamVodStreams(res2); vodReady116 = true; try { saveSmartCache() } catch (eSC31: Exception) {}; runOnUiThread({ -> try { if (currentMode.equals("movie")) renderGallery(currentPid) } catch (eR30: Exception) {} }); }; public override fun onError(err: String?){} }); }; public override fun onError(err: String?){} })
 fetchXtreamApi("get_series_categories", null, object : XtreamCallback {override fun onSuccess(res: String?) { parseXtreamCategories(res, xtSeriesCats); fetchXtreamApi("get_series", null, object : XtreamCallback {override fun onSuccess(res2: String?) { parseXtreamSeriesList(res2); seriesReady116 = true; try { saveSmartCache() } catch (eSC32: Exception) {}; runOnUiThread({ -> try { if (currentMode.equals("series")) renderGallery(currentPid) } catch (eR31: Exception) {} }); }; public override fun onError(err: String?){} }); }; public override fun onError(err: String?){} })
 }
@@ -3237,7 +3230,7 @@ private fun readLocalM3U(uri: Uri) { try { var isX: InputStream? = getContentRes
 private fun fetchM3U(url: String) {
 if (!isNetworkAvailable()) { Toast.makeText(this,       "⚠️ لا يوجد إنترنت"      , Toast.LENGTH_SHORT).show(); handler.postDelayed({ ->  fetchM3U(url) }, 5000); return; }
 Toast.makeText(this,       "🔄 جاري التحميل..."      , Toast.LENGTH_SHORT).show();
-var req: StringRequest = StringRequest(Request.Method.GET, url, Response.Listener<String> { res ->  try { parse(res); saveSmartCache(); loadedThisSession = true; setModeAfterLoad(); Toast.makeText(this,       "✅ تم التحميل"      , Toast.LENGTH_SHORT).show(); } catch (e: Exception) {} }, Response.ErrorListener { err ->  Toast.makeText(this,       "❌ فشل - إعادة محاولة"      , Toast.LENGTH_LONG).show(); m3uRetries++; if (m3uRetries <= 2) handler.postDelayed({ ->  fetchM3U(url) }, 4000); else failoverNext("فشل تحميل M3U"); })
+var req: StringRequest = StringRequest(Request.Method.GET, url, Response.Listener<String> { res ->  try { parse(res); saveSmartCache(); loadedThisSession = true; setModeAfterLoad();  } catch (e: Exception) {} }, Response.ErrorListener { err ->  Toast.makeText(this,       "❌ فشل - إعادة محاولة"      , Toast.LENGTH_LONG).show(); m3uRetries++; if (m3uRetries <= 2) handler.postDelayed({ ->  fetchM3U(url) }, 4000); else failoverNext("فشل تحميل M3U"); })
 req.setTag(REQUEST_TAG); req.setRetryPolicy(DefaultRetryPolicy(20000, 3, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT)); requestQueue.add(req);
 }
 private fun parse(text: String) { try { database.clear(); live.clear(); movie.clear(); series.clear(); m3uSeriesFolders.clear(); m3uSeasonFolders.clear(); var lines: List<String> = text.split(      "\\r?\\n"      ); var cur: Ch? = null; for (l in lines) { if (l.contains(      "#EXTINF:"      )) { cur = Ch(); var lastComma: Int = l.lastIndexOf(      ","      ); cur.n =(if (lastComma > 0) l.substring(lastComma + 1).trim() else     "Unknown"    ); cur.g = getM3UAttr(l,       "group-title"      ); if (cur.g.isEmpty()) cur.g =       "عام"      ; cur.l = getM3UAttr(l,       "tvg-logo"      ); cur.id =(if (l.contains(      "tvg-id=\""      )) l.split(      "tvg-id=\""      )[1].split(      "\""      )[0] else     ""    ); cur.pid =(if (l.contains(      "parent-id=\""      )) l.split(      "parent-id=\""      )[1].split(      "\""      )[0] else     "root"    ); cur.isF =(if (l.contains(      "is-folder=\""      )) l.split(      "is-folder=\""      )[1].split(      "\""      )[0] else     "0"    ); var customType: String = getM3UAttr(l,       "type"      ); if (customType.isEmpty()) customType = getM3UAttr(l,       "stream-type"      ); if (!customType.isEmpty()) cur.streamType = customType.toLowerCase(); var seriesId: String = getM3UAttr(l,       "series-id"      ); if (!seriesId.isEmpty()) cur.movieId = seriesId; var seasonNumber: String = getM3UAttr(l,       "season-number"      ); if (!seasonNumber.isEmpty()) { cur.seasonId = seasonNumber; if (cur.streamType == null || cur.streamType.isEmpty()) cur.streamType =       "episode"      ; }; if (!      "root"      .equals(cur.pid) && (cur.streamType == null || cur.streamType.isEmpty())) cur.streamType =       "episode"      ; cur.order = database.size; } else if (cur != null && !l.trim().isEmpty() && !l.trim().startsWith(      "#"      )) { var url: String = l.trim(); var isValidUrl: Boolean = url!!.startsWith(      "http"      ) || url!!.startsWith(      "rtmp"      ) || url!!.startsWith(      "rtsp"      ) || url!!.startsWith(      "mms"      ) || url!!.startsWith(      "magnet"      ) || url!!.startsWith(      "file"      ) || url!!.contains(      "://"      ); if (isValidUrl) { cur!!.u = url; addM3UItem(cur); cur = null; } } } } catch (e: Exception) {} }
