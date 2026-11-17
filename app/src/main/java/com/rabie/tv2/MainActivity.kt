@@ -1174,7 +1174,7 @@ loadData(); maybeShowFirebaseWelcome()
 } else {
 addDebug("السيرفر حي — العرض السريع مؤكد")
 }
-if (gatePendCh != null) { var gC: Ch = gatePendCh!!; var gP: Int = gatePendPos; var gD: Boolean = gatePendDbl; gatePendCh = null; handler.postDelayed({ -> try { if (exoPlayer != null && isLive()) playChannel(gC, gP, gD) else playChannel(gC, gP, gD) } catch (eG2: Exception) {} }, 350) }
+if (gatePendCh != null) { var gC: Ch = gatePendCh!!; var gP: Int = gatePendPos; var gD: Boolean = gatePendDbl; gatePendCh = null; handler.postDelayed({ -> try { if (exoPlayer != null && isLive()) playChannel(gC, gP, gD) else playChannel(gC, gP, gD) } catch (eG2: Exception) {} }, 600) }
 } else {
 serverVerifiedOk = false
 gatePendCh = null
@@ -1973,6 +1973,75 @@ var novaClosedAt9: Long = 0
 var novaLastErr9: String = ""
 private fun cleanAllNames() { try { var seen: java.util.HashSet<Int> = java.util.HashSet(); synchronized(database) { for (c in database) { var h: Int = System.identityHashCode(c); if (seen.contains(h)) continue; seen.add(h); c.n = cleanChName(c.n) } }; synchronized(live) { for (k in live.keys) { var lst: MutableList<Ch>? = live.get(k); if (lst != null) for (c in lst) { var h2: Int = System.identityHashCode(c); if (seen.contains(h2)) continue; seen.add(h2); c.n = cleanChName(c.n) } } }; synchronized(movie) { for (k in movie.keys) { var lst2: MutableList<Ch>? = movie.get(k); if (lst2 != null) for (c in lst2) { var h3: Int = System.identityHashCode(c); if (seen.contains(h3)) continue; seen.add(h3); c.n = cleanChName(c.n) } } }; addDebug("تنظيف الأسماء: تم") } catch (e: Exception) {} }
 private fun inlinePanelServer(raw: String) { try { if (!raw.contains("://")) return; var host: String = raw.replace("https://","").replace("http://","").split("/").get(0); var s3: Server = Server(); s3.id = "panel_" + raw.hashCode().toString().replace("-","n"); s3.name = host; s3.url = raw; s3.type = getString(R.string.server_xtream); var lst: MutableList<Server> = getServersList(); var dup: Boolean = false; for (x in lst) if (x.id.equals(s3.id)) dup = true; if (!dup) { lst.add(s3); saveServersList(lst) }; var ord2: MutableList<Server> = ArrayList(); for (s4 in failoverServers) ord2.add(s4); for (s4 in getServersList()) if (s4.id.equals(s3.id) && !ord2.contains(s4)) ord2.add(s4); failoverServers = ord2; addDebug("Panel inline: " + host) } catch (e: Exception) {} }
+// ═══ v116: سرفر المنقذ — قارئ الروابط الاحتياطية (backup_links في Firebase) ═══
+private var backupBusy116 = false
+private var backupName116 = ""
+private var backupIdx116 = 0
+private var backupUrls116: java.util.ArrayList<String> = java.util.ArrayList()
+
+private fun normN116(s: String): String {
+    try { return s.toLowerCase().replace(" ", "").replace("-", "").replace("_", "").replace(".", "").replace("|", "").replace("hd", "").replace("sd", "").replace("h265", "").replace("fhd", "").trim() } catch (e: Exception) { return s.trim() }
+}
+
+// يعيد true إذا وجد روابط احتياطية وبدأ تجربتهم
+private fun tryBackupForCurrent(): Boolean {
+    try {
+        if (backupBusy116) return true
+        if (!this@MainActivity::currentCh.isInitialized) return false
+        if (!getT(currentCh).equals("live")) return false
+        var nmB: String = currentCh.n ?: ""
+        if (nmB.isEmpty()) return false
+        if (!backupName116.equals(normN116(nmB))) { backupName116 = normN116(nmB); backupIdx116 = 0; backupUrls116.clear() }
+        if (backupUrls116.isEmpty()) {
+            if (backupIdx116 > 0) return false
+            backupBusy116 = true
+            try { Toast.makeText(this, "🛟 جاري البحث عن روابط بديلة للقناة...", Toast.LENGTH_SHORT).show() } catch (eT11: Exception) {}
+            var refB = com.google.firebase.database.FirebaseDatabase.getInstance().getReference("backup_links")
+            var doneB: java.util.concurrent.atomic.AtomicBoolean = java.util.concurrent.atomic.AtomicBoolean(false)
+            refB.get().addOnSuccessListener({ snapB ->
+                try {
+                    for (secS in snapB.children) {
+                        for (chS in secS.children) {
+                            try {
+                                var keysB: StringBuilder = StringBuilder()
+                                keysB.append(normN116(chS.key ?: "")).append("|")
+                                var nmF: String? = chS.child("name").getValue(String::class.java); if (nmF != null) keysB.append(normN116(nmF)).append("|")
+                                var alF: String? = chS.child("alt").getValue(String::class.java); if (alF != null) { for (alP in alF.split("|", ",", "،")) keysB.append(normN116(alP)).append("|") }
+                                if (keysB.toString().contains("|" + backupName116 + "|") || keysB.toString().startsWith(backupName116 + "|")) {
+                                    var lkS = chS.child("links")
+                                    if (lkS.exists()) { for (lS in lkS.children) { var uE: String? = lS.child("url").getValue(String::class.java); if (uE == null) uE = lS.getValue(String::class.java); if (uE != null && uE.startsWith("http")) backupUrls116.add(uE) } }
+                                }
+                            } catch (eC11: Exception) {}
+                        }
+                    }
+                } catch (eP11: Exception) {}
+                backupBusy116 = false
+                if (backupUrls116.isEmpty()) { try { Toast.makeText(this, "🛟 لا روابط بديلة مسجلة لهذه القناة", Toast.LENGTH_SHORT).show() } catch (eT12: Exception) {} }
+                else { try { Toast.makeText(this, "🛟 وجدت " + backupUrls116.size + " رابط بديل — جاري التجربة", Toast.LENGTH_SHORT).show() } catch (eT13: Exception) {} ; playBackupAt116() }
+            }).addOnFailureListener({ eF11 ->
+                backupBusy116 = false
+                try { Toast.makeText(this, "🛟 تعذر قراءة الروابط البديلة", Toast.LENGTH_SHORT).show() } catch (eT14: Exception) {}
+            })
+            return true
+        }
+        if (backupIdx116 < backupUrls116.size) { playBackupAt116(); return true }
+        return false
+    } catch (eB11: Exception) { backupBusy116 = false; return false }
+}
+
+private fun playBackupAt116() {
+    try {
+        if (backupIdx116 >= backupUrls116.size) { try { Toast.makeText(this, "🛟 البدائل نفدت — رجوع للسرفر الأصلي", Toast.LENGTH_SHORT).show() } catch (eT15: Exception) {} ; backupUrls116.clear(); backupIdx116 = 0; return }
+        var uB: String = backupUrls116.get(backupIdx116); backupIdx116++
+        try { Toast.makeText(this, "🛟 المنقذ: الرابط البديل " + backupIdx116 + "/" + backupUrls116.size, Toast.LENGTH_LONG).show() } catch (eT16: Exception) {}
+        var bc: Ch = Ch()
+        bc.n = currentCh.n; bc.u = uB; bc.cmd = uB; bc.g = currentCh.g; bc.l = currentCh.l
+        bc.id = currentCh.id; bc.pid = currentCh.pid; bc.isF = currentCh.isF; bc.streamType = currentCh.streamType
+        showLoading(true)
+        prepareSmart(uB, 0)
+    } catch (eP12: Exception) {}
+}
+
 private fun loadFailoverServers() {
 try {
 // قاعدة جديدة: البدائل = ما يحدده الإدارك للمشترك في لوحته فقط (users/{u}/servers).
@@ -2047,6 +2116,7 @@ addDebug("Failover list: " + ord2.size + " servers")
 private fun failoverNext(reason: String) {
 try {
 if (failoverBusy) return;
+try { if (this@MainActivity::currentCh.isInitialized && getT(currentCh).equals("live") && tryBackupForCurrent()) return } catch (eB22: Exception) {}
 try { oldFailN9++ } catch (eOF9: Exception) {}
 if (System.currentTimeMillis() < switchQuietUntil) return;
 if (failoverEarliestAt > 0 && System.currentTimeMillis() < failoverEarliestAt) return;
@@ -2280,6 +2350,7 @@ if (httpC9 == 458 && isStalkerServer()) { try { Toast.makeText(this@MainActivity
 if (httpC9 == 429) { if (quick429 < 2) { quick429++; var s429: Int = (if (quick429 == 1) 3 else 5); try { Toast.makeText(this@MainActivity, "⏳ حدّ الاتصالات — إعادة خلال " + s429 + " ثوانٍ", Toast.LENGTH_SHORT).show() } catch (eT6: Exception) {}; handler.postDelayed({ -> try { if (this@MainActivity::currentCh.isInitialized) reprepareCurrent() } catch (eR6: Exception) {} }, (s429 * 1000L)); return } else { quick429 = 0 } }
 if (System.currentTimeMillis() < switchQuietUntil) { errRetryCount = 0; handler.postDelayed({ -> try { if (exoPlayer != null && this@MainActivity::currentCh.isInitialized) reprepareCurrent() } catch (eQ9: Exception) {} }, 800); return }
 if (isStalkerServer() && !fmtSwapped9 && this@MainActivity::currentCh.isInitialized) { fmtSwapped9 = true; errRetryCount = 0; var swE9: String = swapStreamFmt(currentCh.u); if (swE9 != null && !swE9.equals(currentCh.u)) { try { currentCh.u = swE9 } catch (eC9: Exception) {}; prepareSmart(swE9, 0); return } }
+if (errRetryCount >= 1) { try { if (tryBackupForCurrent()) return } catch (eB21: Exception) {} }
 if (errRetryCount >= 2) { failoverNext("خطأ تشغيل متكرر"); return; }
 var attempt: Int = errRetryCount
 errRetryCount++;
