@@ -218,7 +218,7 @@ private  lateinit var catLoadOverlay: android.widget.LinearLayout
  private  var loadTargetCap = 32
  private  var loadBumps = 0
  private  var loadPctTicker: Runnable? = null
-private fun getCachedLink(key: String): String? { if (key == null) return null; var u: String = linkCacheUrl.get(key) ?: ""; var t: Long = linkCacheTime.get(key) ?: 0L; if (u == null || t == null || u.isEmpty()) return null; if (System.currentTimeMillis() - t > LINK_CACHE_TTL_MS) { linkCacheUrl.remove(key); linkCacheTime.remove(key); return null; }; return u; }
+private fun getCachedLink(key: String): String? { if (key == null) return null; var u: String = linkCacheUrl.get(key) ?: ""; var t: Long = linkCacheTime.get(key) ?: 0L; if (u == null || t == null || u.isEmpty()) return null; if (System.currentTimeMillis() - t > (if (key.startsWith("lv:")) 5 * 60 * 1000L else LINK_CACHE_TTL_MS)) { linkCacheUrl.remove(key); linkCacheTime.remove(key); return null; }; return u; }
 private fun putCachedLink(key: String, url: String) { if (key == null || url == null || url!!.isEmpty()) return; linkCacheUrl.put(key, url!!); linkCacheTime.put(key, System.currentTimeMillis()); }
 private fun clearLinkCache() { linkCacheUrl.clear(); linkCacheTime.clear(); linkCacheUsed = false; linkCacheLastKey = null; linkCacheOriginCh = null; sideExpandId = null; }
 private fun collectSideEpisodes(rootId: String): MutableList<Ch> { var out: MutableList<Ch> = ArrayList(); if (rootId == null || rootId.isEmpty()) return out; synchronized (database) { for (c in database) { if (c.isDeleted || rootId.equals(c.id)) continue; if (rootId.equals(c.pid) &&       "episode"      .equals(c.streamType)) out.add(c); else if (rootId.equals(c.pid) &&       "1"      .equals(c.isF)) { for (e in database) if (!e.isDeleted && c.id.equals(e.pid) &&       "episode"      .equals(e.streamType)) out.add(e); } } }; return out; }
@@ -844,27 +844,41 @@ try { return MediaItem.fromUri(url); } catch (e: Exception) { return MediaItem.f
 }
 
 // ═══ v122: زاب عالمي — كل تحضير (MAC/Xtream/M3U/أفلام) على المشغّل الخلفي، السطح يتبدل فقط عند الجاهزية ═══
-private var zapBroken122: Boolean = false
-private fun prepareSmart(url: String, resumePos: Long) {
+// ═══ v124: بطاقة اللوقو — تظهر مكان السواد أثناء تجهيز القناة ═══
+private var zapCard116: android.widget.FrameLayout? = null
+private var zapHideRun116: Runnable = Runnable { try { if (zapCard116 != null) zapCard116!!.setVisibility(android.view.View.GONE) } catch (eZH: Exception) {} }
+private fun zapCardShow116(nm: String, logo: String) {
+try { handler.removeCallbacks(zapHideRun116); handler.postDelayed(zapHideRun116, 9000) } catch (eH16: Exception) {}
 try {
-if (!zapBroken122 && this@MainActivity::currentCh.isInitialized && exoPlayer != null) {
-var pB: ExoPlayer? = novaPendPlayer9
-if (pB == null) { pB = buildRtvPlayer9(); if (pB != null) { pB.addListener(novaPendListener9()); novaPendPlayer9 = pB; novaPendReady9 = false } }
-if (pB != null) {
-try { novaPendSeq9 = novaSeq9 } catch (ePS0: Exception) {}
-try { exoPlayer!!.pause() } catch (ePZ0: Exception) {}
-var okZ: Boolean = true
-try { prepareSmartOn(pB, url, resumePos) } catch (ePS1: Exception) { okZ = false }
-if (!okZ) { try { pB.stop(); pB.release() } catch (ePS2: Exception) {}; novaPendPlayer9 = null; zapBroken122 = true; prepareSmartCore(url, resumePos); return }
-var myZ2: Int = novaSeq9
-handler.postDelayed({ -> try { if (myZ2 == novaSeq9 && !novaPendReady9 && novaPendPlayer9 != null) { var fB: ExoPlayer? = novaPendPlayer9; novaPendPlayer9 = null; try { fB!!.stop(); fB!!.release() } catch (eRZ2: Exception) {}; zapBroken122 = true; prepareSmartCore(url, resumePos) } } catch (eTZ2: Exception) {} }, 10000)
-return
+runOnUiThread({
+try {
+if (zapCard116 == null) {
+var fc: android.widget.FrameLayout = android.widget.FrameLayout(this)
+fc.setBackgroundColor(0xFF06080F.toInt())
+var li: android.widget.LinearLayout = android.widget.LinearLayout(this); li.setOrientation(android.widget.LinearLayout.VERTICAL); li.setGravity(android.view.Gravity.CENTER)
+var iv: android.widget.ImageView = android.widget.ImageView(this); iv.setTag("zaplogo"); var ilp: android.widget.LinearLayout.LayoutParams = android.widget.LinearLayout.LayoutParams(230, 230); iv.setLayoutParams(ilp)
+var tv: android.widget.TextView = android.widget.TextView(this); tv.setTag("zapnm"); tv.setTextColor(0xFFFFFFFF.toInt()); tv.setTextSize(15f); tv.setGravity(android.view.Gravity.CENTER); tv.setPadding(0, 26, 0, 0)
+var pb: android.widget.ProgressBar = android.widget.ProgressBar(this); var plp: android.widget.LinearLayout.LayoutParams = android.widget.LinearLayout.LayoutParams(110, 110); plp.topMargin = 44; pb.setLayoutParams(plp)
+li.addView(iv); li.addView(tv); li.addView(pb)
+fc.addView(li, android.widget.FrameLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT))
+var rl: android.view.ViewGroup = findViewById(R.id.root_layout) ?: return@runOnUiThread
+rl.addView(fc, android.view.ViewGroup.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT))
+zapCard116 = fc
 }
+var fc2: android.widget.FrameLayout = zapCard116 ?: return@runOnUiThread
+fc2.setVisibility(android.view.View.VISIBLE); fc2.bringToFront()
+try { var iv2: android.widget.ImageView = fc2.findViewWithTag("zaplogo") as android.widget.ImageView; Glide.with(this).load(logo).placeholder(R.drawable.app_logo).error(R.drawable.app_logo).into(iv2) } catch (eG16: Exception) {}
+try { var tv2: android.widget.TextView = fc2.findViewWithTag("zapnm") as android.widget.TextView; tv2.setText(nm) } catch (eT16: Exception) {}
+} catch (eZ16: Exception) {}
+})
+} catch (eZO: Exception) {}
 }
-} catch (eZW: Exception) { zapBroken122 = true }
-prepareSmartCore(url, resumePos)
-}
-private fun prepareSmartCore(url: String, resumePos: Long) { try { var it0: MediaItem = buildMediaItem(url);
+private fun zapCardHide116() { try { handler.removeCallbacks(zapHideRun116); if (zapCard116 != null) zapCard116!!.setVisibility(android.view.View.GONE) } catch (eZH2: Exception) {} }
+private var zapBroken122: Boolean = true
+private fun prepareSmart(url: String, resumePos: Long) { prepareSmartCore(url, resumePos) }
+private fun prepareSmartCore(url: String, resumePos: Long) {
+try { if (this@MainActivity::currentCh.isInitialized) zapCardShow116(currentCh.n ?: "", currentCh.l ?: "") } catch (eZC0: Exception) {}
+try { var it0: MediaItem = buildMediaItem(url);
 try {
 if (this@MainActivity::currentCh.isInitialized && getT(currentCh).equals("live")) {
 var lb9: androidx.media3.common.MediaItem.LiveConfiguration.Builder = androidx.media3.common.MediaItem.LiveConfiguration.Builder()
@@ -1384,6 +1398,7 @@ private var novaPendSeq9: Int = 0
 
 private fun buildRtvPlayer9(): ExoPlayer? {
 try {
+if (true) return null // v124: الزاب معطّل نهائياً — مشغّل واحد (استقرار على الأجهزة الضعيفة)
 if (smartDsFactory == null || streamHttpF == null) return null
 var lcB2: DefaultLoadControl.Builder = DefaultLoadControl.Builder()
 lcB2.setPrioritizeTimeOverSizeThresholds(true)
@@ -1697,6 +1712,7 @@ novaFail9(msg)
 }
 
 private fun novaFail9(msg: String) {
+try { zapCardHide116() } catch (eZC3: Exception) {}
 try {
 try { if (this@MainActivity::currentCh.isInitialized && getT(currentCh).equals("live") && tryBackupForCurrent()) return } catch (eBF9: Exception) {}
 if (novaShadowI9 < novaShadowQ9.size) {
@@ -2435,11 +2451,12 @@ exoPlayer!!.addListener(object : Player.Listener {
 var v: Int = (if ((s == Player.STATE_BUFFERING)) View.VISIBLE else View.GONE)
 if (this@MainActivity::ps.isInitialized) ps.setVisibility(v);
 if (this@MainActivity::pf.isInitialized) pf.setVisibility(v);
-if (s == Player.STATE_READY) { try { applyResizeN() } catch (eRR: Exception) {}; try { if (novaOn9) { novaStarted9 = true; novaRefillN9 = 0; novaQuick9 = 0; novaJumpN9 = 0; novaRecoverBusy9 = false; novaRetryN9 = 0; novaPhase9 = "تعمل ✓"; novaLastErr9 = "" } } catch (eNRD: Exception) {}; try { if (!novaOn9 && oldFailN9 > 0) { ; oldFailN9 = 0 } } catch (eNR3: Exception) {}; bufferingStartTime = 0; stallCount = 0; refillN9 = 0; quick429 = 0; fmtSwapped9 = false; showLoading(false); if (pendingResumePos > 0 && exoPlayer != null) { try { exoPlayer!!.seekTo(pendingResumePos); } catch (e: Exception) {}; pendingResumePos = 0; } }
+if (s == Player.STATE_READY) { try { applyResizeN() } catch (eRR: Exception) {}; try { if (novaOn9) { novaStarted9 = true; novaRefillN9 = 0; novaQuick9 = 0; novaJumpN9 = 0; novaRecoverBusy9 = false; novaRetryN9 = 0; novaPhase9 = "تعمل ✓"; novaLastErr9 = "" } } catch (eNRD: Exception) {}; try { if (!novaOn9 && oldFailN9 > 0) { ; oldFailN9 = 0 } } catch (eNR3: Exception) {}; bufferingStartTime = 0; stallCount = 0; refillN9 = 0; quick429 = 0; fmtSwapped9 = false; showLoading(false); try { zapCardHide116() } catch (eZC1: Exception) {}; if (pendingResumePos > 0 && exoPlayer != null) { try { exoPlayer!!.seekTo(pendingResumePos); } catch (e: Exception) {}; pendingResumePos = 0; } }
 }
  public override fun onIsPlayingChanged(p: Boolean) {if (this@MainActivity::btnPP.isInitialized) btnPP.setImageResource((if (p) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play)); }
  public override fun onVideoSizeChanged(vS: androidx.media3.common.VideoSize) { try { applyResizeN() } catch (eVS9: Exception) {} }
  public override fun onPlayerError(error: PlaybackException) {
+try { zapCardHide116() } catch (eZC2: Exception) {}
 if (novaOn9 && isStalkerServer()) { try { novaError9(error) } catch (eNG9: Exception) {} ; return }
 try { oldLastErr9 = error.errorCodeName } catch (eOE9: Exception) {}
 addDebug(      "Exo Error: "       + error.message);
