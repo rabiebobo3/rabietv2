@@ -843,7 +843,22 @@ try { return MediaItem.fromUri(url); } catch (e: Exception) { return MediaItem.f
 }
 }
 
-private fun prepareSmart(url: String, resumePos: Long) { try { var it0: MediaItem = buildMediaItem(url);
+// ═══ v122: زاب عالمي — كل تحضير (MAC/Xtream/M3U/أفلام) على المشغّل الخلفي، السطح يتبدل فقط عند الجاهزية ═══
+private fun prepareSmart(url: String, resumePos: Long) {
+try {
+if (this@MainActivity::currentCh.isInitialized && exoPlayer != null) {
+var pB: ExoPlayer? = novaPendPlayer9
+if (pB == null) { pB = buildRtvPlayer9(); if (pB != null) { pB.addListener(novaPendListener9()); novaPendPlayer9 = pB; novaPendReady9 = false } }
+if (pB != null) {
+try { novaPendSeq9 = novaSeq9 } catch (ePS0: Exception) {}
+try { prepareSmartOn(pB, url, resumePos) } catch (ePS1: Exception) { try { pB.stop(); pB.release() } catch (ePS2: Exception) {}; novaPendPlayer9 = null; prepareSmartCore(url, resumePos) }
+return
+}
+}
+} catch (eZW: Exception) {}
+prepareSmartCore(url, resumePos)
+}
+private fun prepareSmartCore(url: String, resumePos: Long) { try { var it0: MediaItem = buildMediaItem(url);
 try {
 if (this@MainActivity::currentCh.isInitialized && getT(currentCh).equals("live")) {
 var lb9: androidx.media3.common.MediaItem.LiveConfiguration.Builder = androidx.media3.common.MediaItem.LiveConfiguration.Builder()
