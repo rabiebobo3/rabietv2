@@ -3543,7 +3543,7 @@ var nowS: Long = System.currentTimeMillis()
 if (nowS - lastClickTime < 350) {
 lastClickTime = 0;
 try { if (exoPlayer != null && this@MainActivity::currentCh.isInitialized && currentCh.id != null && !currentCh.id.isEmpty() && currentCh.id.equals(c.id)) { try { if (!stayFull) toggleFull(true) } catch (eOF: Exception) {} ; return@setOnClickListener } } catch (eOF2: Exception) {}
-if (isStalkerServer() &&       "movie"      .equals(c.streamType)) playStalkerMovie(c, pS, true);
+try { zapCardShow116(c.n ?: "", c.l ?: "") } catch (eZ129: Exception) {}; if (isStalkerServer() &&       "movie"      .equals(c.streamType)) playStalkerMovie(c, pS, true);
 else if (isStalkerServer() &&       "episode"      .equals(c.streamType)) playStalkerEpisode(c);
 else playSmart(c, pS, true);
 } else {
@@ -3552,7 +3552,7 @@ handler.postDelayed({ ->
 if (lastClickTime != 0L && System.currentTimeMillis() - lastClickTime >= 350) {
 lastClickTime = 0;
 try { if (exoPlayer != null && this@MainActivity::currentCh.isInitialized && currentCh.id != null && !currentCh.id.isEmpty() && currentCh.id.equals(c.id)) { try { if (!stayFull) toggleFull(true) } catch (eOF3: Exception) {} ; return@postDelayed } } catch (eOF4: Exception) {}
-if (isStalkerServer() &&       "movie"      .equals(c.streamType)) playStalkerMovie(c, pS, false);
+try { stayFull = false; if (this@MainActivity::fullCont.isInitialized && fullCont.getVisibility() == View.VISIBLE) toggleFull(false) } catch (eS128: Exception) {}; try { zapCardShow116(c.n ?: "", c.l ?: "") } catch (eZ128: Exception) {}; if (isStalkerServer() &&       "movie"      .equals(c.streamType)) playStalkerMovie(c, pS, false);
 else if (isStalkerServer() &&       "episode"      .equals(c.streamType)) playStalkerEpisode(c);
 else playChannel(c, pS, false);
 }
@@ -3610,7 +3610,7 @@ var now: Long = System.currentTimeMillis()
 if (now - lastClickTime < 350) {
 lastClickTime = 0;
 try { if (exoPlayer != null && this@MainActivity::currentCh.isInitialized && currentCh.id != null && !currentCh.id.isEmpty() && currentCh.id.equals(c.id)) { try { if (!stayFull) toggleFull(true) } catch (eOF: Exception) {} ; return@setOnClickListener } } catch (eOF2: Exception) {}
-if (isStalkerServer() &&       "movie"      .equals(c.streamType)) playStalkerMovie(c, pos, true);
+try { zapCardShow116(c.n ?: "", c.l ?: "") } catch (eZ129: Exception) {}; if (isStalkerServer() &&       "movie"      .equals(c.streamType)) playStalkerMovie(c, pos, true);
 else if (isStalkerServer() &&       "episode"      .equals(c.streamType)) playStalkerEpisode(c);
 else playSmart(c, pos, true);
 } else {
@@ -3619,7 +3619,7 @@ handler.postDelayed({ ->
 if (lastClickTime != 0L && System.currentTimeMillis() - lastClickTime >= 350) {
 lastClickTime = 0;
 try { if (exoPlayer != null && this@MainActivity::currentCh.isInitialized && currentCh.id != null && !currentCh.id.isEmpty() && currentCh.id.equals(c.id)) { try { if (!stayFull) toggleFull(true) } catch (eOF3: Exception) {} ; return@postDelayed } } catch (eOF4: Exception) {}
-if (isStalkerServer() &&       "movie"      .equals(c.streamType)) playStalkerMovie(c, pos, false);
+try { stayFull = false; if (this@MainActivity::fullCont.isInitialized && fullCont.getVisibility() == View.VISIBLE) toggleFull(false) } catch (eS128: Exception) {}; try { zapCardShow116(c.n ?: "", c.l ?: "") } catch (eZ128: Exception) {}; if (isStalkerServer() &&       "movie"      .equals(c.streamType)) playStalkerMovie(c, pos, false);
 else if (isStalkerServer() &&       "episode"      .equals(c.streamType)) playStalkerEpisode(c);
 else playChannel(c, pos, false);
 }
