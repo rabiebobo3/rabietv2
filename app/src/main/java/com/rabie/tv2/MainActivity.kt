@@ -2420,6 +2420,8 @@ try {
 var amL: android.app.ActivityManager = getSystemService(android.content.Context.ACTIVITY_SERVICE) as android.app.ActivityManager
 var lowRam: Boolean = false
 try { lowRam = amL.isLowRamDevice() || amL.getMemoryClass() <= 128 } catch (eA: Exception) {}
+// v126: تقليم ذاكرة الصور — يمنع قتل النظام أثناء تحميل القوائم الطويلة
+try { if (lowRam) com.bumptech.glide.Glide.get(this).setMemoryCategory(com.bumptech.glide.MemoryCategory.LOW) } catch (eG126: Exception) {}
 var lcB: DefaultLoadControl.Builder = DefaultLoadControl.Builder()
 lcB.setPrioritizeTimeOverSizeThresholds(true)
 if (lowRam) lcB.setBufferDurationsMs(3000, 15000, 800, 2000).setBackBuffer(0, true) else lcB.setBufferDurationsMs(30000, 120000, 2500, 3000).setBackBuffer(30000, true)
@@ -3420,8 +3422,10 @@ d.show();
 }
 private fun showSettingsMenu() {
 var kidsText: String = (if (isKidsMode)     "👶 إلغاء وضع الأطفال"     else     "👶 تفعيل وضع الأطفال"    )
+var vn126: String = ""
+try { vn126 = getPackageManager().getPackageInfo(getPackageName(), 0).versionName } catch (eV126: Exception) {}
 var sd: AlertDialog = AlertDialog.Builder(this)
-.setTitle(      "⚙️ الإعدادات — Rabie Pro"      )
+.setTitle("⚙️ الإعدادات — Rabie Pro · v" + vn126)
 .setItems(arrayOf<String>(      "🎬 أقسام الواجهة الرئيسية"      ,      "🗂️ إدارة المحتوى"      ,       "📁 الأقسام المخفية"      ,       "🖼️ تغيير الخلفية"      , kidsText,       "📺 كروم كاست: "       + ((if (isCasting)     "متصل"     else     "غير متصل"    )),       "🚪 خروج من التطبيق"      ), { dialog, which ->
 if (which == 0) { try { var ih: android.content.Intent = android.content.Intent(this, com.rabie.tv2.HomeActivity::class.java); ih.putExtra("open_rows_picker", true); ih.addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP); startActivity(ih); } catch (eH: Exception) {} }
 else if (which == 1) showManageContentDialog();
