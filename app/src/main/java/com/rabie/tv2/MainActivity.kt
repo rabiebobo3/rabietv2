@@ -844,18 +844,24 @@ try { return MediaItem.fromUri(url); } catch (e: Exception) { return MediaItem.f
 }
 
 // ═══ v122: زاب عالمي — كل تحضير (MAC/Xtream/M3U/أفلام) على المشغّل الخلفي، السطح يتبدل فقط عند الجاهزية ═══
+private var zapBroken122: Boolean = false
 private fun prepareSmart(url: String, resumePos: Long) {
 try {
-if (this@MainActivity::currentCh.isInitialized && exoPlayer != null) {
+if (!zapBroken122 && this@MainActivity::currentCh.isInitialized && exoPlayer != null) {
 var pB: ExoPlayer? = novaPendPlayer9
 if (pB == null) { pB = buildRtvPlayer9(); if (pB != null) { pB.addListener(novaPendListener9()); novaPendPlayer9 = pB; novaPendReady9 = false } }
 if (pB != null) {
 try { novaPendSeq9 = novaSeq9 } catch (ePS0: Exception) {}
-try { prepareSmartOn(pB, url, resumePos) } catch (ePS1: Exception) { try { pB.stop(); pB.release() } catch (ePS2: Exception) {}; novaPendPlayer9 = null; prepareSmartCore(url, resumePos) }
+try { exoPlayer!!.pause() } catch (ePZ0: Exception) {}
+var okZ: Boolean = true
+try { prepareSmartOn(pB, url, resumePos) } catch (ePS1: Exception) { okZ = false }
+if (!okZ) { try { pB.stop(); pB.release() } catch (ePS2: Exception) {}; novaPendPlayer9 = null; zapBroken122 = true; prepareSmartCore(url, resumePos); return }
+var myZ2: Int = novaSeq9
+handler.postDelayed({ -> try { if (myZ2 == novaSeq9 && !novaPendReady9 && novaPendPlayer9 != null) { var fB: ExoPlayer? = novaPendPlayer9; novaPendPlayer9 = null; try { fB!!.stop(); fB!!.release() } catch (eRZ2: Exception) {}; zapBroken122 = true; prepareSmartCore(url, resumePos) } } catch (eTZ2: Exception) {} }, 10000)
 return
 }
 }
-} catch (eZW: Exception) {}
+} catch (eZW: Exception) { zapBroken122 = true }
 prepareSmartCore(url, resumePos)
 }
 private fun prepareSmartCore(url: String, resumePos: Long) { try { var it0: MediaItem = buildMediaItem(url);
@@ -1429,8 +1435,9 @@ try {
 var pB: ExoPlayer? = novaPendPlayer9 ?: return
 novaPendPlayer9 = null
 try { pB!!.stop(); pB!!.release() } catch (eR14: Exception) {}
+zapBroken122 = true
 try { if (novaOn9 && isStalkerServer()) { novaError9(error); return } } catch (eN14: Exception) {}
-try { if (this@MainActivity::currentCh.isInitialized && exoPlayer != null) prepareSmart(currentCh.u, 0) } catch (eP14: Exception) {}
+try { if (this@MainActivity::currentCh.isInitialized && exoPlayer != null) prepareSmartCore(currentCh.u, 0) } catch (eP14: Exception) {}
 } catch (ePF9: Exception) {}
 }
 
