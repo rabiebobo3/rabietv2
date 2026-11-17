@@ -1352,9 +1352,8 @@ return b.build()
 /** stopAllPlayback حرفياً: فصل العرضين + pause + stop + تفريغ */
 private fun novaStopAll9() {
 try { novaClosedAt9 = System.currentTimeMillis() } catch (eC0: Exception) {}
-try { if (this@MainActivity::smallPV.isInitialized) smallPV.setPlayer(null) } catch (eN1: Exception) {}
-try { if (this@MainActivity::fullPV.isInitialized) fullPV.setPlayer(null) } catch (eN2: Exception) {}
-try { if (exoPlayer != null) { exoPlayer!!.pause(); exoPlayer!!.stop(); exoPlayer!!.clearMediaItems() } } catch (eN3: Exception) {}
+// v120 تبديل سلس: نبقي السطح وآخر إطار — فقط نسكت الصوت القديم حتى يجهز الجديد
+try { if (exoPlayer != null) exoPlayer!!.pause() } catch (eN3: Exception) {}
 }
 
 /** startPlayback حرفياً: stop → setMediaItem → prepare → playWhenReady → ربط السطح الهدف بعد التحضير */
@@ -1364,9 +1363,7 @@ var c: Ch? = novaCh9
 if (c == null || exoPlayer == null) return
 novaStarted9 = false
 try { switchQuietUntil = System.currentTimeMillis() + 2500L } catch (eQ9: Exception) {}
-try { if (this@MainActivity::smallPV.isInitialized) smallPV.setPlayer(null) } catch (eS1: Exception) {}
-try { if (this@MainActivity::fullPV.isInitialized) fullPV.setPlayer(null) } catch (eS2: Exception) {}
-exoPlayer!!.stop()
+// v120: بلا فصل السطح وبلا stop — التحضير فوق آخر إطار (لا صورة سوداء)
 try { prepareSmart(u, 0) } catch (ePS9: Exception) { try { exoPlayer!!.setMediaItem(novaItem9(u, if (c.n != null) c.n else "")); exoPlayer!!.prepare(); exoPlayer!!.setPlayWhenReady(true) } catch (ePS2: Exception) {} }
 try {
 if (stayFull || (this@MainActivity::fullCont.isInitialized && fullCont.getVisibility() == View.VISIBLE)) fullPV.setPlayer(exoPlayer) else smallPV.setPlayer(exoPlayer)
@@ -2588,7 +2585,7 @@ AlertDialog.Builder(this)
 // 📡 قنوات MAC المباشرة: طلب create_link إلزامي (روابط البوابات الصارمة موقّعة لحظياً)
 private fun stalkerFallback(c: Ch, pos: Int, doubleClick: Boolean) { try { var fb: String = (if (c.cmd != null && !c.cmd!!.isEmpty()) c.cmd else c.u) ?: ""; if (fb.startsWith("ffmpeg ")) fb = fb.substring(7).trim(); if (fb.startsWith("http")) { var pc: Ch = Ch(); pc.n = c.n; pc.u = fb; pc.cmd = c.cmd; pc.g = c.g; pc.l = c.l; pc.id = c.id; pc.pid = c.pid; pc.isF = c.isF; pc.streamType = c.streamType; pc.streamId = c.streamId; playChannel(pc, pos, doubleClick) } else { try { Toast.makeText(this, "⏳ البوابة لم تجهز رابط القناة — أعد المحاولة", Toast.LENGTH_SHORT).show() } catch (eT9: Exception) {}; try { showLoading(false) } catch (eL9: Exception) {} } } catch (e9: Exception) {} }
 private fun reprepareCurrent() { try { if (!this@MainActivity::currentCh.isInitialized || exoPlayer == null) return; try { if (novaOn9) { playNovaPlay(currentCh, 0); return } } catch (eRC9: Exception) {}
-if (isStalkerServer() && getT(currentCh).equals("live") && !"movie".equals(currentCh.streamType) && !"episode".equals(currentCh.streamType)) { var pI: Int = 0; try { pI = currentItems.indexOf(currentCh); if (pI < 0) pI = 0 } catch (eI9: Exception) {}; try { exoPlayer!!.stop(); exoPlayer!!.clearMediaItems() } catch (eS99: Exception) {}; handler.postDelayed({ try { playStalkerLive(currentCh, pI, true) } catch (eD99: Exception) {} }, 1200L) } else prepareSmart(currentCh.u, 0) } catch (eRP: Exception) {} }
+if (isStalkerServer() && getT(currentCh).equals("live") && !"movie".equals(currentCh.streamType) && !"episode".equals(currentCh.streamType)) { var pI: Int = 0; try { pI = currentItems.indexOf(currentCh); if (pI < 0) pI = 0 } catch (eI9: Exception) {}; try { playStalkerLive(currentCh, pI, true) } catch (eD99: Exception) {} } else prepareSmart(currentCh.u, 0) } catch (eRP: Exception) {} }
 fun playStalkerLive(c: Ch, pos: Int, doubleClick: Boolean) {
 // ═══ v102: كل قناة MAC حية تدخل محرك NovaPlay الحرفي — لا مسار قديم بعد اليوم ═══
 try { playNovaPlay(c, pos) } catch (eNv: Exception) { try { playChannel(c, pos, doubleClick) } catch (eNv2: Exception) {} }
