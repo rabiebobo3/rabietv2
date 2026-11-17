@@ -1356,6 +1356,78 @@ try { novaClosedAt9 = System.currentTimeMillis() } catch (eC0: Exception) {}
 try { if (exoPlayer != null) exoPlayer!!.pause() } catch (eN3: Exception) {}
 }
 
+// ═══ v121: مشغّل خلفي — القناة الجديدة تحضّر منفصلة والسطح يتبدل فقط عند الجاهزية (صفر سواد) ═══
+private var novaPendPlayer9: ExoPlayer? = null
+private var novaPendReady9: Boolean = false
+private var novaPendSeq9: Int = 0
+
+private fun buildRtvPlayer9(): ExoPlayer? {
+try {
+if (smartDsFactory == null || streamHttpF == null) return null
+var lcB2: DefaultLoadControl.Builder = DefaultLoadControl.Builder()
+lcB2.setPrioritizeTimeOverSizeThresholds(true)
+try { lcB2.setBufferDurationsMs(6000, 20000, 800, 2000).setBackBuffer(5000, true) } catch (eL12: Exception) {}
+var tsB2: androidx.media3.exoplayer.trackselection.DefaultTrackSelector = androidx.media3.exoplayer.trackselection.DefaultTrackSelector(this)
+var rfB2: DefaultRenderersFactory = DefaultRenderersFactory(this); rfB2.setEnableDecoderFallback(true)
+var bmS2: androidx.media3.exoplayer.upstream.DefaultBandwidthMeter = androidx.media3.exoplayer.upstream.DefaultBandwidthMeter.Builder(this).setInitialBitrateEstimate(2000000).build()
+var p2: ExoPlayer = ExoPlayer.Builder(this).setRenderersFactory(rfB2).setLoadControl(lcB2.build()).setTrackSelector(tsB2).setBandwidthMeter(bmS2).setSeekBackIncrementMs(10000).setSeekForwardIncrementMs(10000).setSeekParameters(androidx.media3.exoplayer.SeekParameters.CLOSEST_SYNC).setLivePlaybackSpeedControl(androidx.media3.exoplayer.DefaultLivePlaybackSpeedControl.Builder().setFallbackMinPlaybackSpeed(0.96f).setFallbackMaxPlaybackSpeed(1.04f).setTargetLiveOffsetIncrementOnRebufferMs(900L).build()).setWakeMode(androidx.media3.common.C.WAKE_MODE_NETWORK).setHandleAudioBecomingNoisy(true).setMediaSourceFactory(androidx.media3.exoplayer.source.DefaultMediaSourceFactory(androidx.media3.datasource.DefaultDataSource.Factory(this, streamHttpF!!))).build()
+try { p2.setAudioAttributes(androidx.media3.common.AudioAttributes.Builder().setUsage(androidx.media3.common.C.USAGE_MEDIA).setContentType(androidx.media3.common.C.AUDIO_CONTENT_TYPE_MOVIE).build(), true) } catch (eAA12: Exception) {}
+return p2
+} catch (eB12: Exception) { return null }
+}
+
+private fun prepareSmartOn(pl: ExoPlayer, url: String, resumePos: Long) { try { var it0: MediaItem = buildMediaItem(url);
+try {
+if (this@MainActivity::currentCh.isInitialized && getT(currentCh).equals("live")) {
+var lbP: androidx.media3.common.MediaItem.LiveConfiguration.Builder = androidx.media3.common.MediaItem.LiveConfiguration.Builder()
+lbP.setTargetOffsetMs(12000L); lbP.setMinOffsetMs(6000L); lbP.setMaxOffsetMs(45000L); lbP.setMinPlaybackSpeed(0.96f); lbP.setMaxPlaybackSpeed(1.04f)
+it0 = it0.buildUpon().setLiveConfiguration(lbP.build()).build()
+}
+} catch (eLVP: Exception) {}
+try { if (streamHttpF != null && isStalkerServer()) { streamHttpF!!.setUserAgent("Mozilla/5.0 (QtEmbedded; U; Linux; C) AppleWebKit/534.12 (KHTML, like Gecko) Safari/534.12"); var hmapP: MutableMap<String, String> = java.util.HashMap(); hmapP.put("Accept", "*/*"); hmapP.put("Accept-Language", "ar,en;q=0.9"); hmapP.put("X-User-Agent", "Model: MAG250; Link: WiFi"); if (stalkerCookie != null && !stalkerCookie.isEmpty()) hmapP.put("Cookie", stalkerCookie); if (stalkerBasePath != null && !stalkerBasePath.isEmpty()) hmapP.put("Referer", stalkerBasePath + "/"); if (stalkerToken != null && !stalkerToken.isEmpty()) hmapP.put("Authorization", "Bearer " + stalkerToken); streamHttpF!!.setDefaultRequestProperties(hmapP) } } catch (eWIP: Exception) {}
+var loP: String = url.toLowerCase(); var stHP: MutableMap<String, String> = java.util.HashMap()
+if (isStalkerServer()) { try { stHP.put("Accept", "*/*"); if (stalkerCookie != null && !stalkerCookie.isEmpty()) stHP.put("Cookie", stalkerCookie); stHP.put("X-User-Agent", "Model: MAG250; Link: WiFi"); if (stalkerToken != null && !stalkerToken.isEmpty()) stHP.put("Authorization", "Bearer " + stalkerToken) } catch (eH9P: Exception) {} }
+var stFP: androidx.media3.datasource.DefaultHttpDataSource.Factory = androidx.media3.datasource.DefaultHttpDataSource.Factory().setConnectTimeoutMs(12000).setReadTimeoutMs(20000).setAllowCrossProtocolRedirects(true).setUserAgent("Mozilla/5.0 (QtEmbedded; U; Linux; C) AppleWebKit/533.3 (KHTML, like Gecko) MAG200 stbapp ver: 2 rev: 250 Safari/533.3")
+try { if (isStalkerServer() && !stHP.isEmpty()) stFP.setDefaultRequestProperties(stHP) } catch (eH8P: Exception) {}
+var dsP: androidx.media3.datasource.DataSource.Factory = (if (isStalkerServer()) (androidx.media3.datasource.DefaultDataSource.Factory(this, stFP)) else (smartDsFactory ?: androidx.media3.datasource.DefaultDataSource.Factory(this))); if (loP.contains(".m3u8")) { var hfP: androidx.media3.exoplayer.hls.HlsMediaSource.Factory = androidx.media3.exoplayer.hls.HlsMediaSource.Factory(dsP); var msP: androidx.media3.exoplayer.source.MediaSource = hfP.createMediaSource(it0); if (resumePos > 0) pl.setMediaSource(msP, resumePos) else pl.setMediaSource(msP) } else { if (resumePos > 0) pl.setMediaItem(it0, resumePos) else pl.setMediaItem(it0) }; pl.prepare(); pl.play() } catch (e: Exception) { try { if (resumePos > 0) pl.setMediaItem(buildMediaItem(url), resumePos) else pl.setMediaItem(buildMediaItem(url)); pl.prepare(); pl.play() } catch (e2P: Exception) {} } }
+
+private fun novaSwapPend9() {
+try {
+var pB: ExoPlayer? = novaPendPlayer9 ?: return
+if (novaPendSeq9 != novaSeq9) return
+novaPendReady9 = true
+novaPendPlayer9 = null
+var old: ExoPlayer? = exoPlayer
+exoPlayer = pB
+try {
+if (stayFull || (this@MainActivity::fullCont.isInitialized && fullCont.getVisibility() == View.VISIBLE)) fullPV.setPlayer(pB) else smallPV.setPlayer(pB)
+} catch (eB13: Exception) {}
+try { if (old != null) { old.stop(); old.release() } } catch (eR13: Exception) {}
+try { if (novaOn9) { novaStarted9 = true; novaRefillN9 = 0; novaQuick9 = 0; novaJumpN9 = 0; novaRecoverBusy9 = false; novaRetryN9 = 0; novaPhase9 = "تعمل ✓"; novaLastErr9 = "" } } catch (eNR13: Exception) {}
+try { bufferingStartTime = 0; stallCount = 0; refillN9 = 0; quick429 = 0; fmtSwapped9 = false; showLoading(false) } catch (eS13: Exception) {}
+try { applyResizeN() } catch (eAR13: Exception) {}
+} catch (eSW13: Exception) {}
+}
+
+private fun novaPendFail9(error: PlaybackException) {
+try {
+var pB: ExoPlayer? = novaPendPlayer9 ?: return
+novaPendPlayer9 = null
+try { pB!!.stop(); pB!!.release() } catch (eR14: Exception) {}
+try { if (novaOn9 && isStalkerServer()) { novaError9(error); return } } catch (eN14: Exception) {}
+try { if (this@MainActivity::currentCh.isInitialized && exoPlayer != null) prepareSmart(currentCh.u, 0) } catch (eP14: Exception) {}
+} catch (ePF9: Exception) {}
+}
+
+private fun novaPendListener9(): Player.Listener {
+return object : Player.Listener {
+public override fun onPlaybackStateChanged(s: Int) { if (s == Player.STATE_READY) { try { novaSwapPend9() } catch (eZ1: Exception) {} } }
+public override fun onPlayerError(error: PlaybackException) { try { novaPendFail9(error) } catch (eZ2: Exception) {} }
+public override fun onIsPlayingChanged(p: Boolean) { try { if (this@MainActivity::btnPP.isInitialized) btnPP.setImageResource((if (p) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play)) } catch (eZ3: Exception) {} }
+public override fun onVideoSizeChanged(vS: androidx.media3.common.VideoSize) { try { applyResizeN() } catch (eZ4: Exception) {} }
+}
+}
+
 /** startPlayback حرفياً: stop → setMediaItem → prepare → playWhenReady → ربط السطح الهدف بعد التحضير */
 private fun novaStart9(u: String) {
 try {
@@ -1363,11 +1435,26 @@ var c: Ch? = novaCh9
 if (c == null || exoPlayer == null) return
 novaStarted9 = false
 try { switchQuietUntil = System.currentTimeMillis() + 2500L } catch (eQ9: Exception) {}
-// v120: بلا فصل السطح وبلا stop — التحضير فوق آخر إطار (لا صورة سوداء)
+// v121: تحضير على المشغّل الخلفي — السطح يبقى على آخر إطار حتى تكون الجديدة READY (صفر سواد)
+var zap12: Boolean = false
+try {
+var pB: ExoPlayer? = novaPendPlayer9
+if (pB == null) pB = buildRtvPlayer9()
+if (pB != null) {
+if (novaPendPlayer9 == null) { novaPendPlayer9 = pB; pB.addListener(novaPendListener9()) }
+novaPendReady9 = false; novaPendSeq9 = novaSeq9
+try { prepareSmartOn(pB, u, 0) } catch (ePS9: Exception) { try { pB.setMediaItem(novaItem9(u, if (c.n != null) c.n else "")); pB.prepare(); pB.setPlayWhenReady(true) } catch (ePS2: Exception) {} }
+zap12 = true
+var myZ: Int = novaSeq9
+handler.postDelayed({ -> try { if (myZ == novaSeq9 && !novaPendReady9 && novaPendPlayer9 != null) { var fB: ExoPlayer? = novaPendPlayer9; novaPendPlayer9 = null; try { fB!!.stop(); fB!!.release() } catch (eRZ: Exception) {}; try { prepareSmart(u, 0); if (stayFull || (this@MainActivity::fullCont.isInitialized && fullCont.getVisibility() == View.VISIBLE)) fullPV.setPlayer(exoPlayer) else smallPV.setPlayer(exoPlayer) } catch (eFZ: Exception) {} } } catch (eTZ: Exception) {} }, 8000)
+}
+} catch (eZ0: Exception) {}
+if (!zap12) {
 try { prepareSmart(u, 0) } catch (ePS9: Exception) { try { exoPlayer!!.setMediaItem(novaItem9(u, if (c.n != null) c.n else "")); exoPlayer!!.prepare(); exoPlayer!!.setPlayWhenReady(true) } catch (ePS2: Exception) {} }
 try {
 if (stayFull || (this@MainActivity::fullCont.isInitialized && fullCont.getVisibility() == View.VISIBLE)) fullPV.setPlayer(exoPlayer) else smallPV.setPlayer(exoPlayer)
 } catch (eB9: Exception) {}
+}
 try { if (isCasting && castSession != null && castSession!!.isConnected()) castCurrent() } catch (eC9: Exception) {}
 novaArmStartWatch9()
 novaArmGuard9()
@@ -1945,7 +2032,7 @@ try { switchQuietUntil = System.currentTimeMillis() + 2500L } catch (eP9: Except
 novaStopAll9()
 showLoading(true)
 var myP: Int = novaSeq9
-handler.postDelayed({ -> try { if (myP == novaSeq9) novaFetchLink9(c, false) } catch (ePD9: Exception) {} }, 1500L)
+try { if (myP == novaSeq9) novaFetchLink9(c, false) } catch (ePD9: Exception) {}
 } catch (ePN: Exception) { try { novaOn9 = false } catch (ePN2: Exception) {} }
 }
 
@@ -3692,7 +3779,7 @@ protected override fun onStop() { super.onStop();
 try { wasPlayB4Stop9 = (exoPlayer != null && (exoPlayer!!.isPlaying() || exoPlayer!!.getPlaybackState() == androidx.media3.common.Player.STATE_BUFFERING)); if (wasPlayB4Stop9 && exoPlayer != null) { exoPlayer!!.stop(); exoPlayer!!.clearMediaItems() } } catch (eOS9: Exception) {}
 try { if (this@MainActivity::groupAdapter.isInitialized && currentMode != null && currentMode.length > 0) saveGroupOrder(groupAdapter.groups) } catch (eO: Exception) {};releaseSmartLocks(); saveCurrentPlaybackTime(); try { if (exoPlayer != null) { exoPlayer!!.stop(); } } catch (e: Exception) {} }
  protected override fun onDestroy() { super.onDestroy();freezeStop9();novaStopGuard9();try { novaStartRun9?.let { handler.removeCallbacks(it) } } catch (eND9: Exception) {}
-releaseSmartLocks(); saveCurrentPlaybackTime(); stopHeartbeat(); stopFloatingTextTimer(); if (this@MainActivity::requestQueue.isInitialized) { requestQueue.cancelAll(REQUEST_TAG); requestQueue.stop(); }; handler.removeCallbacksAndMessages(null); if (heartbeatHandler != null) heartbeatHandler.removeCallbacksAndMessages(null); try { if (exoPlayer != null) { exoPlayer!!.stop(); exoPlayer!!.release(); exoPlayer = null; } } catch (e: Exception) {}; try { Glide.with(this).onDestroy(); } catch (e: Exception) {}; if (this@MainActivity::castContext.isInitialized && this@MainActivity::sessionManagerListener.isInitialized) { try { castContext.getSessionManager().removeSessionManagerListener(sessionManagerListener, CastSession::class.java); } catch (e: Exception) {} } }
+releaseSmartLocks(); saveCurrentPlaybackTime(); stopHeartbeat(); stopFloatingTextTimer(); if (this@MainActivity::requestQueue.isInitialized) { requestQueue.cancelAll(REQUEST_TAG); requestQueue.stop(); }; handler.removeCallbacksAndMessages(null); if (heartbeatHandler != null) heartbeatHandler.removeCallbacksAndMessages(null); try { if (exoPlayer != null) { exoPlayer!!.stop(); exoPlayer!!.release(); exoPlayer = null; } } catch (e: Exception) {}; try { if (novaPendPlayer9 != null) { novaPendPlayer9!!.stop(); novaPendPlayer9!!.release(); novaPendPlayer9 = null } } catch (ePD12: Exception) {}; try { Glide.with(this).onDestroy(); } catch (e: Exception) {}; if (this@MainActivity::castContext.isInitialized && this@MainActivity::sessionManagerListener.isInitialized) { try { castContext.getSessionManager().removeSessionManagerListener(sessionManagerListener, CastSession::class.java); } catch (e: Exception) {} } }
  protected override fun onStart() { super.onStart(); try { if (wasPlayB4Stop9) { wasPlayB4Stop9 = false; handler.postDelayed({ try { if (this@MainActivity::currentCh.isInitialized) reprepareCurrent() } catch (eRS9: Exception) {} }, 600) } } catch (eST9: Exception) {} }
 protected override fun onResume() { super.onResume(); hideSystemUI(); }
 private  var hideOverlayRunnable: Runnable = Runnable { ->  if (this@MainActivity::overlay.isInitialized) overlay.setVisibility(View.GONE); }
