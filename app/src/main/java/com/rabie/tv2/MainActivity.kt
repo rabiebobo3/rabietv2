@@ -877,6 +877,7 @@ private fun zapCardHide116() { try { handler.removeCallbacks(zapHideRun116); if 
 private var zapBroken122: Boolean = true
 private fun prepareSmart(url: String, resumePos: Long) { prepareSmartCore(url, resumePos) }
 private fun prepareSmartCore(url: String, resumePos: Long) {
+try { if (this@MainActivity::currentCh.isInitialized) zapCardShow116(currentCh.n ?: "", currentCh.l ?: "") } catch (eZC9: Exception) {}
 try { var it0: MediaItem = buildMediaItem(url);
 try {
 if (this@MainActivity::currentCh.isInitialized && getT(currentCh).equals("live")) {
