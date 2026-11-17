@@ -877,7 +877,6 @@ private fun zapCardHide116() { try { handler.removeCallbacks(zapHideRun116); if 
 private var zapBroken122: Boolean = true
 private fun prepareSmart(url: String, resumePos: Long) { prepareSmartCore(url, resumePos) }
 private fun prepareSmartCore(url: String, resumePos: Long) {
-try { if (this@MainActivity::currentCh.isInitialized) zapCardShow116(currentCh.n ?: "", currentCh.l ?: "") } catch (eZC0: Exception) {}
 try { var it0: MediaItem = buildMediaItem(url);
 try {
 if (this@MainActivity::currentCh.isInitialized && getT(currentCh).equals("live")) {
@@ -1387,8 +1386,9 @@ return b.build()
 /** stopAllPlayback حرفياً: فصل العرضين + pause + stop + تفريغ */
 private fun novaStopAll9() {
 try { novaClosedAt9 = System.currentTimeMillis() } catch (eC0: Exception) {}
-// v120 تبديل سلس: نبقي السطح وآخر إطار — فقط نسكت الصوت القديم حتى يجهز الجديد
-try { if (exoPlayer != null) exoPlayer!!.pause() } catch (eN3: Exception) {}
+try { if (this@MainActivity::smallPV.isInitialized) smallPV.setPlayer(null) } catch (eN1: Exception) {}
+try { if (this@MainActivity::fullPV.isInitialized) fullPV.setPlayer(null) } catch (eN2: Exception) {}
+try { if (exoPlayer != null) { exoPlayer!!.pause(); exoPlayer!!.stop(); exoPlayer!!.clearMediaItems() } } catch (eN3: Exception) {}
 }
 
 // ═══ v121: مشغّل خلفي — القناة الجديدة تحضّر منفصلة والسطح يتبدل فقط عند الجاهزية (صفر سواد) ═══
@@ -1472,26 +1472,14 @@ var c: Ch? = novaCh9
 if (c == null || exoPlayer == null) return
 novaStarted9 = false
 try { switchQuietUntil = System.currentTimeMillis() + 2500L } catch (eQ9: Exception) {}
-// v121: تحضير على المشغّل الخلفي — السطح يبقى على آخر إطار حتى تكون الجديدة READY (صفر سواد)
-var zap12: Boolean = false
-try {
-var pB: ExoPlayer? = novaPendPlayer9
-if (pB == null) pB = buildRtvPlayer9()
-if (pB != null) {
-if (novaPendPlayer9 == null) { novaPendPlayer9 = pB; pB.addListener(novaPendListener9()) }
-novaPendReady9 = false; novaPendSeq9 = novaSeq9
-try { prepareSmartOn(pB, u, 0) } catch (ePS9: Exception) { try { pB.setMediaItem(novaItem9(u, if (c.n != null) c.n else "")); pB.prepare(); pB.setPlayWhenReady(true) } catch (ePS2: Exception) {} }
-zap12 = true
-var myZ: Int = novaSeq9
-handler.postDelayed({ -> try { if (myZ == novaSeq9 && !novaPendReady9 && novaPendPlayer9 != null) { var fB: ExoPlayer? = novaPendPlayer9; novaPendPlayer9 = null; try { fB!!.stop(); fB!!.release() } catch (eRZ: Exception) {}; try { prepareSmart(u, 0); if (stayFull || (this@MainActivity::fullCont.isInitialized && fullCont.getVisibility() == View.VISIBLE)) fullPV.setPlayer(exoPlayer) else smallPV.setPlayer(exoPlayer) } catch (eFZ: Exception) {} } } catch (eTZ: Exception) {} }, 8000)
-}
-} catch (eZ0: Exception) {}
-if (!zap12) {
+// v125: التسلسل الأصلي — الفصل يحفظ آخر إطار مجمّداً (بلا سواد، بلا مشغّل ثاني)
+try { if (this@MainActivity::smallPV.isInitialized) smallPV.setPlayer(null) } catch (eS1: Exception) {}
+try { if (this@MainActivity::fullPV.isInitialized) fullPV.setPlayer(null) } catch (eS2: Exception) {}
+exoPlayer!!.stop()
 try { prepareSmart(u, 0) } catch (ePS9: Exception) { try { exoPlayer!!.setMediaItem(novaItem9(u, if (c.n != null) c.n else "")); exoPlayer!!.prepare(); exoPlayer!!.setPlayWhenReady(true) } catch (ePS2: Exception) {} }
 try {
 if (stayFull || (this@MainActivity::fullCont.isInitialized && fullCont.getVisibility() == View.VISIBLE)) fullPV.setPlayer(exoPlayer) else smallPV.setPlayer(exoPlayer)
 } catch (eB9: Exception) {}
-}
 try { if (isCasting && castSession != null && castSession!!.isConnected()) castCurrent() } catch (eC9: Exception) {}
 novaArmStartWatch9()
 novaArmGuard9()
