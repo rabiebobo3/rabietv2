@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.rabie.tv2"
-    android:versionCode="113"
-    android:versionName="5.80-srvui-exp" >
+    android:versionCode="131"
+    android:versionName="5.98-nocard" >
 
     <uses-sdk
         android:minSdkVersion="21"

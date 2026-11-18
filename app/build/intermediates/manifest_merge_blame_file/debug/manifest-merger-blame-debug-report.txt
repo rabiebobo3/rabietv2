@@ -1,46 +1,46 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="com.rabie.tv2"
-4    android:versionCode="113"
-5    android:versionName="5.80-srvui-exp" >
+4    android:versionCode="131"
+5    android:versionName="5.98-nocard" >
 6
 7    <uses-sdk
 8        android:minSdkVersion="21"
 9        android:targetSdkVersion="34" />
 10
 11    <uses-permission android:name="android.permission.INTERNET" />
-11-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:3:1-62
-11-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:3:18-60
+11-->/home/user/tv2src/app/src/main/AndroidManifest.xml:3:1-62
+11-->/home/user/tv2src/app/src/main/AndroidManifest.xml:3:18-60
 12    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-12-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:4:1-66
-12-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:4:18-64
+12-->/home/user/tv2src/app/src/main/AndroidManifest.xml:4:1-66
+12-->/home/user/tv2src/app/src/main/AndroidManifest.xml:4:18-64
 13    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-13-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:5:1-74
-13-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:5:18-72
+13-->/home/user/tv2src/app/src/main/AndroidManifest.xml:5:1-74
+13-->/home/user/tv2src/app/src/main/AndroidManifest.xml:5:18-72
 14    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-14-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:6:1-76
-14-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:6:18-74
+14-->/home/user/tv2src/app/src/main/AndroidManifest.xml:6:1-76
+14-->/home/user/tv2src/app/src/main/AndroidManifest.xml:6:18-74
 15    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-15-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:7:1-72
-15-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:7:18-70
+15-->/home/user/tv2src/app/src/main/AndroidManifest.xml:7:1-72
+15-->/home/user/tv2src/app/src/main/AndroidManifest.xml:7:18-70
 16    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-16-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:8:1-78
-16-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:8:18-76
+16-->/home/user/tv2src/app/src/main/AndroidManifest.xml:8:1-78
+16-->/home/user/tv2src/app/src/main/AndroidManifest.xml:8:18-76
 17    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-17-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:9:1-74
-17-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:9:18-72
+17-->/home/user/tv2src/app/src/main/AndroidManifest.xml:9:1-74
+17-->/home/user/tv2src/app/src/main/AndroidManifest.xml:9:18-72
 18    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
-18-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:10:5-85
-18-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:10:22-83
+18-->/home/user/tv2src/app/src/main/AndroidManifest.xml:10:5-85
+18-->/home/user/tv2src/app/src/main/AndroidManifest.xml:10:22-83
 19    <uses-permission android:name="android.permission.WAKE_LOCK" />
-19-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:11:5-67
-19-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:11:22-65
+19-->/home/user/tv2src/app/src/main/AndroidManifest.xml:11:5-67
+19-->/home/user/tv2src/app/src/main/AndroidManifest.xml:11:22-65
 20    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-20-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:12:5-76
-20-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:12:22-74
+20-->/home/user/tv2src/app/src/main/AndroidManifest.xml:12:5-76
+20-->/home/user/tv2src/app/src/main/AndroidManifest.xml:12:22-74
 21    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-21-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:13:5-91
-21-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:13:22-89
+21-->/home/user/tv2src/app/src/main/AndroidManifest.xml:13:5-91
+21-->/home/user/tv2src/app/src/main/AndroidManifest.xml:13:22-89
 22
 23    <queries>
 23-->[com.google.android.gms:play-services-cast-framework:21.4.0] /home/user/.gradle/caches/transforms-3/99199ac131a416fdbc6e08909ed76928/transformed/jetified-play-services-cast-framework-21.4.0/AndroidManifest.xml:14:5-16:15
@@ -64,149 +64,149 @@
 32-->[androidx.core:core:1.10.1] /home/user/.gradle/caches/transforms-3/0f47322c2a44ec00172ed3605e249ebd/transformed/core-1.10.1/AndroidManifest.xml:26:22-94
 33
 34    <application
-34-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:14:1-28:15
+34-->/home/user/tv2src/app/src/main/AndroidManifest.xml:14:1-28:15
 35        android:allowBackup="true"
-35-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:14:301-327
+35-->/home/user/tv2src/app/src/main/AndroidManifest.xml:14:301-327
 36        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 36-->[androidx.core:core:1.10.1] /home/user/.gradle/caches/transforms-3/0f47322c2a44ec00172ed3605e249ebd/transformed/core-1.10.1/AndroidManifest.xml:28:18-86
 37        android:banner="@drawable/app_banner"
-37-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:14:263-300
+37-->/home/user/tv2src/app/src/main/AndroidManifest.xml:14:263-300
 38        android:debuggable="true"
 39        android:extractNativeLibs="true"
-39-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:14:388-420
+39-->/home/user/tv2src/app/src/main/AndroidManifest.xml:14:388-420
 40        android:hardwareAccelerated="true"
-40-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:14:328-362
+40-->/home/user/tv2src/app/src/main/AndroidManifest.xml:14:328-362
 41        android:icon="@mipmap/ic_launcher"
-41-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:14:182-216
+41-->/home/user/tv2src/app/src/main/AndroidManifest.xml:14:182-216
 42        android:label="@string/app_name"
-42-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:14:149-181
+42-->/home/user/tv2src/app/src/main/AndroidManifest.xml:14:149-181
 43        android:largeHeap="true"
-43-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:14:363-387
+43-->/home/user/tv2src/app/src/main/AndroidManifest.xml:14:363-387
 44        android:networkSecurityConfig="@xml/network_security_config"
-44-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:14:88-148
+44-->/home/user/tv2src/app/src/main/AndroidManifest.xml:14:88-148
 45        android:roundIcon="@mipmap/ic_launcher_round"
-45-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:14:217-262
+45-->/home/user/tv2src/app/src/main/AndroidManifest.xml:14:217-262
 46        android:theme="@style/RabieGoldTheme"
-46-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:14:14-51
+46-->/home/user/tv2src/app/src/main/AndroidManifest.xml:14:14-51
 47        android:usesCleartextTraffic="true" >
-47-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:14:52-87
+47-->/home/user/tv2src/app/src/main/AndroidManifest.xml:14:52-87
 48        <service
-48-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:15:9-122
+48-->/home/user/tv2src/app/src/main/AndroidManifest.xml:15:9-122
 49            android:name="com.rabie.tv2.DlnaCastService"
-49-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:15:18-49
+49-->/home/user/tv2src/app/src/main/AndroidManifest.xml:15:18-49
 50            android:exported="false"
-50-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:15:50-74
+50-->/home/user/tv2src/app/src/main/AndroidManifest.xml:15:50-74
 51            android:foregroundServiceType="mediaPlayback" />
-51-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:15:75-120
+51-->/home/user/tv2src/app/src/main/AndroidManifest.xml:15:75-120
 52
 53        <meta-data
-53-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:16:1-144
+53-->/home/user/tv2src/app/src/main/AndroidManifest.xml:16:1-144
 54            android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
-54-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:16:12-92
+54-->/home/user/tv2src/app/src/main/AndroidManifest.xml:16:12-92
 55            android:value="com.rabie.tv2.CastOptionsProvider" />
-55-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:16:93-142
+55-->/home/user/tv2src/app/src/main/AndroidManifest.xml:16:93-142
 56
 57        <activity
-57-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:17:1-19:12
+57-->/home/user/tv2src/app/src/main/AndroidManifest.xml:17:1-19:12
 58            android:name="com.rabie.tv2.LoginActivity"
-58-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:17:11-53
+58-->/home/user/tv2src/app/src/main/AndroidManifest.xml:17:11-53
 59            android:banner="@drawable/app_banner"
-59-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:17:109-146
+59-->/home/user/tv2src/app/src/main/AndroidManifest.xml:17:109-146
 60            android:configChanges="keyboardHidden|navigation"
-60-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:17:190-239
+60-->/home/user/tv2src/app/src/main/AndroidManifest.xml:17:190-239
 61            android:exported="true"
-61-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:17:85-108
+61-->/home/user/tv2src/app/src/main/AndroidManifest.xml:17:85-108
 62            android:launchMode="singleTop"
-62-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:17:54-84
+62-->/home/user/tv2src/app/src/main/AndroidManifest.xml:17:54-84
 63            android:windowSoftInputMode="adjustResize" >
-63-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:17:147-189
+63-->/home/user/tv2src/app/src/main/AndroidManifest.xml:17:147-189
 64            <intent-filter>
-64-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:18:1-210
+64-->/home/user/tv2src/app/src/main/AndroidManifest.xml:18:1-210
 65                <action android:name="android.intent.action.MAIN" />
-65-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:18:16-67
-65-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:18:24-65
+65-->/home/user/tv2src/app/src/main/AndroidManifest.xml:18:16-67
+65-->/home/user/tv2src/app/src/main/AndroidManifest.xml:18:24-65
 66
 67                <category android:name="android.intent.category.LAUNCHER" />
-67-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:18:67-126
-67-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:18:77-124
+67-->/home/user/tv2src/app/src/main/AndroidManifest.xml:18:67-126
+67-->/home/user/tv2src/app/src/main/AndroidManifest.xml:18:77-124
 68                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-68-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:18:126-194
-68-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:18:136-192
+68-->/home/user/tv2src/app/src/main/AndroidManifest.xml:18:126-194
+68-->/home/user/tv2src/app/src/main/AndroidManifest.xml:18:136-192
 69            </intent-filter>
 70        </activity>
 71        <activity
-71-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:20:1-21:12
+71-->/home/user/tv2src/app/src/main/AndroidManifest.xml:20:1-21:12
 72            android:name="com.rabie.tv2.HomeActivity"
-72-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:20:11-52
+72-->/home/user/tv2src/app/src/main/AndroidManifest.xml:20:11-52
 73            android:banner="@drawable/app_banner"
-73-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:20:148-185
+73-->/home/user/tv2src/app/src/main/AndroidManifest.xml:20:148-185
 74            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|navigation"
-74-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:20:186-299
+74-->/home/user/tv2src/app/src/main/AndroidManifest.xml:20:186-299
 75            android:exported="false"
-75-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:20:85-109
+75-->/home/user/tv2src/app/src/main/AndroidManifest.xml:20:85-109
 76            android:launchMode="singleTask"
-76-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:20:53-84
+76-->/home/user/tv2src/app/src/main/AndroidManifest.xml:20:53-84
 77            android:screenOrientation="landscape" >
-77-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:20:110-147
+77-->/home/user/tv2src/app/src/main/AndroidManifest.xml:20:110-147
 78        </activity>
 79        <activity
-79-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:22:1-23:12
+79-->/home/user/tv2src/app/src/main/AndroidManifest.xml:22:1-23:12
 80            android:name="com.rabie.tv2.MainActivity"
-80-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:22:11-52
+80-->/home/user/tv2src/app/src/main/AndroidManifest.xml:22:11-52
 81            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|navigation"
-81-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:22:147-260
+81-->/home/user/tv2src/app/src/main/AndroidManifest.xml:22:147-260
 82            android:exported="false"
-82-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:22:84-108
+82-->/home/user/tv2src/app/src/main/AndroidManifest.xml:22:84-108
 83            android:launchMode="singleTop"
-83-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:22:53-83
+83-->/home/user/tv2src/app/src/main/AndroidManifest.xml:22:53-83
 84            android:screenOrientation="landscape" >
-84-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:22:109-146
+84-->/home/user/tv2src/app/src/main/AndroidManifest.xml:22:109-146
 85        </activity>
 86        <activity
-86-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:24:1-25:12
+86-->/home/user/tv2src/app/src/main/AndroidManifest.xml:24:1-25:12
 87            android:name="com.rabie.tv2.CrashReportActivity"
-87-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:24:11-59
+87-->/home/user/tv2src/app/src/main/AndroidManifest.xml:24:11-59
 88            android:exported="false"
-88-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:24:60-84
+88-->/home/user/tv2src/app/src/main/AndroidManifest.xml:24:60-84
 89            android:process=":crash"
-89-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:24:85-109
+89-->/home/user/tv2src/app/src/main/AndroidManifest.xml:24:85-109
 90            android:theme="@android:style/Theme.Material.NoActionBar" >
-90-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:24:110-167
+90-->/home/user/tv2src/app/src/main/AndroidManifest.xml:24:110-167
 91        </activity>
 92
 93        <service
-93-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:26:1-232
+93-->/home/user/tv2src/app/src/main/AndroidManifest.xml:26:1-232
 94            android:name="com.rabie.tv2.MyFirebaseMessagingService"
-94-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:26:10-65
+94-->/home/user/tv2src/app/src/main/AndroidManifest.xml:26:10-65
 95            android:exported="false" >
-95-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:26:66-90
+95-->/home/user/tv2src/app/src/main/AndroidManifest.xml:26:66-90
 96            <intent-filter>
-96-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:26:91-222
+96-->/home/user/tv2src/app/src/main/AndroidManifest.xml:26:91-222
 97                <action
-97-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:26:106-206
+97-->/home/user/tv2src/app/src/main/AndroidManifest.xml:26:106-206
 98                    android:name="com.google.firebase.MESSAGING_EVENT"
-98-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:26:114-164
+98-->/home/user/tv2src/app/src/main/AndroidManifest.xml:26:114-164
 99                    android:supportsPictureInPicture="true" />
-99-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:26:165-204
+99-->/home/user/tv2src/app/src/main/AndroidManifest.xml:26:165-204
 100            </intent-filter>
 101        </service>
 102
 103        <provider
-103-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:27:1-279
+103-->/home/user/tv2src/app/src/main/AndroidManifest.xml:27:1-279
 104            android:name="androidx.core.content.FileProvider"
-104-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:27:11-60
+104-->/home/user/tv2src/app/src/main/AndroidManifest.xml:27:11-60
 105            android:authorities="com.rabie.tv2.fileprovider"
-105-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:27:61-109
+105-->/home/user/tv2src/app/src/main/AndroidManifest.xml:27:61-109
 106            android:exported="false"
-106-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:27:110-134
+106-->/home/user/tv2src/app/src/main/AndroidManifest.xml:27:110-134
 107            android:grantUriPermissions="true" >
-107-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:27:135-169
+107-->/home/user/tv2src/app/src/main/AndroidManifest.xml:27:135-169
 108            <meta-data
-108-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:27:170-268
+108-->/home/user/tv2src/app/src/main/AndroidManifest.xml:27:170-268
 109                android:name="android.support.FILE_PROVIDER_PATHS"
-109-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:27:181-231
+109-->/home/user/tv2src/app/src/main/AndroidManifest.xml:27:181-231
 110                android:resource="@xml/file_paths" />
-110-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:27:232-266
+110-->/home/user/tv2src/app/src/main/AndroidManifest.xml:27:232-266
 111        </provider>
 112
 113        <receiver
@@ -258,10 +258,10 @@
 140            android:exported="false" >
 140-->[com.google.firebase:firebase-messaging:24.1.0] /home/user/.gradle/caches/transforms-3/02d35c894e5fa1902bab22c16d3175b6/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:49:13-37
 141            <intent-filter android:priority="-500" >
-141-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:26:91-222
+141-->/home/user/tv2src/app/src/main/AndroidManifest.xml:26:91-222
 142                <action android:name="com.google.firebase.MESSAGING_EVENT" />
-142-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:26:106-206
-142-->/home/user/RabieTV2-Source/app/src/main/AndroidManifest.xml:26:114-164
+142-->/home/user/tv2src/app/src/main/AndroidManifest.xml:26:106-206
+142-->/home/user/tv2src/app/src/main/AndroidManifest.xml:26:114-164
 143            </intent-filter>
 144        </service>
 145        <service

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.2.2" type="incidents">
+
+    <incident
+        id="InvalidSetHasFixedSize"
+        severity="fatal"
+        message="When using `setHasFixedSize() in an `RecyclerView`, `wrap_content` cannot be used as \&#xA;a value for `size` in the scrolling direction.">
+        <location
+            file="${:app*release*MAIN*sourceProvider*0*javaDir*0}/com/rabie/tv2/MainActivity.kt"
+            line="2379"
+            column="34"
+            startOffset="169211"
+            endLine="2379"
+            endColumn="59"
+            endOffset="169236"/>
+    </incident>
+
+    <incident
+        id="InvalidSetHasFixedSize"
+        severity="fatal"
+        message="When using `setHasFixedSize() in an `RecyclerView`, `wrap_content` cannot be used as \&#xA;a value for `size` in the scrolling direction.">
+        <location
+            file="${:app*release*MAIN*sourceProvider*0*javaDir*0}/com/rabie/tv2/MainActivity.kt"
+            line="2381"
+            column="34"
+            startOffset="169362"
+            endLine="2381"
+            endColumn="59"
+            endOffset="169387"/>
+    </incident>
+
+</incidents>

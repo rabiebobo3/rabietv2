@@ -848,30 +848,7 @@ try { return MediaItem.fromUri(url); } catch (e: Exception) { return MediaItem.f
 private var zapCard116: android.widget.FrameLayout? = null
 private var zapHideRun116: Runnable = Runnable { try { if (zapCard116 != null) zapCard116!!.setVisibility(android.view.View.GONE) } catch (eZH: Exception) {} }
 private fun zapCardShow116(nm: String, logo: String) {
-try { handler.removeCallbacks(zapHideRun116); handler.postDelayed(zapHideRun116, 9000) } catch (eH16: Exception) {}
-try {
-runOnUiThread({
-try {
-if (zapCard116 == null) {
-var fc: android.widget.FrameLayout = android.widget.FrameLayout(this)
-fc.setBackgroundColor(0xFF06080F.toInt())
-var li: android.widget.LinearLayout = android.widget.LinearLayout(this); li.setOrientation(android.widget.LinearLayout.VERTICAL); li.setGravity(android.view.Gravity.CENTER)
-var iv: android.widget.ImageView = android.widget.ImageView(this); iv.setTag("zaplogo"); var ilp: android.widget.LinearLayout.LayoutParams = android.widget.LinearLayout.LayoutParams(230, 230); iv.setLayoutParams(ilp)
-var tv: android.widget.TextView = android.widget.TextView(this); tv.setTag("zapnm"); tv.setTextColor(0xFFFFFFFF.toInt()); tv.setTextSize(15f); tv.setGravity(android.view.Gravity.CENTER); tv.setPadding(0, 26, 0, 0)
-var pb: android.widget.ProgressBar = android.widget.ProgressBar(this); var plp: android.widget.LinearLayout.LayoutParams = android.widget.LinearLayout.LayoutParams(110, 110); plp.topMargin = 44; pb.setLayoutParams(plp)
-li.addView(iv); li.addView(tv); li.addView(pb)
-fc.addView(li, android.widget.FrameLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT))
-var rl: android.view.ViewGroup = findViewById(R.id.root_layout) ?: return@runOnUiThread
-rl.addView(fc, android.view.ViewGroup.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT))
-zapCard116 = fc
-}
-var fc2: android.widget.FrameLayout = zapCard116 ?: return@runOnUiThread
-fc2.setVisibility(android.view.View.VISIBLE); fc2.bringToFront()
-try { var iv2: android.widget.ImageView = fc2.findViewWithTag("zaplogo") as android.widget.ImageView; Glide.with(this).load(logo).placeholder(R.drawable.app_logo).error(R.drawable.app_logo).into(iv2) } catch (eG16: Exception) {}
-try { var tv2: android.widget.TextView = fc2.findViewWithTag("zapnm") as android.widget.TextView; tv2.setText(nm) } catch (eT16: Exception) {}
-} catch (eZ16: Exception) {}
-})
-} catch (eZO: Exception) {}
+// v131 — البطاقة الغاطسة تلغت نهائيا: التبديل يبقى فوق الفيديو الحي بلا غطاء
 }
 private fun zapCardHide116() { try { handler.removeCallbacks(zapHideRun116); if (zapCard116 != null) zapCard116!!.setVisibility(android.view.View.GONE) } catch (eZH2: Exception) {} }
 private var zapBroken122: Boolean = true
