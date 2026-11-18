@@ -848,30 +848,7 @@ try { return MediaItem.fromUri(url); } catch (e: Exception) { return MediaItem.f
 private var zapCard116: android.widget.FrameLayout? = null
 private var zapHideRun116: Runnable = Runnable { try { if (zapCard116 != null) zapCard116!!.setVisibility(android.view.View.GONE) } catch (eZH: Exception) {} }
 private fun zapCardShow116(nm: String, logo: String) {
-try { handler.removeCallbacks(zapHideRun116); handler.postDelayed(zapHideRun116, 9000) } catch (eH16: Exception) {}
-try {
-runOnUiThread({
-try {
-if (zapCard116 == null) {
-var fc: android.widget.FrameLayout = android.widget.FrameLayout(this)
-fc.setBackgroundColor(0xFF06080F.toInt())
-var li: android.widget.LinearLayout = android.widget.LinearLayout(this); li.setOrientation(android.widget.LinearLayout.VERTICAL); li.setGravity(android.view.Gravity.CENTER)
-var iv: android.widget.ImageView = android.widget.ImageView(this); iv.setTag("zaplogo"); var ilp: android.widget.LinearLayout.LayoutParams = android.widget.LinearLayout.LayoutParams(230, 230); iv.setLayoutParams(ilp)
-var tv: android.widget.TextView = android.widget.TextView(this); tv.setTag("zapnm"); tv.setTextColor(0xFFFFFFFF.toInt()); tv.setTextSize(15f); tv.setGravity(android.view.Gravity.CENTER); tv.setPadding(0, 26, 0, 0)
-var pb: android.widget.ProgressBar = android.widget.ProgressBar(this); var plp: android.widget.LinearLayout.LayoutParams = android.widget.LinearLayout.LayoutParams(110, 110); plp.topMargin = 44; pb.setLayoutParams(plp)
-li.addView(iv); li.addView(tv); li.addView(pb)
-fc.addView(li, android.widget.FrameLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT))
-var rl: android.view.ViewGroup = findViewById(R.id.root_layout) ?: return@runOnUiThread
-rl.addView(fc, android.view.ViewGroup.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT))
-zapCard116 = fc
-}
-var fc2: android.widget.FrameLayout = zapCard116 ?: return@runOnUiThread
-fc2.setVisibility(android.view.View.VISIBLE); fc2.bringToFront()
-try { var iv2: android.widget.ImageView = fc2.findViewWithTag("zaplogo") as android.widget.ImageView; Glide.with(this).load(logo).placeholder(R.drawable.app_logo).error(R.drawable.app_logo).into(iv2) } catch (eG16: Exception) {}
-try { var tv2: android.widget.TextView = fc2.findViewWithTag("zapnm") as android.widget.TextView; tv2.setText(nm) } catch (eT16: Exception) {}
-} catch (eZ16: Exception) {}
-})
-} catch (eZO: Exception) {}
+// v133 — البطاقة الغاطسة تلغت نهائيا: التبديل فوق الفيديو الحي بلا غطاء
 }
 private fun zapCardHide116() { try { handler.removeCallbacks(zapHideRun116); if (zapCard116 != null) zapCard116!!.setVisibility(android.view.View.GONE) } catch (eZH2: Exception) {} }
 private var zapBroken122: Boolean = true
@@ -2081,7 +2058,7 @@ var novaClosedAt9: Long = 0
 var novaLastErr9: String = ""
 private fun cleanAllNames() { try { var seen: java.util.HashSet<Int> = java.util.HashSet(); synchronized(database) { for (c in database) { var h: Int = System.identityHashCode(c); if (seen.contains(h)) continue; seen.add(h); c.n = cleanChName(c.n) } }; synchronized(live) { for (k in live.keys) { var lst: MutableList<Ch>? = live.get(k); if (lst != null) for (c in lst) { var h2: Int = System.identityHashCode(c); if (seen.contains(h2)) continue; seen.add(h2); c.n = cleanChName(c.n) } } }; synchronized(movie) { for (k in movie.keys) { var lst2: MutableList<Ch>? = movie.get(k); if (lst2 != null) for (c in lst2) { var h3: Int = System.identityHashCode(c); if (seen.contains(h3)) continue; seen.add(h3); c.n = cleanChName(c.n) } } }; addDebug("تنظيف الأسماء: تم") } catch (e: Exception) {} }
 private fun inlinePanelServer(raw: String) { try { if (!raw.contains("://")) return; var host: String = raw.replace("https://","").replace("http://","").split("/").get(0); var s3: Server = Server(); s3.id = "panel_" + raw.hashCode().toString().replace("-","n"); s3.name = host; s3.url = raw; s3.type = getString(R.string.server_xtream); var lst: MutableList<Server> = getServersList(); var dup: Boolean = false; for (x in lst) if (x.id.equals(s3.id)) dup = true; if (!dup) { lst.add(s3); saveServersList(lst) }; var ord2: MutableList<Server> = ArrayList(); for (s4 in failoverServers) ord2.add(s4); for (s4 in getServersList()) if (s4.id.equals(s3.id) && !ord2.contains(s4)) ord2.add(s4); failoverServers = ord2; addDebug("Panel inline: " + host) } catch (e: Exception) {} }
-// ═══ المنقذ — يقرا rescue/channels (شكل اللوحة l1-l4+aliases) و backup_links بجوج ═══
+// ═══ v116: سرفر المنقذ — قارئ الروابط الاحتياطية (backup_links في Firebase) ═══
 private var backupBusy116 = false
 private var backupName116 = ""
 private var backupIdx116 = 0
