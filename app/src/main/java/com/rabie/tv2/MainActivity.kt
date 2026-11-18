@@ -848,7 +848,30 @@ try { return MediaItem.fromUri(url); } catch (e: Exception) { return MediaItem.f
 private var zapCard116: android.widget.FrameLayout? = null
 private var zapHideRun116: Runnable = Runnable { try { if (zapCard116 != null) zapCard116!!.setVisibility(android.view.View.GONE) } catch (eZH: Exception) {} }
 private fun zapCardShow116(nm: String, logo: String) {
-// v131 — البطاقة الغاطسة تلغت نهائيا: التبديل يبقى فوق الفيديو الحي بلا غطاء
+try { handler.removeCallbacks(zapHideRun116); handler.postDelayed(zapHideRun116, 9000) } catch (eH16: Exception) {}
+try {
+runOnUiThread({
+try {
+if (zapCard116 == null) {
+var fc: android.widget.FrameLayout = android.widget.FrameLayout(this)
+fc.setBackgroundColor(0xFF06080F.toInt())
+var li: android.widget.LinearLayout = android.widget.LinearLayout(this); li.setOrientation(android.widget.LinearLayout.VERTICAL); li.setGravity(android.view.Gravity.CENTER)
+var iv: android.widget.ImageView = android.widget.ImageView(this); iv.setTag("zaplogo"); var ilp: android.widget.LinearLayout.LayoutParams = android.widget.LinearLayout.LayoutParams(230, 230); iv.setLayoutParams(ilp)
+var tv: android.widget.TextView = android.widget.TextView(this); tv.setTag("zapnm"); tv.setTextColor(0xFFFFFFFF.toInt()); tv.setTextSize(15f); tv.setGravity(android.view.Gravity.CENTER); tv.setPadding(0, 26, 0, 0)
+var pb: android.widget.ProgressBar = android.widget.ProgressBar(this); var plp: android.widget.LinearLayout.LayoutParams = android.widget.LinearLayout.LayoutParams(110, 110); plp.topMargin = 44; pb.setLayoutParams(plp)
+li.addView(iv); li.addView(tv); li.addView(pb)
+fc.addView(li, android.widget.FrameLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT))
+var rl: android.view.ViewGroup = findViewById(R.id.root_layout) ?: return@runOnUiThread
+rl.addView(fc, android.view.ViewGroup.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT))
+zapCard116 = fc
+}
+var fc2: android.widget.FrameLayout = zapCard116 ?: return@runOnUiThread
+fc2.setVisibility(android.view.View.VISIBLE); fc2.bringToFront()
+try { var iv2: android.widget.ImageView = fc2.findViewWithTag("zaplogo") as android.widget.ImageView; Glide.with(this).load(logo).placeholder(R.drawable.app_logo).error(R.drawable.app_logo).into(iv2) } catch (eG16: Exception) {}
+try { var tv2: android.widget.TextView = fc2.findViewWithTag("zapnm") as android.widget.TextView; tv2.setText(nm) } catch (eT16: Exception) {}
+} catch (eZ16: Exception) {}
+})
+} catch (eZO: Exception) {}
 }
 private fun zapCardHide116() { try { handler.removeCallbacks(zapHideRun116); if (zapCard116 != null) zapCard116!!.setVisibility(android.view.View.GONE) } catch (eZH2: Exception) {} }
 private var zapBroken122: Boolean = true
@@ -2058,7 +2081,7 @@ var novaClosedAt9: Long = 0
 var novaLastErr9: String = ""
 private fun cleanAllNames() { try { var seen: java.util.HashSet<Int> = java.util.HashSet(); synchronized(database) { for (c in database) { var h: Int = System.identityHashCode(c); if (seen.contains(h)) continue; seen.add(h); c.n = cleanChName(c.n) } }; synchronized(live) { for (k in live.keys) { var lst: MutableList<Ch>? = live.get(k); if (lst != null) for (c in lst) { var h2: Int = System.identityHashCode(c); if (seen.contains(h2)) continue; seen.add(h2); c.n = cleanChName(c.n) } } }; synchronized(movie) { for (k in movie.keys) { var lst2: MutableList<Ch>? = movie.get(k); if (lst2 != null) for (c in lst2) { var h3: Int = System.identityHashCode(c); if (seen.contains(h3)) continue; seen.add(h3); c.n = cleanChName(c.n) } } }; addDebug("تنظيف الأسماء: تم") } catch (e: Exception) {} }
 private fun inlinePanelServer(raw: String) { try { if (!raw.contains("://")) return; var host: String = raw.replace("https://","").replace("http://","").split("/").get(0); var s3: Server = Server(); s3.id = "panel_" + raw.hashCode().toString().replace("-","n"); s3.name = host; s3.url = raw; s3.type = getString(R.string.server_xtream); var lst: MutableList<Server> = getServersList(); var dup: Boolean = false; for (x in lst) if (x.id.equals(s3.id)) dup = true; if (!dup) { lst.add(s3); saveServersList(lst) }; var ord2: MutableList<Server> = ArrayList(); for (s4 in failoverServers) ord2.add(s4); for (s4 in getServersList()) if (s4.id.equals(s3.id) && !ord2.contains(s4)) ord2.add(s4); failoverServers = ord2; addDebug("Panel inline: " + host) } catch (e: Exception) {} }
-// ═══ v116: سرفر المنقذ — قارئ الروابط الاحتياطية (backup_links في Firebase) ═══
+// ═══ المنقذ — يقرا rescue/channels (شكل اللوحة l1-l4+aliases) و backup_links بجوج ═══
 private var backupBusy116 = false
 private var backupName116 = ""
 private var backupIdx116 = 0
@@ -2066,6 +2089,47 @@ private var backupUrls116: java.util.ArrayList<String> = java.util.ArrayList()
 
 private fun normN116(s: String): String {
     try { return s.toLowerCase().replace(" ", "").replace("-", "").replace("_", "").replace(".", "").replace("|", "").replace("hd", "").replace("sd", "").replace("h265", "").replace("fhd", "").trim() } catch (e: Exception) { return s.trim() }
+}
+
+private fun backupAddUrl116(uE: String?) {
+    try { if (uE != null && uE.startsWith("http") && !backupUrls116.contains(uE)) backupUrls116.add(uE) } catch (eA16: Exception) {}
+}
+
+private fun processBackupSnap116(snapB: com.google.firebase.database.DataSnapshot) {
+    try {
+        for (secS in snapB.children) {
+            for (chS in secS.children) {
+                try {
+                    var keysB: StringBuilder = StringBuilder()
+                    keysB.append(normN116(chS.key ?: "")).append("|")
+                    var nmF: String? = chS.child("name").getValue(String::class.java); if (nmF != null) keysB.append(normN116(nmF)).append("|")
+                    var alF: String? = chS.child("alt").getValue(String::class.java); if (alF != null) { for (alP in alF.split("|", ",", "،")) keysB.append(normN116(alP)).append("|") }
+                    if (keysB.toString().contains("|" + backupName116 + "|") || keysB.toString().startsWith(backupName116 + "|")) {
+                        var lkS = chS.child("links")
+                        if (lkS.exists()) { for (lS in lkS.children) { var uE: String? = lS.child("url").getValue(String::class.java); if (uE == null) uE = lS.getValue(String::class.java); backupAddUrl116(uE) } }
+                    }
+                } catch (eC11: Exception) {}
+            }
+        }
+    } catch (eP11: Exception) {}
+}
+
+private fun processRescueSnap116(snapR: com.google.firebase.database.DataSnapshot) {
+    try {
+        for (secS in snapR.children) {
+            for (chS in secS.children) {
+                try {
+                    var keysR: StringBuilder = StringBuilder()
+                    keysR.append(normN116(chS.key ?: "")).append("|")
+                    var nmR: String? = chS.child("name").getValue(String::class.java); if (nmR != null) keysR.append(normN116(nmR)).append("|")
+                    var alR: String? = chS.child("aliases").getValue(String::class.java); if (alR != null) { for (alP in alR.split(" ", "|", ",", "،")) keysR.append(normN116(alP)).append("|") }
+                    if (keysR.toString().contains("|" + backupName116 + "|") || keysR.toString().startsWith(backupName116 + "|")) {
+                        for (lkK in arrayOf("l1", "l2", "l3", "l4")) { var uR: String? = chS.child(lkK).getValue(String::class.java); backupAddUrl116(uR) }
+                    }
+                } catch (eC12: Exception) {}
+            }
+        }
+    } catch (eP13: Exception) {}
 }
 
 // يعيد true إذا وجد روابط احتياطية وبدأ تجربتهم
@@ -2081,30 +2145,17 @@ private fun tryBackupForCurrent(): Boolean {
             if (backupIdx116 > 0) return false
             backupBusy116 = true
             var refB = com.google.firebase.database.FirebaseDatabase.getInstance().getReference("backup_links")
-            var doneB: java.util.concurrent.atomic.AtomicBoolean = java.util.concurrent.atomic.AtomicBoolean(false)
-            refB.get().addOnSuccessListener({ snapB ->
-                try {
-                    for (secS in snapB.children) {
-                        for (chS in secS.children) {
-                            try {
-                                var keysB: StringBuilder = StringBuilder()
-                                keysB.append(normN116(chS.key ?: "")).append("|")
-                                var nmF: String? = chS.child("name").getValue(String::class.java); if (nmF != null) keysB.append(normN116(nmF)).append("|")
-                                var alF: String? = chS.child("alt").getValue(String::class.java); if (alF != null) { for (alP in alF.split("|", ",", "،")) keysB.append(normN116(alP)).append("|") }
-                                if (keysB.toString().contains("|" + backupName116 + "|") || keysB.toString().startsWith(backupName116 + "|")) {
-                                    var lkS = chS.child("links")
-                                    if (lkS.exists()) { for (lS in lkS.children) { var uE: String? = lS.child("url").getValue(String::class.java); if (uE == null) uE = lS.getValue(String::class.java); if (uE != null && uE.startsWith("http")) backupUrls116.add(uE) } }
-                                }
-                            } catch (eC11: Exception) {}
-                        }
-                    }
-                } catch (eP11: Exception) {}
-                backupBusy116 = false
-                if (backupUrls116.isEmpty()) { }
-                else { ; playBackupAt116() }
-            }).addOnFailureListener({ eF11 ->
-                backupBusy116 = false
-                })
+            var refR = com.google.firebase.database.FirebaseDatabase.getInstance().getReference("rescue/channels")
+            var leftB: java.util.concurrent.atomic.AtomicInteger = java.util.concurrent.atomic.AtomicInteger(2)
+            var finB = Runnable {
+                if (leftB.decrementAndGet() == 0) {
+                    backupBusy116 = false
+                    if (backupUrls116.isEmpty()) { }
+                    else { ; playBackupAt116() }
+                }
+            }
+            refB.get().addOnSuccessListener({ snapB -> try { processBackupSnap116(snapB) } catch (eP11: Exception) {}; finB.run() }).addOnFailureListener({ eF11 -> finB.run() })
+            refR.get().addOnSuccessListener({ snapR -> try { processRescueSnap116(snapR) } catch (eP13: Exception) {}; finB.run() }).addOnFailureListener({ eF12 -> finB.run() })
             return true
         }
         if (backupIdx116 < backupUrls116.size) { playBackupAt116(); return true }
