@@ -848,7 +848,7 @@ try { return MediaItem.fromUri(url); } catch (e: Exception) { return MediaItem.f
 private var zapCard116: android.widget.FrameLayout? = null
 private var zapHideRun116: Runnable = Runnable { try { if (zapCard116 != null) zapCard116!!.setVisibility(android.view.View.GONE) } catch (eZH: Exception) {} }
 private fun zapCardShow116(nm: String, logo: String) {
-// v133 — البطاقة الغاطسة تلغت نهائيا: التبديل فوق الفيديو الحي بلا غطاء
+// v134 — البطاقة الغاطسة تلغت نهائيا: التبديل فوق الفيديو الحي بلا غطاء
 }
 private fun zapCardHide116() { try { handler.removeCallbacks(zapHideRun116); if (zapCard116 != null) zapCard116!!.setVisibility(android.view.View.GONE) } catch (eZH2: Exception) {} }
 private var zapBroken122: Boolean = true

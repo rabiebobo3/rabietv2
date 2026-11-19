@@ -1,11 +1,35 @@
 [
     {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_overlay_scrim.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/overlay_scrim.xml"
+    },
+    {
         "merged": "com.rabie.tv2.app-merged_res-44:/mipmap-xhdpi_ic_launcher_round.png.flat",
         "source": "com.rabie.tv2.app-main-46:/mipmap-xhdpi/ic_launcher_round.png"
     },
     {
         "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_gold_fill.xml.flat",
         "source": "com.rabie.tv2.app-main-46:/drawable/bg_gold_fill.xml"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "com.rabie.tv2.app-main-46:/mipmap-hdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_dialog_exit_custom.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/dialog_exit_custom.xml"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_home_navy_btn.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/bg_home_navy_btn.xml"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/layout_item_channel.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/layout/item_channel.xml"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_ic_home_refresh.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/ic_home_refresh.xml"
     },
     {
         "merged": "com.rabie.tv2.app-merged_res-44:/mipmap-mdpi_ic_launcher_round.png.flat",
@@ -44,12 +68,20 @@
         "source": "com.rabie.tv2.app-main-46:/drawable/ic_home_series.xml"
     },
     {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_hide_btn_orange.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/hide_btn_orange.xml"
+    },
+    {
         "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_gradient_black_silver.xml.flat",
         "source": "com.rabie.tv2.app-main-46:/drawable/bg_gradient_black_silver.xml"
     },
     {
         "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_dialog_gold.xml.flat",
         "source": "com.rabie.tv2.app-main-46:/drawable/bg_dialog_gold.xml"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_row_card.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/bg_row_card.xml"
     },
     {
         "merged": "com.rabie.tv2.app-merged_res-44:/drawable_dialog_cloud_servers.xml.flat",
@@ -64,8 +96,16 @@
         "source": "com.rabie.tv2.app-main-46:/layout/activity_main.xml"
     },
     {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_dialog_manage_content.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/dialog_manage_content.xml"
+    },
+    {
         "merged": "com.rabie.tv2.app-merged_res-44:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
         "source": "com.rabie.tv2.app-main-46:/mipmap-xxxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_item_server.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/item_server.xml"
     },
     {
         "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_home_photo.jpg.flat",
@@ -92,152 +132,12 @@
         "source": "com.rabie.tv2.app-main-46:/drawable/ctrl_btn.xml"
     },
     {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_login_ribbon.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/bg_login_ribbon.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_gradient_black_purple.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/bg_gradient_black_purple.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_home_main.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/bg_home_main.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_floating_permanent.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/bg_floating_permanent.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_gradient_black_green.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/bg_gradient_black_green.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable-nodpi_bg_pack_1.jpg.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable-nodpi/bg_pack_1.jpg"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_network_security_config.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/network_security_config.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_login_admin_btn.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/bg_login_admin_btn.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_login_input.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/bg_login_input.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_item_channel.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/item_channel.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/layout_dialog_cloud_servers.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/layout/dialog_cloud_servers.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/layout_activity_login_land.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/layout/activity_login_land.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/mipmap-xxhdpi_ic_launcher_round.png.flat",
-        "source": "com.rabie.tv2.app-main-46:/mipmap-xxhdpi/ic_launcher_round.png"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_floating_text_bg.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/floating_text_bg.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_pill_top.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/pill_top.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_side_panel_bg.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/side_panel_bg.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_overlay_hero.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/overlay_hero.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_btn_gold.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/btn_gold.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/layout_dialog_exit_custom.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/layout/dialog_exit_custom.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_ic_launcher_background.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/ic_launcher_background.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_prayer_card.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/bg_prayer_card.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_home_gold_btn.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/bg_home_gold_btn.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_ic_home_live.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/ic_home_live.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_home_card.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/bg_home_card.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/layout_dialog_manage_content.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/layout/dialog_manage_content.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/mipmap-xxxhdpi_ic_launcher.png.flat",
-        "source": "com.rabie.tv2.app-main-46:/mipmap-xxxhdpi/ic_launcher.png"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_overlay_scrim.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/overlay_scrim.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/mipmap-hdpi_ic_launcher_round.png.flat",
-        "source": "com.rabie.tv2.app-main-46:/mipmap-hdpi/ic_launcher_round.png"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_dialog_exit_custom.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/dialog_exit_custom.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_home_navy_btn.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/bg_home_navy_btn.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/layout_item_channel.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/layout/item_channel.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_ic_home_refresh.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/ic_home_refresh.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_hide_btn_orange.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/hide_btn_orange.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_row_card.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/bg_row_card.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_dialog_manage_content.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/dialog_manage_content.xml"
-    },
-    {
-        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_item_server.xml.flat",
-        "source": "com.rabie.tv2.app-main-46:/drawable/item_server.xml"
-    },
-    {
         "merged": "com.rabie.tv2.app-merged_res-44:/drawable_focus_highlight.xml.flat",
         "source": "com.rabie.tv2.app-main-46:/drawable/focus_highlight.xml"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_login_ribbon.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/bg_login_ribbon.xml"
     },
     {
         "merged": "com.rabie.tv2.app-merged_res-44:/drawable_tab_button_style.xml.flat",
@@ -252,6 +152,10 @@
         "source": "com.rabie.tv2.app-main-46:/drawable/group_logo.xml"
     },
     {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_gradient_black_purple.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/bg_gradient_black_purple.xml"
+    },
+    {
         "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_home_pill.xml.flat",
         "source": "com.rabie.tv2.app-main-46:/drawable/bg_home_pill.xml"
     },
@@ -260,12 +164,28 @@
         "source": "com.rabie.tv2.app-main-46:/drawable/app_logo.xml"
     },
     {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_home_main.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/bg_home_main.xml"
+    },
+    {
         "merged": "com.rabie.tv2.app-merged_res-44:/drawable_hero_frame.xml.flat",
         "source": "com.rabie.tv2.app-main-46:/drawable/hero_frame.xml"
     },
     {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_floating_permanent.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/bg_floating_permanent.xml"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_gradient_black_green.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/bg_gradient_black_green.xml"
+    },
+    {
         "merged": "com.rabie.tv2.app-merged_res-44:/mipmap-hdpi_ic_launcher.png.flat",
         "source": "com.rabie.tv2.app-main-46:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable-nodpi_bg_pack_1.jpg.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable-nodpi/bg_pack_1.jpg"
     },
     {
         "merged": "com.rabie.tv2.app-merged_res-44:/drawable_ic_home_changelist.xml.flat",
@@ -288,6 +208,10 @@
         "source": "com.rabie.tv2.app-main-46:/drawable/ic_home_movies.xml"
     },
     {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_network_security_config.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/network_security_config.xml"
+    },
+    {
         "merged": "com.rabie.tv2.app-merged_res-44:/drawable_home_gold_line.xml.flat",
         "source": "com.rabie.tv2.app-main-46:/drawable/home_gold_line.xml"
     },
@@ -296,12 +220,36 @@
         "source": "com.rabie.tv2.app-main-46:/drawable/ic_home_exit.xml"
     },
     {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_login_admin_btn.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/bg_login_admin_btn.xml"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_login_input.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/bg_login_input.xml"
+    },
+    {
         "merged": "com.rabie.tv2.app-merged_res-44:/layout_dialog_server_manager.xml.flat",
         "source": "com.rabie.tv2.app-main-46:/layout/dialog_server_manager.xml"
     },
     {
         "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_loading_card.xml.flat",
         "source": "com.rabie.tv2.app-main-46:/drawable/bg_loading_card.xml"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_item_channel.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/item_channel.xml"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/layout_dialog_cloud_servers.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/layout/dialog_cloud_servers.xml"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "com.rabie.tv2.app-main-46:/mipmap-xxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_floating_text_bg.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/floating_text_bg.xml"
     },
     {
         "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_gradient_black_orange.xml.flat",
@@ -322,6 +270,10 @@
     {
         "merged": "com.rabie.tv2.app-merged_res-44:/layout_activity_login.xml.flat",
         "source": "com.rabie.tv2.app-main-46:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_pill_top.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/pill_top.xml"
     },
     {
         "merged": "com.rabie.tv2.app-merged_res-44:/xml_network_security_config.xml.flat",
@@ -348,6 +300,10 @@
         "source": "com.rabie.tv2.app-main-46:/layout/dialog_server_form.xml"
     },
     {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_side_panel_bg.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/side_panel_bg.xml"
+    },
+    {
         "merged": "com.rabie.tv2.app-merged_res-44:/layout_item_card.xml.flat",
         "source": "com.rabie.tv2.app-main-46:/layout/item_card.xml"
     },
@@ -356,8 +312,16 @@
         "source": "com.rabie.tv2.app-main-46:/layout/item_server.xml"
     },
     {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_overlay_hero.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/overlay_hero.xml"
+    },
+    {
         "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_home_logo_badge.xml.flat",
         "source": "com.rabie.tv2.app-main-46:/drawable/bg_home_logo_badge.xml"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_btn_gold.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/btn_gold.xml"
     },
     {
         "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_login_card.xml.flat",
@@ -368,6 +332,10 @@
         "source": "com.rabie.tv2.app-main-46:/drawable/bg_gradient_black_gold.xml"
     },
     {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/ic_launcher_background.xml"
+    },
+    {
         "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_navy_panel.xml.flat",
         "source": "com.rabie.tv2.app-main-46:/drawable/bg_navy_panel.xml"
     },
@@ -376,12 +344,36 @@
         "source": "com.rabie.tv2.app-main-46:/layout/dialog_home_exit.xml"
     },
     {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_prayer_card.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/bg_prayer_card.xml"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_home_gold_btn.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/bg_home_gold_btn.xml"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_ic_home_live.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/ic_home_live.xml"
+    },
+    {
         "merged": "com.rabie.tv2.app-merged_res-44:/drawable_ic_home_account.xml.flat",
         "source": "com.rabie.tv2.app-main-46:/drawable/ic_home_account.xml"
     },
     {
+        "merged": "com.rabie.tv2.app-merged_res-44:/drawable_bg_home_card.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/drawable/bg_home_card.xml"
+    },
+    {
         "merged": "com.rabie.tv2.app-merged_res-44:/layout_activity_home.xml.flat",
         "source": "com.rabie.tv2.app-main-46:/layout/activity_home.xml"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/layout_dialog_manage_content.xml.flat",
+        "source": "com.rabie.tv2.app-main-46:/layout/dialog_manage_content.xml"
+    },
+    {
+        "merged": "com.rabie.tv2.app-merged_res-44:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.rabie.tv2.app-main-46:/mipmap-xxxhdpi/ic_launcher.png"
     },
     {
         "merged": "com.rabie.tv2.app-merged_res-44:/mipmap-xhdpi_ic_launcher.png.flat",

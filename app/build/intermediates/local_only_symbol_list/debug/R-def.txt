@@ -229,10 +229,8 @@ id txt_year
 id vod_controls
 layout activity_home
 layout activity_login
-layout activity_login_land
 layout activity_main
 layout dialog_cloud_servers
-layout dialog_exit_custom
 layout dialog_home_exit
 layout dialog_manage_content
 layout dialog_multi_hide

@@ -4652,7 +4652,6 @@ layout abc_select_dialog_material
 layout abc_tooltip
 layout activity_home
 layout activity_login
-layout activity_login_land
 layout activity_main
 layout cast_expanded_controller_activity
 layout cast_help_text
@@ -4677,7 +4676,6 @@ layout design_navigation_menu_item
 layout design_text_input_end_icon
 layout design_text_input_start_icon
 layout dialog_cloud_servers
-layout dialog_exit_custom
 layout dialog_home_exit
 layout dialog_manage_content
 layout dialog_multi_hide
