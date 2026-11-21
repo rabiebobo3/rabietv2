@@ -6,5 +6,10 @@
   "dns_specification": "not_recovered_do_not_guess",
   "v151_published_verified": true,
   "v150_backup_bytes_verified": true,
-  "historical_verification_json_published_false_is_prepublication": true
+  "historical_verification_json_published_false_is_prepublication": true,
+  "admin_package": "com.rabie.admin",
+  "admin_versionCode": 15,
+  "admin_source_verified_build": true,
+  "admin_three_dex_byte_identical_to_public": true,
+  "admin_firebase_writes_during_audit": false
 }

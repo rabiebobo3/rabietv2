@@ -1,12 +1,14 @@
 {
   "repository": "rabiebobo3/rabietv2",
   "branch": "backup/v151-handover",
-  "commit": "9e0d226e9e5439675b50941b2ede84689e6e5b18",
+  "commit": "076720849ab5d0b13e6a2f3e6c43e7d998d19db9",
   "remote_verified": true,
   "main_unchanged": true,
   "main_commit": "c31dd9f252c87aa46d5c18f6eff0d7a496cf463e",
   "url": "https://github.com/rabiebobo3/rabietv2/tree/backup/v151-handover",
   "signing_key_in_git": false,
   "github_token_in_git": false,
-  "ssh_private_key_in_git": false
+  "ssh_private_key_in_git": false,
+  "source_snapshot_commit": "9e0d226e9e5439675b50941b2ede84689e6e5b18",
+  "documentation_commit": "076720849ab5d0b13e6a2f3e6c43e7d998d19db9"
 }
