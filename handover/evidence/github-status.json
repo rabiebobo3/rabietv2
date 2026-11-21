@@ -1,0 +1,25 @@
+{
+  "repository": "rabiebobo3/rabietv2",
+  "checked_live": true,
+  "pushed_in_this_handover": false,
+  "http_status": 200,
+  "private": true,
+  "default_branch": "main",
+  "head_sha": "c31dd9f252c87aa46d5c18f6eff0d7a496cf463e",
+  "head_message": "v134 6.1-clean — تنظيف: حذف AdminActivity الميت + تخطيطين غير مستعملين + Cast/DLNA كاملين يبقاو + بطاقة الغطاء محيطة + المنقذ rescue/channels",
+  "head_date": "2026-11-19T00:12:57Z",
+  "root_entries": [
+    ".gradle",
+    "AdminPanel-Source",
+    "README.md",
+    "app",
+    "deliverables",
+    "docs",
+    "gradle.properties",
+    "gradle",
+    "gradlew",
+    "rabie_final.yml",
+    "settings.gradle",
+    "workflows"
+  ]
+}

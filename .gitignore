@@ -1,0 +1,11 @@
+.gradle/
+.local/
+.idea/
+**/build/
+local.properties
+**/*.keystore
+**/*.jks
+**/*PRIVATE*
+**/*private-access*
+**/id_ed25519*
+node_modules/

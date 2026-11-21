@@ -1,0 +1,10 @@
+{
+  "public_version": 151,
+  "backup_version": 150,
+  "reference_version": 145,
+  "device_tested_v151": false,
+  "dns_specification": "not_recovered_do_not_guess",
+  "v151_published_verified": true,
+  "v150_backup_bytes_verified": true,
+  "historical_verification_json_published_false_is_prepublication": true
+}

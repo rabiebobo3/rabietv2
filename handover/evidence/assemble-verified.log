@@ -1,0 +1,1172 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.5/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:processDebugGoogleServices UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:compileDebugKotlin
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/CastProxyService143.kt:102:132 'WIFI_MODE_FULL_HIGH_PERF: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/CastProxyService143.kt:135:119 'constructor Builder(Context!)' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/CastProxyService143.kt:138:14 'addAction(Int, CharSequence!, PendingIntent!): Notification.Builder!' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/CastProxyService143.kt:147:9 'stopForeground(Boolean): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/CrashReportActivity.kt:50:36 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/DlnaCastService.kt:24:468 Type mismatch: inferred type is String? but String was expected
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/DlnaCastService.kt:26:25 Parameter 'ctx' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/DlnaCastService.kt:47:17 Variable 'code' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/DlnaCastService.kt:53:63 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/DlnaCastService.kt:64:21 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/DlnaCastService.kt:103:170 'stopForeground(Boolean): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/DlnaCastService.kt:108:85 'WIFI_MODE_FULL_HIGH_PERF: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/DlnaCastService.kt:119:126 'constructor Builder(Context!)' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/DlnaCastService.kt:123:207 'addAction(Int, CharSequence!, PendingIntent!): Notification.Builder!' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:24:33 'constructor Handler()' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:50:5 Condition 'first != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:120:76 Unnecessary non-null assertion (!!) on a non-null receiver of type View
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:120:100 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:122:71 Unnecessary non-null assertion (!!) on a non-null receiver of type View
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:128:21 Unnecessary non-null assertion (!!) on a non-null receiver of type TextView
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:131:19 Unnecessary non-null assertion (!!) on a non-null receiver of type ImageView
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:131:133 Unnecessary non-null assertion (!!) on a non-null receiver of type ImageView
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:131:149 Unnecessary non-null assertion (!!) on a non-null receiver of type ImageView
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:131:168 Unnecessary non-null assertion (!!) on a non-null receiver of type ImageView
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:146:25 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:153:96 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:153:206 'startActivityForResult(Intent, Int): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:155:89 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:186:46 Unnecessary non-null assertion (!!) on a non-null receiver of type InputStream
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:187:23 Unnecessary non-null assertion (!!) on a non-null receiver of type InputStream
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:197:71 Unnecessary non-null assertion (!!) on a non-null receiver of type View
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:197:95 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:198:72 Unnecessary non-null assertion (!!) on a non-null receiver of type View
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:198:96 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:199:72 Unnecessary non-null assertion (!!) on a non-null receiver of type View
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:199:96 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:200:74 Unnecessary non-null assertion (!!) on a non-null receiver of type View
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:200:98 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:203:71 Unnecessary non-null assertion (!!) on a non-null receiver of type View
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:221:147 Unnecessary non-null assertion (!!) on a non-null receiver of type TextView
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:222:2 Unnecessary non-null assertion (!!) on a non-null receiver of type TextView
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:290:291 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:293:40 Parameter 'nm3' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:295:426 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:298:73 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:316:21 Variable 'diffSec' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:328:5 Condition 'ttX != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:336:29 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:342:152 Unnecessary non-null assertion (!!) on a non-null receiver of type TextView
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:348:151 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:348:154 Parameter 'w' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:359:71 'versionCode: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:388:39 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:388:42 Parameter 'w' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:389:32 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:389:35 Parameter 'w' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:442:53 Variable 'n' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:446:74 'versionCode: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:449:43 'versionCode: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:449:74 'versionCode: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:463:53 Variable 'n' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:467:74 'versionCode: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:470:43 'versionCode: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:470:74 'versionCode: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:486:7 'startActivityForResult(Intent, Int): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:491:80 'ACTION_INSTALL_PACKAGE: String' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:500:20 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:522:20 'toUpperCase(): String' is deprecated. Use uppercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:537:37 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:539:37 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:552:5 Condition 'res == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:556:27 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:559:44 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:559:72 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:560:25 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:561:14 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:570:5 Condition 'lgRaw == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:650:32 Parameter 'd2' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:650:36 Parameter 'w2' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:657:35 Parameter 'd2' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:657:39 Parameter 'w2' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:696:13 Unnecessary non-null assertion (!!) on a non-null receiver of type LinearLayout
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:703:13 Unnecessary non-null assertion (!!) on a non-null receiver of type LinearLayout
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:711:13 Unnecessary non-null assertion (!!) on a non-null receiver of type LinearLayout
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:716:29 Unnecessary non-null assertion (!!) on a non-null receiver of type View
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:737:27 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:759:57 'toLowerCase(Locale): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:776:27 Parameter 'e' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:781:25 Parameter 'e' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:799:5 Condition 'expiry == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:804:17 Variable 'year' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:805:18 Variable 'month' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:806:16 Variable 'day' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:820:5 Condition 'sp == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:837:31 Unnecessary non-null assertion (!!) on a non-null receiver of type Int
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:848:24 Parameter 'v2' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:855:31 Unnecessary non-null assertion (!!) on a non-null receiver of type Int
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:872:7 'overridePendingTransition(Int, Int): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:883:70 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:884:69 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:890:34 'setSystemUiVisibility(Int): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:890:61 'SYSTEM_UI_FLAG_IMMERSIVE_STICKY: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:890:101 'SYSTEM_UI_FLAG_HIDE_NAVIGATION: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/HomeActivity.kt:890:140 'SYSTEM_UI_FLAG_FULLSCREEN: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:68:75 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:75:79 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:76:84 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:76:87 Parameter 'actionId' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:76:97 Parameter 'event' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:79:54 Elvis operator (?:) always returns the left operand of non-nullable type Boolean
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:100:64 'toLowerCase(Locale): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:130:57 'toLowerCase(Locale): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:136:49 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:141:25 Parameter 'e' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:156:25 Parameter 'e' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:161:5 Condition 'serverId == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:174:140 Parameter 'e' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:177:27 Parameter 'e' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:183:5 Condition 's != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:198:5 Condition 'sid == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:211:27 Parameter 'e' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:218:48 Parameter 'serverId' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:254:27 Parameter 'e' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:260:184 Condition 'token == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:276:71 'versionCode: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:287:20 Condition 'body != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:311:83 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:311:86 Parameter 'w' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:312:76 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:312:79 Parameter 'w' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:336:27 Parameter 'e' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:420:25 Parameter 'e' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:435:53 Variable 'n' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:439:74 'versionCode: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:442:43 'versionCode: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:442:74 'versionCode: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:456:53 Variable 'n' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:462:74 'versionCode: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:463:43 'versionCode: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:463:74 'versionCode: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:484:7 'startActivityForResult(Intent, Int): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:485:126 'startActivityForResult(Intent, Int): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:497:7 'startActivityForResult(Intent, Int): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:500:32 'ACTION_INSTALL_PACKAGE: String' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:503:1 'startActivityForResult(Intent, Int): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:518:86 Parameter 'w' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:519:81 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:519:84 Parameter 'w' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:522:1 'startActivityForResult(Intent, Int): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:524:76 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:524:79 Parameter 'w' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:541:39 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:544:46 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:553:21 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:574:1 'overridePendingTransition(Int, Int): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:592:5 Condition 'expiry == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:597:17 Variable 'year' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:598:18 Variable 'month' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:599:16 Variable 'day' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:613:5 Condition 'm == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:624:5 Condition 'msg == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:648:90 Condition 'um != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:652:34 'setSystemUiVisibility(Int): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:652:61 'SYSTEM_UI_FLAG_IMMERSIVE_STICKY: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:652:101 'SYSTEM_UI_FLAG_HIDE_NAVIGATION: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/LoginActivity.kt:652:140 'SYSTEM_UI_FLAG_FULLSCREEN: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:10:20 'NetworkInfo' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:224:55 Condition 'key == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:224:174 Condition 'u == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:224:187 Condition 't == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:225:59 Condition 'key == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:225:74 Condition 'url == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:225:92 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:225:139 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:227:112 Condition 'rootId == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:286:5 Condition 'cm != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:286:27 'NetworkInfo' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:286:45 'getActiveNetworkInfo(): NetworkInfo?' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:286:93 'isConnected(): Boolean' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:291:5 Condition 'c == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:294:30 Condition 'c.n != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:294:91 Condition 'c.g != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:295:21 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:329:70 Elvis operator (?:) always returns the left operand of non-nullable type Boolean
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:331:5 Condition 'mrb != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:381:178 Condition 'jn != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:395:31 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:400:9 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:403:16 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:412:5 Condition 's.url == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:412:27 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:415:18 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Server>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:416:21 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Server>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:417:18 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Server>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:430:5 Condition 'firebaseMsg == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:454:5 Condition 'it == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:457:26 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:457:35 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:457:71 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:458:30 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:458:39 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:459:27 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:475:18 Variable 'm' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:476:5 Condition 'pendingHomeMode != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:477:10 Condition 'currentMode != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:479:7 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:479:42 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:479:78 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:492:40 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:525:330 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:525:332 Parameter 'w' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:629:5 Condition 'url == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:629:23 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:645:5 Condition 'resId != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:668:90 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:670:67 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:684:1 'startActivityForResult(Intent, Int): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:695:5 Condition 'said != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:725:68 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:727:61 Condition 'c.n == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:727:287 Variable 'sp' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:727:301 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:729:52 Condition 'sx == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:729:160 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:730:43 Name shadowed: q
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:732:5 Condition 'q == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:736:5 Condition 'originalItemsForSearch != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:751:38 Condition 'c.pid != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:760:5 Condition 'c.n != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:761:13 Condition 'c.g != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:764:24 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Ch>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:774:20 Condition 'c.n == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:782:23 Unnecessary non-null assertion (!!) on a non-null receiver of type MainActivity.Ch
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:783:19 Unnecessary non-null assertion (!!) on a non-null receiver of type MainActivity.Ch
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:792:42 Unnecessary non-null assertion (!!) on a non-null receiver of type MainActivity.Ch
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:792:157 Unnecessary non-null assertion (!!) on a non-null receiver of type MainActivity.Ch
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:802:43 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:810:78 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:824:70 Condition 'selected != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:829:96 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:830:94 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:863:71 Condition 'currentCh.streamType != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:867:60 Condition 'currentCh.movieId != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:868:317 Condition 'c.g != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:875:5 Condition 'src != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:890:292 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:903:5 Condition 'url == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:903:23 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:903:32 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:905:25 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:905:28 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:908:15 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:909:15 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:909:42 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:923:28 Parameter 'nm' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:923:40 Parameter 'logo' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:944:82 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:944:101 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:964:5 Condition 'stalkerCookie != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:965:5 Condition 'stalkerBasePath != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:966:5 Condition 'stalkerToken != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:970:23 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:971:62 Condition 'stalkerCookie != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:971:205 Condition 'stalkerToken != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:975:58 Condition 'u == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:975:98 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:984:5 'setBackgroundDrawable(Drawable!): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:990:370 'setBackgroundDrawable(Drawable!): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:992:184 'setBackgroundDrawable(Drawable!): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:994:191 'setBackgroundDrawable(Drawable!): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1011:19 Variable 'st3' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1112:50 Type mismatch: inferred type is Long? but Long was expected
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1149:70 Condition 'currentCh.u != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1150:255 Unnecessary non-null assertion (!!) on a non-null receiver of type MainActivity.Ch
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1150:285 Unnecessary non-null assertion (!!) on a non-null receiver of type MainActivity.Ch
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1159:70 Condition 'currentCh.u != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1160:255 Unnecessary non-null assertion (!!) on a non-null receiver of type MainActivity.Ch
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1160:285 Unnecessary non-null assertion (!!) on a non-null receiver of type MainActivity.Ch
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1184:24 Variable 'dbEmpty' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1203:577 'WIFI_MODE_FULL_HIGH_PERF: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1207:68 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1208:61 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1215:47 Variable 'ix2' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1222:403 'setBackgroundDrawable(Drawable!): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1228:104 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1234:472 Type mismatch: inferred type is String? but String was expected
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1256:187 Variable 'b' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1264:21 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1285:67 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1291:24 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1297:5 Variable 'metaVars' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1316:582 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1316:585 Parameter 'w' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1334:650 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1345:122 Parameter 'd9' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1351:102 Parameter 'd2' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1354:109 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1354:186 Condition 'sv.type != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1354:212 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1354:276 Condition 'sv.type != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1354:302 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1355:269 Condition 'sv.username != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1355:368 Condition 'sv.password != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1357:38 Condition 'sv.mac != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1363:407 Condition 'jn != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1364:277 Condition 'jn == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1365:407 Parameter 'w' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1365:518 Parameter 'w' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1380:23 Unnecessary non-null assertion (!!) on a non-null receiver of type MainActivity.Server
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1414:129 Condition 't != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1503:38 Parameter 'why' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1552:20 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1616:371 Condition 'stalkerCookie != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1616:462 Condition 'stalkerBasePath != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1616:566 Condition 'stalkerToken != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1617:23 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1618:63 Condition 'stalkerCookie != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1618:208 Condition 'stalkerToken != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1646:22 Unnecessary non-null assertion (!!) on a non-null receiver of type ExoPlayer
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1675:102 Condition 'c.n != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1729:5 Variable 'nmC' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1729:70 Condition 'currentCh.n != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1777:25 Parameter 'why' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1791:26 Parameter 'why' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1822:23 Condition 'c9.n != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1833:24 Condition 's.name != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1839:22 Condition 's.type != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1841:21 Condition 's.url != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1842:22 Condition 's.username != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1843:22 Condition 's.password != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1862:53 Variable 'bestN' is assigned but never accessed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1871:43 The value 'cn' assigned to 'var bestN: String defined in com.rabie.tv2.MainActivity.novaBuildCross9.`<anonymous>`' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1876:130 Condition 's.name != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1917:60 Condition 'novaCh9!!.n != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1927:5 Variable 'nmF' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1927:43 Condition 'novaCh9!!.n != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1936:5 Condition 'stalkerBasePath == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1938:116 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1938:149 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1938:192 Condition 'x.id != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1941:26 Condition 'p9.cmd != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1941:51 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1941:83 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1948:89 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1948:177 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1950:54 Condition 'p9.id != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1952:29 Parameter 'error' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1980:25 Condition 'c.cmd != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1980:48 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1980:78 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1981:33 Condition 'c.id != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:1992:21 The value '"?????"' assigned to 'var hH9x: String defined in com.rabie.tv2.MainActivity.novaFetchLink9' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2006:27 Condition 'c.cmd != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2006:50 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2006:80 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2013:82 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2013:164 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2018:20 The value '"???????"' assigned to 'var hH9: String defined in com.rabie.tv2.MainActivity.novaFetchLink9.`<no name provided>`.`<init>`.`<anonymous>`' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2019:35 Condition 'c.id != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2027:29 Parameter 'error' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2070:22 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2086:22 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2089:27 Condition 'x.u != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2102:22 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2103:32 Condition 'x.u != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2120:5 Condition 'alt != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2226:5 Condition 'stalkerBasePath == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2227:27 Condition 'c.cmd != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2227:50 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2227:80 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2239:35 Condition 'c.n != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2338:28 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2453:8 This class shouldn't be used in Kotlin. Use kotlin.collections.Map or kotlin.collections.MutableMap instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2453:51 Unchecked cast: Any? to Map<String, Any>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2453:54 This class shouldn't be used in Kotlin. Use kotlin.collections.Map or kotlin.collections.MutableMap instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2454:5 Condition 'm != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2457:39 Unsafe use of a nullable receiver of type Any?
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2458:37 Unsafe use of a nullable receiver of type Any?
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2459:47 Unsafe use of a nullable receiver of type Any?
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2460:47 Unsafe use of a nullable receiver of type Any?
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2461:37 Unsafe use of a nullable receiver of type Any?
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2462:59 Unsafe use of a nullable receiver of type Any?
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2463:45 Unsafe use of a nullable receiver of type Any?
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2482:27 Parameter 'e' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2487:27 Parameter 'e' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2493:26 Parameter 'reason' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2512:26 Condition 'target.url != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2513:25 Condition 'target.mac != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2514:26 Condition 'target.filePath != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2532:12 Condition 'target.url == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2532:44 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2532:68 Condition 'target.mac != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2532:101 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2551:26 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2554:108 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2555:128 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2568:23 Condition 'cand.url != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2568:66 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2588:25 Condition 'p.url != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2588:48 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2588:78 Condition 'p.mac != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2588:101 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2589:5 Condition 'host == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2610:35 Condition 'heartbeatHandler != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2612:64 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2619:49 Condition 'tl != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2620:50 Condition 'tm != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2621:51 Condition 'ts != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2629:58 Unnecessary non-null assertion (!!) on a non-null receiver of type Int
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2629:67 Condition 'b != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2657:76 Condition 'btT != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2657:114 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2658:78 Condition 'btQ != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2658:116 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2732:11 Variable 'nmE9' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2732:51 Variable 'mkE9' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2737:178 Condition 'swE9 != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2742:165 Condition 'currentCh.u != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2743:262 Unnecessary non-null assertion (!!) on a non-null receiver of type MainActivity.Ch
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2743:292 Unnecessary non-null assertion (!!) on a non-null receiver of type MainActivity.Ch
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2758:47 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2761:5 Variable 'curr' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2769:62 Condition 'settingsBtn != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2769:116 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2770:72 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2771:52 Condition 'btnRew != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2771:96 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2772:54 Condition 'btnFfwd != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2772:100 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2773:59 Condition 'btnNext != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2773:105 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2774:59 Condition 'btnPrev != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2774:105 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2775:54 Condition 'btnDlna != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2775:100 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2776:58 Condition 'btnAspect != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2776:108 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2777:78 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2778:82 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2779:65 Condition 'btnToggleFav != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2779:121 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2783:5 Condition 'smallCont != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2788:5 Condition 'btnToggleFav != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2797:54 Condition 'tabLive != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2797:100 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2798:56 Condition 'tabMovie != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2798:104 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2799:58 Condition 'tabSeries != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2799:108 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2800:52 Condition 'tabFav != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2800:96 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2801:60 Condition 'tabHistory != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2801:112 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2804:52 Unnecessary non-null assertion (!!) on a non-null receiver of type Int
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2804:61 Condition 'b != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2828:280 Unnecessary non-null assertion (!!) on a non-null receiver of type View
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2834:194 Condition 'f != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2834:325 Condition 'f != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2856:53 Unnecessary non-null assertion (!!) on a non-null receiver of type View
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2864:155 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2865:46 Condition 'activeServerId == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2866:46 Condition 'c == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2866:133 Condition 'c.movieId != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2866:201 Condition 'c.streamId != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2866:269 Condition 'c.movieId != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2866:334 Condition 'c.id != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2867:52 Condition 'id == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2867:68 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2867:138 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2868:47 Condition 'id == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2868:63 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2868:155 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2869:37 Condition 'c == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2869:50 Condition 'c.id == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2869:268 Condition 'c.g != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2869:326 Condition 'c.pid == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2869:485 Condition 'server.type == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2869:568 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2869:704 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2869:854 Condition 'c.pid != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2869:1017 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2869:1066 Condition 'stalkerBasePath == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2869:1247 Condition 'c.streamId != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2870:65 Condition 'line == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2870:81 Condition 'key == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2870:255 Unsafe use of a nullable receiver of type String?
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2870:404 Unsafe use of a nullable receiver of type String?
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2871:87 Name shadowed: group
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2871:114 Name shadowed: name
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2871:139 Name shadowed: logo
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2871:164 Condition 'group == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2871:229 Condition 'name == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2871:249 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2871:281 Condition 'logo == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2871:444 Condition 'existing.l == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2872:93 Name shadowed: logo
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2872:118 Condition 'seriesFolder == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2872:157 Condition 'logo == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2872:335 Condition 'existing.l == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:37 Condition 'c == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:105 Condition 'c.id == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:199 Condition 'c.g == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:258 Condition 'c.pid == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:344 Condition 'c.streamType == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:395 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:452 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:491 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:534 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:568 Condition 'c.pid != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:666 Condition 'c.streamId == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:779 Condition 'c.movieId == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:824 Condition 'c.pid != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:1093 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:1132 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:1190 Condition 'c.n == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:1776 Type mismatch: inferred type is String? but String was expected
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:1895 Type mismatch: inferred type is String? but String was expected
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:2014 Type mismatch: inferred type is String? but String was expected
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:2840 Condition 'seriesFolder.l == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2873:2918 Condition 'seasonFolder.l == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2875:119 Condition 'cmd == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2875:220 Condition 'stalkerBasePath == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2875:758 Condition 'c.id != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2875:884 Elvis operator (?:) always returns the left operand of non-nullable type Long
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2875:1989 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2875:2074 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2875:2814 Parameter 'error' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2876:51 Condition 'episode == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2876:80 Condition 'episode.u != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2876:396 Condition 'episode.movieId != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2876:453 Condition 'episode.seasonId != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2877:69 Parameter 'macAddress' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2877:95 Condition 'episodeCh == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2877:128 Condition 'stalkerBasePath == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2877:647 Condition 'seasonId == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2877:825 Elvis operator (?:) always returns the left operand of non-nullable type Long
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2877:1597 Variable 'base64Cmd' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2877:3068 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2877:3096 Condition 'episodeCh.cmd != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2877:3193 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2877:3245 Condition 'playCmd == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2877:3271 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2877:3897 Parameter 'error' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2877:4084 Condition 'currentToken != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2877:4217 Condition 'stalkerToken != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2877:4350 Condition 'stalkerCookie != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2878:587 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<String>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2878:1030 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2878:1261 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2878:1299 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2878:1749 Parameter 'error' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2879:284 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<String>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2879:467 Parameter 'response' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2879:540 Parameter 'error' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2879:569 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<String>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2880:286 Parameter 'response' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2880:463 Parameter 'error' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2881:51 Parameter 'mac' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2885:106 Condition 'pp != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2885:154 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2886:76 Condition 'rv == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2886:90 Condition 'rv.getAdapter()!! == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2886:171 Condition 'f == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2887:84 Condition 'stalkerBasePath != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2887:210 Condition 'server.url == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2887:242 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2887:394 Condition 'server.mac == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2887:448 'toUpperCase(): String' is deprecated. Use uppercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2887:743 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2887:764 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2887:889 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2887:914 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2887:943 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2887:995 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2887:1020 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2887:1049 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2887:1102 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2887:1127 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2887:1942 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2889:481 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2889:574 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2889:603 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2889:638 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2889:716 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2889:763 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2889:970 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2889:1089 Parameter 'error' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2890:1509 Parameter 'error' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2891:494 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2891:587 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2891:616 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2891:651 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2891:698 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2891:739 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2891:823 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2891:870 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2891:1098 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2891:1181 Parameter 'error' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2892:498 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2892:591 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2892:620 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2892:655 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2892:702 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2892:743 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2892:827 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2892:874 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2892:1107 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2892:1190 Parameter 'error' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2896:150 Variable 'host' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2896:176 Variable 'base' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2896:201 Variable 'mac' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2896:449 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2896:470 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2896:595 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2896:620 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2896:649 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2896:701 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2896:726 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2896:755 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2896:808 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2896:833 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2896:1227 'toUpperCase(): String' is deprecated. Use uppercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2898:89 Condition 'stalkerToken == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2900:38 Parameter 'categoryId' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2900:58 Parameter 'categoryName' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2901:578 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2901:671 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2901:700 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2901:737 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2901:803 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2901:986 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2901:1038 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2901:1745 Condition 'xM.id != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2901:2044 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2901:2315 Parameter 'error' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2902:89 Condition 'stalkerToken == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2904:38 Parameter 'categoryId' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2904:58 Parameter 'categoryName' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2905:581 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2905:674 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2905:703 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2905:740 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2905:806 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2905:989 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2905:1041 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2905:1439 Condition 'cmd == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2905:1989 Condition 'xS1.id != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2905:2298 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2905:2569 Parameter 'error' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2906:137 Condition 'seriesId == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2907:593 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2907:1098 Parameter 'error' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2908:132 Parameter 'seriesName' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2908:273 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2908:322 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2908:347 Condition 'item == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2908:955 Type mismatch: inferred type is JSONArray? but JSONArray was expected
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2908:1000 Condition 'nested == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2908:1025 Type mismatch: inferred type is JSONArray? but JSONArray was expected
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2908:1072 Condition 'nested == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2908:1097 Type mismatch: inferred type is JSONArray? but JSONArray was expected
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2908:1658 Condition 'nested != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2908:1699 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2908:1738 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2908:1741 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2908:1754 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2908:1796 Condition 'nested != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2909:211 Name shadowed: genre
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2909:238 Name shadowed: cover
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2909:265 Condition 'genre == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2909:330 Condition 'cover == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2909:483 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2909:912 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2910:158 Condition 'arr == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2910:222 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2910:267 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2910:292 Condition 'ep == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2911:169 Name shadowed: genre
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2911:196 Name shadowed: cover
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2911:223 Condition 'genre == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2911:288 Condition 'cover == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2911:492 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2912:168 Condition 'seriesId == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2912:221 Condition 'onDone != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2912:340 Condition 'seasonId == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2912:431 Condition 'parentFolderId == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2912:710 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<String>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2912:993 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<String>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2912:1197 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<String>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:214 Condition 'urls == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:243 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<String>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:258 Condition 'onDone != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:331 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<String>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:724 Type mismatch: inferred type is Any? but Any was expected
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:756 Condition 'jsObject == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:1001 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:1038 Type mismatch: inferred type is Any? but Any was expected
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:1113 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:1177 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:1403 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:1447 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:1472 Condition 'season == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:1808 Type mismatch: inferred type is JSONArray? but JSONArray was expected
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:2013 Condition 'series == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:2136 Condition 'value == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:2214 Variable 'episodeId' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:2287 Variable 'episodeName' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:2354 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:3135 Condition 'genre == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:3190 Condition 'cover == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:4087 Parameter 'error' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:4336 Condition 'stalkerToken != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2913:4469 Condition 'stalkerCookie != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2914:150 Condition 'wantedSeasonId == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2915:32 Parameter 'parentFolderId' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2915:80 Condition 'onDone != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2916:120 Condition 'parentId == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:123 Type mismatch: inferred type is Any? but Any was expected
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:181 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:242 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:262 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:293 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:342 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:384 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:417 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:468 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:512 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:547 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:600 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:646 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:681 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:734 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:848 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:969 Type mismatch: inferred type is Any? but Any was expected
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:970 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:1043 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:1197 Type mismatch: inferred type is Any? but Any was expected
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:1198 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONObject
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:1612 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:1645 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:1674 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:1689 Condition 'o != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:1777 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:1947 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:1979 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:1994 Condition 'item != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:2198 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:2230 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2917:2245 Condition 'item != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2918:44 Parameter 'base' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2918:90 Name shadowed: cmd
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2918:113 Condition 'cmd == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2918:149 Condition 'streamId != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2919:248 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2919:266 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2919:313 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2919:425 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2919:526 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2919:605 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2919:685 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2919:732 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2920:39 Condition 'c == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2920:98 Condition 'c.g != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2920:115 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2920:496 Condition 'c.pid != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2920:552 Condition 'c.id != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2924:5 Condition 'c == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2924:18 Condition 'c.streamId == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2929:32 The corresponding parameter in the supertype 'XtreamCallback' is named 'response'. This may cause problems when calling this function with named arguments.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2934:8 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2934:41 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2935:8 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2935:42 Unnecessary non-null assertion (!!) on a non-null receiver of type JSONArray
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2942:51 Condition 'c.id != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2949:30 The corresponding parameter in the supertype 'XtreamCallback' is named 'error'. This may cause problems when calling this function with named arguments.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2956:5 Condition 's == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2972:93 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2972:95 Parameter 'w' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2973:83 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2973:85 Parameter 'w' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2980:98 Condition 'c.cmd != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2980:121 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2980:151 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2994:5 Condition 'c == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2994:18 Condition 'c.u == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2998:27 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:2999:78 Elvis operator (?:) always returns the left operand of non-nullable type Long
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3013:40 Parameter 'pos' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3015:191 The value '"???????"' assigned to 'var hO9: String defined in com.rabie.tv2.MainActivity.actuallyPlayChannel' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3030:45 Condition 'c.desc == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3033:115 Elvis operator (?:) always returns the left operand of non-nullable type Long
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3058:44 Condition 'c == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3058:57 Condition 'c.u == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3058:124 Condition 'watchHistory.get(i).u != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3060:220 Condition 'watchHistory == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3061:169 Condition 'currentItems.get(i).id != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3079:5 Condition 'btnHide != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3086:5 Condition 'btnCancel != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3091:5 Condition 'btnSelectAll != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3094:5 Condition 'btnDeselectAll != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3102:5 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3105:5 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3108:5 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3111:5 No cast needed
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3115:5 Condition 'btnSelectAll != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3116:5 Condition 'btnDeselectAll != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3117:5 Condition 'btnHide != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3118:5 Condition 'btnCancel != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3136:5 Condition 'btnSelectAll != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3136:61 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3137:5 Condition 'btnDeselectAll != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3137:65 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3138:5 Condition 'btnCancel != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3138:55 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3139:5 Condition 'btnHide != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3139:51 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3146:5 Condition 'targetItems != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3169:498 Condition 'btnRew != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3169:594 Condition 'btnFfwd != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3169:697 Condition 'btnPrev != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3169:800 Condition 'btnNext != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3174:41 Condition 'c == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3174:79 Condition 'c.id != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3174:129 Condition 'c.u != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3174:195 Condition 'c.n != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3176:197 Condition 'favList == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3178:48 Condition 'c == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3178:94 Variable 'added' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3178:350 Condition 'c.u != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3190:101 Condition 'b != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3194:25 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3201:6 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3211:6 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3214:27 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Ch>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3219:6 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3222:28 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Ch>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3230:6 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3232:13 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3239:45 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3239:95 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3247:7 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3255:42 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3266:153 Condition 'imm != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3284:6 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3286:5 Condition 'preM != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3288:13 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3290:5 Condition 'preS1 != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3310:41 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3317:24 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Ch>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3324:186 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3325:63 'setSystemUiVisibility(Int): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3325:90 'SYSTEM_UI_FLAG_IMMERSIVE_STICKY: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3325:130 'SYSTEM_UI_FLAG_HIDE_NAVIGATION: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3325:169 'SYSTEM_UI_FLAG_FULLSCREEN: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3328:416 Unnecessary non-null assertion (!!) on a non-null receiver of type TextView
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3330:293 Unnecessary non-null assertion (!!) on a non-null receiver of type TextView
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3331:449 Unnecessary non-null assertion (!!) on a non-null receiver of type TextView
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3340:31 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3341:5 Condition 'btnRefresh != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3364:111 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3369:32 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3373:9 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3374:14 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3377:5 Condition 's.url == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3377:27 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3386:27 Parameter 'e' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3402:41 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<String>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3402:84 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<String>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3402:118 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<String>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3402:178 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<String>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3402:212 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<String>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3402:271 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<String>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3402:305 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<String>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3403:23 Variable 'appType' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3404:9 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3404:68 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3404:123 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3405:14 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3406:14 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3407:14 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3408:9 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3408:29 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3410:12 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3410:21 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3410:90 'toUpperCase(): String' is deprecated. Use uppercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3411:8 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.ServerItem>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3413:12 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.ServerItem>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3415:23 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.ServerItem>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3418:32 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3428:56 Condition 'value == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3431:103 Condition 'host != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3431:121 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3431:130 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3431:225 Condition 'username != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3431:303 Condition 'password != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3432:184 Unnecessary non-null assertion (!!) on a non-null receiver of type kotlin.text.StringBuilder /* = java.lang.StringBuilder */
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3432:258 Unnecessary non-null assertion (!!) on a non-null receiver of type kotlin.text.StringBuilder /* = java.lang.StringBuilder */
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3432:359 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3432:376 Unnecessary non-null assertion (!!) on a non-null receiver of type kotlin.text.StringBuilder /* = java.lang.StringBuilder */
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3432:482 Condition 'eXt.value != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3432:528 Unnecessary non-null assertion (!!) on a non-null receiver of type kotlin.text.StringBuilder /* = java.lang.StringBuilder */
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3432:569 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3432:643 Unnecessary non-null assertion (!!) on a non-null receiver of type kotlin.text.StringBuilder /* = java.lang.StringBuilder */
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3433:318 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3433:380 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3433:899 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3433:1217 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3433:1658 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3433:1696 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3441:93 The corresponding parameter in the supertype 'XtreamCallback' is named 'response'. This may cause problems when calling this function with named arguments.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3441:238 The corresponding parameter in the supertype 'XtreamCallback' is named 'response'. This may cause problems when calling this function with named arguments.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3441:602 The corresponding parameter in the supertype 'XtreamCallback' is named 'error'. This may cause problems when calling this function with named arguments.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3441:731 The corresponding parameter in the supertype 'XtreamCallback' is named 'error'. This may cause problems when calling this function with named arguments.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3442:92 The corresponding parameter in the supertype 'XtreamCallback' is named 'response'. This may cause problems when calling this function with named arguments.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3442:235 The corresponding parameter in the supertype 'XtreamCallback' is named 'response'. This may cause problems when calling this function with named arguments.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3442:503 The corresponding parameter in the supertype 'XtreamCallback' is named 'error'. This may cause problems when calling this function with named arguments.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3442:554 The corresponding parameter in the supertype 'XtreamCallback' is named 'error'. This may cause problems when calling this function with named arguments.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3443:95 The corresponding parameter in the supertype 'XtreamCallback' is named 'response'. This may cause problems when calling this function with named arguments.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3443:236 The corresponding parameter in the supertype 'XtreamCallback' is named 'response'. This may cause problems when calling this function with named arguments.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3443:508 The corresponding parameter in the supertype 'XtreamCallback' is named 'error'. This may cause problems when calling this function with named arguments.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3443:559 The corresponding parameter in the supertype 'XtreamCallback' is named 'error'. This may cause problems when calling this function with named arguments.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3448:454 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3448:475 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3452:35 Parameter 'apiBase' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3452:52 Parameter 'username' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3452:70 Parameter 'password' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3452:169 Condition 'seriesId == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3453:159 Name shadowed: genre
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3453:186 Name shadowed: cover
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3453:213 Name shadowed: seasonName
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3453:250 Condition 'genre == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3453:315 Condition 'cover == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3453:358 Condition 'seasonName == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3463:20 Condition 'c.n == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3463:52 Condition 'c.pid == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3464:23 Condition 'c.streamType == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3472:34 Condition 'c.l == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3472:78 Condition 'c.g == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3510:60 Condition 'c != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3624:18 'addRequestFinishedListener(RequestQueue.RequestFinishedListener<T!>!): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3741:18 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Server>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3743:9 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3743:58 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3744:14 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3744:65 Condition 's.filePath != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3745:14 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3746:14 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3746:94 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3797:1316 'toLowerCase(): String' is deprecated. Use lowercase() instead.
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3797:1578 Condition 'cur.streamType == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3797:1717 Condition 'cur.streamType == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3797:1984 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3797:2024 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3797:2064 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3797:2104 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3797:2143 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3797:2185 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3797:2225 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3797:2278 Unnecessary non-null assertion (!!) on a non-null receiver of type MainActivity.Ch
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3817:115 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3817:117 Parameter 'w' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3834:7 'overridePendingTransition(Int, Int): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3840:5 Condition 'intent == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3845:26 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3845:35 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3846:22 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3850:30 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3850:39 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3851:24 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3854:11 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3854:48 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3859:31 Parameter 'd' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3865:70 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3866:69 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3919:354 Parameter 'dialog' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3956:22 Condition 's.url != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3967:582 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3967:661 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3968:100 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3969:271 Elvis operator (?:) always returns the left operand of non-nullable type MutableList<MainActivity.Server>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3972:2501 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<String>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3972:2639 Condition 'editServer.url != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3972:2718 Condition 'editServer.username != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3972:2807 Condition 'editServer.password != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3972:2895 Condition 'editServer.mac != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3972:2976 Condition 'editServer.filePath != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3972:3079 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3972:3261 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3972:3453 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3972:3639 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3972:4228 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Server>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3972:4274 Condition 'adapter != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3972:4556 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3974:116 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Server>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3975:106 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3975:241 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Server>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3975:311 Condition 'adapter != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3976:226 Condition 'deletedItems == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3976:486 Condition 'deletedGroups == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3985:89 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3986:87 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3986:90 Parameter 'w' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3999:84 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:3999:87 Parameter 'w' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4012:5 Condition 'groupName == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4032:931 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4032:984 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4032:1291 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4032:1403 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4033:5 Condition 'btnShowHiddenGroups != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4033:75 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4033:165 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4038:31 Condition 'c == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4038:44 Condition 'items == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4038:93 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Ch>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4038:121 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Ch>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4038:136 Condition 'x.id != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4040:73 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Ch>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4040:489 Elvis operator (?:) always returns the left operand of non-nullable type Long
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4040:759 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4046:78 Condition 'currentCh.id != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4055:78 Condition 'currentCh.id != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4062:56 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Ch>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4071:37 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4077:129 Parameter 'd2' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4077:133 Parameter 'w2' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4084:33 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4084:213 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Ch>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4084:568 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Ch>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4084:1221 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4084:1555 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4084:1787 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4093:18 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Ch>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4096:25 Condition 'c.rating != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4096:54 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4097:79 Elvis operator (?:) always returns the left operand of non-nullable type Long
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4101:723 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4101:756 Condition 'epgN == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4104:33 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4113:78 Condition 'currentCh.id != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4122:78 Condition 'currentCh.id != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4131:62 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4137:11 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4143:86 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4149:93 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Ch>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4151:61 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Ch>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4156:56 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Ch>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4159:665 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Ch>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4159:1100 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4159:1235 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Ch>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4162:419 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Server>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4162:486 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4162:566 Condition 's.url != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4162:589 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4162:620 Condition 's.filePath != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4162:662 Condition 's.mac != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4162:1069 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4162:1133 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4162:1208 Parameter 'v' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4162:1426 Parameter 'd' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4162:1429 Parameter 'w' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4162:1581 Unnecessary non-null assertion (!!) on a non-null receiver of type MutableList<MainActivity.Server>
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4165:169 Condition 'ch.g != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4165:274 Condition 'ch.rating != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4165:385 Condition 'ch.year != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4165:577 Condition 'ch.g != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4205:21 Parameter 'why' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4231:22 Unnecessary non-null assertion (!!) on a non-null receiver of type ExoPlayer
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4231:42 Unnecessary non-null assertion (!!) on a non-null receiver of type ExoPlayer
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4233:16 Unnecessary non-null assertion (!!) on a non-null receiver of type ExoPlayer
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4236:45 There is more than one label with such a name in this scope
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4237:5 Condition 'pp == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4237:22 Unnecessary non-null assertion (!!) on a non-null receiver of type ExoPlayer
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4237:42 Unnecessary non-null assertion (!!) on a non-null receiver of type ExoPlayer
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4237:116 There is more than one label with such a name in this scope
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4239:15 Unnecessary non-null assertion (!!) on a non-null receiver of type ExoPlayer
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4240:24 There is more than one label with such a name in this scope
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4244:41 Condition 'pp == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4244:59 There is more than one label with such a name in this scope
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4245:7 Unnecessary non-null assertion (!!) on a non-null receiver of type ExoPlayer
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4245:27 Unnecessary non-null assertion (!!) on a non-null receiver of type ExoPlayer
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4245:132 Unnecessary non-null assertion (!!) on a non-null receiver of type ExoPlayer
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4269:414 'setSystemUiVisibility(Int): Unit' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4269:454 'SYSTEM_UI_FLAG_IMMERSIVE_STICKY: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4269:507 'SYSTEM_UI_FLAG_FULLSCREEN: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4269:554 'SYSTEM_UI_FLAG_HIDE_NAVIGATION: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4269:606 'SYSTEM_UI_FLAG_LAYOUT_STABLE: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4269:656 'SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4269:710 'SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION: Int' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4287:5 Condition 'lastPlayedChannelId != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4297:41 Condition 'c == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4297:101 Condition 'k == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4297:135 Condition 'c.n != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4297:189 Condition 'c.u != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4300:41 Condition 'ch == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4300:55 Condition 'ch.n == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4300:193 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4300:1926 Parameter 'error' is never used, could be renamed to _
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4305:60 Condition 'currentMode != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MainActivity.kt:4307:251 Condition 'heartbeatHandler != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MemoryManager.kt:32:23 Type mismatch: inferred type is Array<(out) File!>? but Array<File> was expected
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MemoryManager.kt:33:5 Condition 'fs != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MemoryManager.kt:47:24 Type mismatch: inferred type is Array<(out) File!>? but Array<File> was expected
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MemoryManager.kt:48:5 Condition 'efs != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MemoryManager.kt:60:23 Type mismatch: inferred type is Array<(out) File!>? but Array<File> was expected
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MemoryManager.kt:61:5 Condition 'fs != null' is always 'true'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/MyFirebaseMessagingService.kt:29:5 Condition 'nm == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/OfflineDownloads148.kt:75:51 Variable 'expected' initializer is redundant
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/OfflineDownloads148.kt:92:44 The value 'id' assigned to 'var queuedId: Long? defined in com.rabie.tv2.OfflineDownloads148.enqueue.`<anonymous>`' is never used
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/PrayerManager.kt:149:130 Unnecessary non-null assertion (!!) on a non-null receiver of type Location
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/PrayerManager.kt:154:34 'getFromLocation(Double, Double, Int): (Mutable)List<Address!>?' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/PrayerManager.kt:154:54 Unnecessary non-null assertion (!!) on a non-null receiver of type Location
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/PrayerManager.kt:154:76 Unnecessary non-null assertion (!!) on a non-null receiver of type Location
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/PrayerManager.kt:158:32 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/PrayerManager.kt:161:72 Unnecessary non-null assertion (!!) on a non-null receiver of type Location
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/PrayerManager.kt:161:128 Unnecessary non-null assertion (!!) on a non-null receiver of type Location
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/PrayerManager.kt:178:136 Unnecessary non-null assertion (!!) on a non-null receiver of type Location
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/PrayerManager.kt:179:46 Unnecessary non-null assertion (!!) on a non-null receiver of type Location
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/PrayerManager.kt:179:73 Unnecessary non-null assertion (!!) on a non-null receiver of type Location
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/PrayerManager.kt:186:34 'getFromLocation(Double, Double, Int): (Mutable)List<Address!>?' is deprecated. Deprecated in Java
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/PrayerManager.kt:221:19 Condition 's == null' is always 'false'
+w: file:///home/user/tv2-live151/app/src/main/java/com/rabie/tv2/PrayerManager.kt:249:40 Variable 'code' initializer is redundant
+
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:compressDebugAssets UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:mergeDebugJavaResource UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :app:mergeLibDexDebug UP-TO-DATE
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleDebug
+
+BUILD SUCCESSFUL in 1m 19s
+35 actionable tasks: 5 executed, 30 up-to-date
