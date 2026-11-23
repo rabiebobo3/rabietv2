@@ -20,6 +20,8 @@ import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.FirebaseDatabase;
 
 class HomeActivity : AppCompatActivity() {
+private var exitDialog154: AlertDialog? = null
+
 
 private  var handler: Handler = Handler()
 
@@ -28,6 +30,10 @@ super.onCreate(savedInstanceState);
 CrashGuard.install(getApplicationContext());
 MemoryManager.start(getApplicationContext());
 setContentView(R.layout.activity_home);
+onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
+    override fun handleOnBackPressed() { showUnifiedExitDialog() }
+})
+
 OfflineDownloads148.installEntry(this);
 hideSystemUI();
 var cards: IntArray = intArrayOf(R.id.btn_home_live, R.id.btn_home_movies, R.id.btn_home_series, R.id.btn_home_account, R.id.btn_home_change, R.id.btn_home_settings, R.id.btn_home_refresh, R.id.btn_home_exit)
@@ -833,21 +839,15 @@ return System.currentTimeMillis() <= exp.getTimeInMillis();
 
 // شاشة ترحيب مرة واحدة فقط في الجلسة
 private fun showWelcomeOnce() {
-var sp: View = findViewById(R.id.home_splash)
-if (sp == null) return;
-if (WELCOME_SHOWN) {
-sp.setVisibility(View.GONE);
-sp.setAlpha(0f);
-return;
+val sp = findViewById<View>(R.id.home_splash) ?: return
+if (WELCOME_SHOWN) { sp.visibility = View.GONE; return }
+WELCOME_SHOWN = true
+sp.alpha = 1f
+sp.visibility = View.VISIBLE
+sp.post {
+    if (isFinishing || isDestroyed) return@post
+    sp.animate().alpha(0f).setDuration(180).withEndAction { sp.visibility = View.GONE }.start()
 }
-sp.setAlpha(1f);
-sp.setVisibility(View.VISIBLE);
-handler.postDelayed({ ->
-WELCOME_SHOWN = true;
-sp.animate().alpha(0f).setDuration(650).withStartAction({ ->
-try { findViewById<View>(R.id.btn_home_live).requestFocus(); } catch (e: Exception) {}
-}).withEndAction({ ->  sp.setVisibility(View.GONE) }).start();
-}, 1600);
 }
 
 private fun setupCard(id: Int) {
@@ -894,13 +894,7 @@ Toast.makeText(this,       "❌ خطأ: "       + e.message, Toast.LENGTH_SHORT)
 
 // نافذة الخروج الذهبية الموحدة (نفسها في الإعدادات)
 private fun showUnifiedExitDialog() {
-try {
-var view: View = android.view.LayoutInflater.from(this).inflate(R.layout.dialog_home_exit, null)
-var d: AlertDialog = AlertDialog.Builder(this, android.R.style.Theme_Translucent_NoTitleBar).setView(view).setCancelable(true).create()
-view.findViewById<View>(R.id.btn_home_exit_yes).setOnClickListener({ v ->  d.dismiss(); finishAffinity(); });
-view.findViewById<View>(R.id.btn_home_exit_no).setOnClickListener({ v ->  d.dismiss() });
-d.show();
-} catch (e: Exception) { try { finishAffinity(); } catch (e: Exception) {} }
+exitDialog154 = ExitConfirm154.show(this, exitDialog154)
 }
 
 private fun hideSystemUI() {
@@ -912,8 +906,8 @@ try { getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMER
  public override fun onWindowFocusChanged(hasFocus: Boolean) { super.onWindowFocusChanged(hasFocus); if (hasFocus) hideSystemUI(); }
 
  public override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-// زر الرجوع لا يخرج من التطبيق: يصغّره فقط (يبقى حياً في الذاكرة)
-if (keyCode == KeyEvent.KEYCODE_BACK) { try { moveTaskToBack(true); } catch (e: Exception) { finishAffinity(); }; return true; }
+// الرجوع لا يصغّر التطبيق ولا يغلقه؛ التأكيد مطلوب.
+if (keyCode == KeyEvent.KEYCODE_BACK) { if (event.repeatCount == 0) showUnifiedExitDialog(); return true; }
 return super.onKeyDown(keyCode, event);
 }
 }

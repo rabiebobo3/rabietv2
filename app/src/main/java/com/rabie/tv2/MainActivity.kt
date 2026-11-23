@@ -57,6 +57,9 @@ import org.json.JSONArray;
 import org.json.JSONException;
 
 class MainActivity : AppCompatActivity() {
+private var exitDialog154: AlertDialog? = null
+private var rootNavigationDialog154: AlertDialog? = null
+
 
 private  var exoPlayer: ExoPlayer? = null
 private  var database: MutableList<Ch> = java.util.Collections.synchronizedList(ArrayList<Ch>())
@@ -338,15 +341,17 @@ setupSmallPlayerFocus();
 initSidePanelFull();
 initFloatingPermanent();
 setupRemoteControl();
-if (SESSION_SPLASH_SHOWN) {
+if (SESSION_SPLASH_SHOWN || WELCOME_SHOWN) {
 if (this@MainActivity::splash.isInitialized) splash.setVisibility(View.GONE);
 if (this@MainActivity::mainUI.isInitialized) mainUI.setVisibility(View.VISIBLE);
 } else {
 startSplashAnimation();
-handler.postDelayed({ ->
-if (this@MainActivity::splash.isInitialized) splash.animate().alpha(0f).setDuration(500).withEndAction({ ->  splash.setVisibility(View.GONE); if (this@MainActivity::mainUI.isInitialized) mainUI.setVisibility(View.VISIBLE); }).start();
-else mainUI.setVisibility(View.VISIBLE);
-}, 2000);
+splash.post {
+if (!isFinishing && !isDestroyed) {
+    if (this@MainActivity::mainUI.isInitialized) mainUI.visibility = View.VISIBLE
+    splash.animate().alpha(0f).setDuration(180).withEndAction { splash.visibility = View.GONE }.start()
+}
+}
 SESSION_SPLASH_SHOWN = true;
 }
 handleHomeIntent();
@@ -646,13 +651,11 @@ if (resId != null) { rootLayout.setBackgroundResource(resId); settingsPref.edit(
 }
 private fun startSplashAnimation() {
 try {
-if (!this@MainActivity::splash.isInitialized) return;
-splash.setAlpha(0f); splash.animate().alpha(1f).setDuration(700).start();
-var logoCard: View? = splash.findViewById(R.id.splash_logo_card)
-var splashTitle: View? = splash.findViewById(R.id.splash_title)
-if (logoCard != null) { logoCard.setScaleX(0.5f); logoCard.setScaleY(0.5f); logoCard.animate().scaleX(1f).scaleY(1f).setDuration(900).setInterpolator(android.view.animation.OvershootInterpolator(1.2f)).start(); }
-if (splashTitle != null) { splashTitle.setAlpha(0f); splashTitle.setTranslationY(20f); splashTitle.animate().alpha(1f).translationY(0f).setStartDelay(300).setDuration(600).start(); }
-} catch (e: Exception) {}
+if (!this@MainActivity::splash.isInitialized) return
+splash.alpha = 1f
+splash.findViewById<View>(R.id.splash_logo_card)?.apply { scaleX = 1f; scaleY = 1f }
+splash.findViewById<View>(R.id.splash_title)?.apply { alpha = 1f; translationY = 0f }
+} catch (_: Exception) {}
 }
 private fun setupSearch() {
 if (!this@MainActivity::edtSearchMain.isInitialized) return;
@@ -2858,7 +2861,47 @@ if (cf1 != null) { var hrv: RecyclerView? = rvOf(cf1!!); if ((hrv == rvG || hrv 
 }
 return super.dispatchKeyEvent(event);
 }
-private fun setupBackPress() {} public override fun onBackPressed() { if (this@MainActivity::sidePanelFull.isInitialized && sidePanelFull.getVisibility() == View.VISIBLE) { hideSidePanelFull(); return; }; if (fullCont.getVisibility() == View.VISIBLE) toggleFull(false); else if (!historyStack.isEmpty()) renderGallery(historyStack.pop()); else returnToHome(); }
+private fun setupBackPress() {
+onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+    override fun handleOnBackPressed() { handleBack154() }
+})
+}
+@Suppress("DEPRECATION") public override fun onBackPressed() { handleBack154() }
+private fun handleBack154() {
+try {
+    if (itemDragPos != -1) { itemDragPos = -1; rvI.adapter?.notifyDataSetChanged(); return }
+    if (groupDragPos != -1 && this@MainActivity::groupAdapter.isInitialized) { groupDragPos = -1; groupAdapter.notifyDataSetChanged(); return }
+    val side154 = this@MainActivity::sidePanelFull.isInitialized && sidePanelFull.visibility == View.VISIBLE
+    val full154 = this@MainActivity::fullCont.isInitialized && fullCont.visibility == View.VISIBLE
+    val controls154 = full154 && this@MainActivity::overlay.isInitialized && overlay.visibility == View.VISIBLE
+    when (BackRoute154.choose(side154, full154, controls154, !historyStack.isEmpty())) {
+        BackRoute154.Action.HIDE_SIDE_PANEL -> hideSidePanelFull()
+        BackRoute154.Action.HIDE_CONTROLS -> overlay.visibility = View.GONE
+        BackRoute154.Action.LEAVE_FULLSCREEN -> toggleFull(false)
+        BackRoute154.Action.PARENT_FOLDER -> renderGallery(historyStack.pop())
+        BackRoute154.Action.CONFIRM_NAVIGATION -> showRootNavigation154()
+    }
+} catch (_: Exception) {
+    Toast.makeText(this, "تعذّر الرجوع — بقيت في الشاشة الحالية", Toast.LENGTH_SHORT).show()
+}
+}
+private fun showRootNavigation154() {
+if (isFinishing || isDestroyed || rootNavigationDialog154?.isShowing == true) return
+try {
+    val d154 = PremiumDialogBuilder152(this)
+        .setTitle("التنقل")
+        .setMessage("البقاء في هذه الشاشة أم العودة للرئيسية؟")
+        .setPositiveButton("الرئيسية") { _, _ -> returnToHome() }
+        .setNegativeButton("البقاء", null)
+        .setNeutralButton("الخروج") { _, _ -> showUnifiedExitDialog() }
+        .create()
+    rootNavigationDialog154 = d154
+    d154.show()
+    d154.getButton(AlertDialog.BUTTON_NEGATIVE)?.requestFocus()
+} catch (_: Exception) {
+    Toast.makeText(this, "تعذّر عرض خيارات التنقل — بقيت في الشاشة الحالية", Toast.LENGTH_SHORT).show()
+}
+}
  public override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean { if (keyCode == KeyEvent.KEYCODE_MENU) { showSettingsMenu(); return true; }; return super.onKeyDown(keyCode, event); }
 
 private fun isStalkerServer(): Boolean { if (activeServerId.isEmpty()) return false; for (s in getServersList()) if (s.id.equals(activeServerId) && s.type!!.equals(getString(R.string.server_mac))) return true; return false; }
@@ -3832,7 +3875,7 @@ var h: Intent = Intent(this, HomeActivity::class.java)
 h.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP);
 startActivity(h);
 try { overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out); } catch (e: Exception) {}
-} catch (e: Exception) { try { moveTaskToBack(true); } catch (e: Exception) {} }
+} catch (e: Exception) { Toast.makeText(this, "تعذّر فتح الرئيسية — بقيت في الشاشة الحالية", Toast.LENGTH_SHORT).show() }
 }
  protected override fun onNewIntent(intent: Intent) {
 super.onNewIntent(intent);
@@ -3859,15 +3902,9 @@ try { intent.removeExtra(      "home_mode"      ); intent.removeExtra(      "hom
 private fun animateDialogShow(d: android.app.Dialog) { /* فوري: بلا حركات */ }
 
 private fun showUnifiedExitDialog() {
-try {
-var view: View = LayoutInflater.from(this).inflate(R.layout.dialog_home_exit, null)
-var d: AlertDialog = AlertDialog.Builder(this, android.R.style.Theme_Translucent_NoTitleBar).setView(view).setCancelable(true).create()
-view.findViewById<View>(R.id.btn_home_exit_yes).setOnClickListener({ v ->  d.dismiss(); finishAffinity(); });
-view.findViewById<View>(R.id.btn_home_exit_no).setOnClickListener({ v ->  d.dismiss() });
-animateDialogShow(d);
-d.show();
-} catch (e: Exception) { try { finishAffinity(); } catch (e: Exception) {} }
+exitDialog154 = ExitConfirm154.show(this, exitDialog154)
 }
+
 private fun canDownload148(c: Ch): Boolean = c.isF != "1" && (c.streamType == "movie" || c.streamType == "episode" || getT(c) == "movie" || (getT(c) == "series" && c.pid != "root"))
 private fun askDownload148(c: Ch) {
     if (!canDownload148(c)) { Toast.makeText(this,"التنزيل للأفلام والحلقات فقط؛ افتح المسلسل واختر حلقة",Toast.LENGTH_LONG).show(); return }

@@ -32,6 +32,8 @@ import java.util.Locale;
 import java.util.UUID;
 
 class LoginActivity : AppCompatActivity() {
+private var exitDialog154: AlertDialog? = null
+
 private  lateinit var edtUser: EditText
 private  lateinit var edtPass: EditText
 private  lateinit var btnEye: Button
@@ -49,9 +51,14 @@ private  var handler: Handler = Handler(Looper.getMainLooper())
 private  lateinit var watchdog: Runnable
 
  protected override fun onCreate(savedInstanceState: Bundle?) {
+setTheme(R.style.RabieGoldTheme);
 super.onCreate(savedInstanceState);
 CrashGuard.install(getApplicationContext());
 setContentView(R.layout.activity_login);
+onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
+    override fun handleOnBackPressed() { showUnifiedExitDialog() }
+})
+
 OfflineDownloads148.installEntry(this);
 hideSystemUI();
 prefs = getSharedPreferences(      "fb_session"      , MODE_PRIVATE);
@@ -644,6 +651,10 @@ if (this@LoginActivity::btnEye.isInitialized) btnEye.setOnFocusChangeListener(l)
 } catch (e: Exception) {}
 }
 
+private fun showUnifiedExitDialog() {
+exitDialog154 = ExitConfirm154.show(this, exitDialog154)
+}
+
 private fun isTV(): Boolean {
 try { var um: UiModeManager = getSystemService(UI_MODE_SERVICE) as UiModeManager; return um != null && um.getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION; } catch (e: Exception) { return false; }
 }
@@ -658,7 +669,7 @@ try { getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMER
 
  public override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
 // الرجوع لا يخرج من التطبيق: تصغير فقط
-if (keyCode == KeyEvent.KEYCODE_BACK) { try { moveTaskToBack(true); } catch (e: Exception) {}; return true; }
+if (keyCode == KeyEvent.KEYCODE_BACK) { if (event.repeatCount == 0) showUnifiedExitDialog(); return true; }
 return super.onKeyDown(keyCode, event);
 }
 }

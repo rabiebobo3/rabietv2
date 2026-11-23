@@ -4,7 +4,7 @@
   <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="#66020612" />
   <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:scrollbars="none">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:padding="18dp">
-      <ImageView android:layout_width="0dp" android:layout_height="220dp" android:layout_gravity="center_horizontal" android:src="@drawable/premium_login_brand152" android:scaleType="fitCenter" android:contentDescription="RABIE PRO" android:layout_weight="0.9" android:layout_marginEnd="20dp" />
+      <ImageView android:layout_width="0dp" android:layout_height="220dp" android:layout_gravity="center_horizontal" android:src="@drawable/brand_login154" android:scaleType="fitCenter" android:contentDescription="RABIE PRO" android:layout_weight="0.9" android:layout_marginEnd="20dp" />
       <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/premium_card152" android:layout_weight="1.1">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingLeft="24dp" android:paddingRight="24dp" android:paddingTop="16dp" android:paddingBottom="22dp">
           <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="مرحباً بك" android:textColor="#F5D480" android:textSize="28sp" android:layout_gravity="center_horizontal" android:layout_marginTop="8dp" android:textStyle="bold" />
