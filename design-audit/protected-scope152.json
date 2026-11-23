@@ -1,0 +1,11 @@
+{
+  "changed_existing_source_files": [
+    "app/src/main/java/com/rabie/tv2/HomeActivity.kt",
+    "app/src/main/java/com/rabie/tv2/MainActivity.kt",
+    "app/src/main/java/com/rabie/tv2/LoginActivity.kt"
+  ],
+  "all_other_original_java_kotlin_byte_identical": true,
+  "manifest_byte_identical": true,
+  "no_firebase_changes": true,
+  "public151_unchanged": true
+}

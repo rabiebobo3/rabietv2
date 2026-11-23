@@ -1,0 +1,10 @@
+{
+  "tests": 66,
+  "failures": 0,
+  "errors": 0,
+  "build_success": true,
+  "device_test": false,
+  "reference_pixel_match_verified": false,
+  "frozen151_extracted_source_consolidated_into": "/home/user/deliverables/RabieTV2-v151-FROZEN-before-design.zip",
+  "public_deployment": false
+}
