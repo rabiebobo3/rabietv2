@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rabie.tv2.MatchPolicy153Test" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-23T18:50:58" hostname="e2b.local" time="0.097">
+  <properties/>
+  <testcase name="onlyFiveFallbackLeagues" classname="com.rabie.tv2.MatchPolicy153Test" time="0.009"/>
+  <testcase name="invalidDatesDoNotMasqueradeAsToday" classname="com.rabie.tv2.MatchPolicy153Test" time="0.083"/>
+  <testcase name="neverDoubleAddsAnOffset" classname="com.rabie.tv2.MatchPolicy153Test" time="0.002"/>
+  <testcase name="arabicProviderNamesArePreserved" classname="com.rabie.tv2.MatchPolicy153Test" time="0.0"/>
+  <testcase name="statusesAreArabic" classname="com.rabie.tv2.MatchPolicy153Test" time="0.0"/>
+  <testcase name="formatsDayForDateSpecificRequest" classname="com.rabie.tv2.MatchPolicy153Test" time="0.0"/>
+  <testcase name="knownNamesAreArabic" classname="com.rabie.tv2.MatchPolicy153Test" time="0.001"/>
+  <testcase name="handlesFractionalAndCompactOffsets" classname="com.rabie.tv2.MatchPolicy153Test" time="0.0"/>
+  <testcase name="utcFallbackTimestamp" classname="com.rabie.tv2.MatchPolicy153Test" time="0.0"/>
+  <testcase name="onlyFive365Leagues" classname="com.rabie.tv2.MatchPolicy153Test" time="0.0"/>
+  <testcase name="convertsUtcToAlgeria" classname="com.rabie.tv2.MatchPolicy153Test" time="0.0"/>
+  <testcase name="localMidnightRollsDate" classname="com.rabie.tv2.MatchPolicy153Test" time="0.001"/>
+  <testcase name="cancellationIsNotFinished" classname="com.rabie.tv2.MatchPolicy153Test" time="0.001"/>
+  <testcase name="rejectsSameNamedForeignLeagues" classname="com.rabie.tv2.MatchPolicy153Test" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

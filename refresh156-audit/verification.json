@@ -1,0 +1,22 @@
+{
+  "versionCode": 156,
+  "versionName": "7.4-refresh-order-fix-trial",
+  "sha256": "528dc07ddf4bd7ea5ceb052b2a59deca58c24cbfcc79f68120fd7e16d3f15da0",
+  "size": 12961982,
+  "tests": {
+    "tests": 103,
+    "failures": 0,
+    "errors": 0
+  },
+  "assemble_success": true,
+  "device_test": false,
+  "public_deployment": false,
+  "delta_base155_sha256": "cbe5402b9d7de59a33d8c1e314ab8ae190f701e475c72ac9f76e4f35f48bd1c9",
+  "delta_size": 841175,
+  "delta_restoration_verified": true,
+  "source156_zip_sha256": "fec44496f0a3cd61460ba6b09090a56b6c7ea352fd8f355bb163459d600ec2c2",
+  "source_base155_zip_sha256": "4989d1057ff7c5ab3b6eb5afd5526e5f3551fd8724c2b08acce2f9b3f20aed70",
+  "source_delta_size": 105624,
+  "source_restoration_verified": true,
+  "visual_baseline154_byte_identical": true
+}

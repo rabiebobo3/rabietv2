@@ -7,7 +7,12 @@ from restore_design152_apk import apply
 def main():
     root=Path(__file__).resolve().parent
     info=json.loads((root.parent/'polish155-audit/frozen154.json').read_text())
-    base=(root/'RabieTV2-v155-FROZEN-source.zip').read_bytes()
+    source=root/'RabieTV2-v155-FROZEN-source.zip'
+    if not source.exists():
+        import subprocess
+        source=root.parent/'.cache/frozen155-source.zip'
+        subprocess.check_call([sys.executable,str(root/'restore_frozen155_source.py'),str(source)])
+    base=source.read_bytes()
     if hashlib.sha256(base).hexdigest()!=info['persistent155_source_zip_sha256']:raise ValueError('Incorrect155 ZIP base')
     data=apply(base,(root/'RabieTV2-v154-FROZEN-source.bsdiff').read_bytes())
     if hashlib.sha256(data).hexdigest()!=info['original_frozen_zip_sha256']:raise ValueError('154 ZIP SHA mismatch')

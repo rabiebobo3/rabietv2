@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rabie.tv2.CatalogueStore145Test" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-23T18:50:58" hostname="e2b.local" time="0.516">
+  <properties/>
+  <testcase name="rejectsTruncatedTransport" classname="com.rabie.tv2.CatalogueStore145Test" time="0.005"/>
+  <testcase name="separatesAccountsAndHeaders" classname="com.rabie.tv2.CatalogueStore145Test" time="0.002"/>
+  <testcase name="rejectsHtmlAccountErrorAndPrimitiveRows" classname="com.rabie.tv2.CatalogueStore145Test" time="0.004"/>
+  <testcase name="recoveryRestoresBackupBeforeFailedDownload" classname="com.rabie.tv2.CatalogueStore145Test" time="0.004"/>
+  <testcase name="replacesOnlyValidSnapshot" classname="com.rabie.tv2.CatalogueStore145Test" time="0.008"/>
+  <testcase name="interruptedInputKeepsOldAndRemovesPartial" classname="com.rabie.tv2.CatalogueStore145Test" time="0.003"/>
+  <testcase name="cancellationKeepsOld" classname="com.rabie.tv2.CatalogueStore145Test" time="0.001"/>
+  <testcase name="handlesMagEnvelopeAndEmptyCatalogue" classname="com.rabie.tv2.CatalogueStore145Test" time="0.001"/>
+  <testcase name="savesPrivateHashedSnapshot" classname="com.rabie.tv2.CatalogueStore145Test" time="0.001"/>
+  <testcase name="largeCatalogueValidationUnder96MiB" classname="com.rabie.tv2.CatalogueStore145Test" time="0.472"/>
+  <system-out><![CDATA[STORE145_STRESS_PASS bytes=114728891 heap=100663296
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
