@@ -1,0 +1,123 @@
+{
+  "original156_source_zip_sha256": "fec44496f0a3cd61460ba6b09090a56b6c7ea352fd8f355bb163459d600ec2c2",
+  "uploaded_files": [
+    {
+      "file": "MainActivity.kt.txt",
+      "size": 66210,
+      "sha256": "c05de6f6d7da5313b38b965beed47dae75fdce4b8d4b0789c42f0c5534c998ef"
+    },
+    {
+      "file": "MainCast.kt.txt",
+      "size": 12802,
+      "sha256": "4ea3cab5c1d6521594cd8db9c8573feb515e7f791d2071eb6062b7d8dd0a51b5"
+    },
+    {
+      "file": "MainDialogs.kt.txt",
+      "size": 19717,
+      "sha256": "17309129dd5e9f4a838e5994b688a7fde6cc25896a0db954ab1723c11784a3ba"
+    },
+    {
+      "file": "MainDlna.kt.txt",
+      "size": 27008,
+      "sha256": "b168ca2f39326ed9727677a3003fabbf9f9695d45b80fc6f68eeef3241540f91"
+    },
+    {
+      "file": "MainDownloads.kt.txt",
+      "size": 7333,
+      "sha256": "54d50056fc4095b7778c483629e5f3aa25652c99eb2c2fd507b374e1cf728b0a"
+    },
+    {
+      "file": "MainFailover.kt.txt",
+      "size": 24163,
+      "sha256": "f4c6902b5616e27fd7eff25ed9b017687637236b048322cc578ad6ccd38eac3d"
+    },
+    {
+      "file": "MainLiveRecovery.kt.txt",
+      "size": 20117,
+      "sha256": "f3fa76909d3e0c946ca44873ca7522ae5a3cf6db91303d781ce9d726a0ec727d"
+    },
+    {
+      "file": "MainM3u.kt.txt",
+      "size": 16001,
+      "sha256": "70754e069da1eb30577cb8fa5ad026148d3d11feff47c9a5af87a81ceacdb88c"
+    },
+    {
+      "file": "MainNavigation.kt.txt",
+      "size": 19073,
+      "sha256": "6188cd6b7a6ea5b2e84ce6c26a43fb1980def4454d6e5be4858f0c279725e443"
+    },
+    {
+      "file": "MainNova.kt.txt",
+      "size": 33982,
+      "sha256": "1029b3582136f87a6c080a2e783443317fbfb0601391971282d54774c99be312"
+    },
+    {
+      "file": "MainOrder.kt.txt",
+      "size": 4734,
+      "sha256": "258717b071d1895875ab8e6148388a2f236e19f8f1651ddf29990f7b1d168139"
+    },
+    {
+      "file": "MainPlayer.kt.txt",
+      "size": 44025,
+      "sha256": "b363b2feb105a8226290dc3dad21e33bc126c988b6fbe9f207512d81a5a041e2"
+    },
+    {
+      "file": "MainQualityTools.kt.txt",
+      "size": 9881,
+      "sha256": "d83e232fdc99a5a50e3fb0a4f685367287e0b6d2feda0284271d56e411e21ffd"
+    },
+    {
+      "file": "MainRefresh.kt.txt",
+      "size": 14995,
+      "sha256": "abe3c686919a57c618148ea4e3f7fe28c101afc06395da57ea83e8696f4036f7"
+    },
+    {
+      "file": "MainSearch.kt.txt",
+      "size": 15262,
+      "sha256": "cc518e81a11d9f0c7a3075bc0e1d58afd429bfbc6d4bb47b3ed47512d199be74"
+    },
+    {
+      "file": "MainServers.kt.txt",
+      "size": 28324,
+      "sha256": "be52857369dc923633739391fa1418666c180a11ca080da695524f6f7a417166"
+    },
+    {
+      "file": "MainSmartCache.kt.txt",
+      "size": 12462,
+      "sha256": "e304535cd868b3b92eedbfbff722aa3ba94556a8a68c024fe0395c98f2ca843f"
+    },
+    {
+      "file": "MainStalker.kt.txt",
+      "size": 61600,
+      "sha256": "498757bef6d9f04abf09dd869a2d3663ee4dd0b4138f39e95eb8e85a9c4e1567"
+    },
+    {
+      "file": "MainStatics.kt.txt",
+      "size": 367,
+      "sha256": "baebb53e4bca38d15b9242e2cbe44ef965f51cc082a7b6fd22167695f3241db2"
+    },
+    {
+      "file": "MainSurface.kt.txt",
+      "size": 12220,
+      "sha256": "88e4fa9a1a9ac3f8886eb4e939cfb63f5f9dbc211f6435a49e0a370df6933696"
+    },
+    {
+      "file": "MainUi.kt.txt",
+      "size": 24749,
+      "sha256": "799671321f3de90dd0e88bef8ebe638dba1d91a35a0caac9e83375753d048d4f"
+    },
+    {
+      "file": "MainUtils.kt.txt",
+      "size": 4052,
+      "sha256": "359a02caaaadcdacc32418926a31e0526f2381e68b8825c3ce02da22f5d96223"
+    },
+    {
+      "file": "MainXtream.kt.txt",
+      "size": 18818,
+      "sha256": "42338dda895c0918c0a2fe21dedf4f9c4a37007289977ec391aa5477e41394d1"
+    }
+  ],
+  "original_uploads_untouched": true,
+  "published156_untouched": true,
+  "build_source": "/home/user/.cache/tv2-refactor157"
+}

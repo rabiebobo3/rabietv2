@@ -1,0 +1,24 @@
+{
+  "versionCode": 157,
+  "versionName": "7.5-refactor-isolated-trial",
+  "sha256": "0bdcbe5bf58746b82e4f5c0f31e5a9b010c223af1561d4909e8ea9736e86bbdc",
+  "size": 12987770,
+  "tests": {
+    "tests": 103,
+    "failures": 0,
+    "errors": 0
+  },
+  "assemble_success": true,
+  "device_test": false,
+  "public_deployment": false,
+  "delta_base156_sha256": "528dc07ddf4bd7ea5ceb052b2a59deca58c24cbfcc79f68120fd7e16d3f15da0",
+  "delta_size": 638577,
+  "delta_restoration_verified": true,
+  "source157_zip_sha256": "71647cdfc613e610686a0fc4f47e1334b22a27842ef12f535c5b226ed5a1aa2d",
+  "source_base156_zip_sha256": "fec44496f0a3cd61460ba6b09090a56b6c7ea352fd8f355bb163459d600ec2c2",
+  "source_delta_size": 136438,
+  "source_restoration_verified": true,
+  "visual_baseline156_byte_identical": true,
+  "first_assembly_attempt": "D8 merge heap exhausted384MB;retry768MB succeeded",
+  "runtime_equivalence_not_proven": true
+}

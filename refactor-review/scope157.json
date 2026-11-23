@@ -1,0 +1,13 @@
+{
+  "all_original327member_function_names_present_once": true,
+  "all327function_bodies_match_after_documented_receiver_visibility_init_constructor_rewrites": true,
+  "resources_manifest_byte_identical156": true,
+  "dlna_proxy_original_instance_monitor_restored": true,
+  "favorites13_restored_directly_from156": true,
+  "new_logic_features": false,
+  "caveats": [
+    "Source transformation checks are not proof of runtime equivalence",
+    "Member-to-extension dispatch and inner-to-nested data classes still need runtime regression testing",
+    "No device testing yet; no speed/stability improvement claim"
+  ]
+}

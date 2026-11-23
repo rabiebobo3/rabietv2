@@ -1,0 +1,66 @@
+--- original156/handleLiveError136
++++ MainLiveRecovery.kt.txt/handleLiveError136
+@@ -1,5 +1,5 @@
+-fun handleLiveError136(): Boolean {
+-    if (!this::currentCh.isInitialized || getT(currentCh) != "live") return false
++fun MainActivity.handleLiveError136(): Boolean {
++    if (!isInit_currentCh || getT(currentCh) != "live") return false
+     if(primaryLive151()){signalLive151();return true}
+     val key = liveKey136()
+     val action = liveErrors136.record(key, android.os.SystemClock.elapsedRealtime())
+@@ -7,7 +7,7 @@
+     if (action == 0) {
+         // A different rescue URL can fail immediately; don't lose that real error as a duplicate.
+         handler.postDelayed({
+-            if (!isFinishing && this::currentCh.isInitialized && liveKey136() == key && exoPlayer?.playerError != null) handleLiveError136()
++            if (!isFinishing && isInit_currentCh && liveKey136() == key && exoPlayer?.playerError != null) handleLiveError136()
+         }, 1100L)
+         return true
+     }
+@@ -17,7 +17,7 @@
+         addDebug("Rescue136: no further rescue link")
+     } else addDebug("Rescue136: retry original source first")
+     handler.postDelayed({
+-        if (!isFinishing && this::currentCh.isInitialized && liveKey136() == key) reprepareCurrent()
++        if (!isFinishing && isInit_currentCh && liveKey136() == key) reprepareCurrent()
+     }, 2000L)
+     return true
+ }--- original156/primaryLive151
++++ MainLiveRecovery.kt.txt/primaryLive151
+@@ -1 +1 @@
+-fun primaryLive151():Boolean=this::currentCh.isInitialized && getT(currentCh)=="live" && !isCasting && !CastProxyService143.active && rescuePlaybackUrl135.isEmpty()+fun MainActivity.primaryLive151():Boolean=isInit_currentCh && getT(currentCh)=="live" && !isCasting && !CastProxyService143.active && rescuePlaybackUrl135.isEmpty()--- original156/recoverLive135
++++ MainLiveRecovery.kt.txt/recoverLive135
+@@ -1,6 +1,6 @@
+-fun recoverLive135(): Boolean {
++fun MainActivity.recoverLive135(): Boolean {
+     if(primaryLive151()){signalLive151();return true}
+-    if (!this::currentCh.isInitialized || !getT(currentCh).equals("live")) return false
++    if (!isInit_currentCh || !getT(currentCh).equals("live")) return false
+     val key = currentCh.id + "|" + currentCh.n
+     if (key != recoveryKey135) { recoveryKey135 = key; recoveryEvents135.clear(); recoveryLast135 = 0L }
+     val now = android.os.SystemClock.elapsedRealtime()
+--- original156/showServerManager
++++ MainServers.kt.txt/showServerManager
+@@ -1,2 +1,2 @@
+-fun showServerManager() { try { var dialogView: View = LayoutInflater.from(this).inflate(R.layout.dialog_server_manager, null); var rvServers: RecyclerView = dialogView.findViewById<RecyclerView>(R.id.rv_servers); var btnAdd: Button = dialogView.findViewById(R.id.btn_add_server); var btnCloud: Button = dialogView.findViewById(R.id.btn_cloud_servers); var servers: MutableList<Server> = getServersList(); rvServers.setLayoutManager(LinearLayoutManager(this)); var adapter: ServerAdapter = ServerAdapter(servers); rvServers.setAdapter(adapter); btnAdd.setOnClickListener({ v ->  showServerForm(null, servers, adapter) }); btnCloud.setOnClickListener({ v ->  showCloudServersDialog() });
++fun MainActivity.showServerManager() { try { var dialogView: View = LayoutInflater.from(this).inflate(R.layout.dialog_server_manager, null); var rvServers: RecyclerView = dialogView.findViewById<RecyclerView>(R.id.rv_servers); var btnAdd: Button = dialogView.findViewById(R.id.btn_add_server); var btnCloud: Button = dialogView.findViewById(R.id.btn_cloud_servers); var servers: MutableList<Server> = getServersList(); rvServers.setLayoutManager(LinearLayoutManager(this)); var adapter: ServerAdapter = this@showServerManager.ServerAdapter(servers); rvServers.setAdapter(adapter); btnAdd.setOnClickListener({ v ->  showServerForm(null, servers, adapter) }); btnCloud.setOnClickListener({ v ->  showCloudServersDialog() });
+ var btnSpeed: Button = dialogView.findViewById(R.id.btn_speed_test); btnSpeed.setOnClickListener({ v -> pingServers(servers) }); serverDialog = PremiumDialogBuilder152(this).setView(dialogView).setCancelable(true).create(); serverDialog.show(); } catch (e: Exception) {} }--- original156/tryBackupForCurrent
++++ MainFailover.kt.txt/tryBackupForCurrent
+@@ -1,6 +1,6 @@
+-fun tryBackupForCurrent(): Boolean {
++fun MainActivity.tryBackupForCurrent(): Boolean {
+     if(primaryLive151() && !liveGate151.sent){signalLive151();return true}
+-    if (!this::currentCh.isInitialized || getT(currentCh) != "live") return false
++    if (!isInit_currentCh || getT(currentCh) != "live") return false
+     val name = currentCh.n ?: return false
+     if (name.isBlank()) return false
+     val key = liveKey136()
+@@ -25,7 +25,7 @@
+     var remaining = 2
+     val fromPanel = java.util.ArrayList<String>()
+     val fromLegacy = java.util.ArrayList<String>()
+-    fun valid(): Boolean = !isFinishing && this::currentCh.isInitialized &&
++    fun valid(): Boolean = !isFinishing && isInit_currentCh &&
+         key == liveKey136() && generation == backupRequestGeneration136
+     fun finish() {
+         if (!valid() || !done.compareAndSet(false, true)) return

@@ -1,0 +1,29 @@
+{
+  "original_member_function_count": 327,
+  "new_member_or_extension_function_count": 314,
+  "missing_names": [
+    "addToWatchHistory",
+    "favKey",
+    "isCatPinned",
+    "isFav",
+    "loadFavs",
+    "loadWatchHistory",
+    "saveFavs",
+    "saveWatchHistory",
+    "toggleCatPin",
+    "toggleFav",
+    "toggleFavFor",
+    "updateFavIcon",
+    "updateFavPanelButton"
+  ],
+  "extra_names": [],
+  "normalized_matching_count": 309,
+  "normalized_differences": [
+    "handleLiveError136",
+    "primaryLive151",
+    "recoverLive135",
+    "showServerManager",
+    "tryBackupForCurrent"
+  ],
+  "caveat": "Lexical structural comparison only, not semantic proof; string whitespace normalized; compiler/device tests required."
+}

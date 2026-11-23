@@ -1,0 +1,13 @@
+{
+  "full156_firebase_backup_readback_verified": true,
+  "public_unchanged156": true,
+  "meta": {
+    "msg": "v156 — استعادة شكل v154، وإصلاح قراءة وحفظ ترتيب الأقسام والقنوات، مع استعادة موضع التصفح بعد تحديث بيانات السيرفر وحماية التنقل أثناء الجلب. نسخة لتجربة الإصلاح؛ الرجوع المتقطع للرئيسية ما زال يحتاج تحققًا على الجهاز. حدّث فوق النسخة الحالية دون حذف التطبيق للحفاظ على بياناتك وتنزيلاتك.",
+    "parts": 27,
+    "sha": "528dc07ddf4bd7ea5ceb052b2a59deca58c24cbfcc79f68120fd7e16d3f15da0",
+    "size": 12961982,
+    "versionCode": 156,
+    "vname": "7.4-refresh-order-fix-trial"
+  },
+  "trial157_published": false
+}

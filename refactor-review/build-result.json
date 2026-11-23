@@ -1,0 +1,17 @@
+{
+  "attempt": "Unmodified23uploadedKotlin files over exact156baseline",
+  "assemble_success": false,
+  "failed_task": ":app:compileDebugKotlin",
+  "compiler_error_count": 27,
+  "unit_tests_run": false,
+  "missing_upload": "MainFavorites.kt.txt",
+  "confirmed_static_resolution_errors": [
+    "MODE_PRIVATE",
+    "INPUT_METHOD_SERVICE",
+    "CONNECTIVITY_SERVICE"
+  ],
+  "dlna_synchronization_changed_by_uploaded_refactor": true,
+  "no_uploaded_code_modified": true,
+  "no_apk_delivered": true,
+  "no_public_or_git_branch_changes": true
+}

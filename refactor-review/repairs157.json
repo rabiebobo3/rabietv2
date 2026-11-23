@@ -1,0 +1,54 @@
+{
+  "restored_missing_members_from_exact156": [
+    "addToWatchHistory",
+    "favKey",
+    "isCatPinned",
+    "isFav",
+    "loadFavs",
+    "loadWatchHistory",
+    "saveFavs",
+    "saveWatchHistory",
+    "toggleCatPin",
+    "toggleFav",
+    "toggleFavFor",
+    "updateFavIcon",
+    "updateFavPanelButton"
+  ],
+  "original_dlnaStartProxy_member_restored": true,
+  "extension_file_lock_removed": true,
+  "explicit_context_imports": [
+    {
+      "file": "MainFailover.kt",
+      "imports": [
+        "import android.content.Context.MODE_PRIVATE"
+      ]
+    },
+    {
+      "file": "MainServers.kt",
+      "imports": [
+        "import android.content.Context.MODE_PRIVATE"
+      ]
+    },
+    {
+      "file": "MainUtils.kt",
+      "imports": [
+        "import android.content.Context.CONNECTIVITY_SERVICE"
+      ]
+    },
+    {
+      "file": "MainNavigation.kt",
+      "imports": [
+        "import android.content.Context.INPUT_METHOD_SERVICE"
+      ]
+    },
+    {
+      "file": "MainRefresh.kt",
+      "imports": [
+        "import android.content.Context.MODE_PRIVATE"
+      ]
+    }
+  ],
+  "versionCode": 157,
+  "uploaded_files_untouched": true,
+  "public156_untouched": true
+}
