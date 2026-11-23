@@ -1,8 +1,0 @@
-{
-  "ordinary_bundle_contains_owner_PAT": false,
-  "ordinary_bundle_contains_SSH_private_key": false,
-  "source_archives_contain_keystore": false,
-  "private_credentials_archive": "RabieTV2-PRIVATE-ACCESS-v151.zip",
-  "private_archive_encrypted": false,
-  "firebase_subscriber_export_included": false
-}

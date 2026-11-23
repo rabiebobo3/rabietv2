@@ -1,9 +1,18 @@
-# Rabie TV2 — preserved v151 snapshot
+# RabieTV2 — v156 ONLY / مشروع v156 فقط
 
-Private project snapshot made for continuity. Public Firebase update151; backup150; architectural reference145. The existing main branch is not modified by this snapshot branch.
+هذا فرع تحميل نظيف للمشروع الحالي v156، وليس v151.
 
-Read handover/HANDOVER-AR.md first. The project source is directly at this repository root. References in handover/START-HERE.md to apks/ apply to the separate downloadable handover bundle; use handover/tools/recover_apk.py to recover and verify APKs from Firebase when working from Git alone.
+- applicationId: com.rabie.tv2
+- versionCode: 156
+- versionName: 7.4-refresh-order-fix-trial
+- مصدر كود التطبيق: feature/v156-refresh-order-fix @ bf8fc8d177d6963bfa96e3701ad089ab58b1ca44
+- الشكل: v154، مع إصلاح الترتيب وسياق تحديث البيانات في v156.
 
-This branch does not contain GitHub tokens, SSH private keys or the Android signing keystore. The owner holds them in a separate PRIVATE-ACCESS archive. Copy the original keystore to app/debug.keystore locally before signing; do not generate a replacement.
+## فتح المشروع
+فك ZIP وافتح المجلد الذي يحتوي settings.gradle في Android Studio.
+المتطلبات: JDK17، Android SDK34، Gradle8.5. ملفات Wrapper الرسمية مضمنة.
+راجع README-DOWNLOAD-AR.md لتعليمات البناء والتوقيع.
 
-Build with JDK17, Gradle8.5, Android SDK34. See the Arabic handover for verified commands and memory limits. v151 passed66 unit tests with0 failures/errors; no device test confirmed yet. DNS is pending but its previously agreed specification was not recovered: do not invent it.
+مفتاح التوقيع الأصلي غير مرفق لحمايته. إعدادات البناء الأصلية تتوقع app/debug.keystore؛ يلزم توفير المفتاح الأصلي لتوقيع تحديث يثبت فوق التطبيق الحالي. لا تحذف تطبيقك الحالي أو بياناته لتجاوز اختلاف التوقيع. لا يتضمن هذا الفرع أي APK تاريخي أو لوحة أدمن أو README v151.
+
+نجح بناء واختبارات النسخة الأصلية v156:103اختبارات دون فشل. لم يجر بناء جديد لهذا الفرع التنظيفي ولم يتغير كود التطبيق أو موارده. الرجوع المتقطع للرئيسية لم يُثبت زواله على جهاز فعلي.
