@@ -1,21 +1,34 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-<style name="RabieGoldTheme" parent="Theme.AppCompat.NoActionBar">
-<item name="colorPrimary">@color/gold_primary</item>
-<item name="colorPrimaryDark">@color/gold_navy_deep</item>
-<item name="colorAccent">@color/gold_primary</item>
-<item name="android:windowBackground">@color/gold_bg_navy</item>
-<item name="android:colorBackground">@color/gold_bg_navy</item>
-<item name="android:alertDialogTheme">@style/RabieGoldDialog</item>
-<item name="alertDialogTheme">@style/RabieGoldDialog</item>
-<item name="colorControlActivated">@color/gold_primary</item>
-<item name="colorControlNormal">@color/gold_soft</item>
-</style>
-<style name="RabieGoldDialog" parent="Theme.AppCompat.Dialog.Alert">
-<item name="colorAccent">@color/gold_primary</item>
-<item name="colorControlActivated">@color/gold_primary</item>
-<item name="colorControlNormal">@color/gold_soft</item>
-<item name="android:windowBackground">@drawable/bg_dialog_gold</item>
-<item name="android:textColorPrimary">#F2F6FC</item>
-</style>
+  <style name="RabieGoldTheme" parent="Theme.AppCompat.NoActionBar">
+    <item name="colorPrimary">@color/gold_primary</item>
+    <item name="colorPrimaryDark">@color/gold_navy_deep</item>
+    <item name="colorAccent">@color/gold_primary</item>
+    <item name="android:windowBackground">@drawable/premium_background152</item>
+    <item name="android:colorBackground">@color/gold_bg_navy</item>
+    <item name="android:alertDialogTheme">@style/RabieGoldDialog</item>
+    <item name="alertDialogTheme">@style/RabieGoldDialog</item>
+    <item name="colorControlActivated">@color/gold_primary</item>
+    <item name="colorControlNormal">@color/gold_soft</item>
+    <item name="android:textColorPrimary">#F8F4E9</item>
+    <item name="android:textColorSecondary">#C4CEE1</item>
+    <item name="android:fontFamily">sans</item>
+    <item name="android:windowLightStatusBar">false</item>
+    <item name="android:statusBarColor">#030B1B</item>
+    <item name="android:navigationBarColor">#030B1B</item>
+    <item name="android:colorEdgeEffect">#D8B965</item>
+  </style>
+  <style name="RabieGoldDialog" parent="Theme.AppCompat.Dialog.Alert">
+    <item name="colorAccent">@color/gold_primary</item>
+    <item name="colorControlActivated">@color/gold_primary</item>
+    <item name="colorControlNormal">@color/gold_soft</item>
+    <item name="android:windowBackground">@drawable/bg_dialog_gold</item>
+    <item name="android:textColorPrimary">#F8F4E9</item>
+    <item name="android:textColorSecondary">#C4CEE1</item>
+    <item name="android:fontFamily">sans</item>
+    <item name="android:windowLightStatusBar">false</item>
+    <item name="android:statusBarColor">#030B1B</item>
+    <item name="android:navigationBarColor">#030B1B</item>
+    <item name="android:colorEdgeEffect">#D8B965</item>
+  </style>
 </resources>

@@ -154,7 +154,7 @@ var bCustom = Button(this); bCustom.setText("🖼️ صورة من جهازي");
 box.addView(bCustom);
 var bDef = Button(this); bDef.setText("🎨 الافتراضي (ملكي)"); bDef.setOnClickListener({ v -> bgPrefs().edit().putInt("bg", 0).apply(); applyHomeBg(); Toast.makeText(this, "✅ خلفية: 👑 ملكي", Toast.LENGTH_SHORT).show(); });
 box.addView(bDef);
-AlertDialog.Builder(this).setTitle("🎨 خلفية التطبيق").setView(box).setNegativeButton("إغلاق", null).show();
+PremiumDialogBuilder152(this).setTitle("🎨 خلفية التطبيق").setView(box).setNegativeButton("إغلاق", null).show();
 } catch (e: Exception) {}
 }
 
@@ -295,10 +295,10 @@ PrayerManager.smartLocate(this, { ok3, nm3 -> try { if (ok3) { updatePrayerPill(
 var bcity = Button(this); bcity.setText("🏙️ مدينة"); bcity.setTextColor(0xFFF2F6FC.toInt()); bcity.setTextSize((12 * k)); bcity.setBackgroundResource(R.drawable.bg_pill_dark); bcity.setPadding((((12) * k) * dm.density).toInt(), 0, (((12) * k) * dm.density).toInt(), 0); var b1lp = LinearLayout.LayoutParams(-2, -2); b1lp.leftMargin = (((8) * k) * dm.density).toInt(); bcity.setLayoutParams(b1lp); bcity.setOnClickListener({ v -> try {
 var names = arrayOfNulls<String>(PrayerManager.CITIES.size)
 for (i in 0 until PrayerManager.CITIES.size) names[i] = PrayerManager.CITIES[i][0]
-AlertDialog.Builder(this).setTitle("🏙️ اختر مدينتك").setItems(names, { d, w -> try { var row2 = PrayerManager.CITIES[w]; PrayerManager.setCity(this, row2[0], row2[1], row2[2]); updatePrayerPill(); refreshWeather(); try { dlg0!!.dismiss() } catch (e4: Exception) {} } catch (e: Exception) {} }).show()
+PremiumDialogBuilder152(this).setTitle("🏙️ اختر مدينتك").setItems(names, { d, w -> try { var row2 = PrayerManager.CITIES[w]; PrayerManager.setCity(this, row2[0], row2[1], row2[2]); updatePrayerPill(); refreshWeather(); try { dlg0!!.dismiss() } catch (e4: Exception) {} } catch (e: Exception) {} }).show()
 } catch (e: Exception) {} }); btns.addView(bcity)
 var bclose = Button(this); bclose.setText("إغلاق"); bclose.setTextColor(0xFF0A1626.toInt()); bclose.setTextSize((12 * k)); bclose.setTypeface(null, android.graphics.Typeface.BOLD); bclose.setBackgroundResource(R.drawable.bg_gold_fill); bclose.setPadding((((14) * k) * dm.density).toInt(), 0, (((14) * k) * dm.density).toInt(), 0); var b2lp = LinearLayout.LayoutParams(-2, -2); b2lp.leftMargin = (((8) * k) * dm.density).toInt(); bclose.setLayoutParams(b2lp); btns.addView(bclose)
-var dlg: AlertDialog = AlertDialog.Builder(this).setView(root).create(); dlg0 = dlg
+var dlg: AlertDialog = PremiumDialogBuilder152(this).setView(root).create(); dlg0 = dlg
 dlg.show()
 try { dlg.window!!.setLayout(-1, -1); dlg.window!!.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(0x00000000)) } catch (e: Exception) {}
 try { if (android.os.Build.VERSION.SDK_INT >= 24) { var ic = android.icu.util.IslamicCalendar(); var df = android.icu.text.SimpleDateFormat("d MMMM yyyy", java.util.Locale("ar")); df.setCalendar(ic); hij.setText("هـ " + df.format(java.util.Date())) } } catch (e: Exception) {}
@@ -345,7 +345,7 @@ PrayerManager.fetchWeather(this, Runnable { try { var t: TextView? = findViewByI
 private fun showWeatherDialog() {
 try {
 var t: String = (if (PrayerManager.wTemp.isEmpty()) "جاري الجلب..." else PrayerManager.wTemp + "°C — " + PrayerManager.wDesc)
-AlertDialog.Builder(this).setTitle("⛅ الطقس — " + PrayerManager.getCity(this)).setMessage(t + "\n\nحسب موقعك الحالي").setPositiveButton("🔄 تحديث", { d, w -> refreshWeather(); Toast.makeText(this, "🔄 جاري التحديث...", Toast.LENGTH_SHORT).show() }).setNegativeButton("إغلاق", null).show();
+PremiumDialogBuilder152(this).setTitle("⛅ الطقس — " + PrayerManager.getCity(this)).setMessage(t + "\n\nحسب موقعك الحالي").setPositiveButton("🔄 تحديث", { d, w -> refreshWeather(); Toast.makeText(this, "🔄 جاري التحديث...", Toast.LENGTH_SHORT).show() }).setNegativeButton("إغلاق", null).show();
 } catch (e: Exception) {}
 }
 // ═══ 📥 فحص التحديث عند كل فتح للرئيسية (دون المرور بشاشة الدخول) ═══
@@ -382,7 +382,7 @@ private fun showHomeUpdateDialog(latest: Int, size: Long, parts: Int, msg: Strin
 try {
 var inApp: Boolean = (parts >= 1 && parts <= 200)
 var body: String = "إصدار جديد (" + latest + ") متاح الآن" + ((if (size > 0) " — الحجم: " + Math.max(1, size / (1024 * 1024)) + "MB" else "")) + ".\n" + ((if (!msg.isEmpty()) msg + "\n" else "")) + (if (inApp) "سيتم التحميل والتثبيت بعد موافقتك. إذا سُئلت عن السماح اختر «السماح»." else "سيتم فتح رابط التحميل.")
-AlertDialog.Builder(this)
+PremiumDialogBuilder152(this)
 .setTitle("📥 تحديث جديد متوفر")
 .setMessage(body)
 .setPositiveButton("📥 تحديث الآن", { d, w -> if (inApp) homeDownloadInstall(parts); else Toast.makeText(this, "ℹ️ لا يوجد رابط خارجي — التحديث داخلي", Toast.LENGTH_LONG).show() })
@@ -398,7 +398,7 @@ var box = LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL); var p: 
 var pb = android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal); pb.setMax(100); pb.setProgress(0)
 var st = TextView(this); st.setText("جاري تجهيز التحميل..."); st.setTextColor(0xFFF2F6FC.toInt()); st.setTextSize(14f); st.setPadding(0, p / 2, 0, 0)
 box.addView(pb); box.addView(st)
-var dlg: AlertDialog = AlertDialog.Builder(this).setTitle("📥 جاري تحميل التحديث").setView(box).setCancelable(false).create()
+var dlg: AlertDialog = PremiumDialogBuilder152(this).setTitle("📥 جاري تحميل التحديث").setView(box).setCancelable(false).create()
 dlg.show()
 var gzOut: java.io.FileOutputStream = java.io.FileOutputStream(java.io.File(getCacheDir(), "rabie_update.gz"))
 Thread(object : Runnable { public override fun run() {
@@ -546,7 +546,7 @@ var dm = getResources().getDisplayMetrics()
 var box = LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL); var pp = (14 * dm.density).toInt(); box.setPadding(pp, (pp / 2), pp, 0)
 var tv = TextView(this); tv.setText("⚽ جاري جلب مباريات اليوم..."); tv.setTextColor(0xFFE8D89A.toInt()); tv.setTextSize(14f); box.addView(tv)
 var scr = android.widget.ScrollView(this); scr.addView(box)
-AlertDialog.Builder(this).setTitle("⚽ مباريات اليوم — بتوقيت غرينتش").setView(scr).setPositiveButton("إغلاق", null).show()
+PremiumDialogBuilder152(this).setTitle("⚽ مباريات اليوم — بتوقيت غرينتش").setView(scr).setPositiveButton("إغلاق", null).show()
 PrayerManager.fetchMatches({ res -> runOnUiThread({ try {
 box.removeAllViews()
 if (res == null || res.equals("ERR") || res.length < 100) { var e0: TextView = TextView(this); e0.setText("⚠️ تعذر جلب المباريات — تحقق من الإنترنت"); e0.setTextColor(0xFFEEEEEE.toInt()); e0.setTextSize(14f); box.addView(e0); return@runOnUiThread }
@@ -602,7 +602,7 @@ var nm: String = (if (pr.size > 1) pr[1] else ""); var tm: String = (if (pr.size
 var ln: TextView = TextView(this); var sb2: StringBuilder = StringBuilder("  • ").append(nm); if (!tm.isEmpty()) sb2.append("  ⏰ ").append(tm); if (!stat.isEmpty()) sb2.append("  — ").append(stat)
 ln.setText(sb2.toString()); if (stat.startsWith("🔴")) ln.setTextColor(0xFFFFD97A.toInt()) else ln.setTextColor(0xFFF2F6FC.toInt())
 ln.setTextSize(13f); ln.setPadding(0, 2, 0, 2)
-box.addView(ln)
+box.addView(PremiumMatchRow152.create(this, nm, tm, stat))
 shown++
 if (shown >= 100) break
 }
@@ -645,7 +645,7 @@ box.addView(cb)
 }
 if (boxes.isEmpty()) { Toast.makeText(this, "⚠️ لا توجد أقسام بعد", Toast.LENGTH_SHORT).show(); return }
 var scr2 = android.widget.ScrollView(this); scr2.addView(box)
-AlertDialog.Builder(this).setTitle("🎬 أقسام الرئيسية")
+PremiumDialogBuilder152(this).setTitle("🎬 أقسام الرئيسية")
 .setView(scr2)
 .setPositiveButton("💾 حفظ", { d2, w2 -> try {
 var sel2 = java.util.HashSet<String>()
@@ -747,7 +747,7 @@ try {
 var fb: SharedPreferences = getSharedPreferences(      "fb_session"      , MODE_PRIVATE)
 var u: String? = fb.getString(      "username"      ,       ""      ) ?:     ""  
 if (u!!.isEmpty()) { Toast.makeText(this,       "سجّل الدخول أولاً"      , Toast.LENGTH_SHORT).show(); return; }
-var loading: AlertDialog = AlertDialog.Builder(this).setTitle(      "👤 حسابي"      ).setMessage(      "جاري جلب بيانات الحساب..."      ).setCancelable(true).create()
+var loading: AlertDialog = PremiumDialogBuilder152(this).setTitle(      "👤 حسابي"      ).setMessage(      "جاري جلب بيانات الحساب..."      ).setCancelable(true).create()
 loading.show();
 try {
 FirebaseDatabase.getInstance().getReference(      "users"      ).child(u).get()
@@ -763,7 +763,7 @@ m.append(      "⏰ انتهاء الاشتراك: "      ).append((if (expiry.i
 var active: Boolean = expiryOk(expiry) && !b.equals(      "true"      ) && !b.equals(      "1"      )
 m.append((if (b.equals(      "true"      ) || b.equals(      "1"      ))     "⛔ الحالة: محظور"     else ((if (active)     "✅ الحالة: نشط"     else     "⏰ الحالة: منتهي"    )))).append(      "\n"      );
 if (!sid.isEmpty()) m.append(      "🖥️ السيرفر: "      ).append(sid);
-var bld: AlertDialog.Builder = AlertDialog.Builder(this).setTitle(      "👤 حسابي — Rabie Pro"      ).setMessage(m.toString()).setPositiveButton(      "👍 حسناً"      , null)
+var bld: AlertDialog.Builder = PremiumDialogBuilder152(this).setTitle(      "👤 حسابي — Rabie Pro"      ).setMessage(m.toString()).setPositiveButton(      "👍 حسناً"      , null)
 if (!sid.isEmpty()) {
 try {
 FirebaseDatabase.getInstance().getReference(      "servers"      ).child(sid).child(      "name"      ).get()
@@ -781,7 +781,7 @@ bld.show();
 .addOnFailureListener({ e ->
 try {
 loading.dismiss();
-AlertDialog.Builder(this)
+PremiumDialogBuilder152(this)
 .setTitle(      "👤 حسابي — Rabie Pro"      )
 .setMessage(      "👤 المستخدم: "       + u +       "\n⚠️ تعذر جلب التفاصيل — تحقق من الإنترنت"      )
 .setPositiveButton(      "👍 حسناً"      , null)

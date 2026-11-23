@@ -305,7 +305,7 @@ if (!handled) runOnUiThread({ try { sdkUpdateCheck(vc, next) } catch (e: Excepti
 private fun showUpdateDialog(latest: Int, size: Long, parts: Int, msg: String, next: Next) {
 var inApp: Boolean = (parts >= 1 && parts <= 200)
 var body: String =   "إصدار جديد ("       + latest +       ") متاح الآن"       + ((if (size > 0)     " — الحجم: "       + Math.max(1, size / (1024 * 1024)) +       "MB"     else     ""    )) +       ".\n"       + ((if (!msg.isEmpty()) msg +       "\n"     else     ""    )) + (if (inApp)     "سيتم التحميل والتثبيت بعد موافقتك. إذا سُئلت عن السماح اختر «السماح»."     else     "سيتم فتح رابط التحميل بعد موافقتك.")
-AlertDialog.Builder(this)
+PremiumDialogBuilder152(this)
 .setTitle(      "📥 تحديث جديد متوفر"      )
 .setMessage(body)
 .setPositiveButton(      "📥 تحديث الآن"      , DialogInterface.OnClickListener { d, w ->  if (inApp) downloadAndInstall(next); else { try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(urlExternal))); } catch (e: Exception) {}; next.run(); } })
@@ -348,7 +348,7 @@ var st = android.widget.TextView(this)
 st.setText(      "جاري تجهيز التحميل..."      );
 st.setTextColor(0xFFF2F6FC.toInt()); st.setTextSize(14f); st.setPadding(0, p / 2, 0, 0);
 box.addView(pb); box.addView(st);
-var dlg: AlertDialog = AlertDialog.Builder(this)
+var dlg: AlertDialog = PremiumDialogBuilder152(this)
 .setTitle(      "📥 جاري تحميل التحديث"      )
 .setView(box)
 .setCancelable(false)
@@ -512,7 +512,7 @@ showInstallReadyDialog(out, next);
 
 private fun showInstallReadyDialog(out: java.io.File?, next: Next?) {
 try {
-AlertDialog.Builder(this)
+PremiumDialogBuilder152(this)
 .setTitle(      "📦 التحديث جاهز للتثبيت"      )
 .setMessage(      "تم تحميل التحديث بنجاح. اضغط «تثبيت الآن» لإكمال التحديث."      )
 .setPositiveButton(      "📥 تثبيت الآن"      , DialogInterface.OnClickListener { d, w ->  try { d.dismiss(); } catch (e: Exception) {}; installFromFile(out, next); })
