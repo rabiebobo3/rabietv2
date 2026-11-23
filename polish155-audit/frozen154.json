@@ -1,0 +1,10 @@
+{
+  "full_firebase_backup_verified": true,
+  "public_still154": true,
+  "original_frozen_zip_sha256": "7389b1052607df0c9a675d7aac6902c7872682262296709a12fb42395f2f37b3",
+  "source_zip_original_size": 1788267,
+  "persistent155_source_zip_sha256": "4989d1057ff7c5ab3b6eb5afd5526e5f3551fd8724c2b08acce2f9b3f20aed70",
+  "source154_delta_bytes": 4324,
+  "source154_delta_against": "deliverables/RabieTV2-v155-FROZEN-source.zip",
+  "exact_original154_zip_restoration_verified": true
+}
