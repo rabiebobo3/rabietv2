@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rabie.tv2.OfflinePolicy148Test" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-23T16:19:40" hostname="e2b.local" time="0.016">
+  <properties/>
+  <testcase name="diskSpaceUsesExpectedSizeAndReserve" classname="com.rabie.tv2.OfflinePolicy148Test" time="0.001"/>
+  <testcase name="unknownSizeRequiresReserve" classname="com.rabie.tv2.OfflinePolicy148Test" time="0.0"/>
+  <testcase name="rejectHtmlAndJson" classname="com.rabie.tv2.OfflinePolicy148Test" time="0.005"/>
+  <testcase name="rejectUnknownOrEmpty" classname="com.rabie.tv2.OfflinePolicy148Test" time="0.0"/>
+  <testcase name="accountIdentityPartition" classname="com.rabie.tv2.OfflinePolicy148Test" time="0.007"/>
+  <testcase name="allowOnlyHttp" classname="com.rabie.tv2.OfflinePolicy148Test" time="0.001"/>
+  <testcase name="tsAccepted" classname="com.rabie.tv2.OfflinePolicy148Test" time="0.0"/>
+  <testcase name="rejectDash" classname="com.rabie.tv2.OfflinePolicy148Test" time="0.001"/>
+  <testcase name="rejectHlsByMime" classname="com.rabie.tv2.OfflinePolicy148Test" time="0.0"/>
+  <testcase name="rejectHlsByPath" classname="com.rabie.tv2.OfflinePolicy148Test" time="0.0"/>
+  <testcase name="rejectPlaylistDisguisedAsMp4" classname="com.rabie.tv2.OfflinePolicy148Test" time="0.001"/>
+  <testcase name="directMp4Accepted" classname="com.rabie.tv2.OfflinePolicy148Test" time="0.0"/>
+  <testcase name="aviAccepted" classname="com.rabie.tv2.OfflinePolicy148Test" time="0.0"/>
+  <testcase name="mkvAccepted" classname="com.rabie.tv2.OfflinePolicy148Test" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,28 @@
+{
+  "sample_day_only": "2026-11-23",
+  "provider_total_games": 137,
+  "selected": [
+    {
+      "league_id": 17,
+      "league_ar": "الدوري الإيطالي",
+      "start": "2026-11-23T20:45:00+01:00",
+      "home": "مونزا",
+      "away": "فيورنتينا"
+    },
+    {
+      "league_id": 7,
+      "league_ar": "الدوري الإنجليزي الممتاز",
+      "start": "2026-11-23T21:00:00+01:00",
+      "home": "برينتفورد",
+      "away": "إيفرتون"
+    },
+    {
+      "league_id": 11,
+      "league_ar": "الدوري الإسباني",
+      "start": "2026-11-23T21:00:00+01:00",
+      "home": "ليفانتي",
+      "away": "إلتشي"
+    }
+  ],
+  "note": "Server ignored competition query in sample; local ID filtering is mandatory."
+}

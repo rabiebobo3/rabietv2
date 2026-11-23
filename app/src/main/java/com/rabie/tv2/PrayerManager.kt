@@ -268,23 +268,46 @@ object PrayerManager {
         Thread(object : Runnable { public override fun run() {
             // 1) 365scores — تغطية كاملة: أبطال أوروبا والكبار (مئات المباريات يومياً)
             try {
-                var c1 = java.net.URL("https://webws.365scores.com/web/games/current?appTypeId=5&langId=1&timezoneName=UTC&userCountryId=21&sports=1").openConnection() as java.net.HttpURLConnection
+                val matchDay153 = java.net.URLEncoder.encode(MatchPolicy153.requestDay(System.currentTimeMillis()), "UTF-8")
+                var c1 = java.net.URL("https://webws.365scores.com/web/games/?appTypeId=5&langId=27&timezoneName=Africa%2FAlgiers&userCountryId=21&sports=1&competitions=7,11,17,35,572&startDate=" + matchDay153 + "&endDate=" + matchDay153).openConnection() as java.net.HttpURLConnection
                 c1.setRequestMethod("GET"); c1.setConnectTimeout(8000); c1.setReadTimeout(10000)
                 var b1: String = ""
                 if (c1.getResponseCode() == 200) { b1 = c1.getInputStream().bufferedReader().use { it.readText() } }
                 try { c1.disconnect() } catch (e2: Exception) {}
-                if (b1.length > 500 && b1.contains("\"games\"")) { onDone(b1); return }
+                if (b1.contains("\"games\"")) { onDone(b1); return }
             } catch (e: Exception) {}
-            // 2) احتياطي: TheSportsDB
+            // The fallback uses UTC calendar days: Algeria's day spans two UTC dates.
             try {
-                val day = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
-                var body: String = ""
-                for (k in arrayOf("123", "3")) {
-                    val conn = java.net.URL("https://www.thesportsdb.com/api/v1/json/" + k + "/eventsday.php?d=" + day + "&s=Soccer").openConnection() as java.net.HttpURLConnection
-                    conn.setRequestMethod("GET"); conn.setConnectTimeout(8000); conn.setReadTimeout(10000)
-                    if (conn.getResponseCode() == 200) { body = conn.getInputStream().bufferedReader().use { it.readText() }; try { conn.disconnect() } catch (e2: Exception) {}; if (body.length > 100 && body.contains("events")) break } else { try { conn.disconnect() } catch (e2: Exception) {} }
+                val now153 = System.currentTimeMillis()
+                val dates153 = arrayOf(MatchPolicy153.previousDay(now153), MatchPolicy153.day(now153))
+                val merged153 = org.json.JSONArray()
+                val seen153 = java.util.HashSet<String>()
+                var success153 = 0
+                for (day153 in dates153) {
+                    var loaded153 = false
+                    for (key153 in arrayOf("123", "3")) {
+                        var conn153: java.net.HttpURLConnection? = null
+                        try {
+                            conn153 = java.net.URL("https://www.thesportsdb.com/api/v1/json/" + key153 + "/eventsday.php?d=" + day153 + "&s=Soccer").openConnection() as java.net.HttpURLConnection
+                            conn153.connectTimeout = 4000; conn153.readTimeout = 6000
+                            if (conn153.responseCode == 200) {
+                                val obj153 = org.json.JSONObject(conn153.inputStream.bufferedReader().use { it.readText() })
+                                if (obj153.has("events")) {
+                                    val events153 = obj153.optJSONArray("events") ?: org.json.JSONArray()
+                                    for (i153 in 0 until events153.length()) {
+                                        val event153 = events153.getJSONObject(i153)
+                                        val identity153 = event153.optString("idEvent", event153.toString())
+                                        if (seen153.add(identity153)) merged153.put(event153)
+                                    }
+                                    loaded153 = true
+                                }
+                            }
+                        } catch (_: Exception) {} finally { try { conn153?.disconnect() } catch (_: Exception) {} }
+                        if (loaded153) break
+                    }
+                    if (loaded153) success153++
                 }
-                onDone(body)
+                if (success153 == 0) onDone("ERR") else onDone(org.json.JSONObject().put("events", merged153).put("partial153", success153 < dates153.size).toString())
             } catch (e: Exception) { onDone("ERR") }
         } }).start()
     }}

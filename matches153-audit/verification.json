@@ -1,0 +1,35 @@
+{
+  "versionCode": 153,
+  "versionName": "7.1-arabic-matches-trial",
+  "sha256": "ec99d463a817be219689d65141d22e32ad85d9ed2a840c343bbf674d0657f89d",
+  "size": 12535008,
+  "tests": {
+    "tests": 80,
+    "failures": 0,
+    "errors": 0
+  },
+  "assemble_success": true,
+  "device_test": false,
+  "public_deployment": false,
+  "approved_365_ids": [
+    7,
+    11,
+    17,
+    35,
+    572
+  ],
+  "verified_sportsdb_ids": [
+    4328,
+    4335,
+    4332,
+    4334,
+    4480
+  ],
+  "timezone": "Africa/Algiers",
+  "arabic_primary_language_id": 27,
+  "unknown_fallback_team_names_preserved_not_invented": true,
+  "initial_combined_build_test": "Daemon exhausted metaspace; separate assemble and tests succeeded",
+  "delta_base_sha256": "0fa83fe1dd09d5b1e01b6d2ad2852b5cb5ff4a1589ca54f62654b78454c95fa2",
+  "delta_size": 586470,
+  "delta_restoration_verified": true
+}

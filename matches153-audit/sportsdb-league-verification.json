@@ -1,0 +1,32 @@
+[
+  {
+    "id": 4328,
+    "status": 200,
+    "name": "English Premier League",
+    "country": "England"
+  },
+  {
+    "id": 4335,
+    "status": 200,
+    "name": "Spanish La Liga",
+    "country": "Spain"
+  },
+  {
+    "id": 4332,
+    "status": 200,
+    "name": "Italian Serie A",
+    "country": "Italy"
+  },
+  {
+    "id": 4334,
+    "status": 200,
+    "name": "French Ligue 1",
+    "country": "France"
+  },
+  {
+    "id": 4480,
+    "status": 200,
+    "name": "UEFA Champions League",
+    "country": "Europe"
+  }
+]
