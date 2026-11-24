@@ -1,0 +1,9 @@
+{
+  "scope": "movies and live fail per user",
+  "visible_toast": "رفض SetAVTransportURI (رمز 0)",
+  "zero_is_default_not_confirmed_device_error": true,
+  "control_failure_or_missing_diagnostics_before_picture": true,
+  "156_control_functions_normalized_identical160": true,
+  "cause_unconfirmed": true,
+  "no161_publication": true
+}

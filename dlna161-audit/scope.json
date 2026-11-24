@@ -1,0 +1,16 @@
+{
+  "changed_existing": [
+    "app/build.gradle",
+    "app/src/main/java/com/rabie/tv2/MainDlna.kt"
+  ],
+  "Chromecast_all_paths_byte_identical160": true,
+  "DLNA_discovery_proxy_source_selection_and_attempt_sequence_unchanged": true,
+  "resources_manifest_signer_config_unchanged": true,
+  "new_files": [
+    "DlnaControl161.java",
+    "DlnaControl161Test.java"
+  ],
+  "purpose": "DLNAcontrol diagnostics + fault parsing;not claimed devicevideo fix",
+  "behavior": "bounded32KiBSOAPread;namespacedfaults;HTTPstatusandallowlistedexception;UTF8fixedlength;noPOSTredirecttoGET;SOAPfault200notaccepted;noURLsorrawresponseslogged",
+  "publication": false
+}

@@ -1,0 +1,24 @@
+{
+  "versionCode": 161,
+  "versionName": "7.9-dlna-control-diagnostic-trial",
+  "sha256": "d4adcaaf93b79ae515ac30a98cdb25111fbafe91350858f53b4d4b66c9232cd6",
+  "size": 12993684,
+  "tests": {
+    "tests": 151,
+    "failures": 0,
+    "errors": 0
+  },
+  "assemble_success": true,
+  "device_test": false,
+  "public_deployment": false,
+  "delta_base160_sha256": "4aa331564abc1c62b77cabe59a961f9eccb429d45c291c08f7999da02bf404e5",
+  "delta_size": 610797,
+  "delta_restoration_verified": true,
+  "source161_zip_sha256": "012b54f8b5bd36855115d6068a76f300babad73129aa08e6b1d697db3801aac8",
+  "source_base160_zip_sha256": "aa509b8044ae02a7284afa7933b052cee89d847020786dab3c4cc376f0d21ddf",
+  "source_delta_size": 12609,
+  "source_restoration_verified": true,
+  "appearance_resources_byte_identical160": true,
+  "build_note": "first161attempt assemble512heap/256meta;tests256heap/384meta success",
+  "purpose": "DLNAcontrol diagnostic trial;devicevideo fix unproven"
+}
