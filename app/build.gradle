@@ -2,7 +2,7 @@ plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.android'; id 'c
 android {
 namespace 'com.rabie.tv2'
 compileSdk 34
-defaultConfig { applicationId "com.rabie.tv2"; minSdk 21; targetSdk 34; versionCode 161; versionName "7.9-dlna-control-diagnostic-trial" }
+defaultConfig { applicationId "com.rabie.tv2"; minSdk 21; targetSdk 34; versionCode 162; versionName "8.0-dlna-endpoint-trial" }
 signingConfigs {
 debug { storeFile file("debug.keystore"); storePassword "android"; keyAlias "androiddebugkey"; keyPassword "android" }
 release { storeFile file("debug.keystore"); storePassword "android"; keyAlias "androiddebugkey"; keyPassword "android" }

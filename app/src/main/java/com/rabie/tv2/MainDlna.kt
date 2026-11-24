@@ -160,11 +160,8 @@ internal fun MainActivity.dlnaTryIP(ip: String) { Thread({ var hitC: String = ""
 var ports: Array<String> = arrayOf("49152", "49153", "49154", "8224", "80", "8080", "8081", "5000", "40000", "60000")
 var paths: Array<String> = arrayOf("/description.xml", "/dev.xml", "/MediaServerDevDesc.xml", "/MediaRendererDevDesc.xml", "/MediaRenderer/desc.xml", "/gatedesc.xml", "/")
 outer@ for (pt in ports) { for (pth in paths) { try { var loc: String = "http://" + ip + ":" + pt + pth; var c: java.net.HttpURLConnection = java.net.URL(loc).openConnection() as java.net.HttpURLConnection; c.setConnectTimeout(700); c.setReadTimeout(900); var jn: String = c.getInputStream().bufferedReader().use { it.readText() }; try { c.disconnect() } catch (eD: Exception) {}
-var ai: Int = jn.indexOf("urn:schemas-upnp-org:service:AVTransport"); if (ai < 0) continue
-var svc: String = "urn:schemas-upnp-org:service:AVTransport:1"; var se: Int = jn.indexOf("<", ai); if (se > ai) svc = jn.substring(ai, se)
-var ctrl: String = ""; var ci: Int = jn.indexOf("<controlURL>", ai); if (ci >= 0) { var ce: Int = jn.indexOf("</controlURL>", ci); if (ce > ci) ctrl = jn.substring(ci + 12, ce).trim() }
-if (ctrl.isEmpty()) { var ci2: Int = jn.indexOf("<controlURL>"); if (ci2 >= 0) { var ce2: Int = jn.indexOf("</controlURL>", ci2); if (ce2 > ci2) ctrl = jn.substring(ci2 + 12, ce2).trim() } }
-if (!ctrl.isEmpty()) { if (!ctrl.startsWith("/")) ctrl = "/" + ctrl; hitC = ctrl; hitB = "http://" + ip + ":" + pt; hitS = svc; break@outer } } catch (e1: Exception) {} } }
+val endpoint162 = DlnaEndpoint162.parse(jn, loc) ?: continue
+hitC = endpoint162.control; hitB = ""; hitS = endpoint162.service; break@outer } catch (e1: Exception) {} } }
 runOnUiThread({ try { if (hitC.isEmpty()) { Toast.makeText(this, "لم أجد خدمة DLNA على " + ip + " — تأكد من IP في قائمة الجهاز ← الشبكة وأن الجهاز مشغّل", Toast.LENGTH_LONG).show(); return@runOnUiThread }; dlnaLastSvc = (if (hitS.isEmpty()) "urn:schemas-upnp-org:service:AVTransport:1" else hitS); dlnaSaveLast("جهاز " + ip, hitB, hitC, dlnaLastSvc); dlnaSend(hitB + hitC, currentCh.u, currentCh.n) } catch (e2: Exception) {} })
 }).start() }
 
@@ -175,10 +172,19 @@ var found: java.util.LinkedHashMap<String, String> = java.util.LinkedHashMap(); 
 try { var grp: java.net.InetAddress = java.net.InetAddress.getByName("239.255.255.250"); sock.setSoTimeout(900); var sts: Array<String> = arrayOf("urn:schemas-upnp-org:service:AVTransport:1", "upnp:rootdevice", "ssdp:all"); var t0: Long = System.currentTimeMillis(); var tick: Int = 0
 while (System.currentTimeMillis() - t0 < 4500) { try { var st: String = sts.get(tick % 3); tick++; var req: String = "M-SEARCH * HTTP/1.1" + CRLF + "HOST: 239.255.255.250:1900" + CRLF + "MAN: \"ssdp:discover\"" + CRLF + "MX: 2" + CRLF + "ST: " + st + CRLF + CRLF; var pk0: java.net.DatagramPacket = java.net.DatagramPacket(req.toByteArray(), req.length, grp, 1900); sock.send(pk0) } catch (eS1: Exception) {}; try { var buf: ByteArray = ByteArray(4096); var pk: java.net.DatagramPacket = java.net.DatagramPacket(buf, buf.size); sock.receive(pk); var txt: String = String(pk.getData(), 0, pk.getLength()); var loc: String = ""; var low: String = txt.toLowerCase(); var li: Int = low.indexOf("location:"); if (li >= 0) { var le: Int = txt.indexOf(CRLF, li); if (le > li) loc = txt.substring(li + 9, le).trim() }; if (!loc.isEmpty() && !found.containsKey(loc)) found.put(loc, loc) } catch (eT: Exception) {} } } catch (eG: Exception) {}; try { sock.close() } catch (eC0: Exception) {}
 for (loc in found.keys) { try { var c: java.net.HttpURLConnection = java.net.URL(loc).openConnection() as java.net.HttpURLConnection; c.setConnectTimeout(2500); c.setReadTimeout(2500); var jn: String = c.getInputStream().bufferedReader().use { it.readText() }; try { c.disconnect() } catch (eD1: Exception) {}
-var fname: String = ""; var fi: Int = jn.indexOf("<friendlyName>"); if (fi >= 0) { var fe: Int = jn.indexOf("</friendlyName>", fi); if (fe > fi) fname = jn.substring(fi + 14, fe).trim() }
-var ai: Int = jn.indexOf("urn:schemas-upnp-org:service:AVTransport"); if (ai >= 0) { var svc: String = "urn:schemas-upnp-org:service:AVTransport:1"; var se: Int = jn.indexOf("<", ai); if (se > ai) svc = jn.substring(ai, se)
-var ctrl: String = ""; var ci: Int = jn.indexOf("<controlURL>", ai); if (ci >= 0) { var ce: Int = jn.indexOf("</controlURL>", ci); if (ce > ci) ctrl = jn.substring(ci + 12, ce).trim() }
-if (!ctrl.isEmpty()) { var u2: java.net.URI = java.net.URI(loc); var base: String = u2.getScheme() + "://" + u2.getHost() + (if (u2.getPort() > 0) ":" + u2.getPort() else ""); if (!ctrl.startsWith("/")) ctrl = "/" + ctrl; names.add(if (fname.isEmpty()) "شاشة DLNA" else fname); ctrls.add(base + ctrl); svcs.add(svc) } else { if (!fname.isEmpty() && !noCast.contains(fname)) noCast.add(fname) } } } catch (eD2: Exception) {} } } catch (eOuter: Exception) {}
+val endpoint162 = DlnaEndpoint162.parse(jn, loc)
+if (endpoint162 != null) {
+    val fname = endpoint162.name
+    names.add(if (fname.isEmpty()) "شاشة DLNA" else fname)
+    ctrls.add(endpoint162.control); svcs.add(endpoint162.service)
+    // Repair the saved address only for the same named device on the same host.
+    try {
+        val savedName162 = settingsPref.getString("dlna_last_name", "") ?: ""
+        val savedControl162 = settingsPref.getString("dlna_last_abs", "") ?: ""
+        if (fname.isNotEmpty() && fname == savedName162 && java.net.URI(savedControl162).host?.equals(java.net.URI(endpoint162.control).host, true) == true)
+            dlnaSaveLast(fname, endpoint162.control, "", endpoint162.service)
+    } catch (e162: Exception) {}
+} } catch (eD2: Exception) {} } } catch (eOuter: Exception) {}
 try { if (ml != null && ml.isHeld) ml.release() } catch (eMR: Exception) {}
 runOnUiThread({ try { dlnaBusy = false; if (names.isEmpty()) { var lA2: String = settingsPref.getString("dlna_last_abs", "") ?: ""
 var opts: MutableList<String> = ArrayList(); var oK: MutableList<Int> = ArrayList()

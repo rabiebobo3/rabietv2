@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rabie.tv2.DlnaControl161Test" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-11-24T16:23:01" hostname="e2b.local" time="0.013">
+  <properties/>
+  <testcase name="soapFaultIn200NotSuccess" classname="com.rabie.tv2.DlnaControl161Test" time="0.007"/>
+  <testcase name="realPostAndFaultResponse" classname="com.rabie.tv2.DlnaControl161Test" time="0.002"/>
+  <testcase name="timeoutLabelNoSecrets" classname="com.rabie.tv2.DlnaControl161Test" time="0.0"/>
+  <testcase name="soapFaultWithoutNumberNotSuccess" classname="com.rabie.tv2.DlnaControl161Test" time="0.001"/>
+  <testcase name="invalidFault" classname="com.rabie.tv2.DlnaControl161Test" time="0.0"/>
+  <testcase name="invalidControl" classname="com.rabie.tv2.DlnaControl161Test" time="0.0"/>
+  <testcase name="connectionLabel" classname="com.rabie.tv2.DlnaControl161Test" time="0.0"/>
+  <testcase name="successfulReply" classname="com.rabie.tv2.DlnaControl161Test" time="0.0"/>
+  <testcase name="http500NotZero" classname="com.rabie.tv2.DlnaControl161Test" time="0.0"/>
+  <testcase name="plainFault" classname="com.rabie.tv2.DlnaControl161Test" time="0.001"/>
+  <testcase name="noHeaderInjection" classname="com.rabie.tv2.DlnaControl161Test" time="0.0"/>
+  <testcase name="namespacedFault" classname="com.rabie.tv2.DlnaControl161Test" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

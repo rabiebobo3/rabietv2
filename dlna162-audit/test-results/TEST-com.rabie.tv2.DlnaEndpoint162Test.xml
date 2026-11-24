@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rabie.tv2.DlnaEndpoint162Test" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-11-24T16:23:01" hostname="e2b.local" time="0.041">
+  <properties/>
+  <testcase name="rejectNonHttp" classname="com.rabie.tv2.DlnaEndpoint162Test" time="0.001"/>
+  <testcase name="xmlEntitiesDecoded" classname="com.rabie.tv2.DlnaEndpoint162Test" time="0.018"/>
+  <testcase name="rejectEmptyControl" classname="com.rabie.tv2.DlnaEndpoint162Test" time="0.002"/>
+  <testcase name="rejectExternalEntities" classname="com.rabie.tv2.DlnaEndpoint162Test" time="0.0"/>
+  <testcase name="rootRelative" classname="com.rabie.tv2.DlnaEndpoint162Test" time="0.0"/>
+  <testcase name="serviceOrderNotAssumed" classname="com.rabie.tv2.DlnaEndpoint162Test" time="0.002"/>
+  <testcase name="urlBaseRespected" classname="com.rabie.tv2.DlnaEndpoint162Test" time="0.001"/>
+  <testcase name="rejectMissingService" classname="com.rabie.tv2.DlnaEndpoint162Test" time="0.002"/>
+  <testcase name="legacyAbsoluteControlFailsWhileResolvedControlSucceeds" classname="com.rabie.tv2.DlnaEndpoint162Test" time="0.005"/>
+  <testcase name="absoluteNotPrepended" classname="com.rabie.tv2.DlnaEndpoint162Test" time="0.0"/>
+  <testcase name="otherServiceNotSelected" classname="com.rabie.tv2.DlnaEndpoint162Test" time="0.001"/>
+  <testcase name="prefixedXml" classname="com.rabie.tv2.DlnaEndpoint162Test" time="0.002"/>
+  <testcase name="descriptionRelative" classname="com.rabie.tv2.DlnaEndpoint162Test" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

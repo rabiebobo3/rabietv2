@@ -1,0 +1,15 @@
+{
+  "changed_existing": [
+    "app/build.gradle",
+    "app/src/main/java/com/rabie/tv2/MainDlna.kt"
+  ],
+  "Cast_player_rescue_catalogue_downloads_resources_manifest_identical161": true,
+  "DLNA_service_proxy_stream_source_and_SOAP_sender_identical161": true,
+  "DLNA_changes": "AVTransport endpoint XML+URI resolution in discovery/manualIP;refresh saved only same nameddevice samehost",
+  "regression_introduction_not_proven": true,
+  "device_test": false,
+  "new_files": [
+    "DlnaEndpoint162.java",
+    "DlnaEndpoint162Test.java"
+  ]
+}

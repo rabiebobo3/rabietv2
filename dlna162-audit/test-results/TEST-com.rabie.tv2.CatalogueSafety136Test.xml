@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rabie.tv2.CatalogueSafety136Test" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-24T16:22:59" hostname="e2b.local" time="0.035">
+  <properties/>
+  <testcase name="newChannelAndStableWindowResetBudget" classname="com.rabie.tv2.CatalogueSafety136Test" time="0.001"/>
+  <testcase name="snapshotIsIndependent" classname="com.rabie.tv2.CatalogueSafety136Test" time="0.013"/>
+  <testcase name="matchesQualityAndLanguagePrefixesWithoutMixingNumbers" classname="com.rabie.tv2.CatalogueSafety136Test" time="0.007"/>
+  <testcase name="originalRetryThenRescueDespiteEngineRestart" classname="com.rabie.tv2.CatalogueSafety136Test" time="0.0"/>
+  <testcase name="multiWordAliasesPreserved" classname="com.rabie.tv2.CatalogueSafety136Test" time="0.003"/>
+  <testcase name="gallerySnapshotSurvivesConcurrentLoading" classname="com.rabie.tv2.CatalogueSafety136Test" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

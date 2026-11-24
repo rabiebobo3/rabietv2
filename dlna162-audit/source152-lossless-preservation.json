@@ -1,0 +1,9 @@
+{
+  "base_archive": "deliverables/RabieTV2-HANDOVER-v151-with-Admin.tar.xz",
+  "base_member": "RabieTV2-HANDOVER-v151-with-Admin/sources/RabieTV2-v151-LiveRecoveryRefresh-source.zip",
+  "base_sha256": "5733fb3ddc34094360635c6200fda9c679fb5d462d8578b4627aba4ebd4e3aed",
+  "source152_sha256": "53f240421f04dd001e2019bb7ea66ca368125a6f8c6e09733dfcabee83dc9370",
+  "source152_bytes": 1363766,
+  "patch_bytes": 237111,
+  "exact_reconstruction_verified": true
+}

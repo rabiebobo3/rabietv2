@@ -1,0 +1,25 @@
+{
+  "versionCode": 162,
+  "versionName": "8.0-dlna-endpoint-trial",
+  "sha256": "60b5290382d699f222d217a8564fadbf3ba655b0679ce918acf382e0c2a27d3c",
+  "size": 12994538,
+  "tests": {
+    "tests": 164,
+    "failures": 0,
+    "errors": 0
+  },
+  "assemble_success": true,
+  "device_test": false,
+  "public_deployment": false,
+  "delta_base161_sha256": "d4adcaaf93b79ae515ac30a98cdb25111fbafe91350858f53b4d4b66c9232cd6",
+  "delta_size": 639768,
+  "delta_restoration_verified": true,
+  "source162_zip_sha256": "b0343e61f216e18a2c09a27c6c29e2b43bcf8fb2035989ec8514abe58e2cbb9e",
+  "source_base161_zip_sha256": "012b54f8b5bd36855115d6068a76f300babad73129aa08e6b1d697db3801aac8",
+  "source_delta_size": 12903,
+  "source_restoration_verified": true,
+  "appearance_resources_byte_identical161": true,
+  "build_note": "assemble512heap/256meta;tests256heap/384meta succeeded;rerunafteraddingnetworkfixturepassed",
+  "purpose": "Correct reproducible DLNAendpoint parsing bug;rootcauseonuserdevice unconfirmed",
+  "network_fixture": "Legacy absolute control URL =>HTTP404;parsed correctURL=>HTTP200forSetAVTransportURI"
+}

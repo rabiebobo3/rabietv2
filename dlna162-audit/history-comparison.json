@@ -1,0 +1,12 @@
+{
+  "oldest_local_source_version": 114,
+  "not_claimed_first_user_confirmed_success": true,
+  "dlna140_reference": "background fix preserved",
+  "findings": [
+    "114,139DLNAsender/control/discovery code identical",
+    "140added background ownership+notification;service identical current161",
+    "Historical/current discovery prepends origin and slash to controlURL even when absolute;also ignoresURLBaseandrelative description directory",
+    "Reproducibleendpointbuilderdefect,not proven device failure/rootregression",
+    "No full rollback;162planned DLNA endpoint resolution only;Cast unchanged"
+  ]
+}
