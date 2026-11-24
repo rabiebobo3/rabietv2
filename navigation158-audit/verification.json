@@ -1,0 +1,23 @@
+{
+  "versionCode": 158,
+  "versionName": "7.6-retained-catalogue-trial",
+  "sha256": "54ec587ccaa252f4531b85425c72aa12f5c4d7d6e9d8f2afa03ca6a30da33c2d",
+  "size": 12991377,
+  "tests": {
+    "tests": 115,
+    "failures": 0,
+    "errors": 0
+  },
+  "assemble_success": true,
+  "device_test": false,
+  "public_deployment": false,
+  "delta_base157_sha256": "0bdcbe5bf58746b82e4f5c0f31e5a9b010c223af1561d4909e8ea9736e86bbdc",
+  "delta_size": 642115,
+  "delta_restoration_verified": true,
+  "source158_zip_sha256": "1379c1eb4eaeedc75d74b8d811f888819312d8a5f08146e80b04dd4965155239",
+  "source_base157_zip_sha256": "71647cdfc613e610686a0fc4f47e1334b22a27842ef12f535c5b226ed5a1aa2d",
+  "source_delta_size": 35313,
+  "source_restoration_verified": true,
+  "appearance_resources_byte_identical157": true,
+  "build_note": "initial768heap/384meta daemon disappeared and sandbox temporarily unresponsive;512heap/256meta retry succeeded;tests256/384separately succeeded"
+}

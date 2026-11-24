@@ -1,0 +1,28 @@
+{
+  "published": true,
+  "public_node": "updates/rabie_tv2",
+  "meta": {
+    "msg": "v158 — تجربة الاحتفاظ بالقوائم عند العودة للرئيسية وفتح القنوات أو الأفلام أو المسلسلات مجددًا. تعديل التنقل وتجديد اتصال MAC دون طلب إعادة تحميل كاملة من مدخل القسم عند غياب التوكن. نفس الشكل والتوقيع. يرجى اختبار التنقل والترتيب والتحديث اليدوي. حدّث دون حذف التطبيق للحفاظ على بياناتك وتنزيلاتك.",
+    "parts": 27,
+    "sha": "54ec587ccaa252f4531b85425c72aa12f5c4d7d6e9d8f2afa03ca6a30da33c2d",
+    "size": 12991377,
+    "versionCode": 158,
+    "vname": "7.6-retained-catalogue-trial"
+  },
+  "full_apk_readback_verified": true,
+  "candidate_equals_public": true,
+  "backup157_complete_exact_verified": true,
+  "protected_nodes_exact_unchanged": [
+    "rabie_tv2_backup_v156",
+    "rabie_tv2_backup_v155",
+    "rabie_tv2_backup_v154",
+    "rabie_tv2_backup_v153",
+    "rabie_tv2_backup_v152",
+    "rabie_tv2_backup_v151",
+    "rabie_tv2_backup_v150",
+    "rabie_admin"
+  ],
+  "conditional_atomic_write": true,
+  "source_zip_sha256": "1379c1eb4eaeedc75d74b8d811f888819312d8a5f08146e80b04dd4965155239",
+  "device_test": false
+}

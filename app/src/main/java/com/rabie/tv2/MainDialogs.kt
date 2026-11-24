@@ -255,7 +255,7 @@ try { vn126 = getPackageManager().getPackageInfo(getPackageName(), 0).versionNam
 var sd: AlertDialog = PremiumDialogBuilder152(this)
 .setTitle("⚙️ الإعدادات — Rabie Pro · v" + vn126)
 .setItems(arrayOf<String>(      "🎬 أقسام الواجهة الرئيسية"      ,      "🗂️ إدارة المحتوى"      ,       "📁 الأقسام المخفية"      ,       "🖼️ تغيير الخلفية"      , kidsText,       "📺 كروم كاست: "       + ((if (isCasting)     "متصل"     else     "غير متصل"    )),       "🚪 خروج من التطبيق"      , "📥 تنزيلاتي", "⬇ تحميل الفيلم / الحلقة الحالية"), { dialog, which ->
-if (which == 0) { try { var ih: android.content.Intent = android.content.Intent(this, com.rabie.tv2.HomeActivity::class.java); ih.putExtra("open_rows_picker", true); ih.addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP); startActivity(ih); } catch (eH: Exception) {} }
+if (which == 0) { try { var ih: android.content.Intent = android.content.Intent(this, com.rabie.tv2.HomeActivity::class.java); ih.putExtra("open_rows_picker", true); ih.addFlags(android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP); startActivity(ih); } catch (eH: Exception) {} }
 else if (which == 1) showManageContentDialog();
 else if (which == 2) showHiddenGroupsDialog();
 else if (which == 3) showBackgroundSelector();

@@ -1,0 +1,15 @@
+{
+  "full157_firebase_backup_verified": true,
+  "source_zip_matches_public157": true,
+  "source157_sha256": "71647cdfc613e610686a0fc4f47e1334b22a27842ef12f535c5b226ed5a1aa2d",
+  "public_stays157": true,
+  "meta": {
+    "msg": "v157 — نسخة تجريبية لإعادة تنظيم الكود مع نفس شكل ووظائف v156. نجح البناء والاختبارات؛ التحقق على الأجهزة ما زال مطلوبًا. يرجى تجربة تحديث بيانات السيرفر والترتيب والمفضلة والبث والرجوع. حدّث فوق النسخة الحالية دون حذف التطبيق للحفاظ على بياناتك وتنزيلاتك.",
+    "parts": 27,
+    "sha": "0bdcbe5bf58746b82e4f5c0f31e5a9b010c223af1561d4909e8ea9736e86bbdc",
+    "size": 12987770,
+    "versionCode": 157,
+    "vname": "7.5-refactor-isolated-trial"
+  },
+  "published158": false
+}

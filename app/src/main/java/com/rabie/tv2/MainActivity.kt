@@ -62,6 +62,9 @@ import org.json.JSONException;
 // انظر ARCHITECTURE-AR.md لخريطة الملفات وأين تصلح كل مشكلة.
 // ═══════════════════════════════════════════════════════════════════
 class MainActivity : AppCompatActivity() {
+internal var catalogueRequest158 = 0
+internal val screenInstance158 = java.util.UUID.randomUUID().toString().take(8)
+
 internal var exitDialog154: AlertDialog? = null
 internal var rootNavigationDialog154: AlertDialog? = null
 
@@ -304,6 +307,7 @@ requestQueue.start();
 installRefreshListener151();
 filePicker = registerForActivityResult(ActivityResultContracts.GetContent(), { uri ->  if (uri != null) { selectedFilePath = uri.toString(); Toast.makeText(this,       "✅ تم اختيار: "       + getFileName(uri), Toast.LENGTH_SHORT).show(); } });
 settingsPref = getSharedPreferences(      "app_settings"      , MODE_PRIVATE);
+traceNavigation158("create")
 cachePref = getSharedPreferences(      "smart_cache"      , MODE_PRIVATE);
 serverPref = getSharedPreferences(      "servers"      , MODE_PRIVATE);
 activeServerId = serverPref.getString(      "active_server"      ,       ""      ) ?:     ""    ;
@@ -610,6 +614,7 @@ internal val refreshDone151=hashSetOf<String>()
 internal var m3uLoad135 = java.util.concurrent.atomic.AtomicInteger(0)
  protected override fun onNewIntent(intent: Intent) {
 super.onNewIntent(intent);
+traceNavigation158("reuse_intent")
 try {
 if (intent == null) return;
 var mode: String? = intent.getStringExtra(      "home_mode"      )
@@ -769,7 +774,7 @@ protected override fun onStop() { super.onStop();
 try { wasPlayB4Stop9 = (exoPlayer != null && (exoPlayer!!.isPlaying() || exoPlayer!!.getPlaybackState() == androidx.media3.common.Player.STATE_BUFFERING)); if (wasPlayB4Stop9 && exoPlayer != null) { exoPlayer!!.stop(); exoPlayer!!.clearMediaItems() } } catch (eOS9: Exception) {}
 // Order is persisted on explicit moves, never from a transient onStop adapter.
 releaseSmartLocks(); saveCurrentPlaybackTime(); try { if (exoPlayer != null) { exoPlayer!!.stop(); } } catch (e: Exception) {} }
- protected override fun onDestroy() { super.onDestroy();freezeStop9();novaStopGuard9();try { novaStartRun9?.let { handler.removeCallbacks(it) } } catch (eND9: Exception) {}
+ protected override fun onDestroy() { traceNavigation158("destroy");catalogueRequest158++; super.onDestroy();freezeStop9();novaStopGuard9();try { novaStartRun9?.let { handler.removeCallbacks(it) } } catch (eND9: Exception) {}
 releaseSmartLocks(); saveCurrentPlaybackTime(); stopHeartbeat(); stopFloatingTextTimer(); if (isInit_requestQueue) { requestQueue.cancelAll(REQUEST_TAG); requestQueue.stop(); }; handler.removeCallbacksAndMessages(null); if (heartbeatHandler != null) heartbeatHandler.removeCallbacksAndMessages(null); try { if (exoPlayer != null) { exoPlayer!!.stop(); exoPlayer!!.release(); exoPlayer = null; } } catch (e: Exception) {}; try { if (novaPendPlayer9 != null) { novaPendPlayer9!!.stop(); novaPendPlayer9!!.release(); novaPendPlayer9 = null } } catch (ePD12: Exception) {}; try { Glide.with(this).onDestroy(); } catch (e: Exception) {}; if (isInit_castContext && isInit_sessionManagerListener) { try { castContext.getSessionManager().removeSessionManagerListener(sessionManagerListener, CastSession::class.java); } catch (e: Exception) {} } }
  protected override fun onStart() { super.onStart(); try { if (wasPlayB4Stop9 && !isCasting && !CastProxyService143.active) { wasPlayB4Stop9 = false; handler.postDelayed({ try { if (isInit_currentCh) reprepareCurrent() } catch (eRS9: Exception) {} }, 600) } } catch (eST9: Exception) {} }
 protected override fun onResume() { super.onResume(); hideSystemUI();liveForeground151=true;handler.removeCallbacks(liveWatch151);handler.post(liveWatch151); }

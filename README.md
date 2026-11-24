@@ -1,3 +1,3 @@
-# RabieTV2 v157 isolated refactor trial - NOT PUBLISHED
+# RabieTV2 v158 retained catalogue trial
 
-Read refactor-review/STATE157.md. Public stays156. 103 tests pass; no device testing. Missing13favoritesfunctions restored from156; Contextimports fixed; original DLNAActivitylock preserved. No runtime equivalence or speed guarantee.
+Published with user approval. See navigation158-audit/STATE.md and publication158/published.json. 115 tests pass; no device test yet. Home navigation reuses content screen; missing MACsession no longer calls full load from category entrypoints. Same157visuals and signer.

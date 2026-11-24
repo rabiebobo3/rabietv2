@@ -1,0 +1,22 @@
+{
+  "changed_existing_files": [
+    "app/build.gradle",
+    "app/src/main/AndroidManifest.xml",
+    "app/src/main/java/com/rabie/tv2/MainDialogs.kt",
+    "app/src/main/java/com/rabie/tv2/MainStalker.kt",
+    "app/src/main/java/com/rabie/tv2/MainActivity.kt"
+  ],
+  "all_resources_byte_identical157": true,
+  "manifest_only_home_launchMode_changed": true,
+  "existing_stalker_functions_changed": [
+    "loadStalkerMoviesInCategory",
+    "loadStalkerSeriesInCategory",
+    "reconnectStalkerIfNeeded"
+  ],
+  "other_stalker_functions_handshake_playback_parsers_pagination_unchanged": true,
+  "all_other_existing_source_byte_identical157": true,
+  "source_cache_limits_unchanged": true,
+  "no_automatic_full_reload_in_category_missing_token_branches": true,
+  "device_test": false,
+  "public_still157": true
+}
