@@ -1,0 +1,78 @@
+{
+  "input_url": "https://drive.google.com/file/d/1QUmcEBdMhjYlIXMrhUSNgJK1DwAn1fdS/view",
+  "container_sha256": "9ea3a95c893406dd447f178d026864a654307832c586e9974a7ea5b35217c47e",
+  "container_bytes": 12772140,
+  "package": "com.castify",
+  "version_name": "12.315",
+  "version_code": 10315,
+  "min_sdk": 32,
+  "target_sdk": 36,
+  "artifact_hashes": {
+    "split_config.xxhdpi.apk": {
+      "sha256": "685da1ac70ab7b1ae7fdba2acab56b29564f25839cea7a8d17f1b7c589095c89",
+      "bytes": 198990,
+      "dex": [],
+      "native_libraries": []
+    },
+    "base.apk": {
+      "sha256": "876d31b09aa13fc3d52582af4aba5adc64a0a9d070afd6b1f2c2bda7c153c16e",
+      "bytes": 20356983,
+      "dex": [
+        [
+          "classes.dex",
+          9082824
+        ],
+        [
+          "classes2.dex",
+          8833620
+        ],
+        [
+          "classes3.dex",
+          469704
+        ],
+        [
+          "classes4.dex",
+          191032
+        ]
+      ],
+      "native_libraries": []
+    },
+    "split_config.ar.apk": {
+      "sha256": "ca9aa15a9aec18492352a3d16abc3f61853115bf9d44d4d275b7825768d50987",
+      "bytes": 90322,
+      "dex": [],
+      "native_libraries": []
+    },
+    "split_expansion.apk": {
+      "sha256": "bb22656a6debab8757c7041535da5c4a3fc9c60d08018eb862807c81eacfc6f6",
+      "bytes": 5898754,
+      "dex": [
+        [
+          "classes.dex",
+          5823628
+        ]
+      ],
+      "native_libraries": []
+    },
+    "split_config.fr.apk": {
+      "sha256": "b17cec8c8c5644d6839397182020961e173353b30863b653a118f7bbf3ae32c5",
+      "bytes": 90322,
+      "dex": [],
+      "native_libraries": []
+    },
+    "split_config.arm64_v8a.apk": {
+      "sha256": "ebee67e0f3159baac4c62a4b54b370184ef5e30c9331471679bcf8d385437619",
+      "bytes": 20796,
+      "dex": [],
+      "native_libraries": [
+        "lib/arm64-v8a/libdatastore_shared_counter.so",
+        "lib/arm64-v8a/libpython.bin.so"
+      ]
+    }
+  },
+  "analysis": "static only;no app execution,no LAN receiver/device capture",
+  "tool": "JADX1.5.7 targeted simplemode;fullappdecompile attempts OOM;targeted classes succeeded",
+  "app_changes": false,
+  "publication": false,
+  "public_version": 162
+}

@@ -1,0 +1,118 @@
+[
+  {
+    "derived_file": "DLNAService.java",
+    "sha256": "677ade6ec360f065dac477f738d595ed8177f8e3c749d382868a2a5e4a5324f5",
+    "line_ranges": [
+      [
+        444,
+        488
+      ],
+      [
+        575,
+        630
+      ],
+      [
+        730,
+        755
+      ],
+      [
+        947,
+        975
+      ],
+      [
+        980,
+        1046
+      ]
+    ],
+    "finding": "Separate ConnectSDK DLNA service;SetURI thenPlay callback;SOAP headers;DOM SOAP/DIDL metadata;mimeparameter"
+  },
+  {
+    "derived_file": "CastService.java",
+    "sha256": "e8f012b4dc917308802e944ed2a0f2ecc319322f120ffbd885eaa57bd2c2b9f0",
+    "line_ranges": [
+      [
+        1124,
+        1183
+      ],
+      [
+        1581,
+        1610
+      ]
+    ],
+    "finding": "Separate Google Cast service;media URL/mime/metadata loading;two player paths present"
+  },
+  {
+    "derived_file": "lib.ko.r.java",
+    "sha256": "c5596cfe036bf8f4c02af710375af423d99d0a2c2a5b00588b17dd90fa4a0f7a",
+    "line_ranges": [
+      [
+        30,
+        80
+      ],
+      [
+        100,
+        125
+      ]
+    ],
+    "finding": "LocalServerSocket and distinctroutefamilies URL/HLS/key/file/content/TS"
+  },
+  {
+    "derived_file": "lib.ko.D.java",
+    "sha256": "72da6575ab427d6e7d5670df97e9616259b0595c00bc9bb2bdd3ca8597482be5",
+    "line_ranges": [
+      [
+        90,
+        165
+      ]
+    ],
+    "finding": "ContentResolverfile route;AcceptRanges,ContentType,ContentLength,206,ContentRange;NOT blanketproofremote-rangeperfect"
+  },
+  {
+    "derived_file": "lib.ko.c0.java",
+    "sha256": "3021ca8be36ce435d89c7a23244f52b8b9fd1c80313182d93c7ba10c11a18372",
+    "line_ranges": [
+      [
+        90,
+        177
+      ]
+    ],
+    "finding": "Upstream ContentType forwarded;per-mediaheaders merged;incomingrange retained ratherthan overwritten bymediaheaders;conditionalDLNAheaders;GETHEADadvertisementnotfullHEADproof"
+  },
+  {
+    "derived_file": "lib.ko.h0.java",
+    "sha256": "e4dd2712e67532a48bca42dde82ea232e35d7c51db2509851aa4cb0dc254e2c5",
+    "line_ranges": [
+      [
+        95,
+        160
+      ]
+    ],
+    "finding": "Remote media route examines incomingRange/upstreamContentType/ContentLength/ContentRange"
+  },
+  {
+    "derived_file": "lib.no.a0.java",
+    "sha256": "ed41a24f30fc6cf2bcd7e9f0bac541c93677de1ea707ff6bbdf762df3fc129d0",
+    "line_ranges": [
+      [
+        125,
+        140
+      ],
+      [
+        243,
+        275
+      ]
+    ],
+    "finding": "Sourceprobe usesRangebytes0-1023;readscontenttypeandsize"
+  },
+  {
+    "derived_file": "lib.imedia.PlayConfig.java",
+    "sha256": "0aeb9037a07e12eccf4779bb06bf79e001c5dd3f233827d0a482368af721b5c3",
+    "line_ranges": [
+      [
+        1,
+        82
+      ]
+    ],
+    "finding": "Per-mediaoptionsHLS/TS/writeDlnaHdr;conversionfieldnamesnotprooftranscoding"
+  }
+]

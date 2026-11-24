@@ -1,0 +1,15 @@
+{
+  "RabieTV2_162_source_untouched": true,
+  "public162_untouched": true,
+  "Castify_not_executed_or_resigned": true,
+  "Castify_proprietary_source_not_copied_into_RabieTV2": true,
+  "full_apks_and_decompiled_sources_only_in_excluded_cache": true,
+  "can_redownload_from_user_Drive_link": true,
+  "unverified": [
+    "runtimeRouteChosenForUsersTV",
+    "actualControlIOexception",
+    "sameMediaSameReceiverPairedNetworkCapture",
+    "fullHEADrouting",
+    "automatictranscodingbehavior"
+  ]
+}

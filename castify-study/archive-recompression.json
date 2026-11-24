@@ -1,0 +1,11 @@
+{
+  "old_archive_sha256": "616e53183e3908660abb9f0bc80215b7f82d65267e601e9dd18e194eaf281383",
+  "old_bytes": 100543660,
+  "new_archive_sha256": "90cce1ac2a7f63e96f6bf0a2fc1eebdb2f2e1c8c3e4caa75f20ffa6b296189be",
+  "new_bytes": 100915416,
+  "tar_stream_sha256": "9b5967b489952acd2fdd0990f164a214ac77f95db54ad586b3d5a892d8e509a1",
+  "tar_stream_bytes": 320808960,
+  "tar_stream_exact_verified": true,
+  "no_members_removed_or_changed": true,
+  "replaced": false
+}
