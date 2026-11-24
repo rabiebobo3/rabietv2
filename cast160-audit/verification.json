@@ -1,0 +1,23 @@
+{
+  "versionCode": 160,
+  "versionName": "7.8-live-cast-handoff-trial",
+  "sha256": "4aa331564abc1c62b77cabe59a961f9eccb429d45c291c08f7999da02bf404e5",
+  "size": 12992065,
+  "tests": {
+    "tests": 139,
+    "failures": 0,
+    "errors": 0
+  },
+  "assemble_success": true,
+  "device_test": false,
+  "public_deployment": false,
+  "delta_base159_sha256": "7333c51caa9ee7caf1ce62a3409f70c77d57876e386d1dbc537c864117864e60",
+  "delta_size": 610555,
+  "delta_restoration_verified": true,
+  "source160_zip_sha256": "aa509b8044ae02a7284afa7933b052cee89d847020786dab3c4cc376f0d21ddf",
+  "source_base159_zip_sha256": "7ec7c0ec7107c908e7fe01bba1058e80351d0f4b395d732a2611ebb098ccc35b",
+  "source_delta_size": 16826,
+  "source_restoration_verified": true,
+  "appearance_resources_byte_identical159": true,
+  "build_note": "assemble512heap/256meta;tests256heap/384meta;first160attempt succeeded"
+}

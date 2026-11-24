@@ -1,0 +1,8 @@
+fun castCurrent() {
+try {
+if (!this@MainActivity::currentCh.isInitialized) { Toast.makeText(this,       "اختر قناة أولاً"      , Toast.LENGTH_SHORT).show(); return; }
+var url: String = currentCh.u
+if (url == null || url!!.isEmpty()) { Toast.makeText(this,       "❌ لا يوجد رابط بعد — شغّلها أولاً"      , Toast.LENGTH_SHORT).show(); return; }
+playOnCast(url, currentCh.n, currentCh.l, getT(currentCh).equals(      "live"      ));
+} catch (e: Exception) {}
+}

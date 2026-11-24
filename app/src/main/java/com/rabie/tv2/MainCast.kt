@@ -101,7 +101,7 @@ Toast.makeText(this,       "📺 متصل: "       + ((if (castSession != null) 
 }
 
 // دالة كروم كاست (النسخة الموحدة)
-internal fun MainActivity.playOnCast(streamUrl: String, title: String, logo: String, isLive: Boolean) {
+internal fun MainActivity.playOnCast(streamUrl: String, title: String, logo: String, isLive: Boolean, resolvedLive160: String = "") {
     val session = CastContext.getSharedInstance(this).sessionManager.currentCastSession
     val client = session?.remoteMediaClient
     if (session == null || !session.isConnected || client == null) {
@@ -110,7 +110,7 @@ internal fun MainActivity.playOnCast(streamUrl: String, title: String, logo: Str
     val request = ++proxyCastRequest143
     val playingUri143 = try { exoPlayer?.currentMediaItem?.localConfiguration?.uri?.toString() ?: "" } catch (e: Exception) { "" }
     val legacySource143 = if (rescuePlaybackKey135.isNotEmpty() && playingUri143 == rescuePlaybackUrl135) playingUri143 else streamUrl
-    val source143 = LiveCastSource159.select(isLive, legacySource143, playingUri143)
+    val source143 = LiveCastSource159.select(isLive, legacySource143, if (isLive && LiveCastHandoff160.canHandoff(true, true, true, resolvedLive160)) resolvedLive160 else playingUri143)
     val headers = HashMap<String, String>()
     headers["User-Agent"] = "Mozilla/5.0"
     headers["Accept"] = "*/*"

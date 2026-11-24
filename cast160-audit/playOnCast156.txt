@@ -1,0 +1,53 @@
+fun playOnCast(streamUrl: String, title: String, logo: String, isLive: Boolean) {
+    val session = CastContext.getSharedInstance(this).sessionManager.currentCastSession
+    val client = session?.remoteMediaClient
+    if (session == null || !session.isConnected || client == null) {
+        Toast.makeText(this, "Chromecast غير متصل", Toast.LENGTH_SHORT).show(); return
+    }
+    val request = ++proxyCastRequest143
+    val playingUri143 = try { exoPlayer?.currentMediaItem?.localConfiguration?.uri?.toString() ?: "" } catch (e: Exception) { "" }
+    val source143 = if (rescuePlaybackKey135.isNotEmpty() && playingUri143 == rescuePlaybackUrl135) playingUri143 else streamUrl
+    val headers = HashMap<String, String>()
+    headers["User-Agent"] = "Mozilla/5.0"
+    headers["Accept"] = "*/*"
+    // Rescue streams must never inherit MAC credentials.
+    val rescue = rescuePlaybackUrl135 == source143 && rescuePlaybackKey135.isNotEmpty()
+    if (!rescue && isStalkerServer()) {
+        headers["User-Agent"] = "Mozilla/5.0 (QtEmbedded; U; Linux; C) AppleWebKit/533.3 (KHTML, like Gecko) MAG200 stbapp ver: 2 rev: 250 Safari/533.3"
+        headers["X-User-Agent"] = "Model: MAG250; Link: WiFi"
+        if (stalkerCookie.isNotEmpty()) headers["Cookie"] = stalkerCookie
+        if (stalkerToken.isNotEmpty()) headers["Authorization"] = "Bearer " + stalkerToken
+    }
+    if (android.os.Build.VERSION.SDK_INT >= 33 && androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
+        requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 9143)
+    val resume = try { exoPlayer?.currentPosition ?: 0L } catch (e: Exception) { 0L }
+    freezeStop9(); novaStopGuard9(); stopHeartbeat()
+    try { novaStartRun9?.let { handler.removeCallbacks(it) }; novaPendPlayer9?.release(); novaPendPlayer9 = null; novaSeq9++ } catch (e: Exception) {}
+    // Release the upstream slot, not just the decoder: some providers allow only one connection.
+    try { exoPlayer?.stop() } catch (e: Exception) {}
+    Toast.makeText(this, "جاري تجهيز بروكسي Chromecast...", Toast.LENGTH_SHORT).show()
+    CastProxyService143.start(this, source143, isLive, title, headers) { local, error ->
+        if (request != proxyCastRequest143) return@start
+        if (local == null || !session.isConnected) {
+            CastProxyService143.stop(applicationContext)
+            if (!isFinishing && !isDestroyed) Toast.makeText(this, error ?: "انقطع اتصال Cast", Toast.LENGTH_LONG).show()
+            return@start
+        }
+        val metadata = MediaMetadata(if (isLive) MediaMetadata.MEDIA_TYPE_TV_SHOW else MediaMetadata.MEDIA_TYPE_MOVIE)
+        metadata.putString(MediaMetadata.KEY_TITLE, title)
+        try { if (logo.isNotEmpty()) metadata.addImage(WebImage(Uri.parse(logo))) } catch (e: Exception) {}
+        val type = if (isLive) "application/x-mpegURL" else if (source143.substringBefore('?').endsWith(".m3u8", true)) "application/x-mpegURL" else if (source143.substringBefore('?').endsWith(".mkv", true)) "video/x-matroska" else "video/mp4"
+        val info = MediaInfo.Builder(local).setContentType(type).setStreamType(if (isLive) MediaInfo.STREAM_TYPE_LIVE else MediaInfo.STREAM_TYPE_BUFFERED).setMetadata(metadata).build()
+        val options = MediaLoadOptions.Builder().setAutoplay(true).setPlayPosition(if (isLive) 0L else resume).build()
+        client.load(info, options).setResultCallback { result ->
+            if (request != proxyCastRequest143) return@setResultCallback
+            if (!result.status.isSuccess) {
+                CastProxyService143.stop(applicationContext)
+                if (!isFinishing && !isDestroyed) Toast.makeText(this, "رفض Cast البث (" + result.status.statusCode + ")", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+}
+private var proxyCastRequest143 = 0
+
+private var liveCastRequest142 = 0

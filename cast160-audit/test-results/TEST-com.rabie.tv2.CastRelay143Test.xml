@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rabie.tv2.CastRelay143Test" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-11-24T15:10:41" hostname="e2b.local" time="0.864">
+  <properties/>
+  <testcase name="reconnectDiscontinuitySequenceSurvivesEviction" classname="com.rabie.tv2.CastRelay143Test" time="0.02"/>
+  <testcase name="transportWindowIsBoundedAndPacketAligned" classname="com.rabie.tv2.CastRelay143Test" time="0.062"/>
+  <testcase name="fragmentedInputAndPcrWrap" classname="com.rabie.tv2.CastRelay143Test" time="0.001"/>
+  <testcase name="upstreamDisconnectReconnectsBeforeReady" classname="com.rabie.tv2.CastRelay143Test" time="0.54"/>
+  <testcase name="tsSourceBecomesHls" classname="com.rabie.tv2.CastRelay143Test" time="0.054"/>
+  <testcase name="reconnectMarksTimelineAndDropsIncompleteTail" classname="com.rabie.tv2.CastRelay143Test" time="0.001"/>
+  <testcase name="fileRangeAndCorsAreForwarded" classname="com.rabie.tv2.CastRelay143Test" time="0.007"/>
+  <testcase name="hlsRewritesNestedPlaylistsKeysAndSegments" classname="com.rabie.tv2.CastRelay143Test" time="0.063"/>
+  <testcase name="manifestSizeIsBounded" classname="com.rabie.tv2.CastRelay143Test" time="0.0"/>
+  <testcase name="stopClosesListener" classname="com.rabie.tv2.CastRelay143Test" time="0.003"/>
+  <testcase name="randomTokenRequiredAndNoOpenProxy" classname="com.rabie.tv2.CastRelay143Test" time="0.001"/>
+  <testcase name="startupWaitsForThreeSegments" classname="com.rabie.tv2.CastRelay143Test" time="0.103"/>
+  <testcase name="realH264AacFixtureProducesKeyframeSizedWindows" classname="com.rabie.tv2.CastRelay143Test" time="0.004"/>
+  <system-out><![CDATA[CAST143 syntheticTS packets=100000 retainedBytes=363028
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

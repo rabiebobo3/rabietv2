@@ -1,0 +1,22 @@
+{
+  "device_feedback159": "Live Cast now works but user says156better",
+  "core_files": {
+    "LiveCast142.kt": {
+      "byte_identical156_159": true,
+      "sha256_156": "675be8a8ca4b1bf09aa25e122e0944f83aa0078a08ac87caa60e9023a041ca72",
+      "sha256_159": "675be8a8ca4b1bf09aa25e122e0944f83aa0078a08ac87caa60e9023a041ca72"
+    },
+    "CastProxyService143.kt": {
+      "byte_identical156_159": true,
+      "sha256_156": "9825561e496a32e4fc367279a2e364de7e7ab062a83509c3ed50c04c375f9fed",
+      "sha256_159": "9825561e496a32e4fc367279a2e364de7e7ab062a83509c3ed50c04c375f9fed"
+    },
+    "castproxy/CastRelay143.java": {
+      "byte_identical156_159": true,
+      "sha256_156": "373e2939f78ee93339388664b68eced616da96959fe4885e694569ba7a0f38bb",
+      "sha256_159": "373e2939f78ee93339388664b68eced616da96959fe4885e694569ba7a0f38bb"
+    }
+  },
+  "playOnCast_difference": "159only live source selector;156uses original list URL except active rescue",
+  "no160_edits_or_publication": true
+}

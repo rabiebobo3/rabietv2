@@ -169,6 +169,13 @@ internal fun MainActivity.novaStart9(u: String) {
 try {
 var c: Ch? = novaCh9
 if (c == null || exoPlayer == null) return
+// Chromecast LIVE only: the portal has already resolved u. Do not open the
+// same provider stream in ExoPlayer merely to immediately stop it for Cast.
+if (LiveCastHandoff160.canHandoff(getT(c) == "live", isCasting, castSession?.isConnected == true, u)) {
+    playOnCast(u, c.n, c.l, true, u)
+    showLoading(false)
+    return
+}
 novaStarted9 = false
 try { switchQuietUntil = System.currentTimeMillis() + 2500L } catch (eQ9: Exception) {}
 // v125: التسلسل الأصلي — الفصل يحفظ آخر إطار مجمّداً (بلا سواد، بلا مشغّل ثاني)

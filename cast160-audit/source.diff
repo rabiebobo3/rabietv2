@@ -1,0 +1,47 @@
+--- 159/app/build.gradle
++++ 160/app/build.gradle
+@@ -2,7 +2,7 @@
+ android {
+ namespace 'com.rabie.tv2'
+ compileSdk 34
+-defaultConfig { applicationId "com.rabie.tv2"; minSdk 21; targetSdk 34; versionCode 159; versionName "7.7-live-cast-source-trial" }
++defaultConfig { applicationId "com.rabie.tv2"; minSdk 21; targetSdk 34; versionCode 160; versionName "7.8-live-cast-handoff-trial" }
+ signingConfigs {
+ debug { storeFile file("debug.keystore"); storePassword "android"; keyAlias "androiddebugkey"; keyPassword "android" }
+ release { storeFile file("debug.keystore"); storePassword "android"; keyAlias "androiddebugkey"; keyPassword "android" }
+--- 159/app/src/main/java/com/rabie/tv2/MainCast.kt
++++ 160/app/src/main/java/com/rabie/tv2/MainCast.kt
+@@ -101,7 +101,7 @@
+ }
+ 
+ // دالة كروم كاست (النسخة الموحدة)
+-internal fun MainActivity.playOnCast(streamUrl: String, title: String, logo: String, isLive: Boolean) {
++internal fun MainActivity.playOnCast(streamUrl: String, title: String, logo: String, isLive: Boolean, resolvedLive160: String = "") {
+     val session = CastContext.getSharedInstance(this).sessionManager.currentCastSession
+     val client = session?.remoteMediaClient
+     if (session == null || !session.isConnected || client == null) {
+@@ -110,7 +110,7 @@
+     val request = ++proxyCastRequest143
+     val playingUri143 = try { exoPlayer?.currentMediaItem?.localConfiguration?.uri?.toString() ?: "" } catch (e: Exception) { "" }
+     val legacySource143 = if (rescuePlaybackKey135.isNotEmpty() && playingUri143 == rescuePlaybackUrl135) playingUri143 else streamUrl
+-    val source143 = LiveCastSource159.select(isLive, legacySource143, playingUri143)
++    val source143 = LiveCastSource159.select(isLive, legacySource143, if (isLive && LiveCastHandoff160.canHandoff(true, true, true, resolvedLive160)) resolvedLive160 else playingUri143)
+     val headers = HashMap<String, String>()
+     headers["User-Agent"] = "Mozilla/5.0"
+     headers["Accept"] = "*/*"
+--- 159/app/src/main/java/com/rabie/tv2/MainNova.kt
++++ 160/app/src/main/java/com/rabie/tv2/MainNova.kt
+@@ -169,6 +169,13 @@
+ try {
+ var c: Ch? = novaCh9
+ if (c == null || exoPlayer == null) return
++// Chromecast LIVE only: the portal has already resolved u. Do not open the
++// same provider stream in ExoPlayer merely to immediately stop it for Cast.
++if (LiveCastHandoff160.canHandoff(getT(c) == "live", isCasting, castSession?.isConnected == true, u)) {
++    playOnCast(u, c.n, c.l, true, u)
++    showLoading(false)
++    return
++}
+ novaStarted9 = false
+ try { switchQuietUntil = System.currentTimeMillis() + 2500L } catch (eQ9: Exception) {}
+ // v125: التسلسل الأصلي — الفصل يحفظ آخر إطار مجمّداً (بلا سواد، بلا مشغّل ثاني)

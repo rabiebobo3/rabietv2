@@ -1,9 +1,11 @@
-# v159 Chromecast LIVE source trial — built, not published
+# v160 LIVE MAC Chromecast handoff trial — BUILT, NOT PUBLISHED
 
-Public update remains158. Explicit permission needed before publishing159.
-Full158 Firebase backup verified before edits: preservation158.json.
+User confirmed159restored live Cast but156 felt faster to display/switch and less buffering. User requested compare156and apply in newupdate. Public remains159; nextpublication needs permission.
 
-Comparison:157/158 MainCast,MainNova,MainPlayer,Cast service,DLNA paths byte-identical. No direct158 Cast change found; do not claim exact regression cause. Older restoration code already reads prepared Exo URI in direct142 path. Unified proxy path ignored it except rescue.159 uses valid prepared HTTP(S) URI for LIVE only, otherwise legacy source. Nova prepares resolved live URL before castCurrent; generic player prepares current channel before castCurrent. Does not use previously playing URI after changing channel under these paths. Source selected before stop. No proxy bypass,format rewrite,credential changes,VOD/DLNA/rescue edits. Device confirmation still required.
+156comparison:CastRelay143.java,CastProxyService143.kt,LiveCast142.kt are BYTEIDENTICAL159. playOnCast differs only159sourcepolicy +extension refactor syntax. Do not claim literal156restoration or measured improved performance. Details comparison.json and playOnCast156.txt.
 
-127 unit tests pass,0 failures/errors;assemble success,same signer, resources/other existing files identical158. MainCast source selection +version +new pure policy/tests only. See source.diff,scope.json,verification.json,signature159.txt.
-Restore: python3 deliverables/restore_cast159.py [--source]; both modes executed and hashes verified. APK .cache/trial159/RabieTV2-v159-LiveCast.apk; source .cache/frozen159-source.zip. Persistent deltas in deliverables.
+160narrowoptimization:Nova's resolved MAC LIVE URL while already casting+connected is handed to playOnCast explicitly before local prepare, then returns. Avoids local Exo prepare/open only to immediately stop for proxy. Initial cast retains159sourcepolicy. Resolved URL wins over stale previouschannelExoURI. NonHTTP/commands/disconnected/nonlive keep oldpath. No proxy/service/buffer changes;VOD/DLNA/rescue/localplaybackunchanged. Scope/source.diff verify only MainNova/MainCast/version existingfiles changed, plus LiveCastHandoff160.java +12tests. No claims reduction in network stalls;139unit tests/device test false.
+
+Full159backupverifiedbeforeedits:preservation159.json. Same signer;139tests0fail/error;buildsuccessful. APK SHA4aa331564abc1c62b77cabe59a961f9eccb429d45c291c08f7999da02bf404e5. python3 deliverables/restore_cast160.py [--source];both executed hashesverified;persisteddeltas.
+
+APK .cache/trial160/RabieTV2-v160-LiveCast.apk;source .cache/frozen160-source.zip;working .cache/tv2-cast160. No publication160executed.

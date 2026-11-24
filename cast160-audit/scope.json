@@ -1,0 +1,15 @@
+{
+  "existing_files_changed": [
+    "app/build.gradle",
+    "app/src/main/java/com/rabie/tv2/MainCast.kt",
+    "app/src/main/java/com/rabie/tv2/MainNova.kt"
+  ],
+  "only_resolved_MAC_Nova_live_active_cast_fast_handoff": true,
+  "initial_cast159_source_fix_preserved": true,
+  "vod_and_episodes_original_path_preserved": true,
+  "proxy_engine_service_buffers_unchanged": true,
+  "dlna_rescue_resources_manifest_other_existing_files_byte_identical159": true,
+  "handoff_precedes_local_prepare_and_returns": true,
+  "actual_device_latency_improvement_unmeasured": true,
+  "not_literal156_rollback": "156proxy engine/service identical;new160handoff avoids local Exo open-then-stop shared by156and159"
+}

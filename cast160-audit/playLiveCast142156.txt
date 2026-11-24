@@ -1,0 +1,41 @@
+fun playLiveCast142(original: String, title: String, logo: String) {
+    val session = CastContext.getSharedInstance(this).sessionManager.currentCastSession
+    val client = session?.remoteMediaClient
+    if (session == null || !session.isConnected || client == null) {
+        Toast.makeText(this, "Chromecast غير متصل", Toast.LENGTH_SHORT).show(); return
+    }
+    val resolved = try { exoPlayer?.currentMediaItem?.localConfiguration?.uri?.toString() ?: "" } catch (e: Exception) { "" }
+    val actual = if (LiveCast142.sources(resolved).isNotEmpty()) resolved else original
+    val sources = LiveCast142.sources(actual)
+    if (sources.isEmpty()) { Toast.makeText(this, "شغّل القناة داخل التطبيق أولاً للحصول على رابط صالح", Toast.LENGTH_LONG).show(); return }
+    val request = ++liveCastRequest142
+    fun send(index: Int) {
+        if (request != liveCastRequest142 || !session.isConnected) return
+        val source = sources[index]
+        val metadata = MediaMetadata(MediaMetadata.MEDIA_TYPE_TV_SHOW)
+        metadata.putString(MediaMetadata.KEY_TITLE, title)
+        metadata.putString(MediaMetadata.KEY_SUBTITLE, "Live Stream")
+        try { if (logo.isNotEmpty()) metadata.addImage(WebImage(Uri.parse(logo))) } catch (e: Exception) {}
+        val info = MediaInfo.Builder(source.url).setContentType(source.mime).setStreamType(MediaInfo.STREAM_TYPE_LIVE).setMetadata(metadata).build()
+        val options = MediaLoadOptions.Builder().setAutoplay(true).build()
+        try {
+            client.load(info, options).setResultCallback { result ->
+                if (request != liveCastRequest142 || !session.isConnected) return@setResultCallback
+                if (result.status.isSuccess) {
+                    try { exoPlayer?.pause() } catch (e: Exception) {}
+                    Toast.makeText(this, "تم قبول طلب البث المباشر من جهاز Cast", Toast.LENGTH_SHORT).show()
+                } else if (index + 1 < sources.size) send(index + 1)
+                else {
+                    addDebug("Live Cast load failed: " + result.status.statusCode)
+                    Toast.makeText(this, "تعذر تحميل البث المباشر على Cast (" + result.status.statusCode + ")", Toast.LENGTH_LONG).show()
+                }
+            }
+        } catch (e: Exception) {
+            if (index + 1 < sources.size) send(index + 1)
+            else Toast.makeText(this, "فشل إرسال البث المباشر إلى Cast", Toast.LENGTH_LONG).show()
+        }
+    }
+    send(0)
+}
+
+// إرسال القناة/العنصر الحالي
