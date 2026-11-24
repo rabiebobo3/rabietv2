@@ -1,0 +1,15 @@
+# Castify 12.315 static comparison — completed initial study; NO app edits/publication
+
+User requested studying actual Castify DLNA/Cast behavior and comparing with RabieTV2, not more speculative updates. User supplied Drive APK+ link. Download verified, package com.castify vc10315 v12.315, base+splits+expansion. Read Arabic report مقارنة-Castify-مع-RabieTV2.md, artifact-and-method.json, evidence-index.json and scope.json.
+
+PUBLIC162 still FAILS device DLNA; last screenshot SetAVTransportURI HTTP — | IO_ERROR. Live+VOD fail; stoppedCast/exitedapp/retestedstillfails;162freshdiscoveryfixnotproven. Do not ask same reboot/Castoff/etc again. Do not claim proxyRange/MIMEgap explains controlIOexception. No163 code/build/publication. Noappchangesduringstudy;source162zip-vsworkingbytesallverified.
+
+Findings actualAPK:ConnectSDK DLNAService separateCastService;DOMSOAP+DIDL;SetURIsuccesscallbackPlay;permediamime. LocalServerSocket lib.ko.r routesHLS/master/key/URL/TS/file/content. lib.ko.D localfileRange206ContentRange/length/type. lib.ko.c0 forwardsupstreamContentType,mediaheaders,incomingrange,conditionalDLNAheaders. lib.ko.h0 remoterange/responseheaders. lib.no.a0 sourceprobeRange0-1023+type+size. CastService usesGoogleCastSDKdifferentplayerpaths. Notallruntimepoliciestraced;HEADonlyadvertisedatinspectedpoint,don'tclaimfullyverified. ConversionfieldnamesNOTproofautomatictranscoding. NoLANruntimecapture/originaldeviceappsessionavailable.
+
+JADX1.5.7 fullanalysis OOM768and1100MiB;targeted singleclasssimplemode1000/1100MiB successful. .cache/castify-study contains originaldownloadAPK+splits,metadata,dexscans,targeted .java,tool,logs. Excludedfrompersistentsnapshot. InputDriveURL andhashes inartifactmetadata;canredownload. NoCastifyAPK/fullproprietarysourcecopiedtoprojectorGit. Onlyderivedfindings/evidencehashes.
+
+PrivateGit studybackup branch research/castify-12-315-comparison initialcommit3f1bbdd37a72368faa0a8354a91ebd735a6f6f92;source162parent5911ad3b395b52e157c8a1ebf031ef492a4144d5unchanged. See git-backup.json for latest.
+
+Quota: newuploads pushedeligible~130MiB. Triedlosslesshistoryarchivepreset9recompression;grew,NOTreplaced;originalhistoryarchiveSHA616e53183e3908660abb9f0bc80215b7f82d65267e601e9dd18e194eaf281383preserved. See archive-recompression.json. Moved THREE exact signedAPKdeltas152designtrial/154brand/155polish toprivateGit signed-artifact-deltas (notkeys),allblobsreadbackverified;localexcludedcachecopiesretained. deliverables/load_signed_delta.py +remote-signed-deltas.json provideverifiedauthenticatedGitfallback/cache;3restorersupdated. EachremotefetchANDexactAPKrestoreexecutedverified. SourceZIPchainsremainlocaldelta;APKchain nowneedsnetwork+existingGIT-REPO.mdaccesswhen3deltasnotcached. Noartifactversionlost. Do not delete remoteGitstudybranch: anchorsblobbackups. No credentialsuploaded.
+
+Next: presentreport;usercanauthorizeDLNA-onlyimplementationbasedonfindings,notautomatically. NeedfirstactualIOexception/requeststageandthenproperHTTPmediaproxy;do notblindportwholeConnectSDKorCastifyproprietarycode. KeepChromecast/rescue/UI/catalogueretention/downloads untouched.

@@ -1,0 +1,22 @@
+{
+  "repository": "rabiebobo3/rabietv2",
+  "branch": "research/castify-12-315-comparison",
+  "commit": "3f1bbdd37a72368faa0a8354a91ebd735a6f6f92",
+  "artifacts": {
+    "RabieTV2-v152-design-trial1.bsdiff": {
+      "blob_sha": "24e620fa34b3f89fdcc0be056cd74142f76be2db",
+      "sha256": "233a4295a2bd8a672322d2012f38ca48ad8031498631b8670420d930e4244d2e",
+      "size": 935432
+    },
+    "RabieTV2-v154-RBrand.bsdiff": {
+      "blob_sha": "809f15d9308bcf51505338ecfc600b9512c5fcdb",
+      "sha256": "f7a0977b5e5dcf042c8beaeb375759c95b234f332190031820e9a3b66f3017c5",
+      "size": 1357431
+    },
+    "RabieTV2-v155-RefinedFocus.bsdiff": {
+      "blob_sha": "251b7c16abbc37914b4b67a6dab9f82a8839ee80",
+      "sha256": "c7938db5988324d3962bfbbeb0b1fa013962e4cafb3ff119c8e18269f9609e77",
+      "size": 430932
+    }
+  }
+}
