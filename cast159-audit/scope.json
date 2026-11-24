@@ -1,0 +1,14 @@
+{
+  "changed_existing_files": [
+    "app/build.gradle",
+    "app/src/main/java/com/rabie/tv2/MainCast.kt"
+  ],
+  "all_other_existing_source_resources_manifest_byte_identical158": true,
+  "MainCast_only_live_source_selection_changed": true,
+  "vod_source_selection_legacy_unchanged": true,
+  "proxy_headers_service_and_engine_unchanged": true,
+  "dlna_and_rescue_code_unchanged": true,
+  "retained_catalogue158_fix_preserved": true,
+  "device_test": false,
+  "public_still158": true
+}

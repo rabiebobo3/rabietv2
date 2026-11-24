@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rabie.tv2.CatalogueJson135Test" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-24T14:49:25" hostname="e2b.local" time="0.915">
+  <properties/>
+  <testcase name="invalidSpoolDeleted" classname="com.rabie.tv2.CatalogueJson135Test" time="0.03"/>
+  <testcase name="stalkerDataEnvelopeAndMetadata" classname="com.rabie.tv2.CatalogueJson135Test" time="0.013"/>
+  <testcase name="emptyArray" classname="com.rabie.tv2.CatalogueJson135Test" time="0.001"/>
+  <testcase name="persistent145SnapshotIsNotDeleted" classname="com.rabie.tv2.CatalogueJson135Test" time="0.001"/>
+  <testcase name="stalkerDirectArray" classname="com.rabie.tv2.CatalogueJson135Test" time="0.0"/>
+  <testcase name="largeCatalogueUnder96MiBHeap" classname="com.rabie.tv2.CatalogueJson135Test" time="0.866"/>
+  <testcase name="xtreamArray" classname="com.rabie.tv2.CatalogueJson135Test" time="0.0"/>
+  <system-out><![CDATA[STREAMING_STRESS_PASS bytes=119117781 entries=180000 heap=100663296
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,23 @@
+--- 158/app/build.gradle
++++ 159/app/build.gradle
+@@ -2,7 +2,7 @@
+ android {
+ namespace 'com.rabie.tv2'
+ compileSdk 34
+-defaultConfig { applicationId "com.rabie.tv2"; minSdk 21; targetSdk 34; versionCode 158; versionName "7.6-retained-catalogue-trial" }
++defaultConfig { applicationId "com.rabie.tv2"; minSdk 21; targetSdk 34; versionCode 159; versionName "7.7-live-cast-source-trial" }
+ signingConfigs {
+ debug { storeFile file("debug.keystore"); storePassword "android"; keyAlias "androiddebugkey"; keyPassword "android" }
+ release { storeFile file("debug.keystore"); storePassword "android"; keyAlias "androiddebugkey"; keyPassword "android" }
+--- 158/app/src/main/java/com/rabie/tv2/MainCast.kt
++++ 159/app/src/main/java/com/rabie/tv2/MainCast.kt
+@@ -109,7 +109,8 @@
+     }
+     val request = ++proxyCastRequest143
+     val playingUri143 = try { exoPlayer?.currentMediaItem?.localConfiguration?.uri?.toString() ?: "" } catch (e: Exception) { "" }
+-    val source143 = if (rescuePlaybackKey135.isNotEmpty() && playingUri143 == rescuePlaybackUrl135) playingUri143 else streamUrl
++    val legacySource143 = if (rescuePlaybackKey135.isNotEmpty() && playingUri143 == rescuePlaybackUrl135) playingUri143 else streamUrl
++    val source143 = LiveCastSource159.select(isLive, legacySource143, playingUri143)
+     val headers = HashMap<String, String>()
+     headers["User-Agent"] = "Mozilla/5.0"
+     headers["Accept"] = "*/*"

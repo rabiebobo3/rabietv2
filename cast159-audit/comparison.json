@@ -1,0 +1,15 @@
+{
+  "cast_paths_157_158": {
+    "MainCast.kt": "byte_identical157_158",
+    "CastProxyService143.kt": "byte_identical157_158",
+    "LiveCast142.kt": "byte_identical157_158",
+    "MainPlayer.kt": "byte_identical157_158",
+    "MainNova.kt": "byte_identical157_158",
+    "MainDlna.kt": "byte_identical157_158",
+    "DlnaCastService.kt": "byte_identical157_158"
+  },
+  "finding": "MainCast selects streamUrl except rescue, ignoring current playable ExoPlayer URI for normal live channels; Nova playback can resolve the original portal command to a different URI. Code defect/path identified, exact device failure root cause unconfirmed.",
+  "historical_introduction": "Not proven;not a direct158Cast-file edit",
+  "public_stays158": true,
+  "device_test": false
+}

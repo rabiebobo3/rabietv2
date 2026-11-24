@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rabie.tv2.CatalogueSession158Test" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-11-24T14:49:27" hostname="e2b.local" time="0.006">
+  <properties/>
+  <testcase name="activeRefreshPreventsCategoryResume" classname="com.rabie.tv2.CatalogueSession158Test" time="0.001"/>
+  <testcase name="missingTokenRenewsSessionOnly" classname="com.rabie.tv2.CatalogueSession158Test" time="0.001"/>
+  <testcase name="handshakeInProgressDoesNotDuplicate" classname="com.rabie.tv2.CatalogueSession158Test" time="0.0"/>
+  <testcase name="newerCategoryRequestSupersedesOld" classname="com.rabie.tv2.CatalogueSession158Test" time="0.0"/>
+  <testcase name="coldSessionRenewsWithoutFullLoad" classname="com.rabie.tv2.CatalogueSession158Test" time="0.0"/>
+  <testcase name="missingBaseRenewsSessionOnly" classname="com.rabie.tv2.CatalogueSession158Test" time="0.0"/>
+  <testcase name="destroyedScreenCannotResume" classname="com.rabie.tv2.CatalogueSession158Test" time="0.0"/>
+  <testcase name="readySessionReusesCatalogue" classname="com.rabie.tv2.CatalogueSession158Test" time="0.0"/>
+  <testcase name="sameRequestMayResume" classname="com.rabie.tv2.CatalogueSession158Test" time="0.0"/>
+  <testcase name="newRefreshCancelsOldResume" classname="com.rabie.tv2.CatalogueSession158Test" time="0.001"/>
+  <testcase name="serverSwitchCancelsResume" classname="com.rabie.tv2.CatalogueSession158Test" time="0.0"/>
+  <testcase name="tokenBeforeProfileStillWaits" classname="com.rabie.tv2.CatalogueSession158Test" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,23 @@
+{
+  "versionCode": 159,
+  "versionName": "7.7-live-cast-source-trial",
+  "sha256": "7333c51caa9ee7caf1ce62a3409f70c77d57876e386d1dbc537c864117864e60",
+  "size": 12991671,
+  "tests": {
+    "tests": 127,
+    "failures": 0,
+    "errors": 0
+  },
+  "assemble_success": true,
+  "device_test": false,
+  "public_deployment": false,
+  "delta_base158_sha256": "54ec587ccaa252f4531b85425c72aa12f5c4d7d6e9d8f2afa03ca6a30da33c2d",
+  "delta_size": 638933,
+  "delta_restoration_verified": true,
+  "source159_zip_sha256": "7ec7c0ec7107c908e7fe01bba1058e80351d0f4b395d732a2611ebb098ccc35b",
+  "source_base158_zip_sha256": "1379c1eb4eaeedc75d74b8d811f888819312d8a5f08146e80b04dd4965155239",
+  "source_delta_size": 7334,
+  "source_restoration_verified": true,
+  "appearance_resources_byte_identical158": true,
+  "build_note": "assemble512heap/256meta and tests256heap/384meta succeeded first159 attempt"
+}

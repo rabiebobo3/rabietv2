@@ -109,7 +109,8 @@ internal fun MainActivity.playOnCast(streamUrl: String, title: String, logo: Str
     }
     val request = ++proxyCastRequest143
     val playingUri143 = try { exoPlayer?.currentMediaItem?.localConfiguration?.uri?.toString() ?: "" } catch (e: Exception) { "" }
-    val source143 = if (rescuePlaybackKey135.isNotEmpty() && playingUri143 == rescuePlaybackUrl135) playingUri143 else streamUrl
+    val legacySource143 = if (rescuePlaybackKey135.isNotEmpty() && playingUri143 == rescuePlaybackUrl135) playingUri143 else streamUrl
+    val source143 = LiveCastSource159.select(isLive, legacySource143, playingUri143)
     val headers = HashMap<String, String>()
     headers["User-Agent"] = "Mozilla/5.0"
     headers["Accept"] = "*/*"
