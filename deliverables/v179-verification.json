@@ -1,0 +1,28 @@
+{
+  "version_code": 179,
+  "version_name": "9.7-architecture-private-trial",
+  "package": "com.rabie.tv2",
+  "channel": "owner-authorized private GitHub trial ONLY; not subscriber OTA",
+  "baseline_source_sha256": "ce49d0c7d2704178b7ac64aaa0cfa12aea68a871145c17077e59e10e619eb9f0",
+  "source_sha256": "0e11de3a08f04eb438df404acbd2d2b6346db6efb041be5a6904583c38a1d19b",
+  "apk_sha256": "ea0b4eac11db241da3807fd617dfb81df682fb9fb85cc26fc796045d10730557",
+  "apk_bytes": 6497391,
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "signature_v1_v2": "PASS",
+  "min_sdk": 23,
+  "target_sdk": 34,
+  "actual_release_tests": {
+    "domain": 205,
+    "release": 507
+  },
+  "unique_test_count": 712,
+  "capabilities_abis_permissions_match178": true,
+  "old178_apk_sha256": "345805320e9dbce92996ec42275b1dbbff58ffad292ce3416cf06b4eb02ed3bd",
+  "full_app_lint": "Known FAIL165errors468warnings on identical production code; not suppressed",
+  "debug_status": "507 PASS on checkpoint41 production code; private179 variant not rerun",
+  "device_tested": false,
+  "installed_size_measured": false,
+  "speed_improvement_proven": false,
+  "architecture_complete": false,
+  "firebase_backend_or_ota_changed": false
+}
