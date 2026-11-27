@@ -1,0 +1,21 @@
+{
+  "version_code": 178,
+  "version_name": "9.6-architecture-private-trial",
+  "apk_bytes": 6491550,
+  "apk_sha256": "345805320e9dbce92996ec42275b1dbbff58ffad292ce3416cf06b4eb02ed3bd",
+  "source_sha256": "4dc28678ca1f6c0f99f55eaef74b2ae7828523c2594c97cf411101e15c47eed4",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "matches_historical_signer": true,
+  "release_tests": 566,
+  "domain_tests": 6,
+  "logic_changes_vs_latest_validated_checkpoint": false,
+  "changed_source_files": [
+    "app/build.gradle",
+    "docs/ARCHITECTURE.md"
+  ],
+  "architecture_complete": false,
+  "device_tested": false,
+  "installed_size_measured": false,
+  "ota_published": false,
+  "private_github_upload_authorized": true
+}
