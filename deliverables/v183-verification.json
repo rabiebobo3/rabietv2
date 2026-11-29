@@ -1,0 +1,64 @@
+{
+  "versionCode": 183,
+  "versionName": "10.1-live-link-flight-private-trial",
+  "package": "com.rabie.tv2",
+  "minSdk": 23,
+  "targetSdk": 34,
+  "nondebuggable": true,
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "release_tests": {
+    "domain": {
+      "tests": 222,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 559,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "debug_before_version_bump": {
+    "domain": 222,
+    "app": 559
+  },
+  "architecture": "PASS",
+  "normal_R8_and_assembleRelease": "PASS",
+  "lintVitalRelease": "PASS",
+  "full_lint": "NOT RERUN; no clean-lint claim",
+  "source_matches_build_tree": true,
+  "implementation_classes_in_final_dex": [
+    "com/rabie/tv2/domain/sources/LiveLinkFlight",
+    "com/rabie/tv2/data/sources/StalkerLiveLinkRepository",
+    "com/rabie/tv2/domain/sources/StalkerIndexFirstCoordinator",
+    "com/rabie/tv2/domain/sources/LiveErrorDispatch",
+    "com/rabie/tv2/OfflinePlayerActivity148",
+    "com/rabie/tv2/CastProxyService143",
+    "com/rabie/tv2/DlnaCastService"
+  ],
+  "Cast_DLNA_offline_files": "unchanged vs182",
+  "six_second_watcher": "byte-identical vs182",
+  "modified_existing_files": [
+    "app/build.gradle",
+    "app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt",
+    "app/src/main/java/com/rabie/tv2/features/playback/MainNova.kt",
+    "app/src/main/java/com/rabie/tv2/features/playback/MainPlayer.kt",
+    "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerCatalogue.kt"
+  ],
+  "device": "NOT RUN; actual black-screen cause not fully proven",
+  "new_changes": "Do not reprepare/cancel current pending Nova create_link; duplicate-page termination restored for films/series. Not whole148 rollback.",
+  "limitations": "Link guard does not cover all session renewal or post-link buffering. Legacy no-new-items stopping may omit later pages after all-duplicate/filtered page.",
+  "OTA": "NOT PUBLISHED",
+  "artifacts": {
+    "RabieTV2-v183-PRIVATE-source.zip": {
+      "bytes": 2072681,
+      "sha256": "83f228c93bc944e7a9e321bfdb5bc54e0d67b6bf1490cb7208772ab56c2381be"
+    },
+    "RabieTV2-v183-PRIVATE-release.apk": {
+      "bytes": 6505294,
+      "sha256": "707fd8832e9366bba90c758722dd6795cddf50d234f35b70f4c91d18bf662a28"
+    }
+  }
+}
