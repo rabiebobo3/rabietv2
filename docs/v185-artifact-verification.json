@@ -1,0 +1,30 @@
+{
+  "package": "com.rabie.tv2",
+  "versionCode": 185,
+  "versionName": "10.3-evidence-session-185",
+  "minSdk": 23,
+  "targetSdk": 34,
+  "signerSHA256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "sameSignerAs184": true,
+  "apksigner": "PASS v1+v2",
+  "releaseBuild": "PASS R8/lintVital/assembleRelease",
+  "tests": {
+    "app_tests": 583,
+    "domain_tests": 209,
+    "total": 792,
+    "failures": 0,
+    "real_device_test": false
+  },
+  "deviceProviderProof": false,
+  "subscriberOTA": false,
+  "files": {
+    "RabieTV2-v185.apk": {
+      "bytes": 6518864,
+      "sha256": "ae4130a449e7de9f5f468fa0c2ad8c100f3ee39c63ba42877f636259f4fb71f6"
+    },
+    "RabieTV2-v185-source.zip": {
+      "bytes": 2099298,
+      "sha256": "2ad3af3c07756cf78e67a0ced245ddba4e07e7ba5a5fac85efd2323a3cb9c215"
+    }
+  }
+}

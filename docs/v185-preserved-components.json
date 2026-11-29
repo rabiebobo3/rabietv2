@@ -1,0 +1,25 @@
+{
+  "resources": {
+    "files": 130,
+    "unchanged": true
+  },
+  "cast": {
+    "files": 7,
+    "unchanged": true
+  },
+  "dlna": {
+    "files": 10,
+    "unchanged": true
+  },
+  "offline": {
+    "files": 6,
+    "unchanged": true
+  },
+  "castproxy": {
+    "files": 2,
+    "unchanged": true
+  },
+  "rescue": {
+    "unchanged": true
+  }
+}
