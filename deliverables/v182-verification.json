@@ -1,0 +1,52 @@
+{
+  "versionCode": 182,
+  "versionName": "10.0-selected-play-index-private-trial",
+  "package": "com.rabie.tv2",
+  "minSdk": 23,
+  "targetSdk": 34,
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "release_tests": {
+    "domain": {
+      "tests": 217,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 559,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "debug_before_version_bump": {
+    "domain": 217,
+    "app": 559
+  },
+  "normal_R8_and_assembleRelease": "PASS",
+  "lintVitalRelease": "PASS",
+  "full_lint": "NOT RERUN; prior179 165 errors/468 warnings; no clean-lint claim",
+  "source_matches_build_tree": true,
+  "new_implementation_classes_in_final_dex": [
+    "com/rabie/tv2/data/sources/StalkerLiveLinkRepository",
+    "com/rabie/tv2/domain/sources/StalkerIndexFirstCoordinator",
+    "com/rabie/tv2/domain/sources/LiveErrorDispatch",
+    "com/rabie/tv2/OfflinePlayerActivity148",
+    "com/rabie/tv2/CastProxyService143",
+    "com/rabie/tv2/DlnaCastService"
+  ],
+  "Cast_DLNA_offline_files": "unchanged vs181",
+  "device": "NOT RUN; prior181 failed on device; actual black-screen cause not fully proven",
+  "Ultimate_scope": "Selected-play fresh link/no speculative neighbour resolutions, index-first and independent page queue; NOT full lazy live-category implementation",
+  "OTA": "NOT PUBLISHED",
+  "artifacts": {
+    "RabieTV2-v182-PRIVATE-release.apk": {
+      "bytes": 6504548,
+      "sha256": "fcaac3a28542438146d4b304e368e69267ac11d0d6c2bec0e98bd7b4056bbf85"
+    },
+    "RabieTV2-v182-PRIVATE-source.zip": {
+      "bytes": 2071493,
+      "sha256": "5fdff62b0c8e2395a3ec00f554ffbd20e94a9a8a99d879220c877360eb568c78"
+    }
+  }
+}
