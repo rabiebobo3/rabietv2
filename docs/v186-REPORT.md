@@ -36,3 +36,6 @@
 
 ## السلامة والتسليم
 ترقية فوق185 بنفس المفتاح، دون uninstall/clear-data. لاOTA للمشتركين. حزمة المصدر لا تشمل keystore أو credentials أو local.properties أوbuild caches. source-changes.json يسجل كل الملفات المضافة/المعدلة.
+
+## نتيجة التغليف النهائية
+نجح R8 وlintVitalRelease وassembleRelease. فحص apksigner ناجح v1+v2؛ SHA256 شهادة التوقيع 51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622 (نفس185/184). أول محاولة تغليف فشلت بسبب حد heap فيR8؛ أُعيدت بذاكرة700MB ونجحت دون تغيير المصدر أو تعطيلR8/lint.

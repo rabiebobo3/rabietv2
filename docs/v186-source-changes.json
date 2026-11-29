@@ -1,0 +1,82 @@
+[
+  {
+    "path": "app/build.gradle",
+    "new": false,
+    "sha256": "863f798ad7e4a1ec72d4bee395af956a0ce78b77ae8024a4ab482d388048696b"
+  },
+  {
+    "path": "app/src/main/java/com/rabie/tv2/features/catalogue/CatalogueJson135.kt",
+    "new": false,
+    "sha256": "ffd6a91b742dcd1b7befe9ae73324d8e0dbe619ca8a44e306cf01d05ffa8adc2"
+  },
+  {
+    "path": "app/src/main/java/com/rabie/tv2/features/catalogue/MainCatalogueSession158.kt",
+    "new": false,
+    "sha256": "268d2a183de546cf214ea14d28c3823fb3ea33685a7b2255c1d12d623fb6b94f"
+  },
+  {
+    "path": "app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt",
+    "new": false,
+    "sha256": "666401b57a4f7a7fd552a1e1e2b64db73a995a0219b5d070a9117648d95cd61d"
+  },
+  {
+    "path": "app/src/main/java/com/rabie/tv2/features/main/MainNavigation.kt",
+    "new": false,
+    "sha256": "5ee9146f20b2e46aa41e01457a52835d4d153f7e2aeb51e9ef4fe52f262fde74"
+  },
+  {
+    "path": "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerCatalogue.kt",
+    "new": false,
+    "sha256": "896b1402c2723cc507e481db770bf16089d140f8a45b0d3b96aeb2697b050b23"
+  },
+  {
+    "path": "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerLiveGroups.kt",
+    "new": true,
+    "sha256": "5ba742a983c7f466afa7dbf54cc1f20d0eb8b8cb21087d3c69e719162b3e78dc"
+  },
+  {
+    "path": "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerSession.kt",
+    "new": false,
+    "sha256": "90241c9f3bda23fb76d39d442f8aaf298ac45639ddc61848284017c415be07d2"
+  },
+  {
+    "path": "app/src/test/java/com/rabie/tv2/Live186IntegrationTest.kt",
+    "new": true,
+    "sha256": "002cd8190629b883e6a162df73010974ee55f6cf24dec61c12f2030241c3859c"
+  },
+  {
+    "path": "data/src/main/java/com/rabie/tv2/data/sources/CatalogueReplySource.kt",
+    "new": true,
+    "sha256": "55ac7890adfdd63e8bdfad83c2287ed111d13f0708d16a795b5bfafd12d63d81"
+  },
+  {
+    "path": "data/src/main/java/com/rabie/tv2/data/sources/StalkerCatalogueGuardTransport.kt",
+    "new": false,
+    "sha256": "374624baef696afb7adea1987d5e01e7421529d65da684d4738b9692997ba1d1"
+  },
+  {
+    "path": "data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveCommand.kt",
+    "new": true,
+    "sha256": "75e25b4d3afa5c5a8ff3187006c23162b549372830deb499a7de4d43e1df6098"
+  },
+  {
+    "path": "data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveGroupRepository.kt",
+    "new": true,
+    "sha256": "ed1db46c8ad38050002bf6a3078ed860c4963e58a99f018a60c96c1998039d8f"
+  },
+  {
+    "path": "data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveRepository.kt",
+    "new": false,
+    "sha256": "ec69ccaf84423c1abcbba7af8961cc6f5de6bb418a328d7a1592382fcc11e4b8"
+  },
+  {
+    "path": "data/src/main/java/com/rabie/tv2/data/sources/StalkerOrderedPagesTransport.kt",
+    "new": false,
+    "sha256": "c74e5db98fa2a12314e95b6fa3632065ba9d5b168c52a81cae747ee63fa2cd7c"
+  },
+  {
+    "path": "data/src/main/java/com/rabie/tv2/data/sources/StalkerRenewOnceTransport.kt",
+    "new": true,
+    "sha256": "cb0cde800c0a8fe0fc9fa55309e71668ac9fd1aa7077ce675223c2af27695c37"
+  }
+]

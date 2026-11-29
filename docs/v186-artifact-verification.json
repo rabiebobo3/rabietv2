@@ -1,0 +1,31 @@
+{
+  "package": "com.rabie.tv2",
+  "versionCode": 186,
+  "versionName": "10.4-live-contract-186",
+  "minSdk": 23,
+  "targetSdk": 34,
+  "signerSHA256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "sameSignerAs185": true,
+  "releaseBuild": "PASS R8/lintVital/assembleRelease",
+  "signature": "PASS v1+v2",
+  "tests": {
+    "app_tests": 598,
+    "domain_tests": 209,
+    "total": 807,
+    "failures": 0,
+    "real_device_test": false
+  },
+  "deviceProviderProof": false,
+  "literalUltimateParityClaim": false,
+  "subscriberOTA": false,
+  "files": {
+    "RabieTV2-v186.apk": {
+      "bytes": 6525164,
+      "sha256": "4eabb13df07dc5710ef1c5dce326121ab7fc69034804f014459258924a0fb914"
+    },
+    "RabieTV2-v186-source.zip": {
+      "bytes": 2123322,
+      "sha256": "06f143156f68d27cf32b3ef50263eeeb679152c9af889b2344d4f066423ea86e"
+    }
+  }
+}
