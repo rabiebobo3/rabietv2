@@ -1,0 +1,44 @@
+{
+  "versionCode": 181,
+  "versionName": "9.9-loading-playback-private-trial",
+  "package": "com.rabie.tv2",
+  "minSdk": 23,
+  "targetSdk": 34,
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "release_tests": {
+    "domain": {
+      "tests": 205,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 551,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "debug_tests_before_version_bump": {
+    "app": 551,
+    "domain": 205
+  },
+  "assembleRelease": "PASS including normal R8 and lintVitalRelease",
+  "source_matches_build_tree": true,
+  "Cast_DLNA_files": "unchanged vs180",
+  "capability_manifest": "main/home/offline/cast/DLNA declarations retained",
+  "full_lint": "NOT RERUN; prior179 165 errors / 468 warnings; no clean-lint claim",
+  "device": "NOT RUN; experimental repairs",
+  "OTA": "NOT PUBLISHED",
+  "build_recovery": "Initial assemble stalled under memory/metaspace pressure after R8; stopped Java build processes and finished packaging using smaller heap, reusing completed R8; no R8 bypass",
+  "artifacts": {
+    "RabieTV2-v181-PRIVATE-source.zip": {
+      "bytes": 2065723,
+      "sha256": "4040cc40c10312d4fca011ef97274a5f80586a769e169e4ec1ab6934e32e312e"
+    },
+    "RabieTV2-v181-PRIVATE-release.apk": {
+      "bytes": 6502450,
+      "sha256": "8c54bf7056c719020be4f14aeb962d043e6118de617e482ac0d4fc1c9206f4cd"
+    }
+  }
+}
