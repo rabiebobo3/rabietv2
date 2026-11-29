@@ -1,0 +1,14 @@
+{
+  "status": "WIP NOT RELEASE",
+  "versionCodeReserved": 187,
+  "application_kotlin_compiled": true,
+  "data_module_compiled": true,
+  "apk_built": false,
+  "device_tested": false,
+  "provider_retested": false,
+  "ota": false,
+  "runtime_tests": 71,
+  "source_files": 417,
+  "runtime_copy_matches": true,
+  "sha256": "2df9bdb2fa8a4d127137d96c2c792b0c9b4a08c971aefe766c542ca30129593d"
+}
