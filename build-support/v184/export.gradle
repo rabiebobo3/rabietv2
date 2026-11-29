@@ -1,0 +1,10 @@
+gradle.projectsEvaluated {
+ def app = gradle.rootProject.project(':app')
+ app.tasks.register('export184Classpath') {
+  doLast {
+   ['compileReleaseKotlin':'release-classpath.txt','compileDebugUnitTestKotlin':'test-classpath.txt'].each { task, filename ->
+    new File('/home/user/rebuild184/'+filename).text=app.tasks.getByName(task).libraries.files.collect { it.absolutePath }.join(File.pathSeparator)
+   }
+  }
+ }
+}

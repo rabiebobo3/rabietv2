@@ -1,0 +1,22 @@
+{
+  "app/src/main/res/": {
+    "files": 130,
+    "differences": []
+  },
+  "app/src/main/java/com/rabie/tv2/features/cast/": {
+    "files": 7,
+    "differences": []
+  },
+  "app/src/main/java/com/rabie/tv2/features/dlna/": {
+    "files": 10,
+    "differences": []
+  },
+  "app/src/main/java/com/rabie/tv2/features/offline/": {
+    "files": 6,
+    "differences": []
+  },
+  "app/src/main/java/com/rabie/tv2/castproxy/": {
+    "files": 2,
+    "differences": []
+  }
+}

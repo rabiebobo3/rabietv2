@@ -1,0 +1,1026 @@
+--- 183/app/build.gradle
++++ 184/app/build.gradle
+@@ -2,7 +2,7 @@
+ android {
+ namespace 'com.rabie.tv2'
+ compileSdk 34
+-defaultConfig { applicationId "com.rabie.tv2"; minSdk 23; targetSdk 34; versionCode 183; versionName "10.1-live-link-flight-private-trial" }
++defaultConfig { applicationId "com.rabie.tv2"; minSdk 23; targetSdk 34; versionCode 184; versionName "10.2-portal-cache-private-trial-rebuilt" }
+ signingConfigs {
+ production {
+  def path = System.getenv("RABIE_KEYSTORE")
+--- 183/app/src/main/java/com/rabie/tv2/features/catalogue/MainRefresh.kt
++++ 184/app/src/main/java/com/rabie/tv2/features/catalogue/MainRefresh.kt
+@@ -140,6 +140,7 @@
+ internal fun MainActivity.installRefreshListener151(){
+     requestQueue.addRequestFinishedListener<Any>{request->
+         if(refreshActive151 && refreshProviderStarted151 && !request.isCanceled){
++            if (isStalkerServer() && !stalkerCatalogueHealthy9) { finishRefresh151(false); return@addRequestFinishedListener }
+             val uri=Uri.parse(request.url);val action=uri.getQueryParameter("action")?:""
+             val type=uri.getQueryParameter("type")?:""
+             val part=when(action){
+@@ -227,6 +228,11 @@
+     cancelSourceRequests();m3uLoad135.incrementAndGet()
+     if(database.isEmpty())loadSmartCache() // rollback snapshot on a cold-start second press
+     val oldServers=getServersList()
++    val pageEpochKey = "stalker_page_epoch_" + activeServerId
++    val oldPageEpoch = settingsPref.getLong(pageEpochKey, 0L)
++    val indexTimeKey = "stalker_index_time_" + activeServerId
++    val oldIndexTime = settingsPref.getLong(indexTimeKey, 0L)
++    val oldApi = stalkerAcceptedApi; val oldApiRoot = stalkerApiRoot; val oldApiServer = stalkerApiServer; val oldApiMac = stalkerApiMac
+     val oldToken=stalkerToken;val oldCookie=stalkerCookie;val oldBase=stalkerBasePath;val oldMac=stalkerMac;val oldHeaders=HashMap(stalkerHeaders)
+     val oldXtHost=xtreamHost;val oldXtUser=xtreamUsername;val oldXtPass=xtreamPassword
+     val oldDatabase=databaseSnapshot136()
+@@ -238,10 +244,13 @@
+         synchronized(movie){movie.clear();for((k,v)in oldMovie)movie[k]=ArrayList(v)}
+         synchronized(series){series.clear();for((k,v)in oldSeries)series[k]=ArrayList(v)}
+         restores.forEach{it()};saveServersList(oldServers)
++        settingsPref.edit().putLong(pageEpochKey, oldPageEpoch).putLong(indexTimeKey, oldIndexTime).apply()
++        stalkerAcceptedApi = oldApi; stalkerApiRoot = oldApiRoot; stalkerApiServer = oldApiServer; stalkerApiMac = oldApiMac
+         stalkerToken=oldToken;stalkerCookie=oldCookie;stalkerBasePath=oldBase;stalkerMac=oldMac;stalkerHeaders.clear();stalkerHeaders.putAll(oldHeaders)
+         xtreamHost=oldXtHost;xtreamUsername=oldXtUser;xtreamPassword=oldXtPass
+     }
+     refreshServer151=activeServerId;refreshActive151=true;refreshProviderStarted151=false
++    if (isStalkerServer()) settingsPref.edit().putLong(pageEpochKey, oldPageEpoch + 1L).apply()
+     val generation=++refreshGeneration151
+     refreshExpected151.clear();refreshDone151.clear()
+     val server=getServersList().firstOrNull{it.id==activeServerId}
+--- 183/app/src/main/java/com/rabie/tv2/features/catalogue/MainSmartCache.kt
++++ 184/app/src/main/java/com/rabie/tv2/features/catalogue/MainSmartCache.kt
+@@ -87,6 +87,7 @@
+ 
+ internal fun MainActivity.loadSmartCache(): Boolean {
+ try {
++if (!stalkerIndexFresh9()) return false
+ val restoredCache = smartCacheRepository().load(activeServerId, SMART_CACHE_TTL,
+     onReadError = { addDebug("SmartCache stream error: " + it.message) },
+     onOversized = { addDebug("SmartCache: file too large, deleted") }
+@@ -130,6 +131,7 @@
+ }
+ 
+ internal fun MainActivity.saveSmartCacheInternal() {
++if (refreshActive151) return
+ try {
+ var cacheId: String = (if (activeServerId.isEmpty())     "default"     else activeServerId)
+ val categories = com.rabie.tv2.domain.catalogue.SmartCacheSnapshot<Ch>().also {
+@@ -153,5 +155,13 @@
+ }
+ 
+ internal fun MainActivity.isSmartCacheValid(): Boolean = try {
+-    smartCacheRepository().isValid(activeServerId, SMART_CACHE_TTL)
++    stalkerIndexFresh9() && smartCacheRepository().isValid(activeServerId, SMART_CACHE_TTL)
+ } catch (_: Exception) { false }
++
++private fun MainActivity.stalkerIndexFresh9(): Boolean {
++    if (!isStalkerServer()) return true
++    val fetched = settingsPref.getLong("stalker_index_time_" + activeServerId, 0L)
++    if (fetched <= 0L) return true
++    val age = System.currentTimeMillis() - fetched
++    return age >= 0 && age < SMART_CACHE_TTL
++}
+--- 183/app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt
++++ 184/app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt
+@@ -241,6 +241,12 @@
+ internal lateinit var groupAdapter: GroupAdapter
+ internal var networkCallback169: android.net.ConnectivityManager.NetworkCallback? = null
+ internal var debugLog: StringBuilder = StringBuilder()
++internal var stalkerAcceptedApi: String = ""
++internal var stalkerApiServer: String = ""
++internal var stalkerApiRoot: String = ""
++internal var stalkerApiMac: String = ""
++internal var stalkerCatalogueHealthy9 = true
++internal var stalkerCatalogueComplete9 = false
+ internal var stalkerBasePath: String =     ""    
+ internal var stalkerMac =     ""    
+ internal var stalkerReconnectOnly: Boolean = false
+--- 183/app/src/main/java/com/rabie/tv2/features/playback/MainNova.kt
++++ 184/app/src/main/java/com/rabie/tv2/features/playback/MainNova.kt
+@@ -465,7 +465,7 @@
+         }
+         val command = (if (!c.cmd.isNullOrEmpty()) c.cmd else c.u).orEmpty()
+         com.rabie.tv2.data.sources.StalkerLiveLinkRepository(transport, { Uri.encode(it) }, valid)
+-            .resolve(stalkerBasePath, command, resolved = { link ->
++            .resolve(stalkerApi9(), command, resolved = { link ->
+                 novaLinkFlight9.finish(selection)
+                 if (valid()) {
+                     // A resolved live URL is used for this selection only, never lv: cached.
+@@ -478,7 +478,8 @@
+             }, failed = { failure ->
+                 novaLinkFlight9.finish(selection)
+                 if (valid()) {
+-                    if ((httpStatus == 401 || httpStatus == 403) && novaRecoverSessionAfterLinkFailure9()) {
++                    if ((httpStatus == 401 || httpStatus == 403 ||
++                        failure == com.rabie.tv2.data.sources.StalkerLiveLinkRepository.Failure.EMPTY_LINK) && novaRecoverSessionAfterLinkFailure9()) {
+                         // Exactly one bounded session renewal is owned by the adapter.
+                     } else {
+                         val message = when (failure) {
+--- 183/app/src/main/java/com/rabie/tv2/features/sources/MainStalker.kt
++++ 184/app/src/main/java/com/rabie/tv2/features/sources/MainStalker.kt
+@@ -73,13 +73,17 @@
+ 
+ // Responsibility group: MainStalker.kt — declarations moved verbatim; compatibility package retained.
+ 
+-internal fun MainActivity.playStalkerMovie(c: Ch, pos: Int, doubleClick: Boolean) { if (deferPortalPlayback { playStalkerMovie(c, pos, doubleClick) }) return;  showLoading(true); ; var cmd: String = c.u; if (cmd == null || cmd.isEmpty()) { showLoading(false); playChannel(c, pos, doubleClick); return; }; if (stalkerBasePath == null || stalkerBasePath.isEmpty()) { showLoading(false); var hi: Int = cmd.indexOf(      "http"      ); if (hi >= 0) { var fc: Ch = Ch(); fc.n = c.n; fc.u = cmd.substring(hi); fc.g = c.g; fc.l = c.l; fc.id = c.id; fc.pid = c.pid; fc.isF = c.isF; fc.streamType = c.streamType; playChannel(fc, pos, doubleClick); return; }; reconnectStalkerIfNeeded(); Toast.makeText(this,       "🔄 جاري تجديد الاتصال بالسيرفر... أعد المحاولة بعد لحظة"      , Toast.LENGTH_SHORT).show(); return; }; var lkM: String =  "m:"       + ((if (c.id != null && !c.id.isEmpty()) c.id else c.u)); var resM: Boolean = settingsPref.getLong(      "pos_"       + posKey(c), 0) ?: 0L > 10000; var cuM: String? = (if (resM) null else getCachedLink(lkM)); if (cuM != null) { linkCacheUsed = true; linkCacheLastKey = lkM; linkCacheOriginCh = c; var pcM: Ch = Ch(); pcM.n = c.n; pcM.u = cuM; pcM.cmd = cuM; pcM.g = c.g; pcM.l = c.l; pcM.id = c.id; pcM.pid = c.pid; pcM.isF = c.isF; pcM.streamType = c.streamType; pcM.streamId = c.streamId; pcM.movieId = c.movieId; pcM.seasonId = c.seasonId; pcM.desc = c.desc; pcM.rating = c.rating; pcM.year = c.year; pcM.order = c.order; playChannel(pcM, pos, doubleClick); return; }; linkCacheUsed = false; linkCacheLastKey = lkM; linkCacheOriginCh = c; var url: String = stalkerBasePath +       "/server/load.php?type=vod&action=create_link&cmd="       + Uri.encode(cmd) +       "&JsHttpRequest=1-xml"      ; var req: StringRequest = object : StringRequest(Request.Method.GET, url, Response.Listener<String> { response ->  showLoading(false); try { var obj: org.json.JSONObject = org.json.JSONObject(response); var realCmd: String =  ""      ; if (obj.has(      "js"      )) { var js: Any = obj.get(      "js"      ); if (js is String) realCmd = js as String; else if (js is org.json.JSONObject) { var jsObj: org.json.JSONObject = js as org.json.JSONObject; realCmd = jsObj.optString(      "cmd"      ,       ""      ); if (realCmd.isEmpty()) realCmd = jsObj.optString(      "url"      ,       ""      ); } }; if (realCmd.startsWith(      "ffmpeg "      )) realCmd = realCmd.substring(7).trim(); if (realCmd.isEmpty()) realCmd = cmd; putCachedLink(lkM, realCmd); var playCh: Ch = Ch(); playCh.n = c.n; playCh.u = realCmd; playCh.g = c.g; playCh.l = c.l; playCh.id = c.id; playCh.pid = c.pid; playCh.isF = c.isF; playCh.streamType = c.streamType; playCh.streamId = c.streamId; playCh.desc = c.desc; playCh.rating = c.rating; playCh.year = c.year; playChannel(playCh, pos, doubleClick); } catch (e: Exception) { playChannel(c, pos, doubleClick); } }, Response.ErrorListener { error ->  showLoading(false); playChannel(c, pos, doubleClick); }) {override fun getHeaders(): Map<String, String> { var h: MutableMap<String, String> = HashMap(stalkerHeaders); h.put(      "Cookie"      , stalkerCookie); return h; } }; req.setTag(REQUEST_TAG); req.setRetryPolicy(DefaultRetryPolicy(300000, 1, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT)); portalRequestQueue.add(req); }
++internal fun MainActivity.playStalkerMovie(c: Ch, pos: Int, doubleClick: Boolean) { if (deferPortalPlayback { playStalkerMovie(c, pos, doubleClick) }) return;  showLoading(true); ; var cmd: String = c.u; if (cmd == null || cmd.isEmpty()) { showLoading(false); playChannel(c, pos, doubleClick); return; }; if (stalkerBasePath == null || stalkerBasePath.isEmpty()) { showLoading(false); var hi: Int = cmd.indexOf(      "http"      ); if (hi >= 0) { var fc: Ch = Ch(); fc.n = c.n; fc.u = cmd.substring(hi); fc.g = c.g; fc.l = c.l; fc.id = c.id; fc.pid = c.pid; fc.isF = c.isF; fc.streamType = c.streamType; playChannel(fc, pos, doubleClick); return; }; reconnectStalkerIfNeeded(); Toast.makeText(this,       "🔄 جاري تجديد الاتصال بالسيرفر... أعد المحاولة بعد لحظة"      , Toast.LENGTH_SHORT).show(); return; }; var lkM: String =  "m:"       + ((if (c.id != null && !c.id.isEmpty()) c.id else c.u)); var resM: Boolean = settingsPref.getLong(      "pos_"       + posKey(c), 0) ?: 0L > 10000; var cuM: String? = (if (resM) null else getCachedLink(lkM)); if (cuM != null) { linkCacheUsed = true; linkCacheLastKey = lkM; linkCacheOriginCh = c; var pcM: Ch = Ch(); pcM.n = c.n; pcM.u = cuM; pcM.cmd = cuM; pcM.g = c.g; pcM.l = c.l; pcM.id = c.id; pcM.pid = c.pid; pcM.isF = c.isF; pcM.streamType = c.streamType; pcM.streamId = c.streamId; pcM.movieId = c.movieId; pcM.seasonId = c.seasonId; pcM.desc = c.desc; pcM.rating = c.rating; pcM.year = c.year; pcM.order = c.order; playChannel(pcM, pos, doubleClick); return; }; linkCacheUsed = false; linkCacheLastKey = lkM; linkCacheOriginCh = c; var url: String = stalkerApi9() + "?type=vod&action=create_link&cmd="       + Uri.encode(cmd) +       "&JsHttpRequest=1-xml"      ; var req: StringRequest = object : StringRequest(Request.Method.GET, url, Response.Listener<String> { response ->  showLoading(false); try { var obj: org.json.JSONObject = org.json.JSONObject(response); var realCmd: String =  ""      ; if (obj.has(      "js"      )) { var js: Any = obj.get(      "js"      ); if (js is String) realCmd = js as String; else if (js is org.json.JSONObject) { var jsObj: org.json.JSONObject = js as org.json.JSONObject; realCmd = jsObj.optString(      "cmd"      ,       ""      ); if (realCmd.isEmpty()) realCmd = jsObj.optString(      "url"      ,       ""      ); } }; if (realCmd.startsWith(      "ffmpeg "      )) realCmd = realCmd.substring(7).trim(); if (realCmd.isEmpty()) realCmd = cmd; putCachedLink(lkM, realCmd); var playCh: Ch = Ch(); playCh.n = c.n; playCh.u = realCmd; playCh.g = c.g; playCh.l = c.l; playCh.id = c.id; playCh.pid = c.pid; playCh.isF = c.isF; playCh.streamType = c.streamType; playCh.streamId = c.streamId; playCh.desc = c.desc; playCh.rating = c.rating; playCh.year = c.year; playChannel(playCh, pos, doubleClick); } catch (e: Exception) { playChannel(c, pos, doubleClick); } }, Response.ErrorListener { error ->  showLoading(false); playChannel(c, pos, doubleClick); }) {override fun getHeaders(): Map<String, String> { var h: MutableMap<String, String> = HashMap(stalkerHeaders); h.put(      "Cookie"      , stalkerCookie); return h; } }; req.setTag(REQUEST_TAG); req.setRetryPolicy(DefaultRetryPolicy(300000, 1, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT)); portalRequestQueue.add(req); }
+ 
+ internal fun MainActivity.playStalkerEpisode(episode: Ch) { if (episode == null) return; if (episode.u != null && !episode.u.isEmpty() && !episode.u.equals(      "null"      ) && (episode.u.startsWith(      "http"      ) || episode.u.startsWith(      "rtmp"      ) || episode.u.startsWith(      "ffmpeg"      ) || episode.u.startsWith(      "mms"      ))) { playStalkerMovie(episode, 0, true); return; }; if (episode.movieId != null && !episode.movieId.isEmpty() && episode.seasonId != null && !episode.seasonId.isEmpty()) { loadAndPlayEpisode(episode, stalkerToken, stalkerMac); return; }; playChannel(episode, 0, true); }
+ 
+-internal fun MainActivity.loadAndPlayEpisode(episodeCh: Ch, currentToken: String, macAddress: String) { if (deferPortalPlayback { loadAndPlayEpisode(episodeCh, stalkerToken, stalkerMac) }) return;  if (episodeCh == null) return; ; if (stalkerBasePath == null || stalkerBasePath.isEmpty()) { reconnectStalkerIfNeeded(); Toast.makeText(this,       "🔄 جاري تجديد الاتصال بالسيرفر... أعد المحاولة بعد لحظة"      , Toast.LENGTH_SHORT).show(); return; }; var seriesId: String = episodeCh.movieId; var seasonId: String = episodeCh.seasonId; var episodeNumber: String = episodeCh.streamId; if (seriesId.isEmpty() || episodeNumber.isEmpty()) { playChannel(episodeCh, 0, true); return; }; var lkE: String =  "e:"       + seriesId.trim() +       ":"       + ((if (seasonId == null)     ""     else seasonId.trim())) +       ":"       + episodeNumber.trim(); var resE: Boolean = settingsPref.getLong(      "pos_"       + posKey(episodeCh), 0) ?: 0L > 10000; var cuE: String? = (if (resE) null else getCachedLink(lkE)); if (cuE != null) { linkCacheUsed = true; linkCacheLastKey = lkE; linkCacheOriginCh = episodeCh; var pcE: Ch = Ch(); pcE.n = episodeCh.n; pcE.u = cuE; pcE.cmd = cuE; pcE.g = episodeCh.g; pcE.l = episodeCh.l; pcE.id = episodeCh.id; pcE.pid = episodeCh.pid; pcE.isF = episodeCh.isF; pcE.streamType = episodeCh.streamType; pcE.streamId = episodeCh.streamId; pcE.movieId = episodeCh.movieId; pcE.seasonId = episodeCh.seasonId; pcE.desc = episodeCh.desc; pcE.rating = episodeCh.rating; pcE.year = episodeCh.year; pcE.order = episodeCh.order; playChannel(pcE, 0, true); return; }; linkCacheUsed = false; linkCacheLastKey = lkE; linkCacheOriginCh = episodeCh; showLoading(true); var base64Cmd: String? = null; try { var cleanSeriesId: String = (if (seriesId.contains(      ":"      )) seriesId.substring(0, seriesId.indexOf(      ":"      )).trim() else seriesId.trim()); var cleanSeasonNumber: String = (if (seasonId.contains(      ":"      )) seasonId.substring(seasonId.lastIndexOf(      ":"      ) + 1).trim() else seasonId.trim()); if (cleanSeasonNumber.isEmpty()) cleanSeasonNumber =       "1"      ; var jsonCmd: JSONObject = JSONObject(); try { jsonCmd.put(      "series_id"      , Integer.parseInt(cleanSeriesId)); } catch (e: Exception) { jsonCmd.put(      "series_id"      , cleanSeriesId); }; try { jsonCmd.put(      "season_num"      , Integer.parseInt(cleanSeasonNumber)); } catch (e: Exception) { jsonCmd.put(      "season_num"      , cleanSeasonNumber); }; jsonCmd.put(      "type"      ,       "series"      ); base64Cmd = Base64.encodeToString(jsonCmd.toString().toByteArray(), Base64.NO_WRAP); } catch (e: Exception) { showLoading(false); playChannel(episodeCh, 0, true); return; }; var url: String = stalkerBasePath +       "/server/load.php?action=create_link&type=vod&cmd="       + Uri.encode(base64Cmd) +       "&series="       + Uri.encode(episodeNumber) +       "&JsHttpRequest=1-xml"      ; var req: StringRequest = object : StringRequest(Request.Method.GET, url, Response.Listener<String> { response ->  showLoading(false); var playCmd: String? = extractUrlFromResponse(response); var extractedCmd: String? = playCmd; if (playCmd == null || playCmd!!.isEmpty()) playCmd =(if (episodeCh.cmd != null) episodeCh.cmd else episodeCh.u); if (extractedCmd != null && !extractedCmd!!.isEmpty()) putCachedLink(lkE, extractedCmd); if (playCmd == null || playCmd!!.isEmpty()) { playChannel(episodeCh, 0, true); return@Listener; }; var playCh: Ch = Ch(); playCh.n = episodeCh.n; playCh.u = playCmd; playCh.cmd = playCmd; playCh.g = episodeCh.g; playCh.l = episodeCh.l; playCh.id = episodeCh.id; playCh.pid = episodeCh.pid; playCh.isF = episodeCh.isF; playCh.streamType = episodeCh.streamType; playCh.movieId = episodeCh.movieId; playCh.seasonId = episodeCh.seasonId; playCh.streamId = episodeCh.streamId; playCh.desc = episodeCh.desc; playCh.rating = episodeCh.rating; playCh.year = episodeCh.year; playCh.order = episodeCh.order; playChannel(playCh, 0, true); }, Response.ErrorListener { error ->  showLoading(false); playChannel(episodeCh, 0, true); }) {override fun getHeaders(): Map<String, String> { var headers: MutableMap<String, String> = HashMap(stalkerHeaders); if (currentToken != null && !currentToken.isEmpty()) headers.put(      "Authorization"      ,       "Bearer "       + currentToken); if (stalkerToken != null && !stalkerToken.isEmpty()) headers.put(      "Authorization"      ,       "Bearer "       + stalkerToken); if (stalkerCookie != null && !stalkerCookie.isEmpty()) headers.put(      "Cookie"      , stalkerCookie); headers.put(      "Referer"      , stalkerBasePath +       "/c/"      ); headers.put(      "X-User-Agent"      ,       "Model: MAG322; Link: Ethernet"      ); headers.put(      "User-Agent"      ,       "Mozilla/5.0 (QtEmbedded; Linux; C)"      ); headers.put(      "Accept"      ,       "*/*"      ); return headers; } }; req.setTag(REQUEST_TAG); req.setRetryPolicy(DefaultRetryPolicy(300000, 1, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT)); portalRequestQueue.add(req); }
++internal fun MainActivity.loadAndPlayEpisode(episodeCh: Ch, currentToken: String, macAddress: String) { if (deferPortalPlayback { loadAndPlayEpisode(episodeCh, stalkerToken, stalkerMac) }) return;  if (episodeCh == null) return; ; if (stalkerBasePath == null || stalkerBasePath.isEmpty()) { reconnectStalkerIfNeeded(); Toast.makeText(this,       "🔄 جاري تجديد الاتصال بالسيرفر... أعد المحاولة بعد لحظة"      , Toast.LENGTH_SHORT).show(); return; }; var seriesId: String = episodeCh.movieId; var seasonId: String = episodeCh.seasonId; var episodeNumber: String = episodeCh.streamId; if (seriesId.isEmpty() || episodeNumber.isEmpty()) { playChannel(episodeCh, 0, true); return; }; var lkE: String =  "e:"       + seriesId.trim() +       ":"       + ((if (seasonId == null)     ""     else seasonId.trim())) +       ":"       + episodeNumber.trim(); var resE: Boolean = settingsPref.getLong(      "pos_"       + posKey(episodeCh), 0) ?: 0L > 10000; var cuE: String? = (if (resE) null else getCachedLink(lkE)); if (cuE != null) { linkCacheUsed = true; linkCacheLastKey = lkE; linkCacheOriginCh = episodeCh; var pcE: Ch = Ch(); pcE.n = episodeCh.n; pcE.u = cuE; pcE.cmd = cuE; pcE.g = episodeCh.g; pcE.l = episodeCh.l; pcE.id = episodeCh.id; pcE.pid = episodeCh.pid; pcE.isF = episodeCh.isF; pcE.streamType = episodeCh.streamType; pcE.streamId = episodeCh.streamId; pcE.movieId = episodeCh.movieId; pcE.seasonId = episodeCh.seasonId; pcE.desc = episodeCh.desc; pcE.rating = episodeCh.rating; pcE.year = episodeCh.year; pcE.order = episodeCh.order; playChannel(pcE, 0, true); return; }; linkCacheUsed = false; linkCacheLastKey = lkE; linkCacheOriginCh = episodeCh; showLoading(true); var base64Cmd: String? = null; try { var cleanSeriesId: String = (if (seriesId.contains(      ":"      )) seriesId.substring(0, seriesId.indexOf(      ":"      )).trim() else seriesId.trim()); var cleanSeasonNumber: String = (if (seasonId.contains(      ":"      )) seasonId.substring(seasonId.lastIndexOf(      ":"      ) + 1).trim() else seasonId.trim()); if (cleanSeasonNumber.isEmpty()) cleanSeasonNumber =       "1"      ; var jsonCmd: JSONObject = JSONObject(); try { jsonCmd.put(      "series_id"      , Integer.parseInt(cleanSeriesId)); } catch (e: Exception) { jsonCmd.put(      "series_id"      , cleanSeriesId); }; try { jsonCmd.put(      "season_num"      , Integer.parseInt(cleanSeasonNumber)); } catch (e: Exception) { jsonCmd.put(      "season_num"      , cleanSeasonNumber); }; jsonCmd.put(      "type"      ,       "series"      ); base64Cmd = Base64.encodeToString(jsonCmd.toString().toByteArray(), Base64.NO_WRAP); } catch (e: Exception) { showLoading(false); playChannel(episodeCh, 0, true); return; }; var url: String = stalkerApi9() + "?action=create_link&type=vod&cmd="       + Uri.encode(base64Cmd) +       "&series="       + Uri.encode(episodeNumber) +       "&JsHttpRequest=1-xml"      ; var req: StringRequest = object : StringRequest(Request.Method.GET, url, Response.Listener<String> { response ->  showLoading(false); var playCmd: String? = extractUrlFromResponse(response); var extractedCmd: String? = playCmd; if (playCmd == null || playCmd!!.isEmpty()) playCmd =(if (episodeCh.cmd != null) episodeCh.cmd else episodeCh.u); if (extractedCmd != null && !extractedCmd!!.isEmpty()) putCachedLink(lkE, extractedCmd); if (playCmd == null || playCmd!!.isEmpty()) { playChannel(episodeCh, 0, true); return@Listener; }; var playCh: Ch = Ch(); playCh.n = episodeCh.n; playCh.u = playCmd; playCh.cmd = playCmd; playCh.g = episodeCh.g; playCh.l = episodeCh.l; playCh.id = episodeCh.id; playCh.pid = episodeCh.pid; playCh.isF = episodeCh.isF; playCh.streamType = episodeCh.streamType; playCh.movieId = episodeCh.movieId; playCh.seasonId = episodeCh.seasonId; playCh.streamId = episodeCh.streamId; playCh.desc = episodeCh.desc; playCh.rating = episodeCh.rating; playCh.year = episodeCh.year; playCh.order = episodeCh.order; playChannel(playCh, 0, true); }, Response.ErrorListener { error ->  showLoading(false); playChannel(episodeCh, 0, true); }) {override fun getHeaders(): Map<String, String> { var headers: MutableMap<String, String> = HashMap(stalkerHeaders); if (currentToken != null && !currentToken.isEmpty()) headers.put(      "Authorization"      ,       "Bearer "       + currentToken); if (stalkerToken != null && !stalkerToken.isEmpty()) headers.put(      "Authorization"      ,       "Bearer "       + stalkerToken); if (stalkerCookie != null && !stalkerCookie.isEmpty()) headers.put(      "Cookie"      , stalkerCookie); headers.put(      "Referer"      , stalkerBasePath +       "/c/"      ); headers.put(      "X-User-Agent"      ,       "Model: MAG322; Link: Ethernet"      ); headers.put(      "User-Agent"      ,       "Mozilla/5.0 (QtEmbedded; Linux; C)"      ); headers.put(      "Accept"      ,       "*/*"      ); return headers; } }; req.setTag(REQUEST_TAG); req.setRetryPolicy(DefaultRetryPolicy(300000, 1, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT)); portalRequestQueue.add(req); }
+ 
+-fun MainActivity.playStalkerLive(c: Ch, pos: Int, doubleClick: Boolean) { if (deferPortalPlayback { playStalkerLive(c, pos, doubleClick) }) return; 
++fun MainActivity.playStalkerLive(c: Ch, pos: Int, doubleClick: Boolean) {
++val rawCommand = if (c.cmd.isNotBlank()) c.cmd else c.u
++val direct = com.rabie.tv2.domain.sources.StalkerPlaybackCommand.direct(rawCommand)
++if (direct != null) portalPlaybackSelection++
++if (direct == null && deferPortalPlayback { playStalkerLive(c, pos, doubleClick) }) return; 
+ // ═══ v102: كل قناة MAC حية تدخل محرك NovaPlay الحرفي — لا مسار قديم بعد اليوم ═══
+ try { playNovaPlay(c, pos) } catch (eNv: Exception) { try { playChannel(c, pos, doubleClick) } catch (eNv2: Exception) {} }
+ }
+--- 183/app/src/main/java/com/rabie/tv2/features/sources/MainStalkerCatalogue.kt
++++ 184/app/src/main/java/com/rabie/tv2/features/sources/MainStalkerCatalogue.kt
+@@ -73,16 +73,23 @@
+ 
+ // Responsibility group: MainStalkerCatalogue.kt — declarations moved verbatim; compatibility package retained.
+ 
+-private fun MainActivity.stalkerCategoryRepository() =
+-    com.rabie.tv2.data.sources.StalkerCategoryRepository(
+-        com.rabie.tv2.data.sources.VolleyStalkerTransport(
+-            requestQueue, REQUEST_TAG, 300000,
+-            headers = { HashMap(stalkerHeaders).also { it["Cookie"] = stalkerCookie } }
+-        ), valid = sourceActivationLease(activeServerId)
+-    )
++private fun MainActivity.stalkerCatalogueGuard9(
++    upstream: com.rabie.tv2.domain.sources.TextRequestTransport, valid: () -> Boolean
++) = com.rabie.tv2.data.sources.StalkerCatalogueGuardTransport(upstream, valid) {
++    if (valid()) {
++        stalkerCatalogueHealthy9 = false
++        handler.post { if (valid() && refreshActive151) finishRefresh151(false) }
++    }
++}
++private fun MainActivity.stalkerCategoryRepository(): com.rabie.tv2.data.sources.StalkerCategoryRepository {
++    val valid = sourceActivationLease(activeServerId)
++    val transport = com.rabie.tv2.data.sources.VolleyStalkerTransport(requestQueue, REQUEST_TAG, 20000,
++        headers = { HashMap(stalkerHeaders).also { it["Cookie"] = stalkerCookie } })
++    return com.rabie.tv2.data.sources.StalkerCategoryRepository(stalkerCatalogueGuard9(transport, valid), valid)
++}
+ 
+ internal fun MainActivity.fetchStalkerGenres(basePath: String, onComplete: Runnable) {
+-    stalkerCategoryRepository().load(basePath,
++    stalkerCategoryRepository().load(stalkerApi9(basePath),
+         com.rabie.tv2.data.sources.StalkerCategoryRepository.Kind.LIVE,
+         target = { stalkerGenres }, onComplete = { onComplete.run() })
+ }
+@@ -94,9 +101,9 @@
+         headerProvider = { HashMap(stalkerHeaders).also { it["Cookie"] = stalkerCookie } }
+     )
+     val repository = com.rabie.tv2.data.sources.StalkerLiveRepository(
+-        transport, elements = { CatalogueJson135.elements(it, isCurrent) }, createEntry = { Ch() }, valid = isCurrent
+-    )
+-    repository.load(basePath, genres = { stalkerGenres }, nextOrder = { database.size },
++        stalkerCatalogueGuard9(transport, isCurrent), elements = { CatalogueJson135.elements(it, isCurrent) }, createEntry = { Ch() }, valid = isCurrent
++    )
++    repository.load(stalkerApi9(basePath), genres = { stalkerGenres }, nextOrder = { database.size },
+         allow = { !isKidsMode || !isAdultContent(it) },
+         emit = { channel ->
+             synchronized(database) { database.add(channel) }
+@@ -107,13 +114,13 @@
+ }
+ 
+ internal fun MainActivity.loadStalkerMovieCategories(basePath: String?, onComplete: Runnable) {
+-    stalkerCategoryRepository().load(basePath,
++    stalkerCategoryRepository().load(stalkerApi9(basePath),
+         com.rabie.tv2.data.sources.StalkerCategoryRepository.Kind.MOVIE,
+         target = { stalkerMovieCategories }, onComplete = { onComplete.run() })
+ }
+ 
+ internal fun MainActivity.loadStalkerSeriesCategories(basePath: String?, onComplete: Runnable) {
+-    stalkerCategoryRepository().load(basePath,
++    stalkerCategoryRepository().load(stalkerApi9(basePath),
+         com.rabie.tv2.data.sources.StalkerCategoryRepository.Kind.SERIES,
+         target = { stalkerSeriesCategories }, onComplete = { onComplete.run() })
+ }
+@@ -157,7 +164,7 @@
+         }
+         override fun onFinished() {
+             if (!state.valid()) return
+-            saveSmartCache()
++            if (!state.failed) saveSmartCache()
+             runOnUiThread {
+                 if (state.valid() && currentMode == kind && currentCat == categoryName) {
+                     showLoading(false); renderGallery("root")
+@@ -165,7 +172,7 @@
+             }
+         }
+     }
+-    return com.rabie.tv2.domain.catalogue.CataloguePageCoordinator(port, ST_WINDOW, ST_MAX_PAGES)
++    return com.rabie.tv2.domain.catalogue.CataloguePageCoordinator(port, ST_WINDOW, state.maxPages)
+ }
+ 
+ internal fun MainActivity.pumpStalkerMovies(categoryId: String, categoryName: String) {
+@@ -183,15 +190,16 @@
+         stalkerPageRequestQueue, REQUEST_TAG, 300000,
+         headers = { HashMap(stalkerHeaders).also { it["Cookie"] = stalkerCookie } }
+     )
+-    val repository = com.rabie.tv2.data.sources.StalkerPageRepository(transport, { Ch() }, isCurrent, onFailure = { handler.post { if (isCurrent()) pageState.failed = true } }, stopOnNoNewItems = true,
+-        parse = { work -> com.rabie.tv2.presentation.catalogue.StalkerPageWork.execute(work) })
++    val repository = com.rabie.tv2.data.sources.StalkerPageRepository(stalkerPageCache9(transport, isCurrent), { Ch() }, isCurrent, onFailure = { handler.post { if (isCurrent()) pageState.failed = true } }, stopOnNoNewItems = true,
++        parse = { work -> com.rabie.tv2.presentation.catalogue.StalkerPageWork.execute(work) },
++        onPageCount = { count -> handler.post { if (isCurrent()) pageState.maxPages = count } })
+     val ids = com.rabie.tv2.data.sources.PageIdIndex {
+         synchronized(movie) {
+             val existing = movie[categoryName]
+             if (existing == null) emptyList<String>() else synchronized(existing) { existing.map { it.id } }
+         }
+     }
+-    repository.load(stalkerBasePath, categoryId, categoryName, page,
++    repository.load(stalkerApi9(), categoryId, categoryName, page,
+         com.rabie.tv2.data.sources.StalkerPageRepository.Kind.MOVIE,
+         nextOrder = { database.size }, allow = { !isKidsMode || !isAdultContent(it) },
+         exists = { channel -> ids.isDuplicate(channel.id) },
+@@ -239,15 +247,16 @@
+         stalkerPageRequestQueue, REQUEST_TAG, 300000,
+         headers = { HashMap(stalkerHeaders).also { it["Cookie"] = stalkerCookie } }
+     )
+-    val repository = com.rabie.tv2.data.sources.StalkerPageRepository(transport, { Ch() }, isCurrent, onFailure = { handler.post { if (isCurrent()) pageState.failed = true } }, stopOnNoNewItems = true,
+-        parse = { work -> com.rabie.tv2.presentation.catalogue.StalkerPageWork.execute(work) })
++    val repository = com.rabie.tv2.data.sources.StalkerPageRepository(stalkerPageCache9(transport, isCurrent), { Ch() }, isCurrent, onFailure = { handler.post { if (isCurrent()) pageState.failed = true } }, stopOnNoNewItems = true,
++        parse = { work -> com.rabie.tv2.presentation.catalogue.StalkerPageWork.execute(work) },
++        onPageCount = { count -> handler.post { if (isCurrent()) pageState.maxPages = count } })
+     val ids = com.rabie.tv2.data.sources.PageIdIndex {
+         synchronized(series) {
+             val existing = series[categoryName]
+             if (existing == null) emptyList<String>() else synchronized(existing) { existing.map { it.id } }
+         }
+     }
+-    repository.load(stalkerBasePath, categoryId, categoryName, page,
++    repository.load(stalkerApi9(), categoryId, categoryName, page,
+         com.rabie.tv2.data.sources.StalkerPageRepository.Kind.SERIES,
+         nextOrder = { database.size }, allow = { !isKidsMode || !isAdultContent(it) },
+         exists = { channel -> ids.isDuplicate(channel.id) },
+@@ -267,3 +276,14 @@
+             }
+         } })
+ }
++
++private fun MainActivity.stalkerPageCache9(
++    upstream: com.rabie.tv2.domain.sources.TextRequestTransport, valid: () -> Boolean
++): com.rabie.tv2.domain.sources.TextRequestTransport {
++    val epoch = settingsPref.getLong("stalker_page_epoch_" + activeServerId, 0L)
++    val identity = activeServerId + "|" + stalkerBasePath + "|" + stalkerMac + "|" + epoch
++    val days = settingsPref.getInt("stalker_vod_cache_days", 6).coerceIn(1, 30)
++    return com.rabie.tv2.data.sources.StalkerPageCacheTransport(upstream,
++        java.io.File(filesDir, "stalker_category_pages"), identity, days.toLong() * 86400000L, valid,
++        worker = { work -> com.rabie.tv2.presentation.catalogue.StalkerPageWork.execute(work) })
++}
+--- 183/app/src/main/java/com/rabie/tv2/features/sources/MainStalkerSeries.kt
++++ 184/app/src/main/java/com/rabie/tv2/features/sources/MainStalkerSeries.kt
+@@ -76,7 +76,7 @@
+ internal fun MainActivity.getSeriesId(c: Ch): String { if (c == null) return       ""      ; if (      "season"      .equals(c.streamType)) { if (c.movieId != null && !c.movieId.isEmpty()) return c.movieId; }; if (c.streamId != null && !c.streamId.isEmpty()) return c.streamId; if (c.movieId != null && !c.movieId.isEmpty()) return c.movieId; if (c.id != null) return c.id.replace(      "xseries_"      ,       ""      ).replace(      "series_"      ,       ""      ).replace(      "m3u_series_"      ,       ""      ).trim(); return       ""      ; }
+ 
+ internal fun MainActivity.fetchStalkerSeriesTree(seriesId: String, parentId: String, genreName: String, coverImage: String, seriesName: String) { if (seriesId == null || seriesId.isEmpty()) return; startCatLoading(      "📺 جاري تحميل حلقات المسلسل..."      ); var sid: String = seriesId.replace(      "series_"      ,       ""      ).trim(); val urls = com.rabie.tv2.domain.sources.StalkerRequestCandidates { Uri.encode(it) }
+-        .seriesTree(stalkerBasePath, sid)
++        .seriesTree(stalkerApi9(), sid)
+     tryStalkerSeriesUrl(urls, 0, sid, parentId, genreName, coverImage, seriesName); }
+ 
+ internal fun MainActivity.tryStalkerSeriesUrl(urls: MutableList<String>?, index: Int, seriesId: String, parentId: String, genreName: String, coverImage: String, seriesName: String) {
+@@ -134,7 +134,7 @@
+     )
+ 
+ internal fun MainActivity.fetchStalkerEpisodes(seriesId: String, seasonId: String, parentFolderId: String, genre: String, cover: String, seasonName: String, onDone: Runnable) { if (seriesId == null || seriesId.trim().isEmpty()) { if (onDone != null) onDone.run(); return; }; var finalSeriesId: String = seriesId.trim(); var finalSeasonId: String = (if (seasonId == null)     ""     else seasonId.trim()); var finalParentFolderId: String = (if (parentFolderId == null)     ""     else parentFolderId.trim()); startCatLoading(      "📺 جاري تحميل الحلقات..."      ); val urls = com.rabie.tv2.domain.sources.StalkerRequestCandidates { Uri.encode(it) }
+-        .episodes(stalkerBasePath, finalSeriesId, finalSeasonId)
++        .episodes(stalkerApi9(), finalSeriesId, finalSeasonId)
+     fetchStalkerEpisodesRequest(urls, 0, finalSeriesId, finalSeasonId, finalParentFolderId, genre, cover, seasonName, onDone); }
+ 
+ internal fun MainActivity.fetchStalkerEpisodesRequest(urls: MutableList<String>, index: Int, seriesId: String, seasonId: String, parentFolderId: String, genre: String, cover: String, seasonName: String, onDone: Runnable) {
+--- 183/app/src/main/java/com/rabie/tv2/features/sources/MainStalkerSession.kt
++++ 184/app/src/main/java/com/rabie/tv2/features/sources/MainStalkerSession.kt
+@@ -78,7 +78,7 @@
+ private fun MainActivity.stalkerSessionCoordinator(): com.rabie.tv2.domain.sources.StalkerSessionCoordinator {
+     val isCurrent = sourceActivationLease(activeServerId)
+     val port = object : com.rabie.tv2.domain.sources.StalkerSessionPort {
+-        override val maxRetries: Int get() = MAX_RETRIES
++        override val maxRetries: Int get() = maxOf(MAX_RETRIES, 5)
+         override fun request(url: String, timeoutMillis: Int, success: (String) -> Unit, error: () -> Unit) {
+             val transport = com.rabie.tv2.data.sources.VolleyStalkerTransport(
+                 portalRequestQueue, REQUEST_TAG, timeoutMillis,
+@@ -89,6 +89,12 @@
+         override fun later(delayMillis: Long, action: () -> Unit) {
+             handler.postDelayed({ action() }, delayMillis)
+         }
++        override fun acceptEndpoint(api: String) {
++            if (!isCurrent()) return
++            stalkerAcceptedApi = api; stalkerApiServer = activeServerId
++            stalkerApiRoot = stalkerBasePath; stalkerApiMac = stalkerMac
++            stalkerHeaders["Referer"] = com.rabie.tv2.domain.sources.StalkerApiUrl.portalRoot(api) + "/c/"
++        }
+         override fun acceptToken(token: String) {
+             stalkerToken = token
+             stalkerHeaders["Authorization"] = "Bearer " + token
+@@ -102,6 +108,7 @@
+         override fun failed() {
+             runOnUiThread {
+                 if (!isCurrent()) return@runOnUiThread
++                stalkerToken = ""; stalkerReconnectOnly = false; stalkerAcceptedApi = ""
+                 showLoading(false)
+                 if (!failoverSilent) Toast.makeText(this@stalkerSessionCoordinator,
+                     "❌ فشل الاتصال", Toast.LENGTH_LONG).show()
+@@ -126,6 +133,7 @@
+ }
+ 
+ internal fun MainActivity.fetchStalkerContent(basePath: String, mac: String) {
++    stalkerCatalogueHealthy9 = true; stalkerCatalogueComplete9 = false
+     val isCurrent = sourceActivationLease(activeServerId)
+     val port = object : com.rabie.tv2.domain.sources.StalkerContentCoordinator.Port {
+         override val silent: Boolean get() = failoverSilent
+@@ -135,17 +143,23 @@
+         override fun setPending(count: Int) { loadingCounter.set(count) }
+         override fun decrementPending(): Int = loadingCounter.decrementAndGet()
+         override fun genres(base: String, done: () -> Unit) = fetchStalkerGenres(base, Runnable { done() })
+-        override fun live(base: String, done: () -> Unit) = fetchStalkerLive(base, Runnable { done() })
++        override fun live(base: String, done: () -> Unit) = fetchStalkerLive(base, Runnable {
++            if (isCurrent() && stalkerCatalogueHealthy9) {
++                stalkerCatalogueComplete9 = true
++                settingsPref.edit().putLong("stalker_index_time_" + activeServerId, System.currentTimeMillis()).apply()
++            }
++            done()
++        })
+         override fun movies(base: String, done: () -> Unit) = loadStalkerMovieCategories(base, Runnable { done() })
+         override fun series(base: String, done: () -> Unit) = loadStalkerSeriesCategories(base, Runnable { done() })
+         override fun ui(action: () -> Unit) { runOnUiThread { action() } }
+         override fun post(action: () -> Unit) { handler.post { action() } }
+         override fun later(delay: Long, action: () -> Unit) { handler.postDelayed({ action() }, delay) }
+         override fun hideLoading() = showLoading(false)
+-        override fun save() = saveSmartCache()
++        override fun save() { if (stalkerCatalogueHealthy9 && stalkerCatalogueComplete9) saveSmartCache() }
+         override fun setMode() = setModeAfterLoad()
+         override fun cleanNames() = cleanAllNames()
+-        override fun totalGroups(): Int = live.size + stalkerMovieCategories.size + stalkerSeriesCategories.size
++        override fun totalGroups(): Int = if (stalkerCatalogueHealthy9) live.size + stalkerMovieCategories.size + stalkerSeriesCategories.size else 0
+         override fun liveItems(): Int {
+             var count = 0
+             synchronized(live) { for (items in catalogueSnapshot136(live).values) count += items.size }
+@@ -176,7 +190,7 @@
+         val mac = endpoint.mac
+         val host = endpoint.host
+         if (force) { stalkerToken = ""; clearLinkCache() }
+-        stalkerBasePath = base; stalkerMac = mac; stalkerCookie =       "mac="       + mac +       "; stb_lang=ar; timezone=Europe/London"      ; stalkerHeaders.clear(); stalkerHeaders.put(      "User-Agent"      ,       "Mozilla/5.0 (QtEmbedded; U; Linux; C) AppleWebKit/534.12 (KHTML, like Gecko) Safari/534.12"      ); stalkerHeaders.put(      "Accept"      ,       "*/*"      ); stalkerHeaders.put(      "Accept-Language"      ,       "ar,en;q=0.9"      ); stalkerHeaders.put(      "X-User-Agent"      ,       "Model: MAG250; Link: WiFi"      ); stalkerHeaders.put(      "Host"      , host!!); stalkerHeaders.put(      "Referer"      , base +       "/"      ); stalkerReconnectOnly = true; performHandshake(base, mac, 0); } catch (e: Exception) { stalkerReconnectOnly = false; } }
++        stalkerBasePath = base; stalkerMac = mac; stalkerCookie =       stalkerCookie9(mac)      ; stalkerHeaders.clear(); stalkerHeaders.put(      "User-Agent"      ,       "Mozilla/5.0 (QtEmbedded; U; Linux; C) AppleWebKit/533.3 (KHTML, like Gecko) MAG200 stbapp ver: 2 rev: 250 Safari/533.3"      ); stalkerHeaders.put(      "Accept"      ,       "*/*"      ); stalkerHeaders.put(      "Accept-Language"      ,       "ar,en;q=0.9"      ); stalkerHeaders.put(      "X-User-Agent"      ,       "Model: MAG322; Link: Ethernet"      ); stalkerHeaders.put(      "Host"      , host!!); stalkerHeaders.put(      "Referer"      , com.rabie.tv2.domain.sources.StalkerApiUrl.portalRoot(base) + "/c/"      ); stalkerReconnectOnly = true; performHandshake(base, mac, 0); } catch (e: Exception) { stalkerReconnectOnly = false; } }
+ 
+ internal fun MainActivity.finishStalkerReconnect() {
+     val port = object : com.rabie.tv2.domain.sources.StalkerReconnectTopUp.Port {
+@@ -195,7 +209,7 @@
+                 setMode(currentMode)
+             }
+         }
+-        override fun save() = saveSmartCache()
++        override fun save() { if (stalkerCatalogueHealthy9 && stalkerCatalogueComplete9) saveSmartCache() }
+     }
+     com.rabie.tv2.domain.sources.StalkerReconnectTopUp(port).finish()
+ }
+@@ -213,7 +227,7 @@
+         override val path: String? get() = uri.path
+         override fun queryParameter(name: String): String? = uri.getQueryParameter(name)
+     }
+-}; host = endpoint.host; base = endpoint.base; mac = endpoint.mac; } catch (e: Exception) { runOnUiThread({ ->  if (!isCurrent()) return@runOnUiThread; showLoading(false); if (failoverSilent) { failoverNext("رابط MAC غير صالح"); } else { PremiumDialogBuilder152(this).setTitle(      "❌ خطأ في الرابط"      ).setMessage(e.message).setPositiveButton(      "فهمت"      , null).show(); } }); return; }; var finalBase: String = base; var finalMac: String = mac; stalkerBasePath = base; stalkerMac = mac; stalkerCookie =       "mac="       + finalMac +       "; stb_lang=ar; timezone=Europe/London"      ; stalkerHeaders.put(      "User-Agent"      ,       "Mozilla/5.0 (QtEmbedded; U; Linux; C) AppleWebKit/534.12 (KHTML, like Gecko) Safari/534.12"      ); stalkerHeaders.put(      "Accept"      ,       "*/*"      ); stalkerHeaders.put(      "Accept-Language"      ,       "ar,en;q=0.9"      ); stalkerHeaders.put(      "X-User-Agent"      ,       "Model: MAG250; Link: WiFi"      ); stalkerHeaders.put(      "Host"      , host!!); stalkerHeaders.put(      "Referer"      , finalBase +       "/"      ); performHandshake(finalBase, finalMac, 0); }
++}; host = endpoint.host; base = endpoint.base; mac = endpoint.mac; } catch (e: Exception) { runOnUiThread({ ->  if (!isCurrent()) return@runOnUiThread; showLoading(false); if (failoverSilent) { failoverNext("رابط MAC غير صالح"); } else { PremiumDialogBuilder152(this).setTitle(      "❌ خطأ في الرابط"      ).setMessage(e.message).setPositiveButton(      "فهمت"      , null).show(); } }); return; }; var finalBase: String = base; var finalMac: String = mac; stalkerBasePath = base; stalkerMac = mac; stalkerCookie =       stalkerCookie9(finalMac)      ; stalkerHeaders.put(      "User-Agent"      ,       "Mozilla/5.0 (QtEmbedded; U; Linux; C) AppleWebKit/533.3 (KHTML, like Gecko) MAG200 stbapp ver: 2 rev: 250 Safari/533.3"      ); stalkerHeaders.put(      "Accept"      ,       "*/*"      ); stalkerHeaders.put(      "Accept-Language"      ,       "ar,en;q=0.9"      ); stalkerHeaders.put(      "X-User-Agent"      ,       "Model: MAG322; Link: Ethernet"      ); stalkerHeaders.put(      "Host"      , host!!); stalkerHeaders.put(      "Referer"      , com.rabie.tv2.domain.sources.StalkerApiUrl.portalRoot(finalBase) + "/c/"      ); performHandshake(finalBase, finalMac, 0); }
+ 
+ /** Cached entries are displayable before portal credentials are ready; queue the latest local play. */
+ internal fun MainActivity.deferPortalPlayback(resume: () -> Unit): Boolean {
+@@ -238,3 +252,9 @@
+     if (port.valid()) com.rabie.tv2.domain.catalogue.CatalogueSessionCoordinator(port).start()
+     return true
+ }
++
++internal fun MainActivity.stalkerApi9(base: String? = stalkerBasePath): String =
++    if (stalkerApiServer == activeServerId && stalkerApiRoot == base && stalkerApiMac == stalkerMac && stalkerAcceptedApi.isNotEmpty())
++        stalkerAcceptedApi else com.rabie.tv2.domain.sources.StalkerApiUrl.endpoint(base)
++private fun stalkerCookie9(mac: String): String = "mac=" + Uri.encode(mac) +
++    "; stb_lang=en; timezone=" + Uri.encode(java.util.TimeZone.getDefault().id)
+--- 183/app/src/main/java/com/rabie/tv2/presentation/catalogue/StalkerCategoryPages.kt
++++ 184/app/src/main/java/com/rabie/tv2/presentation/catalogue/StalkerCategoryPages.kt
+@@ -7,6 +7,7 @@
+         val valid: () -> Boolean = { active && lease() }
+         @Synchronized fun invalidate() { active = false }
+         @Synchronized fun ifValid(work: () -> Unit) { if (valid()) work() }
++        var maxPages = 40
+         var nextPage = 1
+         var inFlight = 0
+         var done = false
+--- 183/app/src/test/java/com/rabie/tv2/SmartCacheRepositoryTest.kt
++++ 184/app/src/test/java/com/rabie/tv2/SmartCacheRepositoryTest.kt
+@@ -93,4 +93,18 @@
+         f.seed("other"); f.repository.save("s", { _, _ -> arrayListOf("new") }, SmartCacheSnapshot())
+         assertEquals("old-data", f.file("other").readText()); assertEquals("new", f.file().readText())
+     }
++    @Test fun failedWriteKeepsPreviousSnapshotAndRemovesTemporaryFile() = withFixture { f ->
++        f.seed()
++        val bad = object : SmartCacheCodec<String> {
++            override fun read(source: Reader, onReadError: (Throwable) -> Unit): SmartCacheSnapshot<String> = throw IOException()
++            override fun write(target: Writer, nextChunk: (Int, Int) -> MutableList<String>, categories: SmartCacheSnapshot<String>, timestamp: Long, serverId: String) {
++                target.use { it.write("partial"); throw IOException("disk/codec failure") }
++            }
++        }
++        try { FileSmartCacheRepository(f.directory, bad) { f.now }.save("s", { _, _ -> arrayListOf() }, SmartCacheSnapshot()); fail() }
++        catch (_: IOException) {}
++        assertEquals("old-data", f.file().readText())
++        assertEquals(1, f.directory.listFiles()!!.size)
++    }
++
+ }
+--- 183/app/src/test/java/com/rabie/tv2/StalkerPageRepositoryTest.kt
++++ 184/app/src/test/java/com/rabie/tv2/StalkerPageRepositoryTest.kt
+@@ -84,11 +84,11 @@
+         assertEquals("فيلم", compare("""{"js":{"data":[{"id":"1"}]}}""", Kind.MOVIE).database.single().n)
+         assertEquals("مسلسل", compare("""{"js":{"data":[{"id":"1"}]}}""", Kind.SERIES).database.single().n)
+     }
+-    @Test fun urlKeepsRawCategoryAndRequestedPage() {
++    @Test fun urlEncodesCategoryAndKeepsRequestedPage() {
+         for (kind in Kind.values()) {
+             val t = Transport()
+             StalkerPageRepository(t) { MainActivity.Ch() }.load("h", "a:b", "g", 7, kind, { 0 }, { true }, { false }, {}, {}, {})
+-            assertEquals("h/server/load.php?type=${kind.type}&action=get_ordered_list&genre=a:b&p=7&JsHttpRequest=1-xml", t.url)
++            assertEquals("h/server/load.php?type=${kind.type}&action=get_ordered_list&category=a%3Ab&genre=a%3Ab&p=7&JsHttpRequest=1-xml", t.url)
+         }
+     }
+     @Test fun networkFailureMarksDoneWithoutProgressOrParsing() {
+--- 183/app/src/test/java/com/rabie/tv2/StalkerSessionCoordinatorTest.kt
++++ 184/app/src/test/java/com/rabie/tv2/StalkerSessionCoordinatorTest.kt
+@@ -28,12 +28,12 @@
+     @Test fun handshakeUsesOriginalUrlAndTimeout() {
+         val p = Port(); p.coordinator().handshake("http://portal", "mac", 0)
+         assertEquals("http://portal/server/load.php?type=stb&action=handshake&token=&JsHttpRequest=1-xml", p.requests.single().url)
+-        assertEquals(5000, p.requests.single().timeout)
++        assertEquals(15000, p.requests.single().timeout)
+     }
+     @Test fun acceptedTokenAdvancesToProfile() {
+         val p = Port(); p.coordinator().handshake("h", "m", 0); p.requests.last().success("""{"js":{"token":"token"}}""")
+         assertEquals(listOf("token"), p.tokens); assertTrue(p.requests.last().url.contains("action=get_profile"))
+-        assertEquals(300000, p.requests.last().timeout)
++        assertEquals(15000, p.requests.last().timeout)
+     }
+     @Test fun malformedHandshakeRetriesAfter500ms() {
+         val p = Port(); p.coordinator().handshake("h", "m", 0); p.requests.last().success("not-json")
+@@ -60,15 +60,15 @@
+         val p = Port(); p.coordinator().handshake("h", "m", 6); p.requests.last().failure(); p.retry()
+         assertEquals(1, p.requests.size); assertEquals(1, p.failures)
+     }
+-    @Test fun profileFailureTriesThreePathsThenStillLoadsSettings() {
++    @Test fun profileFailureRetriesSameEndpointThenFailsWithoutFalseCompletion() {
+         val p = Port(); p.coordinator().profile("h", "m", 0)
+-        repeat(3) { p.requests.last().failure() }
+-        assertEquals(listOf("h/server/load.php", "h/stalker_portal/server/load.php", "h/portal.php", "h/server/load.php"), p.requests.map { it.url.substringBefore('?') })
+-        assertTrue(p.requests.last().url.contains("action=get_settings"))
++        p.requests.last().failure(); p.retry(); p.requests.last().failure()
++        assertEquals(listOf("h/server/load.php", "h/server/load.php"), p.requests.map { it.url.substringBefore('?') })
++        assertEquals(1, p.failures); assertTrue(p.completed.isEmpty())
+     }
+-    @Test fun successfulProfileIgnoresBodyAndLoadsSettings() {
++    @Test fun successfulProfileLoadsAccountInfoOnSameEndpoint() {
+         val p = Port(); p.coordinator().profile("h", "m", 0); p.requests.last().success("ignored")
+-        assertTrue(p.requests.last().url.contains("action=get_settings"))
++        assertTrue(p.requests.last().url.contains("type=account_info&action=get_main_info"))
+     }
+     @Test fun settingsSuccessAndFailureBothCompleteOriginalContext() {
+         for (success in listOf(true, false)) {
+--- 183/app/src/test/java/com/rabie/tv2/UltimatePortalContractTest.kt
++++ 184/app/src/test/java/com/rabie/tv2/UltimatePortalContractTest.kt
+@@ -0,0 +1,115 @@
++package com.rabie.tv2
++
++import com.rabie.tv2.domain.sources.*
++import com.rabie.tv2.domain.model.ChannelRecord
++import com.rabie.tv2.data.sources.*
++import java.net.URI
++import java.nio.file.Files
++import org.json.JSONObject
++import org.json.JSONArray
++import org.junit.Assert.*
++import org.junit.Test
++
++/** Fake-provider contracts derived from the inspected Ultimate497 APK; not device proof. */
++class UltimatePortalContractTest {
++    private class Portal(val path: String): StalkerSessionPort {
++        override val maxRetries = 5
++        val urls=mutableListOf<String>(); var accepted=""; var complete=false;var failed=false
++        override fun request(url:String,timeoutMillis:Int,success:(String)->Unit,error:()->Unit) {
++            urls.add(url);if(URI(url).path==path)success("token")else error()
++        }
++        override fun later(delayMillis:Long,action:()->Unit)=action()
++        override fun acceptToken(token:String){}
++        override fun acceptEndpoint(api:String){accepted=api}
++        override fun complete(base:String,mac:String){complete=true}
++        override fun failed(){failed=true}
++    }
++    private fun response(count:Int=10,total:Int=30,size:Int=10):String = JSONObject().put("js",JSONObject()
++        .put("total_items",total).put("max_page_items",size).put("data",JSONArray().also { a ->
++            repeat(count){a.put(JSONObject().put("id","$it").put("name","Item$it").put("cmd","cmd$it"))} })).toString()
++    @Test fun acceptedPortalEndpointSurvivesProfileAndAccount() {
++        val p=Portal("/portal.php");StalkerSessionCoordinator(p,{it}).handshake("https://provider.example","mac",0)
++        assertTrue(p.complete);assertFalse(p.failed);assertEquals("https://provider.example/portal.php",p.accepted)
++        assertTrue(p.urls.filter{!it.contains("action=handshake")}.all{URI(it).path==p.path})
++    }
++    @Test fun fourthAndFifthCandidatesAreReachable() {
++        for(path in listOf("/c/server/load.php","/stalker_portal/c/server/load.php")) {
++            val p=Portal(path);StalkerSessionCoordinator(p,{it}).handshake("https://provider.example","mac",0)
++            assertTrue(p.complete);assertFalse(p.failed)
++        }
++    }
++    @Test fun directPublicHttpNeverCallsPortal() {
++        val transport=object:TextRequestTransport{override fun get(u:String,s:(String)->Unit,e:(String?)->Unit){fail("unexpected portal call")}}
++        var result="";StalkerLiveLinkRepository(transport,{it},{true}).resolve("https://portal/portal.php",
++            "ffmpeg https://stream.example/live.ts",{result=it},{fail()})
++        assertEquals("https://stream.example/live.ts",result)
++    }
++    @Test fun localCommandUsesSelectedApi() {
++        var request=""
++        val transport=object:TextRequestTransport{override fun get(u:String,s:(String)->Unit,e:(String?)->Unit){request=u;s("""{"js":{"cmd":"ffmpeg https://stream.example/live.ts"}}""")}}
++        StalkerLiveLinkRepository(transport,{it},{true}).resolve("https://portal/portal.php","http://localhost/ch/7_",{},{fail()})
++        assertTrue(request.startsWith("https://portal/portal.php?"));assertFalse(request.contains("portal.php/server"))
++    }
++    @Test fun tenItemDeclaredPageDoesNotEndThirtyItemCategory() {
++        val t=object:TextRequestTransport{override fun get(u:String,s:(String)->Unit,e:(String?)->Unit){s(response())}}
++        var done=true;var count=0;var pages=0
++        StalkerPageRepository(t,{ChannelRecord()},{true},onPageCount={pages=it}).load("https://portal/portal.php","7","C",1,
++            StalkerPageRepository.Kind.MOVIE,{count},{true},{false},{count++},{},{done=it})
++        assertEquals(10,count);assertEquals(3,pages);assertFalse(done)
++    }
++    @Test fun categoryPagesSurviveNewTransportAndRemainSourceSeparated() {
++        val dir=Files.createTempDirectory("stalker-cache").toFile()
++        try {
++            var calls=0;val t=object:TextRequestTransport{override fun get(u:String,s:(String)->Unit,e:(String?)->Unit){calls++;s(response())}}
++            fun cache(identity:String)=StalkerPageCacheTransport(t,dir,identity,6000,{true},now={1000})
++            val url="https://portal/portal.php?action=get_ordered_list&type=vod&category=7&p=1"
++            cache("sourceA").get(url,{},{fail()});cache("sourceA").get(url,{},{fail()});assertEquals(1,calls)
++            cache("sourceB").get(url,{},{fail()});assertEquals(2,calls)
++        } finally { dir.deleteRecursively() }
++    }
++    @Test fun expiredRefreshFailureDoesNotDeletePreviousGoodPage() {
++        val dir=Files.createTempDirectory("stalker-cache").toFile()
++        try {
++            var broken=false
++            val t=object:TextRequestTransport{override fun get(u:String,s:(String)->Unit,e:(String?)->Unit){if(broken)e("offline")else s(response())}}
++            val url="https://portal/portal.php?action=get_ordered_list&type=vod&category=7&p=1"
++            StalkerPageCacheTransport(t,dir,"A",100,{true},now={1000}).get(url,{},{fail()})
++            val before=dir.listFiles()!!.single().readBytes();broken=true;var failed=false
++            StalkerPageCacheTransport(t,dir,"A",100,{true},now={2000}).get(url,{fail()},{failed=true})
++            assertTrue(failed);assertArrayEquals(before,dir.listFiles()!!.single().readBytes())
++        } finally { dir.deleteRecursively() }
++    }
++    @Test fun deniedResponseIsNotCached() {
++        val dir=Files.createTempDirectory("stalker-cache").toFile()
++        try {
++            val t=object:TextRequestTransport{override fun get(u:String,s:(String)->Unit,e:(String?)->Unit){s("""{"js":{"error":"denied"}}""")}}
++            StalkerPageCacheTransport(t,dir,"A",100,{true}).get("https://portal?action=get_ordered_list",{},{})
++            assertEquals(0,dir.listFiles()!!.size)
++        } finally {dir.deleteRecursively()}
++    }
++    @Test fun revokedCacheCallbackCannotPublish() {
++        val dir=Files.createTempDirectory("stalker-cache").toFile()
++        try {
++            var callback:((String)->Unit)?=null;var valid=true
++            val t=object:TextRequestTransport{override fun get(u:String,s:(String)->Unit,e:(String?)->Unit){callback=s}}
++            StalkerPageCacheTransport(t,dir,"A",100,{valid}).get("https://portal?action=get_ordered_list",{fail()},{fail()})
++            valid=false;callback!!(response());assertEquals(0,dir.listFiles()!!.size)
++        }finally{dir.deleteRecursively()}
++    }
++    @Test fun guardRejectsDenialAndBrokenBodyButAcceptsEmptyCatalogue() {
++        assertFalse(StalkerCatalogueGuardTransport.usable("""{"js":{"error":"denied","data":[]}}"""))
++        assertFalse(StalkerCatalogueGuardTransport.usable("<html>login</html>"))
++        assertFalse(StalkerCatalogueGuardTransport.usable("""{"js":{"data":["""))
++        assertTrue(StalkerCatalogueGuardTransport.usable("""{"js":{"data":[]}}"""))
++        assertTrue(StalkerCatalogueGuardTransport.usable(response()))
++    }
++    @Test fun metadataGeometryAndFallbackStayBounded() {
++        assertEquals(3, StalkerPageBoundary.pages(30,10))
++        assertEquals(3, StalkerPageBoundary.pages(42,14))
++        assertEquals(3, StalkerPageBoundary.pages(50,20))
++        assertNull(StalkerPageBoundary.pages(30,0));assertNull(StalkerPageBoundary.pages(-1,10))
++        assertTrue(StalkerPageBoundary.done(3,10,10,3,true))
++        assertFalse(StalkerPageBoundary.done(1,10,10,3,true))
++        assertTrue(StalkerPageBoundary.done(2,14,0,null,true))
++    }
++}
+--- 183/data/src/main/java/com/rabie/tv2/data/catalogue/FileSmartCacheRepository.kt
++++ 184/data/src/main/java/com/rabie/tv2/data/catalogue/FileSmartCacheRepository.kt
+@@ -30,7 +30,14 @@
+     }
+ 
+     override fun save(serverId: String, nextChunk: (Int, Int) -> MutableList<T>, categories: SmartCacheSnapshot<T>) {
+-        codec.write(FileWriter(file(serverId)), nextChunk, categories, nowMillis(), serverId)
++        directory.mkdirs()
++        val target = file(serverId)
++        val temp = File.createTempFile("smart-cache-", ".tmp", directory)
++        try {
++            codec.write(temp.writer(Charsets.UTF_8), nextChunk, categories, nowMillis(), serverId)
++            java.io.RandomAccessFile(temp, "rw").use { it.fd.sync() }
++            if (!temp.renameTo(target)) throw java.io.IOException("Cache replacement failed")
++        } finally { temp.delete() }
+     }
+ 
+     override fun delete(serverId: String) {
+--- 183/data/src/main/java/com/rabie/tv2/data/sources/StalkerCatalogueGuardTransport.kt
++++ 184/data/src/main/java/com/rabie/tv2/data/sources/StalkerCatalogueGuardTransport.kt
+@@ -0,0 +1,49 @@
++package com.rabie.tv2.data.sources
++import com.rabie.tv2.domain.sources.TextRequestTransport
++import com.google.gson.stream.JsonReader
++import com.google.gson.stream.JsonToken
++import java.io.StringReader
++
++/** Streaming validation of catalogue envelopes, without another full live array in memory. */
++class StalkerCatalogueGuardTransport(
++    private val upstream: TextRequestTransport,
++    private val valid: () -> Boolean,
++    private val failure: () -> Unit
++) : TextRequestTransport {
++    override fun get(url: String, onSuccess: (String) -> Unit, onError: (String?) -> Unit) {
++        if (!valid()) return
++        upstream.get(url, { body ->
++            if (valid()) {
++                if (usable(body)) onSuccess(body) else { failure(); if (valid()) onError("invalid catalogue response") }
++            }
++        }, { error -> if (valid()) { failure(); if (valid()) onError(error) } })
++    }
++    companion object {
++        fun usable(body: String): Boolean = try {
++            JsonReader(StringReader(body)).use { reader ->
++                var array = false; var error = false
++                reader.beginObject()
++                while (reader.hasNext()) {
++                    if (reader.nextName() != "js") { reader.skipValue(); continue }
++                    when (reader.peek()) {
++                        JsonToken.BEGIN_ARRAY -> { array = true; reader.skipValue() }
++                        JsonToken.BEGIN_OBJECT -> {
++                            reader.beginObject()
++                            while (reader.hasNext()) {
++                                when (reader.nextName()) {
++                                    "data", "categories" -> { if (reader.peek() == JsonToken.BEGIN_ARRAY) array = true; reader.skipValue() }
++                                    "error" -> { error = true; reader.skipValue() }
++                                    else -> reader.skipValue()
++                                }
++                            }
++                            reader.endObject()
++                        }
++                        else -> reader.skipValue()
++                    }
++                }
++                reader.endObject()
++                array && !error && reader.peek() == JsonToken.END_DOCUMENT
++            }
++        } catch (_: Exception) { false }
++    }
++}
+--- 183/data/src/main/java/com/rabie/tv2/data/sources/StalkerCategoryRepository.kt
++++ 184/data/src/main/java/com/rabie/tv2/data/sources/StalkerCategoryRepository.kt
+@@ -14,7 +14,7 @@
+     fun load(basePath: String?, kind: Kind, target: () -> MutableMap<String, String>, onComplete: () -> Unit) {
+         if (!valid()) return
+         val action = if (kind == Kind.LIVE) "get_genres" else "get_categories"
+-        val url = basePath + "/server/load.php?type=" + kind.type + "&action=" + action + "&JsHttpRequest=1-xml"
++        val url = com.rabie.tv2.domain.sources.StalkerApiUrl.endpoint(basePath) + "?type=" + kind.type + "&action=" + action + "&JsHttpRequest=1-xml"
+         transport.get(url, { response ->
+             if (valid()) {
+                 decode(response, kind, target)
+--- 183/data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveLinkRepository.kt
++++ 184/data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveLinkRepository.kt
+@@ -16,7 +16,9 @@
+     fun resolve(base: String, command: String, resolved: (String) -> Unit, failed: (Failure) -> Unit) {
+         if (!valid()) return
+         if (command.isBlank()) { failed(Failure.EMPTY_COMMAND); return }
+-        val url = base + "/server/load.php?type=itv&action=create_link&cmd=" +
++        val direct = com.rabie.tv2.domain.sources.StalkerPlaybackCommand.direct(command)
++        if (direct != null) { if (valid()) resolved(direct); return }
++        val url = com.rabie.tv2.domain.sources.StalkerApiUrl.endpoint(base) + "?type=itv&action=create_link&cmd=" +
+             encode(command) + "&JsHttpRequest=1-xml"
+         transport.get(url, response@{ body ->
+             if (!valid()) return@response
+--- 183/data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveRepository.kt
++++ 184/data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveRepository.kt
+@@ -20,7 +20,7 @@
+     fun load(basePath: String, genres: () -> Map<String, String>, nextOrder: () -> Int,
+              allow: (T) -> Boolean, emit: (T) -> Unit, onComplete: () -> Unit) {
+         if (!valid()) return
+-        val url = basePath + "/server/load.php?type=itv&action=get_all_channels&JsHttpRequest=1-xml"
++        val url = com.rabie.tv2.domain.sources.StalkerApiUrl.endpoint(basePath) + "?type=itv&action=get_all_channels&JsHttpRequest=1-xml"
+         transport.get(url, { response ->
+             try { decode(response, basePath, genres, nextOrder, allow, emit) }
+             finally { if (valid()) onComplete() }
+--- 183/data/src/main/java/com/rabie/tv2/data/sources/StalkerPageCacheTransport.kt
++++ 184/data/src/main/java/com/rabie/tv2/data/sources/StalkerPageCacheTransport.kt
+@@ -0,0 +1,69 @@
++package com.rabie.tv2.data.sources
++
++import com.rabie.tv2.domain.sources.TextRequestTransport
++import java.io.File
++import java.security.MessageDigest
++import org.json.JSONArray
++import org.json.JSONObject
++
++/** Private source-separated category pages, never authentication or resolved playback URLs. */
++class StalkerPageCacheTransport(
++    private val upstream: TextRequestTransport,
++    private val directory: File,
++    private val sourceIdentity: String,
++    private val ttlMillis: Long,
++    private val valid: () -> Boolean,
++    private val worker: (() -> Unit) -> Unit = { it() },
++    private val now: () -> Long = { System.currentTimeMillis() }
++) : TextRequestTransport {
++    private val maxBytes = 2_000_000L
++    override fun get(url: String, onSuccess: (String) -> Unit, onError: (String?) -> Unit) {
++        if (!valid()) return
++        if (!url.contains("action=get_ordered_list") || url.contains("action=create_link")) {
++            upstream.get(url, onSuccess, onError); return
++        }
++        val key = sourceIdentity + "\n" + url
++        val digest = MessageDigest.getInstance("SHA-256").digest(key.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it.toInt() and 255) }
++        val file = File(directory, "$digest.json")
++        worker lookup@{
++            if (!valid()) return@lookup
++            val cached = try {
++                if (!file.isFile || file.length() > maxBytes) null else JSONObject(file.readText(Charsets.UTF_8))
++            } catch (_: Exception) { null }
++            val age = cached?.let { now() - it.optLong("saved", -1) } ?: -1
++            val body = cached?.optString("body", "").orEmpty()
++            if (ttlMillis > 0 && age >= 0 && age < ttlMillis && usable(body)) {
++                if (valid()) onSuccess(body)
++            } else {
++                upstream.get(url, { response -> worker delivery@{
++                    if (!valid()) return@delivery
++                    if (usable(response) && response.toByteArray(Charsets.UTF_8).size < maxBytes / 2) {
++                        try {
++                            directory.mkdirs()
++                            val temp = File.createTempFile("page-", ".tmp", directory)
++                            try {
++                                temp.writeText(JSONObject().put("saved", now()).put("body", response).toString(), Charsets.UTF_8)
++                                if (valid()) temp.renameTo(file)
++                            } finally { temp.delete() }
++                            trim()
++                        } catch (_: Exception) { }
++                    }
++                    if (valid()) onSuccess(response)
++                } }, { error -> if (valid()) onError(error) })
++            }
++        }
++    }
++    private fun usable(body: String): Boolean = try {
++        val js = JSONObject(body).opt("js")
++        js is JSONArray || (js is JSONObject && !js.has("error") && js.opt("data") is JSONArray)
++    } catch (_: Exception) { false }
++    private fun trim() {
++        val files = directory.listFiles { f -> f.extension == "json" }?.sortedBy { it.lastModified() } ?: return
++        var size = files.sumOf { it.length() }; var count = files.size
++        for (file in files) {
++            if (size <= 64_000_000L && count <= 256) break
++            val length = file.length()
++            if (file.delete()) { size -= length; count-- }
++        }
++    }
++}
+--- 183/data/src/main/java/com/rabie/tv2/data/sources/StalkerPageRepository.kt
++++ 184/data/src/main/java/com/rabie/tv2/data/sources/StalkerPageRepository.kt
+@@ -12,7 +12,8 @@
+     private val valid: () -> Boolean,
+     private val onFailure: () -> Unit = {},
+     private val stopOnNoNewItems: Boolean = true,
+-    private val parse: ((() -> Unit) -> Unit) = { it() }
++    private val parse: ((() -> Unit) -> Unit) = { it() },
++    private val onPageCount: (Int) -> Unit = {}
+ ) {
+     constructor(transport: TextRequestTransport, createEntry: () -> T) : this(transport, createEntry, { true })
+ 
+@@ -23,13 +24,20 @@
+              emit: (T) -> Unit, progress: () -> Unit, finish: (Boolean) -> Unit) {
+         if (!valid()) return
+         val deliverFinish: (Boolean) -> Unit = { if (valid()) finish(it) }
+-        val url = basePath + "/server/load.php?type=" + kind.type +
+-            "&action=get_ordered_list&genre=" + categoryId + "&p=" + page + "&JsHttpRequest=1-xml"
++        val url = com.rabie.tv2.domain.sources.StalkerApiUrl.endpoint(basePath) + "?type=" + kind.type +
++            "&action=get_ordered_list&category=" + java.net.URLEncoder.encode(categoryId, "UTF-8") +
++            "&genre=" + java.net.URLEncoder.encode(categoryId, "UTF-8") + "&p=" + page + "&JsHttpRequest=1-xml"
+         transport.get(url, { response ->
+           parse(response@{
+             if (!valid()) return@response
+             try {
++                val metadata = JSONObject(response).optJSONObject("js")
++                val pageCount = metadata?.let {
++                    com.rabie.tv2.domain.sources.StalkerPageBoundary.pages(it.optLong("total_items", -1), it.optLong("max_page_items", -1))
++                }
++                if (pageCount != null && valid()) onPageCount(pageCount)
+                 val items = items(response)
++                if (items == null && valid()) onFailure()
+                 if (items == null || items.length() == 0) {
+                     deliverFinish(true)
+                     return@response
+@@ -49,7 +57,7 @@
+                 }
+                 if (!valid()) return@response
+                 progress()
+-                deliverFinish((stopOnNoNewItems && added == 0) || items.length() < 14)
++                deliverFinish(com.rabie.tv2.domain.sources.StalkerPageBoundary.done(page, items.length(), added, pageCount, stopOnNoNewItems))
+             } catch (_: Exception) {
+                 // Retain prior emitted results and legacy error completion behavior.
+                 if (valid()) onFailure()
+--- 183/domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerApiUrl.kt
++++ 184/domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerApiUrl.kt
+@@ -0,0 +1,17 @@
++package com.rabie.tv2.domain.sources
++
++/** Accepted API identity is not the portal root used by referer. */
++object StalkerApiUrl {
++    fun portalRoot(base: String): String {
++        val clean = base.substringBefore('?').trimEnd('/')
++        return when {
++            clean.endsWith("/server/load.php") -> clean.removeSuffix("/server/load.php")
++            clean.endsWith("/portal.php") -> clean.removeSuffix("/portal.php")
++            else -> clean
++        }
++    }
++    fun endpoint(base: String?): String {
++        val clean = base.orEmpty().substringBefore('?').trimEnd('/')
++        return if (clean.endsWith("/portal.php") || clean.endsWith("/load.php")) clean else "$clean/server/load.php"
++    }
++}
+--- 183/domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPageBoundary.kt
++++ 184/domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPageBoundary.kt
+@@ -0,0 +1,13 @@
++package com.rabie.tv2.domain.sources
++
++object StalkerPageBoundary {
++    fun pages(total: Long, size: Long): Int? {
++        if (total < 0 || size <= 0 || size > 100000 || total > 100000000) return null
++        return ((total + size - 1) / size).coerceAtLeast(1).coerceAtMost(2000).toInt()
++    }
++    fun done(page: Int, count: Int, added: Int, pages: Int?, stopOnNoNew: Boolean): Boolean {
++        if (count == 0) return true
++        if (pages != null) return page >= pages
++        return count < 14 || (stopOnNoNew && added == 0)
++    }
++}
+--- 183/domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPlaybackCommand.kt
++++ 184/domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPlaybackCommand.kt
+@@ -0,0 +1,13 @@
++package com.rabie.tv2.domain.sources
++import java.net.URI
++
++object StalkerPlaybackCommand {
++    fun direct(command: String): String? {
++        val clean = command.trim().removePrefix("ffmpeg ").trim()
++        val uri = try { URI(clean) } catch (_: Exception) { return null }
++        if (uri.scheme?.lowercase() !in setOf("http", "https")) return null
++        val host = uri.host?.lowercase() ?: return null
++        if (host in setOf("localhost", "127.0.0.1", "[::1]", "::1")) return null
++        return clean
++    }
++}
+--- 183/domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCandidates.kt
++++ 184/domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCandidates.kt
+@@ -4,7 +4,7 @@
+ class StalkerRequestCandidates(private val encode: (String) -> String) {
+     fun seriesTree(base: String, seriesId: String): MutableList<String> {
+         val encoded = encode(seriesId)
+-        val root = "$base/server/load.php?type="
++        val root = "${StalkerApiUrl.endpoint(base)}?type="
+         val suffix = "&p=1&force_ch_link_check=1&JsHttpRequest=1-xml"
+         return arrayListOf(
+             root + "series&action=get_ordered_list&movie_id=" + encoded + suffix,
+@@ -16,7 +16,7 @@
+     fun episodes(base: String, seriesId: String, seasonId: String): MutableList<String> {
+         val movie = encode(seriesId)
+         val season = encode(seasonId)
+-        val root = "$base/server/load.php?type=series&action=get_ordered_list&movie_id="
++        val root = "${StalkerApiUrl.endpoint(base)}?type=series&action=get_ordered_list&movie_id="
+         val suffix = "&p=1&JsHttpRequest=1-xml"
+         val urls = arrayListOf(root + movie + suffix)
+         if (!seriesId.contains(":")) urls.add(root + encode("$seriesId:$seriesId") + suffix)
+--- 183/domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSessionCoordinator.kt
++++ 184/domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSessionCoordinator.kt
+@@ -5,51 +5,46 @@
+     fun request(url: String, timeoutMillis: Int, success: (String) -> Unit, error: () -> Unit)
+     fun later(delayMillis: Long, action: () -> Unit)
+     fun acceptToken(token: String)
++    fun acceptEndpoint(api: String) {}
+     fun complete(base: String, mac: String)
+     fun failed()
+ }
+ 
+-/** Existing portal handshake/profile/settings sequence; no catalogue or Activity ownership. */
+ class StalkerSessionCoordinator(
+     private val port: StalkerSessionPort,
+     private val readToken: (String) -> String?,
+     private val valid: () -> Boolean
+ ) {
+-    // Keep existing two-argument/trailing-token-lambda constructor source compatible.
+     constructor(port: StalkerSessionPort, readToken: (String) -> String?) : this(port, readToken, { true })
+-
+     fun handshake(base: String, mac: String, attempt: Int) {
+         if (!valid()) return
++        val paths = listOf("/server/load.php", "/stalker_portal/server/load.php", "/portal.php", "/c/server/load.php", "/stalker_portal/c/server/load.php")
+         if (attempt >= port.maxRetries) { port.failed(); return }
+-        val paths = listOf("/server/load.php", "/stalker_portal/server/load.php", "/portal.php",
+-            "/c/server/load.php", "/stalker_portal/c/server/load.php")
+-        val url = base + paths[attempt % paths.size] + "?type=stb&action=handshake&token=&JsHttpRequest=1-xml"
++        val api = if (base.endsWith(".php")) StalkerApiUrl.endpoint(base) else base.trimEnd('/') + paths[attempt % paths.size]
+         fun retry() { if (valid()) port.later(500L) { handshake(base, mac, attempt + 1) } }
+-        port.request(url, 5000, { response ->
++        port.request(api + "?type=stb&action=handshake&token=&JsHttpRequest=1-xml", 15000, { response ->
+             if (!valid()) return@request
+-            try {
+-                val token = readToken(response)
+-                if (!valid()) return@request
+-                if (!token.isNullOrEmpty()) {
+-                    port.acceptToken(token)
+-                    profile(base, mac, 0)
+-                } else retry()
+-            } catch (_: Exception) { retry() }
++            val token = try { readToken(response) } catch (_: Exception) { null }
++            if (!valid()) return@request
++            if (token.isNullOrBlank()) retry() else {
++                port.acceptToken(token); port.acceptEndpoint(api); profileAt(base, api, mac, 0)
++            }
+         }, { retry() })
+     }
+-
+-    fun profile(base: String, mac: String, attempt: Int) {
++    fun profile(base: String, mac: String, attempt: Int) = profileAt(base, StalkerApiUrl.endpoint(base), mac, attempt)
++    private fun profileAt(base: String, api: String, mac: String, attempt: Int) {
+         if (!valid()) return
+-        val paths = listOf("/server/load.php", "/stalker_portal/server/load.php", "/portal.php")
+-        val url = base + paths[attempt % paths.size] + "?type=stb&action=get_profile&JsHttpRequest=1-xml"
+-        port.request(url, 300000, { settings(base, mac) }, {
+-            if (attempt < paths.size - 1) profile(base, mac, attempt + 1) else settings(base, mac)
+-        })
++        port.request(api + "?type=stb&action=get_profile&JsHttpRequest=1-xml", 15000,
++            { if (valid()) settingsAt(base, api, mac) }, {
++                if (valid()) {
++                    if (attempt == 0) port.later(500L) { profileAt(base, api, mac, 1) } else port.failed()
++                }
++            })
+     }
+-
+-    fun settings(base: String, mac: String) {
++    fun settings(base: String, mac: String) = settingsAt(base, StalkerApiUrl.endpoint(base), mac)
++    private fun settingsAt(base: String, api: String, mac: String) {
+         if (!valid()) return
+-        val url = base + "/server/load.php?type=stb&action=get_settings&JsHttpRequest=1-xml"
+-        port.request(url, 300000, { if (valid()) port.complete(base, mac) }, { if (valid()) port.complete(base, mac) })
++        val done = { if (valid()) port.complete(base, mac) }
++        port.request(api + "?type=account_info&action=get_main_info&JsHttpRequest=1-xml", 15000, { done() }, { done() })
+     }
+ }
+--- 183/domain/src/test/kotlin/com/rabie/tv2/StalkerRequestCandidatesTest.kt
++++ 184/domain/src/test/kotlin/com/rabie/tv2/StalkerRequestCandidatesTest.kt
+@@ -8,7 +8,7 @@
+     private fun tree(id: String, base: String = "https://portal/stalker_portal"): List<String> {
+         val oldCalls = arrayListOf<String>(); val calls = arrayListOf<String>()
+         val legacy = LegacyStalkerRequestCandidates { oldCalls.add(it); "ENC[$it]" }
+-        legacy.stalkerBasePath = base
++        legacy.stalkerBasePath = base.trimEnd('/')
+         legacy.fetchStalkerSeriesTree(id,"parent","genre","cover","name")
+         val clean = id.replace("series_", "").trim()
+         val result = StalkerRequestCandidates { calls.add(it); "ENC[$it]" }.seriesTree(base,clean)
+@@ -20,7 +20,7 @@
+     private fun episodes(id: String, season: String, base: String = "https://portal/stalker_portal"): List<String> {
+         val oldCalls = arrayListOf<String>(); val calls = arrayListOf<String>()
+         val legacy = LegacyStalkerRequestCandidates { oldCalls.add(it); "ENC[$it]" }
+-        legacy.stalkerBasePath = base
++        legacy.stalkerBasePath = base.trimEnd('/')
+         legacy.fetchStalkerEpisodes(id,season," parent ","genre","cover","name",Runnable { fail("No completion before request") })
+         val result = StalkerRequestCandidates { calls.add(it); "ENC[$it]" }.episodes(base,id.trim(),season.trim())
+         assertEquals(legacy.urls,result); assertEquals(oldCalls,calls)
+@@ -38,7 +38,7 @@
+     }
+     @Test fun treeRetainsRepeatedPrefixReplacementAndTrim() { tree(" series_series_42 ") }
+     @Test fun treeArabicAndReservedCharactersUseInjectedEncoder() { tree("series_مسلسل /?&=+%") }
+-    @Test fun treeKeepsLegacyBaseConcatenation() { tree("42","http://host:8080/portal/") }
++    @Test fun treeNormalizesTrailingSlashWithoutChangingCandidates() { tree("42","http://host:8080/portal/") }
+     @Test fun episodesWithoutSeasonKeepColonFallback() {
+         val urls = episodes("42","")
+         assertEquals(2,urls.size); assertTrue(urls[1].contains("ENC[42:42]"))
+@@ -52,5 +52,11 @@
+     @Test fun episodeInputsTrimBeforeEncoding() { episodes(" 42 "," 2 ") }
+     @Test fun episodeEmptySeasonStillCallsEncoder() { episodes("42","  ") }
+     @Test fun episodeArabicAndReservedCharactersRetainEncoderBoundary() { episodes("مسلسل /?&=+%","موسم:2") }
+-    @Test fun episodeBaseAndColonPositionAreNotNormalized() { episodes(":42:","2","http://host:8080/portal/") }
++    @Test fun episodeNormalizesBaseButPreservesColonPosition() { episodes(":42:","2","http://host:8080/portal/") }
++    @Test fun selectedPortalEndpointIsNotTreatedAsDirectory() {
++        val candidates = StalkerRequestCandidates { it }
++        assertTrue(candidates.seriesTree("https://host/portal.php", "42").all { it.startsWith("https://host/portal.php?") })
++        assertTrue(candidates.episodes("https://host/portal.php", "42", "2").all { it.startsWith("https://host/portal.php?") })
++    }
++
+ }
+--- 183/domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerSessionValidityTest.kt
++++ 184/domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerSessionValidityTest.kt
+@@ -70,8 +70,8 @@
+     @Test fun currentSessionPreservesThreeStepSequenceAndTimeouts() {
+         val f=Fixture();f.start();f.success("token");f.success("profile");f.success("settings")
+         assertEquals(1,f.accepted);assertEquals(1,f.completed)
+-        assertEquals(listOf(5000,300000,300000),f.timeouts)
++        assertEquals(listOf(15000,15000,15000),f.timeouts)
+         assertTrue(f.urls[0].contains("action=handshake"));assertTrue(f.urls[1].contains("action=get_profile"))
+-        assertTrue(f.urls[2].contains("action=get_settings"))
++        assertTrue(f.urls[2].contains("type=account_info&action=get_main_info"))
+     }
+ }

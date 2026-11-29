@@ -1,0 +1,69 @@
+{
+  "versionCode": 184,
+  "versionName": "10.2-portal-cache-private-trial-rebuilt",
+  "package": "com.rabie.tv2",
+  "minSdk": 23,
+  "targetSdk": 34,
+  "reconstruction": true,
+  "identical_to_lost_184_bytes": false,
+  "baseline183_source_sha256": "83f228c93bc944e7a9e321bfdb5bc54e0d67b6bf1490cb7208772ab56c2381be",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "same_signer_as_183": true,
+  "apk": {
+    "file": "RabieTV2-v184-PRIVATE-release.apk",
+    "bytes": 6513152,
+    "sha256": "2262168c7a7830ec85922723ebb53cd8e6da2541f4a672c253b016ded6fa3215"
+  },
+  "source": {
+    "file": "RabieTV2-v184-PRIVATE-source.zip",
+    "bytes": 2080878,
+    "sha256": "181247c0b1ee2986f415a18de950e08d93b9efdb043bc373022a399710cbcb87",
+    "entries": 399,
+    "readback_matches_final_source": true,
+    "signing_secrets_included": false
+  },
+  "validation": {
+    "app_tests": 571,
+    "domain_tests": 209,
+    "total": 780,
+    "failures": 0,
+    "real_device_test": false,
+    "R8": "PASS",
+    "lintVitalRelease": "PASS",
+    "assembleRelease": "PASS",
+    "apksigner": "PASS v1/v2",
+    "architecture_fixtures": 14,
+    "data_guard_files": 28,
+    "embedded_implementation_markers": {
+      "stalker_category_pages": true,
+      "stalker_index_time_": true,
+      "stalker_page_epoch_": true,
+      "Model: MAG322; Link: Ethernet": true,
+      "invalid catalogue response": true
+    }
+  },
+  "protected_components": {
+    "app/src/main/res/": {
+      "files": 130,
+      "differences": []
+    },
+    "app/src/main/java/com/rabie/tv2/features/cast/": {
+      "files": 7,
+      "differences": []
+    },
+    "app/src/main/java/com/rabie/tv2/features/dlna/": {
+      "files": 10,
+      "differences": []
+    },
+    "app/src/main/java/com/rabie/tv2/features/offline/": {
+      "files": 6,
+      "differences": []
+    },
+    "app/src/main/java/com/rabie/tv2/castproxy/": {
+      "files": 2,
+      "differences": []
+    }
+  },
+  "source_checkpoint_commit": "16a2777b1c1d645e8db87d324b0fa38cb116b5fc",
+  "subscriber_ota": false
+}

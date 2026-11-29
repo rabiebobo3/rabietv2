@@ -1,0 +1,22 @@
+// Full compilation already performed by Kotlin1.9.22/JVM17 outside Gradle to fit 2GB RAM.
+// Keep AGP providers in the graph, verify exact source hashes, restore external class outputs.
+gradle.projectsEvaluated {
+ def app = gradle.rootProject.project(':app')
+ app.tasks.named('compileReleaseKotlin').configure {
+  actions.clear()
+  doLast {
+   def output = new File('/home/user/rebuild184/compiled-release')
+   if (!new File(output, 'com/rabie/tv2/MainActivity.class').isFile()) throw new GradleException('Missing complete compiled output')
+   def recorded = new groovy.json.JsonSlurper().parse(new File('/home/user/rebuild184/compiled-source-hashes.json'))
+   def sources = app.fileTree('src/main') { include '**/*.kt' }.files
+   if (recorded.size() != sources.size()) throw new GradleException('Source set changed')
+   sources.each { source ->
+    def relative = app.projectDir.toPath().relativize(source.toPath()).toString()
+    def hash = java.security.MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+    if (recorded[relative] != hash) throw new GradleException('Source changed: ' + relative)
+   }
+   app.copy { from output; into new File(app.buildDir, 'tmp/kotlin-classes/release') }
+   println 'Full externally compiled Kotlin184 output restored; source hashes verified.'
+  }
+ }
+}
