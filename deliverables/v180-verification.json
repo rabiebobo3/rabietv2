@@ -1,0 +1,40 @@
+{
+  "versionCode": 180,
+  "versionName": "9.8-loading-playback-private-trial",
+  "package": "com.rabie.tv2",
+  "minSdk": 23,
+  "targetSdk": 34,
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "release_tests": {
+    "domain": {
+      "tests": 205,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 529,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "debug_tests_pre_version_bump": {
+    "domain": 205,
+    "app": 529
+  },
+  "assembleRelease": "PASS including R8 and lintVitalRelease",
+  "full_lint": "Not rerun; prior179 known 165 errors / 468 warnings, no clean-lint claim",
+  "device_test": "NOT RUN; loading/playback repair experimental",
+  "OTA": "NOT PUBLISHED",
+  "artifacts": {
+    "RabieTV2-v180-PRIVATE-release.apk": {
+      "bytes": 6499733,
+      "sha256": "1d508477c2592e4cab89ea8d7b7eeaae5a58adae10fe73e05b7623b4f2e67e6e"
+    },
+    "RabieTV2-v180-PRIVATE-source.zip": {
+      "bytes": 2060886,
+      "sha256": "52dad5a9e06d28e5d74a14839dc8d62860b20be0e0ff66b9f34c548f78e5c60d"
+    }
+  }
+}
