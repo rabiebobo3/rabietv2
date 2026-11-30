@@ -1,10 +1,15 @@
 {
+  "transport_callback_and_url_relocation_verified": [
+    "fetchStalkerGenres",
+    "loadStalkerMovieCategories",
+    "loadStalkerSeriesCategories",
+    "loadStalkerMoviesPage",
+    "loadStalkerSeriesPage"
+  ],
   "paging_adapter_test_copy_matches_production": true,
   "unchanged_category_functions": [
     "loadStalkerMoviesInCategory",
-    "loadStalkerMoviesPage",
-    "loadStalkerSeriesInCategory",
-    "loadStalkerSeriesPage"
+    "loadStalkerSeriesInCategory"
   ],
   "category_request_skeletons_unchanged": [
     "fetchStalkerGenres",
@@ -55,5 +60,5 @@
     "resources",
     "manifest"
   ],
-  "scope": "Parsing delegation plus episode/season mapper ports; paging policy delegated to unchanged existing domain coordinator; no request/session/receiver/player behaviour edits. Non-refactored series callbacks compared verbatim. Static scope check is not device acceptance."
+  "scope": "Parsing delegation plus episode/season mapper ports; paging policy delegated to unchanged existing domain coordinator; five request senders now delegate unchanged existing Volley transport with the same GET/queue/tag/300000ms/one retry/lazyheaders; no session/receiver/player behaviour edits. Non-refactored series callbacks compared verbatim. Static scope check is not device acceptance."
 }
