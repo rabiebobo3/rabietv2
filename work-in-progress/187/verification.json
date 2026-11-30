@@ -1,17 +1,12 @@
 {
-  "status": "WIP NOT RELEASE",
-  "application_kotlin_compiled": true,
-  "main_java_compiled": true,
-  "data_module_compiled": true,
-  "apk_built": false,
-  "device_tested": false,
-  "provider_retested": false,
-  "ota": false,
+  "stage": "WIP_NOT_RELEASE",
+  "runtime_tests": 104,
   "app_tests": 598,
   "domain_tests": 209,
-  "runtime_tests": 88,
-  "unchanged_model_compatibility_tests_pass": true,
-  "source_files": 422,
-  "sha256": "3b1742e322acb25048ffcd13c13b44afc0b0816237ff37934583e806370dbf81",
-  "runtime_copy_matches": true
+  "app_kotlin_compile": true,
+  "main_java_compile": true,
+  "apk_built": false,
+  "device_verified": false,
+  "ultimate_apk_comparison": false,
+  "archive_sha256": "15067bdaab070843cb24c352ca903b9d5afc952020d173078d227aab98365948"
 }

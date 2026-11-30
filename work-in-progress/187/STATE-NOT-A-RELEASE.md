@@ -1,3 +1,10 @@
+# Current187 checkpoint — not a release
+Connected legacy VOD seasons/episodes and persisted command provenance. Shared PortalRecoveryGate now wired to catalogue and all media resolvers; seven gate tests and one terminal UI callback test added. Runtime sources synchronized to data.
+Live novaFetchLink9 now uses shared resolver while retaining Nova player/rescue state machine. Movies and native/legacy episodes use shared host preparation. Local/Cast/DLNA consume prepared headers for owned URLs; receiver handoffs validate session/expiry and re-resolve original commands rather than stale URLs. ChannelRecord schema unchanged; playback copies retain full metadata. Removed fabricated legacy episode JSON/base64 path from entrypoints.
+Verified latest:104runtime tests PASS; app Kotlin/data/mainJava compile PASS;598app+209domain regression tests PASS. No actual Android/Ultimate/provider/receiver comparison. No187APK assembled/signed/uploaded; noOTA.
+Outstanding acceptance: initial bootstrap/account behavior audit, complete fresh/cached provider catalogue end-to-end verification, Nova fallback-derived URLs and live DLNA relay credential propagation audit, local redirect credential boundaries and receiver playback/rescue/resume/offline behavior verification. Shared host connections alone do not establish behavioral parity or destination preservation. Do not relabel this checkpoint as complete187.
+
+## Prior checkpoint notes (historical)
 # Latest execution: native series connected; NOT finished187APK
 - Added NativeSeriesDecoder grounded in TV$ec and playerExo.D1: each native season row cmd is retained for integer series[] episode numbers; explicit VOD_PLAYER_EPISODE create_link uses that command with series=number. No fabricated base64/colon transforms.
 - Native series tree now uses replacement NATIVE_SERIES page assembly, disk snapshot and worker decoding; complete candidate replaces prior tree only on success. Legacy VOD series path still old.
