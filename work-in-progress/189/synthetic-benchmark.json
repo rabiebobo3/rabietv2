@@ -1,0 +1,19 @@
+{
+  "scope": "Generated10094rows, same JVM128mheap/2CPU; NOT provider/Android measurements. One run per version, not a statistical benchmark.",
+  "runs": {
+    "188": {
+      "exit_code": 0,
+      "stdout": "generated_rows=10094 elapsed_ms=485\n",
+      "stderr": "",
+      "wall_seconds": 0.5847230940000827,
+      "max_rss_kib": 117608
+    },
+    "189": {
+      "exit_code": 0,
+      "stdout": "generated_rows=10094 elapsed_ms=296\n",
+      "stderr": "",
+      "wall_seconds": 0.4000157739999395,
+      "max_rss_kib": 105140
+    }
+  }
+}
