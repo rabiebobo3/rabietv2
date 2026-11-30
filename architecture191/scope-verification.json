@@ -1,0 +1,29 @@
+{
+  "baseline": "delivered191 e81684de4bac49c06df599b1a4270d8ddaab6881",
+  "changed": [
+    "ARCHITECTURE.md",
+    "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerCatalogue.kt",
+    "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerSeries.kt",
+    "app/src/test/java/com/rabie/tv2/StalkerExtractionTest.kt",
+    "data/build.gradle",
+    "data/src/main/java/com/rabie/tv2/data/sources/CatalogueReplySource.kt"
+  ],
+  "added_files": [],
+  "deleted_files": [],
+  "version_and_app_build_configuration_unchanged": true,
+  "parser_body_verbatim_after_method_rename": true,
+  "protected_paths_byte_identical": [
+    "features/cast",
+    "features/dlna",
+    "features/playback",
+    "features/offline",
+    "MainStalker.kt",
+    "MainStalkerSession.kt",
+    "MainStalkerLiveGroups.kt",
+    "MainXtream.kt",
+    "MainM3u.kt",
+    "resources",
+    "manifest"
+  ],
+  "scope": "Two pure parsing delegations; no request/session/page/receiver/player behaviour edits. Static scope check is not device acceptance."
+}

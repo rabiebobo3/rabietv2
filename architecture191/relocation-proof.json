@@ -1,0 +1,7 @@
+{
+  "response_decoder_duplicate": "148 body byte-identical to existing data decoder before replacing Activity wrapper",
+  "catalogue_reader": "148 reader method copied verbatim into existing CatalogueReplySource; only name elements->elements148 changed",
+  "new_production_files": 0,
+  "request_changes": 0,
+  "version_change": false
+}
