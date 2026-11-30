@@ -1,4 +1,5 @@
 {
+  "episode_sender_callback_and_distinct_headers_verified": true,
   "series_single_response_repository_and_test_adapter_verified": true,
   "transport_callback_and_url_relocation_verified": [
     "fetchStalkerGenres",
@@ -23,7 +24,6 @@
     "processStalkerSeriesItems",
     "addStalkerEpisodesFromArray",
     "fetchStalkerEpisodes",
-    "fetchStalkerEpisodesRequest",
     "isSameMacPortalSeason",
     "finishEpisodesLoad",
     "getEpisodesForParent",
@@ -43,7 +43,8 @@
     "data/build.gradle",
     "data/src/main/java/com/rabie/tv2/data/sources/CatalogueReplySource.kt",
     "data/src/main/java/com/rabie/tv2/data/sources/StalkerCategoryRepository.kt",
-    "data/src/main/java/com/rabie/tv2/data/sources/StalkerSeriesTreeRepository.kt"
+    "data/src/main/java/com/rabie/tv2/data/sources/StalkerSeriesTreeRepository.kt",
+    "data/src/main/java/com/rabie/tv2/data/sources/VolleyStalkerTransport.kt"
   ],
   "added_files": [],
   "deleted_files": [],
