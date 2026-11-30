@@ -1,0 +1,6 @@
+{
+  "episode": "191body exactly matches existing data mapper after explicit substitution of create/existence/order/filter/storage ports",
+  "season": "Existing data mapper reused with identical defaults/key precedence/find-before-create/order/storage. Full baseline differential matrix required before acceptance.",
+  "network_callbacks_and_session_methods": "unchanged",
+  "new_production_files": 0
+}
