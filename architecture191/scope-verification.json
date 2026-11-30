@@ -1,4 +1,5 @@
 {
+  "series_single_response_repository_and_test_adapter_verified": true,
   "transport_callback_and_url_relocation_verified": [
     "fetchStalkerGenres",
     "loadStalkerMovieCategories",
@@ -19,7 +20,6 @@
   "protected_series_functions": [
     "getSeriesId",
     "fetchStalkerSeriesTree",
-    "tryStalkerSeriesUrl",
     "processStalkerSeriesItems",
     "addStalkerEpisodesFromArray",
     "fetchStalkerEpisodes",
@@ -39,9 +39,11 @@
     "app/src/test/java/com/rabie/tv2/StalkerCategoryRepositoryTest.kt",
     "app/src/test/java/com/rabie/tv2/StalkerExtractionTest.kt",
     "app/src/test/java/com/rabie/tv2/StalkerSeriesProcessorTest.kt",
+    "app/src/test/java/com/rabie/tv2/StalkerTreeRequestsTest.kt",
     "data/build.gradle",
     "data/src/main/java/com/rabie/tv2/data/sources/CatalogueReplySource.kt",
-    "data/src/main/java/com/rabie/tv2/data/sources/StalkerCategoryRepository.kt"
+    "data/src/main/java/com/rabie/tv2/data/sources/StalkerCategoryRepository.kt",
+    "data/src/main/java/com/rabie/tv2/data/sources/StalkerSeriesTreeRepository.kt"
   ],
   "added_files": [],
   "deleted_files": [],
