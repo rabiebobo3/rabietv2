@@ -1,0 +1,23 @@
+ملفات 187 بصيغة TXT قابلة للتحميل
+
+1) RabieTV2-v187-SOURCE.txt
+السورس الكامل مقروء، مع حدود واضحة لكل ملف. الملفات الثنائية إن وجدت مشفرة Base64.
+
+2) RabieTV2-v187-REPORTS-AND-SCRIPTS.txt
+تقارير البناء والتوقيع والاختبارات وسكربتات البناء.
+
+3) RabieTV2-v187-ALL-FILES.zip.base64.txt
+نسخة Base64 من الحزمة الكاملة، تحفظ APK والسورس والتقارير كما هي بالضبط.
+لا تغيّر امتداد هذا الملف إلى APK؛ يجب فك Base64 أولاً لاسترجاع ZIP ثم فك ZIP.
+
+لاسترجاع الحزمة باستخدام Python، ضع الملف النصي بجانب هذا الأمر وشغّله:
+
+import base64
+from pathlib import Path
+p = Path("RabieTV2-v187-ALL-FILES.zip.base64.txt")
+Path("RabieTV2-v187-ALL-FILES.zip").write_bytes(base64.b64decode(p.read_bytes()))
+
+SHA256 للحزمة المسترجعة:
+01b0128e92ee42811bebbb9a11bd2ce75c51e18e280ab1f1d4542535a3fe624b
+
+هذه حالة187 التجريبية المرفوعة، وليست مطابقة مكتملة لـUltimate. لم تُضمّن مفاتيح توقيع أو كلمات مرور.

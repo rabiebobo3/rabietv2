@@ -1,0 +1,840 @@
+تقارير وسكربتات الحزمة 187 — ليست إثبات تشغيل فعلي أو مطابقة كاملة
+
+==============================================================================
+FILE: reports/DELIVERY-NOTES.md
+==============================================================================
+# RabieTV2 187 — experimental build requested by user
+
+This build packages the current source checkpoint 793e2b8cfab2be4be1a28a501b5d68283dc1bd19. The user explicitly requested upload of the current state after being informed that implementation is incomplete. It is not a completed Ultimate4.97 parity release.
+
+Implemented in current source: shared catalogue/session recovery, fresh/persistent catalogue snapshots, native and legacy VOD series provenance, shared live/movie/episode preparation, prepared-media headers for local/Cast/DLNA, origin-filtered live DLNA relay requests, authoritative live URLs, and media ownership independent of Cast stopping the local decoder.
+
+Remaining limitations: local Media3 redirect/playlist credential-boundary audit and initial bootstrap/profile/account reference audit are incomplete. No actual Ultimate/Rabie APK comparison or device/provider/receiver acceptance was performed. Existing HLS relay limitations remain. Offline/rescue/Cast/DLNA behavior is not established solely by compilation or unchanged regression tests.
+
+Prior exact-source checkpoint verification:110 isolated runtime tests and598app+209domain regression tests passed. These are not device tests. Current packaging/signature results are recorded separately in artifact-verification.json.
+
+No OTA publication requested or performed. No uninstall or data clearing is required by this delivery; same package/signer and increased versionCode are verified separately.
+
+
+==============================================================================
+FILE: reports/artifact-verification.json
+==============================================================================
+{
+  "package": "com.rabie.tv2",
+  "versionCode": 187,
+  "versionName": "10.5-ultimate-runtime-187",
+  "experimental": true,
+  "ultimate_parity_complete": false,
+  "device_verified": false,
+  "ota": false,
+  "signature_verified": true,
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "same_signer_as186": true,
+  "release_packaging": "PASS assembleRelease, R8, lintVital",
+  "source_checkpoint": "793e2b8cfab2be4be1a28a501b5d68283dc1bd19",
+  "build_cpu_limit": 2,
+  "files": {
+    "RabieTV2-v187.apk": {
+      "bytes": 6569865,
+      "sha256": "63e5d952961a1c9a98b26e2cee22fbc5346dcd2a485251e9bead8be8d581d803"
+    },
+    "187-WIP-source.zip": {
+      "bytes": 2166963,
+      "sha256": "0f8fefd60d92930dbdcc7635a2684840dc3c2a550b1e4f10fea3422af600c6f9"
+    }
+  }
+}
+
+==============================================================================
+FILE: reports/signature.txt
+==============================================================================
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Android Debug, O=Android, C=US
+Signer #1 certificate SHA-256 digest: 51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622
+Signer #1 certificate SHA-1 digest: a7fb4626685cf66225793bcc9bd98ca5e412c449
+Signer #1 certificate MD5 digest: 150d17acc90eb374fda0cd335b8ae41e
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 5aaf1adec6197c7959d5ac39d20c674d9188f5149588864a4f34d4a0ddcf90c6
+Signer #1 public key SHA-1 digest: 36412a085bb6fce73324aaad5b28aac810b3445e
+Signer #1 public key MD5 digest: 1d4eb4309bc82b6f7fdf66f4c868f052
+WARNING: META-INF/com/android/build/gradle/app-metadata.properties not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.activity_activity.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.annotation_annotation-experimental.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.appcompat_appcompat-resources.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.appcompat_appcompat.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.arch.core_core-runtime.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.cardview_cardview.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.coordinatorlayout_coordinatorlayout.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.core_core-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.core_core.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.cursoradapter_cursoradapter.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.customview_customview-poolingcontainer.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.customview_customview.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.documentfile_documentfile.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.drawerlayout_drawerlayout.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.dynamicanimation_dynamicanimation.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.emoji2_emoji2-views-helper.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.emoji2_emoji2.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.exifinterface_exifinterface.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.fragment_fragment.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.interpolator_interpolator.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.legacy_legacy-support-core-utils.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.lifecycle_lifecycle-livedata-core.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.lifecycle_lifecycle-livedata.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.lifecycle_lifecycle-process.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.lifecycle_lifecycle-runtime.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.lifecycle_lifecycle-viewmodel.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.loader_loader.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.localbroadcastmanager_localbroadcastmanager.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.media_media.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.mediarouter_mediarouter.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.palette_palette.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.print_print.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.profileinstaller_profileinstaller.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.recyclerview_recyclerview.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.savedstate_savedstate.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.startup_startup-runtime.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.tracing_tracing.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.transition_transition.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.vectordrawable_vectordrawable-animated.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.vectordrawable_vectordrawable.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.versionedparcelable_versionedparcelable.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.viewpager2_viewpager2.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/androidx.viewpager_viewpager.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/com.google.android.material_material.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/kotlinx_coroutines_android.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/kotlinx_coroutines_core.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+WARNING: META-INF/kotlinx_coroutines_play_services.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+
+
+==============================================================================
+FILE: reports/assemble.log
+==============================================================================
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -Xss512k
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.5/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+The Kotlin Gradle plugin was loaded multiple times in different subprojects, which is not supported and may break the build. 
+This might happen in subprojects that apply the Kotlin plugins with the Gradle 'plugins { ... }' DSL if they specify explicit versions, even if the versions are equal.
+Please add the Kotlin plugin to the common parent project or the root project, then remove the versions in the subprojects.
+If the parent project does not need the plugin, add 'apply false' to the plugin line.
+See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl
+The Kotlin plugin was loaded in the following projects: ':app', ':data', ':domain'
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :domain:checkKotlinGradlePluginConfigurationErrors
+> Task :domain:compileKotlin UP-TO-DATE
+> Task :domain:compileJava UP-TO-DATE
+> Task :domain:processResources NO-SOURCE
+> Task :domain:classes UP-TO-DATE
+> Task :domain:jar UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+
+> Task :app:testArchitectureRules
+Architecture source-guard fixtures: 14 PASS (not app unit tests)
+
+> Task :app:verifyDataArchitecture
+Data source architecture guard: 34 Kotlin/Java files PASS
+
+> Task :domain:verifyDomainBoundary
+> Task :app:preBuild
+> Task :app:preReleaseBuild
+> Task :data:verifyDataModuleDependencies
+> Task :data:preBuild
+> Task :data:preReleaseBuild
+> Task :data:writeReleaseAarMetadata UP-TO-DATE
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :app:processReleaseGoogleServices UP-TO-DATE
+> Task :data:generateReleaseResValues UP-TO-DATE
+> Task :data:generateReleaseResources UP-TO-DATE
+> Task :data:packageReleaseResources UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :data:extractDeepLinksRelease UP-TO-DATE
+> Task :data:processReleaseManifest UP-TO-DATE
+> Task :app:processReleaseMainManifest UP-TO-DATE
+> Task :app:processReleaseManifest UP-TO-DATE
+> Task :app:processReleaseManifestForPackage UP-TO-DATE
+> Task :data:compileReleaseLibraryResources UP-TO-DATE
+> Task :data:parseReleaseLocalResources UP-TO-DATE
+> Task :data:generateReleaseRFile UP-TO-DATE
+> Task :app:processReleaseResources UP-TO-DATE
+> Task :data:checkKotlinGradlePluginConfigurationErrors
+> Task :data:compileReleaseKotlin UP-TO-DATE
+> Task :data:javaPreCompileRelease UP-TO-DATE
+> Task :data:compileReleaseJavaWithJavac UP-TO-DATE
+> Task :data:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :app:compileReleaseKotlin UP-TO-DATE
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:compileReleaseJavaWithJavac UP-TO-DATE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :data:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :data:processReleaseJavaRes UP-TO-DATE
+> Task :data:createFullJarRelease UP-TO-DATE
+> Task :data:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :data:mergeReleaseNativeLibs NO-SOURCE
+> Task :data:stripReleaseDebugSymbols NO-SOURCE
+> Task :data:copyReleaseJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :data:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :data:extractReleaseAnnotations UP-TO-DATE
+> Task :data:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :data:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :data:mergeReleaseShaders UP-TO-DATE
+> Task :data:compileReleaseShaders NO-SOURCE
+> Task :data:generateReleaseAssets UP-TO-DATE
+> Task :data:packageReleaseAssets UP-TO-DATE
+> Task :data:prepareLintJarForPublish UP-TO-DATE
+> Task :data:prepareReleaseArtProfile UP-TO-DATE
+> Task :data:mergeReleaseJavaResource UP-TO-DATE
+> Task :data:syncReleaseLibJars UP-TO-DATE
+> Task :data:bundleReleaseLocalLintAar UP-TO-DATE
+> Task :data:extractProguardFiles UP-TO-DATE
+> Task :data:writeReleaseLintModelMetadata UP-TO-DATE
+> Task :data:generateReleaseLintModel UP-TO-DATE
+> Task :app:generateReleaseLintVitalReportModel UP-TO-DATE
+> Task :app:lintVitalAnalyzeRelease UP-TO-DATE
+> Task :data:generateReleaseLintVitalModel UP-TO-DATE
+> Task :data:lintVitalAnalyzeRelease UP-TO-DATE
+> Task :app:lintVitalReportRelease UP-TO-DATE
+> Task :app:lintVitalRelease
+> Task :app:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :data:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :app:mergeReleaseNativeLibs NO-SOURCE
+> Task :app:stripReleaseDebugSymbols NO-SOURCE
+> Task :app:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :data:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :app:checkReleaseDuplicateClasses UP-TO-DATE
+> Task :app:mergeReleaseArtProfile UP-TO-DATE
+> Task :app:expandReleaseArtProfileWildcards UP-TO-DATE
+> Task :app:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :app:processReleaseJavaRes UP-TO-DATE
+> Task :app:mergeReleaseJavaResource UP-TO-DATE
+> Task :app:minifyReleaseWithR8
+> Task :app:compileReleaseArtProfile
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :app:optimizeReleaseResources
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+
+> Task :app:packageRelease
+PackagingOptions.jniLibs.useLegacyPackaging should be set to true because android:extractNativeLibs is set to "true" in AndroidManifest.xml.
+
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+
+BUILD SUCCESSFUL in 1m 57s
+87 actionable tasks: 21 executed, 66 up-to-date
+
+
+==============================================================================
+FILE: reports/apk-badging.txt
+==============================================================================
+package: name='com.rabie.tv2' versionCode='187' versionName='10.5-ultimate-runtime-187' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'23'
+targetSdkVersion:'34'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.RECORD_AUDIO'
+uses-permission: name='android.permission.ACCESS_FINE_LOCATION'
+uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.CHANGE_WIFI_MULTICAST_STATE'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='android.permission.ACCESS_WIFI_STATE'
+uses-permission: name='android.permission.CHANGE_WIFI_STATE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK'
+uses-permission: name='com.google.android.c2dm.permission.RECEIVE'
+uses-permission: name='com.rabie.tv2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'Rabietv2'
+application-label-af:'Rabietv2'
+application-label-am:'Rabietv2'
+application-label-ar:'Rabietv2'
+application-label-as:'Rabietv2'
+application-label-az:'Rabietv2'
+application-label-be:'Rabietv2'
+application-label-bg:'Rabietv2'
+application-label-bn:'Rabietv2'
+application-label-bs:'Rabietv2'
+application-label-ca:'Rabietv2'
+application-label-cs:'Rabietv2'
+application-label-da:'Rabietv2'
+application-label-de:'Rabietv2'
+application-label-el:'Rabietv2'
+application-label-en-AU:'Rabietv2'
+application-label-en-CA:'Rabietv2'
+application-label-en-GB:'Rabietv2'
+application-label-en-IN:'Rabietv2'
+application-label-en-XC:'Rabietv2'
+application-label-es:'Rabietv2'
+application-label-es-419:'Rabietv2'
+application-label-es-US:'Rabietv2'
+application-label-et:'Rabietv2'
+application-label-eu:'Rabietv2'
+application-label-fa:'Rabietv2'
+application-label-fi:'Rabietv2'
+application-label-fr:'Rabietv2'
+application-label-fr-CA:'Rabietv2'
+application-label-gl:'Rabietv2'
+application-label-gu:'Rabietv2'
+application-label-hi:'Rabietv2'
+application-label-hr:'Rabietv2'
+application-label-hu:'Rabietv2'
+application-label-hy:'Rabietv2'
+application-label-in:'Rabietv2'
+application-label-is:'Rabietv2'
+application-label-it:'Rabietv2'
+application-label-iw:'Rabietv2'
+application-label-ja:'Rabietv2'
+application-label-ka:'Rabietv2'
+application-label-kk:'Rabietv2'
+application-label-km:'Rabietv2'
+application-label-kn:'Rabietv2'
+application-label-ko:'Rabietv2'
+application-label-ky:'Rabietv2'
+application-label-lo:'Rabietv2'
+application-label-lt:'Rabietv2'
+application-label-lv:'Rabietv2'
+application-label-mk:'Rabietv2'
+application-label-ml:'Rabietv2'
+application-label-mn:'Rabietv2'
+application-label-mr:'Rabietv2'
+application-label-ms:'Rabietv2'
+application-label-my:'Rabietv2'
+application-label-nb:'Rabietv2'
+application-label-ne:'Rabietv2'
+application-label-nl:'Rabietv2'
+application-label-or:'Rabietv2'
+application-label-pa:'Rabietv2'
+application-label-pl:'Rabietv2'
+application-label-pt:'Rabietv2'
+application-label-pt-BR:'Rabietv2'
+application-label-pt-PT:'Rabietv2'
+application-label-ro:'Rabietv2'
+application-label-ru:'Rabietv2'
+application-label-si:'Rabietv2'
+application-label-sk:'Rabietv2'
+application-label-sl:'Rabietv2'
+application-label-sq:'Rabietv2'
+application-label-sr:'Rabietv2'
+application-label-sr-Latn:'Rabietv2'
+application-label-sv:'Rabietv2'
+application-label-sw:'Rabietv2'
+application-label-ta:'Rabietv2'
+application-label-te:'Rabietv2'
+application-label-th:'Rabietv2'
+application-label-tl:'Rabietv2'
+application-label-tr:'Rabietv2'
+application-label-uk:'Rabietv2'
+application-label-ur:'Rabietv2'
+application-label-uz:'Rabietv2'
+application-label-vi:'Rabietv2'
+application-label-zh-CN:'Rabietv2'
+application-label-zh-HK:'Rabietv2'
+application-label-zh-TW:'Rabietv2'
+application-label-zu:'Rabietv2'
+application-icon-120:'res/IG.xml'
+application-icon-160:'res/IG.xml'
+application-icon-240:'res/IG.xml'
+application-icon-320:'res/IG.xml'
+application-icon-480:'res/IG.xml'
+application-icon-640:'res/IG.xml'
+application-icon-65534:'res/IG.xml'
+application-icon-65535:'res/IG.xml'
+application: label='Rabietv2' icon='res/IG.xml' banner='res/1m.xml'
+launchable-activity: name='com.rabie.tv2.LoginActivity'  label='' icon=''
+leanback-launchable-activity: name='com.rabie.tv2.LoginActivity'  label='' icon='' banner='res/1m.xml'
+feature-group: label=''
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.location'
+  uses-implied-feature: name='android.hardware.location' reason='requested android.permission.ACCESS_COARSE_LOCATION permission, and requested android.permission.ACCESS_FINE_LOCATION permission'
+  uses-feature: name='android.hardware.microphone'
+  uses-implied-feature: name='android.hardware.microphone' reason='requested android.permission.RECORD_AUDIO permission'
+  uses-feature: name='android.hardware.screen.landscape'
+  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'
+  uses-feature: name='android.hardware.wifi'
+  uses-implied-feature: name='android.hardware.wifi' reason='requested android.permission.ACCESS_WIFI_STATE permission, requested android.permission.CHANGE_WIFI_MULTICAST_STATE permission, and requested android.permission.CHANGE_WIFI_STATE permission'
+main
+other-activities
+other-receivers
+other-services
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--' 'af' 'am' 'ar' 'as' 'az' 'be' 'bg' 'bn' 'bs' 'ca' 'cs' 'da' 'de' 'el' 'en-AU' 'en-CA' 'en-GB' 'en-IN' 'en-XC' 'es' 'es-419' 'es-US' 'et' 'eu' 'fa' 'fi' 'fr' 'fr-CA' 'gl' 'gu' 'hi' 'hr' 'hu' 'hy' 'in' 'is' 'it' 'iw' 'ja' 'ka' 'kk' 'km' 'kn' 'ko' 'ky' 'lo' 'lt' 'lv' 'mk' 'ml' 'mn' 'mr' 'ms' 'my' 'nb' 'ne' 'nl' 'or' 'pa' 'pl' 'pt' 'pt-BR' 'pt-PT' 'ro' 'ru' 'si' 'sk' 'sl' 'sq' 'sr' 'sr-Latn' 'sv' 'sw' 'ta' 'te' 'th' 'tl' 'tr' 'uk' 'ur' 'uz' 'vi' 'zh-CN' 'zh-HK' 'zh-TW' 'zu'
+densities: '120' '160' '240' '320' '480' '640' '65534' '65535'
+
+
+==============================================================================
+FILE: reports/final-remote.json
+==============================================================================
+{
+  "branch": "private-trial-187",
+  "commit": "73d0ad6bd37b6a87c515405e88a7491195abf128",
+  "files": {
+    "deliverables/RabieTV2-v187.apk": {
+      "bytes": 6569865,
+      "sha256": "63e5d952961a1c9a98b26e2cee22fbc5346dcd2a485251e9bead8be8d581d803"
+    },
+    "deliverables/RabieTV2-v187-source.zip": {
+      "bytes": 2166963,
+      "sha256": "0f8fefd60d92930dbdcc7635a2684840dc3c2a550b1e4f10fea3422af600c6f9"
+    },
+    "docs/v187-DELIVERY-NOTES.md": {
+      "bytes": 1478,
+      "sha256": "06ae6bf8721508a5735f481a6913eb3967a5fd1124c8f9c904bfaa988fc9b8eb"
+    },
+    "docs/v187-artifact-verification.json": {
+      "bytes": 804,
+      "sha256": "ac61f8779f5073dafc571275a69560c66024df91fd2d6ff1d30534631f425e00"
+    },
+    "docs/v187-signature.txt": {
+      "bytes": 10876,
+      "sha256": "9ab52a67cf51538002d8e1c326e309a9ebdf5db5a0015b5ed1ce0fd0c8472950"
+    },
+    "docs/v187-assemble.log": {
+      "bytes": 6206,
+      "sha256": "6924dac9a520522fe3456b55e478b68263338c9c214680696a6b3faeea38589a"
+    }
+  },
+  "readback": "all SHA256 identical",
+  "ota": false
+}
+
+==============================================================================
+FILE: reports/test-results.json
+==============================================================================
+{
+  "app_tests": 598,
+  "domain_tests": 209,
+  "total": 807,
+  "failures": 0,
+  "real_device_test": false
+}
+
+==============================================================================
+FILE: reports/app-junit.txt
+==============================================================================
+JUnit version 4.13.2
+.................................................................STORE145_STRESS_PASS bytes=114728891 heap=134217728
+...................STREAMING_STRESS_PASS bytes=119117781 entries=180000 heap=134217728
+................................................................................................................................................................................CAST143 syntheticTS packets=100000 retainedBytes=363028
+..................................................................................................................................................................................................................................................................................................................................................
+Time: 4.233
+
+OK (598 tests)
+
+
+
+==============================================================================
+FILE: reports/domain-junit.txt
+==============================================================================
+JUnit version 4.13.2
+.................................................................................................................................................................................................................
+Time: 0.224
+
+OK (209 tests)
+
+
+
+==============================================================================
+FILE: reports/checkpoint-verification.json
+==============================================================================
+{
+  "stage": "WIP_NOT_RELEASE",
+  "runtime_tests": 110,
+  "app_tests": 598,
+  "domain_tests": 209,
+  "app_kotlin_compile": true,
+  "main_java_compile": true,
+  "apk_built": false,
+  "release_packaging": "stopped during R8 after source superseded; not complete",
+  "device_verified": false,
+  "ultimate_apk_comparison": false,
+  "archive_sha256": "0f8fefd60d92930dbdcc7635a2684840dc3c2a550b1e4f10fea3422af600c6f9"
+}
+
+==============================================================================
+FILE: build-scripts/prepare.sh
+==============================================================================
+set -eu
+export JAVA_HOME=/home/user/.cache/v185-tools/jdk ANDROID_HOME=/home/user/.cache/v185-tools/sdk
+export PATH="$JAVA_HOME/bin:$PATH"
+cd /home/user/v187/source
+/home/user/.cache/v185-tools/gradle-8.5/bin/gradle --no-daemon --max-workers=1 -Dorg.gradle.jvmargs='-Xmx650m -XX:MaxMetaspaceSize=320m' -I ../export.gradle :domain:jar :app:processReleaseResources :app:processReleaseGoogleServices :app:export187Classpath > ../prepare.log 2>&1
+
+
+==============================================================================
+FILE: build-scripts/prepare-and-data.sh
+==============================================================================
+set -eu
+bash /home/user/v187/prepare.sh
+bash /home/user/v187/data-build.sh
+cd /home/user
+python3 v187/compile_setup.py
+
+
+==============================================================================
+FILE: build-scripts/data-build.sh
+==============================================================================
+set -eu
+export JAVA_HOME=/home/user/.cache/v185-tools/jdk ANDROID_HOME=/home/user/.cache/v185-tools/sdk
+export PATH="$JAVA_HOME/bin:$PATH"
+cd /home/user/v187/source
+/home/user/.cache/v185-tools/gradle-8.5/bin/gradle --no-daemon --max-workers=1 -Dorg.gradle.jvmargs='-Xmx600m -XX:MaxMetaspaceSize=256m' :data:bundleLibCompileToJarRelease > ../data-build.log 2>&1
+
+
+==============================================================================
+FILE: build-scripts/compile_setup.py
+==============================================================================
+from pathlib import Path
+import re,json,hashlib
+home=Path('/home/user');r=home/'v187';project=r/'source';cache=home/'.gradle/caches/modules-2/files-2.1'
+components=[('org.jetbrains.kotlin','kotlin-compiler-embeddable','1.9.22'),('org.jetbrains.kotlin','kotlin-stdlib','1.9.22'),('org.jetbrains.kotlin','kotlin-script-runtime','1.9.22'),('org.jetbrains.kotlin','kotlin-reflect','1.6.10'),('org.jetbrains.intellij.deps','trove4j','1.0.20200330'),('org.jetbrains','annotations','13.0')]
+paths=[]
+for group,artifact,version in components:
+ matches=list((cache/group/artifact/version).glob('*/*.jar'))
+ if not matches:
+  import urllib.request
+  p=r/'compiler-deps'/f'{artifact}-{version}.jar';p.parent.mkdir(exist_ok=True)
+  urllib.request.urlretrieve('https://repo.maven.apache.org/maven2/'+group.replace('.','/')+'/'+artifact+'/'+version+'/'+p.name,p);matches=[p]
+ paths.append(str(matches[0]))
+(r/'compiler-classpath.txt').write_text(':'.join(paths))
+cp=(r/'release-classpath.txt').read_text();cp=re.sub(r'[^:]+/domain/build/\.transforms/[^:]+/transformed/jetified-domain.jar',str(project/'domain/build/libs/domain.jar'),cp)
+(r/'release-classpath.txt').write_text(cp)
+args=['-no-stdlib','-no-reflect','-jvm-target','17','-classpath',cp,'-d',str(r/'compiled-release')]+[str(p) for p in (project/'app/src/main').rglob('*') if p.suffix in {'.kt','.java'}]+[str(p) for p in (project/'app/build/generated').rglob('*.java')]
+(r/'compile-release.args').write_text('\n'.join('"'+s.replace('\\','\\\\').replace('"','\\"')+'"' for s in args))
+hashes={str(p.relative_to(project/'app')):hashlib.sha256(p.read_bytes()).hexdigest() for p in (project/'app/src/main').rglob('*.kt')};(r/'compiled-source-hashes.json').write_text(json.dumps(hashes,indent=2))
+print('Compiler ready; sources',len(hashes),'missing dependencies',[s for s in cp.split(':') if not Path(s).exists()])
+
+
+==============================================================================
+FILE: build-scripts/compile-app.sh
+==============================================================================
+set -eu
+cd /home/user
+JAVA=/home/user/.cache/v185-tools/jdk/bin/java
+"$JAVA" -Xmx1100m -XX:MaxMetaspaceSize=256m -XX:ReservedCodeCacheSize=64m -XX:+UseSerialGC -cp "$(cat v187/compiler-classpath.txt)" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler @v187/compile-release.args > v187/release-kotlin.log 2>&1
+
+
+==============================================================================
+FILE: build-scripts/reuse.gradle
+==============================================================================
+// Full compilation already performed by Kotlin1.9.22/JVM17 outside Gradle to fit 2GB RAM.
+// Keep AGP providers in the graph, verify exact source hashes, restore external class outputs.
+gradle.projectsEvaluated {
+ def app = gradle.rootProject.project(':app')
+ app.tasks.named('compileReleaseKotlin').configure {
+  actions.clear()
+  doLast {
+   def output = new File('/home/user/v187/compiled-release')
+   if (!new File(output, 'com/rabie/tv2/MainActivity.class').isFile()) throw new GradleException('Missing complete compiled output')
+   def recorded = new groovy.json.JsonSlurper().parse(new File('/home/user/v187/compiled-source-hashes.json'))
+   def sources = app.fileTree('src/main') { include '**/*.kt' }.files
+   if (recorded.size() != sources.size()) throw new GradleException('Source set changed')
+   sources.each { source ->
+    def relative = app.projectDir.toPath().relativize(source.toPath()).toString()
+    def hash = java.security.MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+    if (recorded[relative] != hash) throw new GradleException('Source changed: ' + relative)
+   }
+   app.copy { from output; into new File(app.buildDir, 'tmp/kotlin-classes/release') }
+   println 'Full externally compiled Kotlin187 output restored; source hashes verified.'
+  }
+ }
+}
+
+
+==============================================================================
+FILE: build-scripts/export.gradle
+==============================================================================
+gradle.projectsEvaluated {
+ def app = gradle.rootProject.project(':app')
+ app.tasks.register('export187Classpath') {
+  doLast {
+   ['compileReleaseKotlin':'release-classpath.txt','compileDebugUnitTestKotlin':'test-classpath.txt'].each { task, filename ->
+    new File('/home/user/v187/'+filename).text=app.tasks.getByName(task).libraries.files.collect { it.absolutePath }.join(File.pathSeparator)
+   }
+  }
+ }
+}
+
+
+==============================================================================
+FILE: build-scripts/assemble.sh
+==============================================================================
+set -eu
+export JAVA_HOME=/home/user/.cache/v185-tools/jdk ANDROID_HOME=/home/user/.cache/v185-tools/sdk
+export PATH="$JAVA_HOME/bin:$PATH"
+export RABIE_KEYSTORE=/home/user/tv2-brand154/app/debug.keystore
+export RABIE_STORE_PASSWORD=android RABIE_KEY_ALIAS=androiddebugkey RABIE_KEY_PASSWORD=android
+cd /home/user/v187/source
+/home/user/.cache/v185-tools/gradle-8.5/bin/gradle --no-daemon --max-workers=1 -Dorg.gradle.jvmargs='-Xmx700m -XX:MaxMetaspaceSize=320m -XX:ReservedCodeCacheSize=48m -XX:+UseSerialGC' -I ../reuse.gradle :app:assembleRelease > ../assemble.log 2>&1
+
+
+==============================================================================
+FILE: build-scripts/run_tests.py
+==============================================================================
+from pathlib import Path
+import subprocess,re,sys,json
+r=Path('/home/user/v187');p=r/'source';java='/home/user/.cache/v185-tools/jdk/bin/java';javac='/home/user/.cache/v185-tools/jdk/bin/javac';compiler=(r/'compiler-classpath.txt').read_text()
+def run(args,log):
+ result=subprocess.run(args,cwd=p,capture_output=True,text=True);(r/log).write_text(result.stdout+result.stderr)
+ print(log,'exit',result.returncode,flush=True)
+ if result.returncode:print((result.stdout+result.stderr)[-6000:],flush=True);sys.exit(result.returncode)
+def compile_kotlin(sources,out,cp,log,friend=None):
+ args=['-no-stdlib','-no-reflect','-jvm-target','17','-classpath',cp,'-d',str(out)]+(['-Xfriend-paths='+str(friend)] if friend else [])+[str(s) for s in sources]
+ a=r/(log+'.args');a.write_text('\n'.join('"'+x+'"' for x in args))
+ run([java,'-Xmx440m','-XX:MaxMetaspaceSize=192m','-XX:ReservedCodeCacheSize=48m','-XX:+UseSerialGC','-cp',compiler,'org.jetbrains.kotlin.cli.jvm.K2JVMCompiler','@'+str(a)],log)
+def junit(sources,cp,log):
+ classes=[]
+ for f in sources:
+  text=f.read_text()
+  if '@Test' in text or '@org.junit.Test' in text:classes.append(re.search(r'package\s+([\w.]+)',text).group(1)+'.'+f.stem)
+ run([java,'-Xmx128m','-cp',cp,'org.junit.runner.JUnitCore']+classes,log)
+ text=(r/log).read_text();match=re.search(r'OK \((\d+) tests\)',text);assert match,text[-1000:];return int(match.group(1))
+releasecp=(r/'release-classpath.txt').read_text();main=r/'compiled-release';mainjava=r/'compiled-java';mainjava.mkdir(exist_ok=True)
+java_sources=list((p/'app/src/main').rglob('*.java'));run([javac,'-J-Xmx128m','-source','17','-target','17','-cp',str(main)+':'+releasecp,'-d',str(mainjava)]+[str(x) for x in java_sources],'main-javac.log')
+extra=[x for x in (r/'test-classpath.txt').read_text().split(':') if Path(x).exists()]
+# Real JVM JSON precedes Android stubs.
+jsonjar=next(x for x in extra if x.endswith('json-20240303.jar'))
+cp=':'.join([jsonjar,str(main),str(mainjava)]+extra+[releasecp])
+tests=[s for s in (p/'app/src/test').rglob('*') if s.suffix in {'.kt','.java'}];out=r/'compiled-tests';out.mkdir(exist_ok=True)
+compile_kotlin(tests,out,cp,'app-test-compile.log',main)
+testjava=r/'compiled-test-java';testjava.mkdir(exist_ok=True)
+run([javac,'-J-Xmx128m','-source','17','-target','17','-cp',str(out)+':'+cp,'-d',str(testjava)]+[str(x) for x in tests if x.suffix=='.java'],'app-test-javac.log')
+appcount=junit(tests,str(p/'app/src/test/resources')+':'+str(testjava)+':'+str(out)+':'+cp,'app-junit.txt')
+domains=[s for s in (p/'domain/src/test').rglob('*.kt')];domainout=r/'compiled-domain-tests';domainout.mkdir(exist_ok=True)
+compile_kotlin(domains,domainout,cp,'domain-test-compile.log')
+domaincount=junit(domains,str(domainout)+':'+cp,'domain-junit.txt')
+(r/'test-results.json').write_text(json.dumps({'app_tests':appcount,'domain_tests':domaincount,'total':appcount+domaincount,'failures':0,'real_device_test':False},indent=2))
+print('ALL TESTS PASS',appcount,domaincount,flush=True)
+
+
+==============================================================================
+FILE: runtime-reports/tests.txt
+==============================================================================
+JUnit version 4.13.2
+..............................................................................................................
+Time: 1.582
+
+OK (110 tests)
+
+
+
+==============================================================================
+FILE: runtime-reports/verification.json
+==============================================================================
+{
+  "scope": "Isolated runtime:40 contracts,6 loopback HTTP,6 disk-cache,17 resolver tests using synthetic portal responses and2 generated large-reply cases plus3 directory/cache cases and8 recovery-coordinator cases plus9 native-series cases and6 legacy-VOD cases plus7 shared-recovery cases. Resolver implemented; Android sinks/integration and actual playback unverified. NOT Ultimate/provider/Android/Cast-device tests",
+  "integration_status": "Partial live-catalogue integration in v187/source; session/other catalogue/playback paths pending",
+  "new_apk": false,
+  "tests": 110,
+  "failures": 0,
+  "source_sha256": {
+    "src/DiskCatalogueSnapshotStore.kt": "88cbffce91186629361b60a6ba26ebc061b4bc3e6d38978ca5fd4c20ace6ef47",
+    "src/LegacyVodSeriesDecoder.kt": "8a73c511712f7c00c7ec84061e6c7935710a652c1ca4f5bfccb996c77ae1e60f",
+    "src/MediaRequestPolicy.kt": "c75628f0a766629b352f8602dee5bc722039d7dc134d7a55163e87fc36346646",
+    "src/NativeSeriesDecoder.kt": "42f5f4da82cf97d01c8191c8383d32e39fa3da7c7b15a7766e3f109982a48689",
+    "src/PlaybackContract.kt": "02fcb598e1de58be4e162f7b55790b7761d7d66d7f48eeb0b8ff5db862e134b6",
+    "src/PortalCatalogueContract.kt": "91c756917b33c75bf670e412cc2a8f10170671225ce111edd8aa8d7d106b33b6",
+    "src/PortalCatalogueCoordinator.kt": "30138b4a3dae4ddd451a913d29a9c5141ed286a61b490c6cfec9e06141ec8813",
+    "src/PortalHttp.kt": "eff6fc329ecdc042b1ee9a1e1dc03fd8cd2545f306605086a1d41a671d7e34c5",
+    "src/PortalNetworkRuntime.kt": "d03867fa3aa4263a324e832ed2756144d7eecaa60b3c30bcae9d015266b22727",
+    "src/PortalPlaybackRuntime.kt": "e172da2475d27274092686093e5ecd39d64033a4f8b51d9d66bd2283cbb1ab56",
+    "src/PortalRecoveryGate.kt": "8304f2629b0fe8225bf0d94f17446758d1b6998d76049a35229275c75e24b212",
+    "src/PortalSession.kt": "e0a8efeed1cf6f91416d3901310e378a480869eb1a7b8560385219ccedf6f7bc",
+    "src/UltimateMediaResolver.kt": "af2844d293ce08cfe9a6a4568bc8744b0a0b7ee53f8711d0690be5463c843ad1",
+    "tests/CatalogueContractTest.kt": "0e62dc8cd6e5a7926510ddf7a031cbf1ac0c6b78852ba3aa7927baa0c2b243c3",
+    "tests/DiskCatalogueTest.kt": "dbf8e3f2ab581bc16111947f617162a8709d64adb3a81dca95db2a908522de6b",
+    "tests/LegacyVodSeriesTest.kt": "e6e95f27f5c264d2d9c85d7dffcec16a38d4196249676112a2282b932405aaa8",
+    "tests/MediaRequestPolicyTest.kt": "605a961a5f4882330fc3f0044426b43830be7e3e1e0be5de13a55ec915a6f0f4",
+    "tests/NativeSeriesDecoderTest.kt": "ac74a91e64a0029b47dd6fc7821b973399a741a0d3648591657736b25bb00e3f",
+    "tests/PlaybackRuntimeTest.kt": "855dd2c3ebefef8ad8b1a06e41030deaae7690603a50240fe3bf7d2713a37758",
+    "tests/PortalCatalogueCoordinatorTest.kt": "6c897c800c765cbd16519821cad6e325e0dbcf4bd0b6dd5b805b98a6212ecb80",
+    "tests/PortalDirectoryTest.kt": "af41a99e731de2762db40703ac80ba9c6b4f139f37084db55592760db68cda7a",
+    "tests/PortalLargeReplyTest.kt": "ef2fa8624033b059a6872949c4606690f2bddbee5b623c091055c2ee18cb655a",
+    "tests/PortalNetworkTest.kt": "0638bf2812c610e572de67781be0da4bf2ba13805202a4dfb572ddf64103f8e4",
+    "tests/PortalRecoveryGateTest.kt": "15071b55b7a8c0ab844e0d230aad8de91a71249c678f513663bdb90ed48fde12",
+    "tests/UltimateMediaResolverTest.kt": "08b9ba8fc3b74d767ff4ce7598e4bb35be7978d40c9629991e68eaa885997a7a"
+  }
+}
+
+==============================================================================
+FILE: runtime-reports/README.md
+==============================================================================
+# نواة مشتركة جديدة — قيد الإنشاء، وليست إصدار تطبيق
+
+## المشكلة التي يعالجها هذا العمل
+مصدر 186 يبني سياق التشغيل في أماكن مختلفة:
+- `features/playback/MainPlayer.kt`: المصنع المدروس يستخدم Ultimate IPTV وMAG322، ويضيف Referer من API المقبول.
+- `features/cast/MainCast.kt:playOnCast`: يعيد إنشاء الهيدرات بـMAG200 وMAG250، دون Referer في هذا البناء. يبدأ `castCurrent` من `currentCh.u` ويعتمد اختيار الرابط على حالة المشغل.
+- `features/dlna/MainMovieDlna174.kt`: يبني هيدرات أخرى ويقارن مصدر الوسائط مع `stalkerBasePath`، لا مع نتيجة تشغيل مشتركة.
+
+هذه فروق مصدرية مؤكدة، وليست إثباتاً لسبب عطل جهاز محدد. لم نغيّر هذه المواضع منفردة؛ المطلوب إزالة تفرّع مصدر الحقيقة، لا ترقيع ثلاث مجموعات هيدرات.
+
+## ما بُني فعلاً
+نواة Kotlin مستقلة تحت `src`، **لم تُدمج في التطبيق بعد**:
+1. **PortalSessionStore:** مالك واحد لهوية API المقبول وMAC والمصدر وإصدار التوثيق. يمنع رد تجديد قديم من استبدال جلسة أحدث، ويفصل UA الخاص بطلبات API عن UA المشغل.
+2. **CatalogueRoute:** ستة مسارات منفصلة: مجموعة live، قسم VOD، قسم series، المسلسل الأصلي، مواسم VOD القديم، وحلقاته. ليست مرشحات بديلة تخلط أنواع المحتوى.
+3. **CatalogueAssembly:** تجميع الصفحات وفق metadata، ومنع نشر جزء ناقص أو نتيجة من جلسة قديمة. **CatalogueSnapshotStore مخزن ذاكرة لعقد commit**، وإلى جانبه أصبح DiskCatalogueSnapshotStore يحفظ snapshots على القرص باستبدال ذري واسترجاع backup.
+4. **PortalPlaybackRuntime:** فصل اختيار العنصر وحلّه عن وجهة التشغيل. تسليم كائن ResolvedMedia نفسه — الرابط والهيدرات وهوية الجلسة والصلاحية — إلى المحلية وCast وDLNA، دون إعادة تفسير ID أو أمر الكتالوج في كل مستهلك.
+5. رفض التسليم بعد تغيّر الجلسة أو الاختيار أو انتهاء الصلاحية؛ وفصل بيانات الإنقاذ عن بيانات المزود. لا يفترض العقد أن مستقبل Cast أو DLNA يستطيع إرفاق هيدرات خاصة؛ يمكن للـadapter استخدام relay الهاتف.
+
+## مصدر المواصفات
+المرجع هو Ultimate 4.97/code168، وبصمة APK:
+`f9e4b00094d9a00143f70d120559c645078f10c00297b0d5ef2b7950e712ea31`
+
+- `n6.a` و`tvstyle.onCreate/g8`: هوية API، خيار need_useragent، MAC والمنطقة الزمنية، وUA المشغل. لا اختراع serial أو signature.
+- `tvstyle$cc` و`Player$o4/$p4/$q4` و`TV$ec/$fc`: فصل المسارات ومعاملات genre/category/movie_id/season_id والصفحات.
+- المراجع المفصلة في `ultimate497-audit` و`live185-audit`.
+
+توحيد التسليم وحماية صلاحية الجلسة تصميم تكامل لتطبيقنا؛ **ليس ادعاء بأن Ultimate يستخدم هذه الأصناف أو نفس هندسة Cast/DLNA**. ومنع تمرير Cookie/Bearer إلى أصل آخر ضمان أمني، لا نسخ للسلوك الأمني الحساس لبعض تحويلات Ultimate.
+
+## ما لم يُنجز بعد
+- أصبح PortalSessionBootstrap ينفذ handshake ثم profile على API صريح واحد، وPortalCatalogueClient ينفذ الفروع الستة وقراءة الرد والصفحات وcommit عبر PortalHttp. يوجد JvmPortalHttp فعلي وليس transport وهمياً فقط.
+- هذه البداية لا تغطي بعد كل حقول profile ومسارات تجديد الجلسة والحساب والتحويلات. التحويلات تُعرض كحالة HTTP ولا تُتبع تلقائياً ببيانات التوثيق.
+- أُضيف UltimateMediaResolver لمسارات live وmovie وepisode الصريحة، مع تجديد محقون؛ اختبارات ردود مصطنعة فقط. تفسير series_info وربط اختيار الحلقة يحتاجان تحققاً إضافياً قبل الدمج.
+- لم تُوصل adapters مشغل Android وCastProxy وDLNA relay.
+- لم يُعدّل 186 أو 185. لا APK جديد، ولا رفع Git، ولا OTA في هذه الجولة.
+
+## التحقق
+شغّل: `python3 ultimate-runtime/run-tests.py`.
+
+نجح تجميع المصادر بـKotlin 1.9.22/JVM17 ونجحت **66 حالة اختبار**: 40 لعقود الجلسة والتشغيل والكتالوج، و6 لطلبات HTTP فعلية إلى خادم اختبار محلي، و6 للكاش القرصي و14 لمحلل روابط التشغيل بردود مصطنعة.
+
+النتائج في `tests.txt` و`verification.json`. حل روابط التشغيل والمستهلكون في اختبارات handoff ما زالوا اصطناعيين؛ اختبارات الشبكة تنفذ handshake/profile والصفحات فعلياً على خادم محلي، وليس على مزود IPTV؛ **ليست اختبارات مزود أو Android أو جهاز Cast/DLNA، ولا برهان محاكاة مكتملة**.
+
+## شرط الدمج
+لا يستبدل هذا العمل مسار التطبيق قبل توصيل الشبكة والجلسة وقراءة الرد والكاش وحل التشغيل، ثم توصيل المستهلكين واختبار السلسلة معاً. نجاح اختبارات النواة وحده ليس جاهزية إصدار.
+
+
+==============================================================================
+FILE: FILES-SHA256.json
+==============================================================================
+{
+  "RabieTV2-v187.apk": {
+    "bytes": 6569865,
+    "sha256": "63e5d952961a1c9a98b26e2cee22fbc5346dcd2a485251e9bead8be8d581d803"
+  },
+  "RabieTV2-v187-source.zip": {
+    "bytes": 2166963,
+    "sha256": "0f8fefd60d92930dbdcc7635a2684840dc3c2a550b1e4f10fea3422af600c6f9"
+  },
+  "reports/DELIVERY-NOTES.md": {
+    "bytes": 1478,
+    "sha256": "06ae6bf8721508a5735f481a6913eb3967a5fd1124c8f9c904bfaa988fc9b8eb"
+  },
+  "reports/artifact-verification.json": {
+    "bytes": 804,
+    "sha256": "ac61f8779f5073dafc571275a69560c66024df91fd2d6ff1d30534631f425e00"
+  },
+  "reports/signature.txt": {
+    "bytes": 10876,
+    "sha256": "9ab52a67cf51538002d8e1c326e309a9ebdf5db5a0015b5ed1ce0fd0c8472950"
+  },
+  "reports/assemble.log": {
+    "bytes": 6206,
+    "sha256": "6924dac9a520522fe3456b55e478b68263338c9c214680696a6b3faeea38589a"
+  },
+  "reports/apk-badging.txt": {
+    "bytes": 6315,
+    "sha256": "831a99e511f35360b31b8cd936048f5d0e074a1c51705abff6205ec8b1241db5"
+  },
+  "reports/final-remote.json": {
+    "bytes": 1069,
+    "sha256": "6561443547a8ae1475f30f1adbf77942ea3005d2806f09d17055caf2768e46fc"
+  },
+  "reports/test-results.json": {
+    "bytes": 107,
+    "sha256": "15135dee8efd2b25311762c819026f9c9540f6c8d1cb983aa4c84fe7681087c7"
+  },
+  "reports/app-junit.txt": {
+    "bytes": 825,
+    "sha256": "cc3f4383290894b5307ef5f5a45fd7721452b990a3e3ae13a2883d9991457bc8"
+  },
+  "reports/domain-junit.txt": {
+    "bytes": 260,
+    "sha256": "31a874da59072aebd85cc22fe45e160715167d137afe18770c715934572ba9d7"
+  },
+  "reports/checkpoint-verification.json": {
+    "bytes": 414,
+    "sha256": "4ba9519c40ab9892d24bbfe9b48ac3b8d3e0d3c28f6659333e48f5ab73571906"
+  },
+  "build-scripts/prepare.sh": {
+    "bytes": 443,
+    "sha256": "bf9241be19da2e4d61ecdb95fc27ba64e67835e16d94536a7b7669a54bc30bbd"
+  },
+  "build-scripts/prepare-and-data.sh": {
+    "bytes": 119,
+    "sha256": "a991618a45710153cbea69d72f3efe49483d5e35da163cc4ea8678e697a1eae2"
+  },
+  "build-scripts/data-build.sh": {
+    "bytes": 362,
+    "sha256": "6ebdd4c8911717d1c26acc0af7d320a4e6e114e02703e7bba12c8e0ad2705a2b"
+  },
+  "build-scripts/compile_setup.py": {
+    "bytes": 1858,
+    "sha256": "c7b379988819aed088ebb7bef2f64143ff2e7e846962d1a576264d4f877c57dd"
+  },
+  "build-scripts/compile-app.sh": {
+    "bytes": 302,
+    "sha256": "1aa5e74b9900fec59fd0b447956a0d5dbb89005b3192146fabfeafc81750b61b"
+  },
+  "build-scripts/reuse.gradle": {
+    "bytes": 1310,
+    "sha256": "d677c5597d87e2af4ce763a1ca616da01559b18b3f8164471297f42d46a4886c"
+  },
+  "build-scripts/export.gradle": {
+    "bytes": 411,
+    "sha256": "bfa8f9bb80bd5d1665a3adc320d423a96ceea117eaf23392e6bac8e13a7cc910"
+  },
+  "build-scripts/assemble.sh": {
+    "bytes": 572,
+    "sha256": "e3801d4c4f9609c919bd5de2f468cc7ac8ecd4d411a02daf2ccad749baf5601b"
+  },
+  "build-scripts/run_tests.py": {
+    "bytes": 2991,
+    "sha256": "d1be67d985fb42fc298ae59b493411709746879e0bc0d5221e4fcda33464272e"
+  },
+  "runtime-reports/tests.txt": {
+    "bytes": 161,
+    "sha256": "b99589311b0f2ecf90332c4141c90ca94cfd7e9e3f9f3325d90c03b55b0d46cf"
+  },
+  "runtime-reports/verification.json": {
+    "bytes": 3233,
+    "sha256": "9cae0e91471c7049350d34b12a746e127a73554263c7dd42265e3507be8968af"
+  },
+  "runtime-reports/README.md": {
+    "bytes": 5937,
+    "sha256": "c35ab5e68437cec884eb4c7eddf0d9877f9cb33721d499ecd105c0a63ed72208"
+  }
+}
+
+==============================================================================
+FILE: README.txt
+==============================================================================
+RabieTV2 187 experimental delivery. APK, complete source archive (including runtime source/tests), verification reports and build scripts. Not completed Ultimate parity; see reports/DELIVERY-NOTES.md. Keystores, passwords, credentials, local.properties and build caches are intentionally excluded. Build scripts describe the original build environment; local paths/toolchain must be configured on another machine. No OTA.
+
