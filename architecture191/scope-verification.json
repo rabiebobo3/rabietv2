@@ -43,6 +43,7 @@
     "data/build.gradle",
     "data/src/main/java/com/rabie/tv2/data/sources/CatalogueReplySource.kt",
     "data/src/main/java/com/rabie/tv2/data/sources/StalkerCategoryRepository.kt",
+    "data/src/main/java/com/rabie/tv2/data/sources/StalkerEpisodesRepository.kt",
     "data/src/main/java/com/rabie/tv2/data/sources/StalkerSeriesTreeRepository.kt",
     "data/src/main/java/com/rabie/tv2/data/sources/VolleyStalkerTransport.kt"
   ],
