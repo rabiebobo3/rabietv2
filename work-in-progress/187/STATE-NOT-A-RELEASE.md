@@ -1,3 +1,15 @@
+# Latest execution: native series connected; NOT finished187APK
+- Added NativeSeriesDecoder grounded in TV$ec and playerExo.D1: each native season row cmd is retained for integer series[] episode numbers; explicit VOD_PLAYER_EPISODE create_link uses that command with series=number. No fabricated base64/colon transforms.
+- Native series tree now uses replacement NATIVE_SERIES page assembly, disk snapshot and worker decoding; complete candidate replaces prior tree only on success. Legacy VOD series path still old.
+- Native episode playback reads original typed episode provenance from persisted snapshot (movie/season/number) and runs UltimateMediaResolver through Android host, then existing local playChannel/resume path. No new persisted ChannelRecord field: initial attempt added portalEpisodeRoute;3ModelCompatibility tests caught schema change; field REMOVED and exact-schema tests pass unchanged. Provenance survives disk restart in dedicated test.
+- Native semantic validation runs BEFORE network cache commit; cached records are revalidated on read. Repeated seasons across pages deduplicated; invalid episode schema retains previous snapshot.
+- Full app Kotlin and main Java compiled. Existing app598/domain209 tests passed unchanged (807total). Replacement runtime88tests passed, including9native-series/provenance cases. These are NOT Android/provider/Ultimate/device tests.
+- No newAPK assembled/signed/uploaded. NoOTA. User request for completed187 remains UNFULFILLED; no claim of complete simulation or preserved device behavior.
+Remaining: legacy VOD season/episode flow; film/live resolver integration, destination-neutral media context into actual local/Cast/DLNA; shared session recovery across media+catalogue; verify initial bootstrap/account/redirect behavior. Native typed local episode currently uses existing local player/header setup, so do not claim full media security/handoff integration. No actual Ultimate/RabieAPK comparison, no new provider calls.
+Next compile scripts/logs remain v187; all data runtime copies match ultimate-runtime/src. Keep source+remote backup; do not release incompleteAPK under full simulation label.
+
+## Earlier states (historical; superseded where noted)
+
 # Latest continuation — still NOT A RELEASE
 Recovered source from commit00f65ce9d746ae41ad283c683350c6ce3ca3e2c5 because snapshot had omitted its directory content. Toolchain restored; source safely backed up remotely.
 
