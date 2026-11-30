@@ -1,0 +1,26 @@
+{
+  "package": "com.rabie.tv2",
+  "versionCode": 188,
+  "versionName": "10.6-panel-live-first-188",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "signature_v1_v2": true,
+  "release_build": "PASS R8/lintVital/assembleRelease",
+  "tests": {
+    "app": 601,
+    "domain": 222,
+    "failures": 0
+  },
+  "device_provider_panel_test": false,
+  "ota": false,
+  "ultimate_parity_claim": false,
+  "files": {
+    "RabieTV2-v188.apk": {
+      "bytes": 6572229,
+      "sha256": "8e89908de74b1bb62049a02f511f34b8479767bd4f5fdb837567b293edaf84e9"
+    },
+    "RabieTV2-v188-source.zip": {
+      "bytes": 2141900,
+      "sha256": "39267f3dbbabc6ef2420fbcf5f3807f74281c2e858f33a967b6dca25ebb1b7dc"
+    }
+  }
+}
