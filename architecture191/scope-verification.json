@@ -1,4 +1,9 @@
 {
+  "category_request_skeletons_unchanged": [
+    "fetchStalkerGenres",
+    "loadStalkerMovieCategories",
+    "loadStalkerSeriesCategories"
+  ],
   "protected_series_functions": [
     "getSeriesId",
     "fetchStalkerSeriesTree",
@@ -18,10 +23,12 @@
     "ARCHITECTURE.md",
     "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerCatalogue.kt",
     "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerSeries.kt",
+    "app/src/test/java/com/rabie/tv2/StalkerCategoryRepositoryTest.kt",
     "app/src/test/java/com/rabie/tv2/StalkerExtractionTest.kt",
     "app/src/test/java/com/rabie/tv2/StalkerSeriesProcessorTest.kt",
     "data/build.gradle",
-    "data/src/main/java/com/rabie/tv2/data/sources/CatalogueReplySource.kt"
+    "data/src/main/java/com/rabie/tv2/data/sources/CatalogueReplySource.kt",
+    "data/src/main/java/com/rabie/tv2/data/sources/StalkerCategoryRepository.kt"
   ],
   "added_files": [],
   "deleted_files": [],

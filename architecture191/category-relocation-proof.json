@@ -1,0 +1,19 @@
+{
+  "fetchStalkerGenres": {
+    "kind": "LIVE",
+    "target": "stalkerGenres",
+    "network_and_completion_skeleton_unchanged": true
+  },
+  "loadStalkerMovieCategories": {
+    "kind": "MOVIE",
+    "target": "stalkerMovieCategories",
+    "network_and_completion_skeleton_unchanged": true
+  },
+  "loadStalkerSeriesCategories": {
+    "kind": "SERIES",
+    "target": "stalkerSeriesCategories",
+    "network_and_completion_skeleton_unchanged": true
+  },
+  "decoder_implementation_body_verbatim": true,
+  "frozen_test_mapping_matches191_callbacks": true
+}
