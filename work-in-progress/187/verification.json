@@ -1,12 +1,13 @@
 {
   "stage": "WIP_NOT_RELEASE",
-  "runtime_tests": 104,
+  "runtime_tests": 110,
   "app_tests": 598,
   "domain_tests": 209,
   "app_kotlin_compile": true,
   "main_java_compile": true,
   "apk_built": false,
+  "release_packaging": "stopped during R8 after source superseded; not complete",
   "device_verified": false,
   "ultimate_apk_comparison": false,
-  "archive_sha256": "15067bdaab070843cb24c352ca903b9d5afc952020d173078d227aab98365948"
+  "archive_sha256": "0f8fefd60d92930dbdcc7635a2684840dc3c2a550b1e4f10fea3422af600c6f9"
 }
