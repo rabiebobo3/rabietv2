@@ -1,10 +1,10 @@
 {
-  "RabieTV2-v189.apk": {
-    "bytes": 6577912,
-    "sha256": "1d6bae5f1c61f1fee533a0599f9ac67effb18af34c625505c469c054ab2d6a94"
+  "RabieTV2-v191-MAC148.apk": {
+    "bytes": 6571105,
+    "sha256": "d4987771659f457962b0278fd809fd5aa379365da8c4f1c1381f082547972837"
   },
-  "RabieTV2-v189-source.zip": {
-    "bytes": 2167474,
-    "sha256": "e826a0d329c495a0ea2936453c828f00cdc1c52487a90b5dfd0dc0b4db48db9c"
+  "RabieTV2-v191-source.zip": {
+    "bytes": 2240401,
+    "sha256": "b3b37b9db279a08698da39bea5c365d3045ddcfb0e8a607e0349b7f52191b5fe"
   }
 }
