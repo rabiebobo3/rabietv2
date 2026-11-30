@@ -1,0 +1,30 @@
+{
+  "function_body_checks": {
+    "performHandshake": "148 body retained; extension receiver/lateinit accessor/parser isolation only",
+    "fetchStalkerProfile": "148 body retained; extension receiver/lateinit accessor/parser isolation only",
+    "fetchStalkerSettings": "148 body retained; extension receiver/lateinit accessor/parser isolation only",
+    "fetchStalkerContent": "148 body retained; extension receiver/lateinit accessor/parser isolation only",
+    "fetchStalkerMacPortal": "148 body retained; extension receiver/lateinit accessor/parser isolation only",
+    "fetchStalkerGenres": "148 body retained; extension receiver/lateinit accessor/parser isolation only",
+    "fetchStalkerLive": "148 body retained; extension receiver/lateinit accessor/parser isolation only",
+    "loadStalkerMovieCategories": "148 body retained; extension receiver/lateinit accessor/parser isolation only",
+    "loadStalkerSeriesCategories": "148 body retained; extension receiver/lateinit accessor/parser isolation only",
+    "loadStalkerMoviesInCategory": "148 body retained; extension receiver/lateinit accessor/parser isolation only",
+    "pumpStalkerMovies": "148 body retained; extension receiver/lateinit accessor/parser isolation only",
+    "maybeFinishStalkerMovies": "148 body retained; extension receiver/lateinit accessor/parser isolation only",
+    "loadStalkerMoviesPage": "148 body retained; extension receiver/lateinit accessor/parser isolation only",
+    "loadStalkerSeriesInCategory": "148 body retained; extension receiver/lateinit accessor/parser isolation only",
+    "pumpStalkerSeries": "148 body retained; extension receiver/lateinit accessor/parser isolation only",
+    "maybeFinishStalkerSeries": "148 body retained; extension receiver/lateinit accessor/parser isolation only",
+    "loadStalkerSeriesPage": "148 body retained; extension receiver/lateinit accessor/parser isolation only"
+  },
+  "changed_existing_files": [
+    "app/build.gradle",
+    "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerSession.kt",
+    "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerLiveGroups.kt",
+    "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerCatalogue.kt"
+  ],
+  "new_production_files": [],
+  "unchanged_scope": "All other189 sources byte-identical including Xtream/M3U, playback, UI, regional grouping, Cast/DLNA, offline, episode-tree playback provenance and data/domain libraries",
+  "limitations": "Static source comparison and build/tests do not establish Android/provider behaviour. Main catalogue and category-page fetching restored; episode-tree loading retained189 due to playback provenance contract.189 separate preliminary probe remains removed."
+}

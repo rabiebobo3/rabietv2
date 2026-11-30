@@ -1,32 +1,28 @@
-# 189 — existing-path corrections, not a completed provider/device validation
+#190 — MAC/Portal catalogue148 on delivered189
 
-Base: exact delivered188 source archive SHA25639267f3dbbabc6ef2420fbcf5f3807f74281c2e858f33a967b6dca25ebb1b7dc.
-User reports188 still slow on opening/fetching, mixed country groups, and a fetch/cache warning. User explicitly rejects patch stacking and asks to preserve architecture.
+User scope: MAC/Portal only. Do not change Xtream/M3U, interface or playback.
 
-## Evidence found in188
-- MainActivity cold opening called startLiveVerify(false) before the real loader. That function synchronously chained provider probes on a worker, with30s connection/read timeouts, a second attempt and1.5s sleep, then alternate-source probes. MAC probe guessed portal.php under the supplied root, unlike the actual source session endpoint resolver. A failed probe could reject a source before catalogue retrieval; cacheShown failure cleared displayed content. This is a confirmed code path, NOT proof that it is the user's only failure.
-- Login checked optional application updates before goHome even though Home independently checks updates asynchronously.
-- Grouping classified Arabic countries only; foreign groups were deliberately left mixed in provider order. MainNavigation then applied saved global order AFTER grouping, which could scatter even recognized groups again.
-- PortalCatalogueClient parsed the entire js response into a Gson DOM, then serialized each record into a separate list, retaining both representations during parsing.
-- The user's exact quoted warning was not located verbatim in188 source. The account-check/refresh error paths were inspected; no claim that the exact user's error was reproduced.
+Base:189 delivered sources. VersionCode190 is only to allow an in-place upgrade; package/signer unchanged. NoOTA.
 
-## Changes inside existing components
-No production source files were added. Existing app/data/domain boundaries, persisted ChannelRecord schema, UI layouts, signer and package remain.
-1. startLiveVerify compatibility entrypoint now invokes actual source loading without the separate guessed probe. Valid displayed cache is not erased by a preliminary connectivity guess. Removed the now-unreferenced probeServer/panelAltIds/serverByIdLive helpers from MainFailover. Playback selection no longer launches that independent catalogue preflight. Actual session/HTTP/catalogue/playback errors remain in their existing handlers.
-2. Provider verified status follows parsed nonempty live records, not HTTP reachability. Failure of an optional category index alone is not labeled a failed channel download.
-3. Login retains account/password/block/expiry/session checks. Only its duplicate OPTIONAL update gate is removed; Home's background update check remains. No account validation bypass or OTA publication.
-4. RegionalGroupOrder now recognizes Arabic and foreign country aliases, codes, flags and localized ISO country names. Explicit provider aliases take precedence. Classification is computed once per label, compiled separators reused, direct flag lookup replaces per-comparison parsing. Country grouping applies AFTER saved order, preserving saved relative order WITHIN a country, not a mixed global order. Labels/IDs untouched. Ambiguous/nonstandard provider names can remain unknown; this is not an assertion of perfect classification of arbitrary labels.
-5. PortalJson.catalogue streams one record at a time using JsonReader in the existing PortalNetworkRuntime.kt; it validates records before assembly and persistent commit. Same catalogue routes, response/record bounds, lease checks and cache transaction remain. It handles existing js array/data/categories envelopes, metadata after data, unknown metadata and late error/invalid-record rejection. It is not a larger-bound guess or alternate request cascade.
+## Actual transfer
+17 existing function bodies copied from recovered148 MainActivity into the existing189 extension files:
+- MAC URL parsing, MAC/cookie/header setup and handshake/profile/settings requests.
+- Catalogue sequencing, get_genres/get_all_channels and VOD/series category indexes.
+- On-demand movie and series title listing, page pumps/completion and get_ordered_list requests, preserving148 URL parameters/timeouts/retry/completion rules.
+- Group opening now displays the already-loaded148-style live list; it no longer invokes189 per-group Ultimate re-fetch.
+-148 catalogue parser isolated as a private object within existing MainStalkerCatalogue.kt so Xtream's parser and shared data classes remain unchanged.
 
-## Verification scope
-Runtime tests compile the ACTUAL data/portal production sources; no independently copied runtime implementation is tested instead. Tests added inside existing test files cover country continuity despite old mixed order, French accents/flags, ISO country coverage, large-index idempotence, early streaming validation before the body is fully consumed, directory arrays and late schema/error failures.
+Only adaptations to transferred bodies: MainActivity extension receiver visibility/labels, existing isInit_catLoadLabel accessor, isolated parser name. Existing request135 wrapper/response URL decoder have the same underlying148 implementation and remain in189 data boundary. Removed unused catalogue-only coordinator helpers superseded by the copied bodies; no new production source files.
 
-A single comparable generated10094-row JVM fixture (128mheap,2CPU, no network or Android) measured:
-188: parser/callback485ms, process peakRSS117608KiB.
-189: parser/callback296ms, process peakRSS105140KiB.
-This is ONE synthetic run per version, not a statistical benchmark, not app-opening time, not user provider performance and not evidence that network latency disappeared.
+## Explicit boundaries — not a total148 rollback
+- Separate preliminary startLiveVerify probe remains removed as in189. No transfer of its account-guess/automatic alternate-server chain.
+- Playback methods and libraries, Cast/DLNA, offline, rescue, layouts, saved regional grouping and Xtream/M3U are byte-identical to189.
+- **Episode-tree/season loading remains189**. It writes provider provenance snapshots consumed by unchanged189 episode playback. Blindly transplanting148 episode objects would leave these snapshots absent and break that playback contract. Accordingly this deliverable restores main MAC catalogue and category-page fetching, NOT every episode-request path from148. This limitation must not be hidden or described as full148 MAC equivalence.
+- Existing189 source ownership, refresh infrastructure and cache storage are retained.148 request callbacks are transferred rather than reimplemented as another provider fallback.
 
-Final compile/test/packaging/signature results are recorded separately when completed. Do not infer device acceptance from the build. No actual user-provider/device/admin-panel/Cast/DLNA/offline/rescue execution was performed this turn. Existing Ultimate parity limitations remain. No OTA.
+## Correction to earlier explanation
+148 already included CatalogueJson135 with JsonReader and support for file-backed @catalogue135/@catalogue145 replies. Saying148 always received the whole catalogue as an in-memory text response was oversimplified and not universally true. Its Volley/catalogue callbacks differ from189 PortalCatalogueCoordinator; neither statement establishes actual device speed.
 
-## Final build status
-601app +227domain +114actual-runtime tests PASS. R8 initially exhausted550m Java heap;650m same2CPU cap completed release packaging. assembleRelease/lintVital/R8 PASS. Signature and package verification saved alongside APK. This does not change the device/provider limitations above.
+## Verification
+verify-transfer.py checks the17 selected148 bodies against the applied versions after ONLY the documented mechanical adaptations, and asserts that no files outside3MAC source files and app/build.gradle differ from189. See scope-verification.json.
+601 app +227 domain tests pass; compilation passed. These are not provider or Android execution. Release packaging/signature tracked separately. No actual device/provider execution available, no claim that observed failures are resolved, no Cast/DLNA behaviour acceptance inferred from unchanged files.
