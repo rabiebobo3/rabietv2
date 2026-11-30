@@ -1,3 +1,18 @@
+# Latest continuation — still NOT A RELEASE
+Recovered source from commit00f65ce9d746ae41ad283c683350c6ce3ca3e2c5 because snapshot had omitted its directory content. Toolchain restored; source safely backed up remotely.
+
+New work this turn:
+- PortalCatalogueCoordinator: one shared recovery, revision-invalidated old callbacks, full assembly replay, terminal retry bound, cancelAll and external revision restart.8new synthetic tests, total79PASS.
+- Android host now Activity-owned, not WeakHashMap; weak owner in renewal closure, lifecycle/source cancellation wired. Cache source identity includes explicit refresh epoch. New catalogue coordinator calls existing accepted-API handshake/profile recovery helper, no per-group header guesses.
+- Movie/series category entrypoints now use full replacement page assembly and candidate mapping, atomic publication after allpages; old per-page pump functions remain but aren't category entrypoints.
+- Actual data module and full app Kotlin compilation succeeded for current59Kotlin app sources.79runtime tests passed after latest changes. No187APK build, Java/R8/lint/signature not run.
+
+Remaining blockers: initial session/bootstrap/account flow still old coordinator; nested series/episode browsing still old routes/candidate transforms; resolver not connected to local/Cast/DLNA; actual original episode command routing not fully integrated. New DEX evidence:TV$ec parses each native-series row cmd and integer series[] then builds episodeNumber$$$$$cmd; playerExo.D1 uses that SAMEcmd + series=number in type=vod create_link. Therefore native catalogue type does NOT alone imply NATIVE_SERIES_INFO episode resolver. Existing StalkerEpisodeMapper discards cmd and primitive nested episode arrays; must NOT copy this behavior into new path. TV$fc legacy seasons uses vod/movie_id/season_id pages; deeper legacy playback tuple id/season/movie requires tracing. Do not invent base64 JSON commands.
+
+User insists complete187APK/upload, not WIP. Request remains UNFULFILLED. Do not present source backup/test totals as completion. No provider/device comparison, no real server rerun (credential absent), no OTA. Prior407 never Ultimate failure.
+
+## Previous checkpoint (historical; superseded where noted)
+
 # 187 WORK IN PROGRESS — NOT A RELEASE
 
 User authorized completing and uploading187 with Ultimate's complete connected behavior. This checkpoint DOES NOT fulfill that request. No187APK built/released, no OTA, no real APK/device execution. Do not relabel186 or this checkpoint as completed187.
