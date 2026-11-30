@@ -1,4 +1,11 @@
 {
+  "paging_adapter_test_copy_matches_production": true,
+  "unchanged_category_functions": [
+    "loadStalkerMoviesInCategory",
+    "loadStalkerMoviesPage",
+    "loadStalkerSeriesInCategory",
+    "loadStalkerSeriesPage"
+  ],
   "category_request_skeletons_unchanged": [
     "fetchStalkerGenres",
     "loadStalkerMovieCategories",
@@ -23,6 +30,7 @@
     "ARCHITECTURE.md",
     "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerCatalogue.kt",
     "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerSeries.kt",
+    "app/src/test/java/com/rabie/tv2/CataloguePageCoordinatorTest.kt",
     "app/src/test/java/com/rabie/tv2/StalkerCategoryRepositoryTest.kt",
     "app/src/test/java/com/rabie/tv2/StalkerExtractionTest.kt",
     "app/src/test/java/com/rabie/tv2/StalkerSeriesProcessorTest.kt",
@@ -47,5 +55,5 @@
     "resources",
     "manifest"
   ],
-  "scope": "Parsing delegation plus episode/season mapper ports; no request/session/page/receiver/player behaviour edits. Non-refactored series callbacks compared verbatim. Static scope check is not device acceptance."
+  "scope": "Parsing delegation plus episode/season mapper ports; paging policy delegated to unchanged existing domain coordinator; no request/session/receiver/player behaviour edits. Non-refactored series callbacks compared verbatim. Static scope check is not device acceptance."
 }

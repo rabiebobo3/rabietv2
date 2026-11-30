@@ -1,0 +1,18 @@
+{
+  "pumpStalkerMovies": {
+    "baseline_body": "internal fun MainActivity.pumpStalkerMovies(categoryId: String, categoryName: String) { if (stDoneM) { maybeFinishStalkerMovies(categoryId, categoryName); return; }; var launched: Boolean = false; while (stInFlightM < ST_WINDOW && stPageNextM <= ST_MAX_PAGES) { stInFlightM++; loadStalkerMoviesPage(categoryId, categoryName, stPageNextM++); launched = true; }; if (!launched) stDoneM = true; maybeFinishStalkerMovies(categoryId, categoryName); }",
+    "delegate": "internal fun MainActivity.pumpStalkerMovies(categoryId: String, categoryName: String) =\n    legacyCategoryPages191(true, categoryId, categoryName).pump()"
+  },
+  "maybeFinishStalkerMovies": {
+    "baseline_body": "internal fun MainActivity.maybeFinishStalkerMovies(categoryId: String, categoryName: String) { if (!stDoneM || stInFlightM != 0 || stFinM) return; stFinM = true; runOnUiThread({ ->  showLoading(false); renderGallery(      \"root\"      ); }); }",
+    "delegate": "internal fun MainActivity.maybeFinishStalkerMovies(categoryId: String, categoryName: String) =\n    legacyCategoryPages191(true, categoryId, categoryName).finishIfReady()"
+  },
+  "pumpStalkerSeries": {
+    "baseline_body": "internal fun MainActivity.pumpStalkerSeries(categoryId: String, categoryName: String) { if (stDoneS) { maybeFinishStalkerSeries(categoryId, categoryName); return; }; var launched: Boolean = false; while (stInFlightS < ST_WINDOW && stPageNextS <= ST_MAX_PAGES) { stInFlightS++; loadStalkerSeriesPage(categoryId, categoryName, stPageNextS++); launched = true; }; if (!launched) stDoneS = true; maybeFinishStalkerSeries(categoryId, categoryName); }",
+    "delegate": "internal fun MainActivity.pumpStalkerSeries(categoryId: String, categoryName: String) =\n    legacyCategoryPages191(false, categoryId, categoryName).pump()"
+  },
+  "maybeFinishStalkerSeries": {
+    "baseline_body": "internal fun MainActivity.maybeFinishStalkerSeries(categoryId: String, categoryName: String) { if (!stDoneS || stInFlightS != 0 || stFinS) return; stFinS = true; runOnUiThread({ ->  showLoading(false); renderGallery(      \"root\"      ); }); }",
+    "delegate": "internal fun MainActivity.maybeFinishStalkerSeries(categoryId: String, categoryName: String) =\n    legacyCategoryPages191(false, categoryId, categoryName).finishIfReady()"
+  }
+}
