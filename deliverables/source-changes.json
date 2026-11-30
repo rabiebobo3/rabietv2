@@ -1,0 +1,16 @@
+{
+  "added_production_files": [],
+  "deleted_production_files": [],
+  "changed_production_files": [
+    "source/app/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt",
+    "source/app/src/main/java/com/rabie/tv2/features/main/MainNavigation.kt",
+    "source/app/src/main/java/com/rabie/tv2/features/playback/MainLiveRecovery.kt",
+    "source/app/src/main/java/com/rabie/tv2/features/playback/MainPlayer.kt",
+    "source/app/src/main/java/com/rabie/tv2/features/sources/MainFailover.kt",
+    "source/app/src/main/java/com/rabie/tv2/features/sources/MainStalkerSession.kt",
+    "source/app/src/main/java/com/rabie/tv2/features/sources/MainXtream.kt",
+    "source/data/src/main/java/com/rabie/tv2/portal/PortalNetworkRuntime.kt",
+    "source/domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/RegionalGroupOrder.kt"
+  ],
+  "scope": "Compared actual188 source archive to189 working tree; generated outputs excluded"
+}

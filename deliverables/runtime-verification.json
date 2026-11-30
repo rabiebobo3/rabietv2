@@ -1,0 +1,32 @@
+{
+  "scope": "Tests compiled against the actual189 data/portal sources; synthetic/loopback only, not user provider or Android device",
+  "tests": 114,
+  "failures": 0,
+  "source_sha256": {
+    "source/data/src/main/java/com/rabie/tv2/portal/DiskCatalogueSnapshotStore.kt": "88cbffce91186629361b60a6ba26ebc061b4bc3e6d38978ca5fd4c20ace6ef47",
+    "source/data/src/main/java/com/rabie/tv2/portal/LegacyVodSeriesDecoder.kt": "8a73c511712f7c00c7ec84061e6c7935710a652c1ca4f5bfccb996c77ae1e60f",
+    "source/data/src/main/java/com/rabie/tv2/portal/MediaRequestPolicy.kt": "c75628f0a766629b352f8602dee5bc722039d7dc134d7a55163e87fc36346646",
+    "source/data/src/main/java/com/rabie/tv2/portal/NativeSeriesDecoder.kt": "42f5f4da82cf97d01c8191c8383d32e39fa3da7c7b15a7766e3f109982a48689",
+    "source/data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt": "02fcb598e1de58be4e162f7b55790b7761d7d66d7f48eeb0b8ff5db862e134b6",
+    "source/data/src/main/java/com/rabie/tv2/portal/PortalCatalogueContract.kt": "91c756917b33c75bf670e412cc2a8f10170671225ce111edd8aa8d7d106b33b6",
+    "source/data/src/main/java/com/rabie/tv2/portal/PortalCatalogueCoordinator.kt": "30138b4a3dae4ddd451a913d29a9c5141ed286a61b490c6cfec9e06141ec8813",
+    "source/data/src/main/java/com/rabie/tv2/portal/PortalHttp.kt": "eff6fc329ecdc042b1ee9a1e1dc03fd8cd2545f306605086a1d41a671d7e34c5",
+    "source/data/src/main/java/com/rabie/tv2/portal/PortalNetworkRuntime.kt": "d4c4ac05ed40411e4d79d74304c845015cc519bad0d3cf4ead7afc3a098650d8",
+    "source/data/src/main/java/com/rabie/tv2/portal/PortalPlaybackRuntime.kt": "e172da2475d27274092686093e5ecd39d64033a4f8b51d9d66bd2283cbb1ab56",
+    "source/data/src/main/java/com/rabie/tv2/portal/PortalRecoveryGate.kt": "8304f2629b0fe8225bf0d94f17446758d1b6998d76049a35229275c75e24b212",
+    "source/data/src/main/java/com/rabie/tv2/portal/PortalSession.kt": "e0a8efeed1cf6f91416d3901310e378a480869eb1a7b8560385219ccedf6f7bc",
+    "source/data/src/main/java/com/rabie/tv2/portal/UltimateMediaResolver.kt": "af2844d293ce08cfe9a6a4568bc8744b0a0b7ee53f8711d0690be5463c843ad1",
+    "runtime-tests/CatalogueContractTest.kt": "0e62dc8cd6e5a7926510ddf7a031cbf1ac0c6b78852ba3aa7927baa0c2b243c3",
+    "runtime-tests/DiskCatalogueTest.kt": "dbf8e3f2ab581bc16111947f617162a8709d64adb3a81dca95db2a908522de6b",
+    "runtime-tests/LegacyVodSeriesTest.kt": "e6e95f27f5c264d2d9c85d7dffcec16a38d4196249676112a2282b932405aaa8",
+    "runtime-tests/MediaRequestPolicyTest.kt": "605a961a5f4882330fc3f0044426b43830be7e3e1e0be5de13a55ec915a6f0f4",
+    "runtime-tests/NativeSeriesDecoderTest.kt": "ac74a91e64a0029b47dd6fc7821b973399a741a0d3648591657736b25bb00e3f",
+    "runtime-tests/PlaybackRuntimeTest.kt": "855dd2c3ebefef8ad8b1a06e41030deaae7690603a50240fe3bf7d2713a37758",
+    "runtime-tests/PortalCatalogueCoordinatorTest.kt": "6c897c800c765cbd16519821cad6e325e0dbcf4bd0b6dd5b805b98a6212ecb80",
+    "runtime-tests/PortalDirectoryTest.kt": "af41a99e731de2762db40703ac80ba9c6b4f139f37084db55592760db68cda7a",
+    "runtime-tests/PortalLargeReplyTest.kt": "ef2fa8624033b059a6872949c4606690f2bddbee5b623c091055c2ee18cb655a",
+    "runtime-tests/PortalNetworkTest.kt": "19fb9654c05fd16917a4bf2ec3ff79dac21a991118ea0af229d40bea8edc1798",
+    "runtime-tests/PortalRecoveryGateTest.kt": "15071b55b7a8c0ab844e0d230aad8de91a71249c678f513663bdb90ed48fde12",
+    "runtime-tests/UltimateMediaResolverTest.kt": "08b9ba8fc3b74d767ff4ce7598e4bb35be7978d40c9629991e68eaa885997a7a"
+  }
+}
