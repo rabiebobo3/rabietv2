@@ -1,0 +1,25 @@
+{
+  "package": "com.rabie.tv2",
+  "versionCode": 187,
+  "versionName": "10.5-ultimate-runtime-187",
+  "experimental": true,
+  "ultimate_parity_complete": false,
+  "device_verified": false,
+  "ota": false,
+  "signature_verified": true,
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "same_signer_as186": true,
+  "release_packaging": "PASS assembleRelease, R8, lintVital",
+  "source_checkpoint": "793e2b8cfab2be4be1a28a501b5d68283dc1bd19",
+  "build_cpu_limit": 2,
+  "files": {
+    "RabieTV2-v187.apk": {
+      "bytes": 6569865,
+      "sha256": "63e5d952961a1c9a98b26e2cee22fbc5346dcd2a485251e9bead8be8d581d803"
+    },
+    "187-WIP-source.zip": {
+      "bytes": 2166963,
+      "sha256": "0f8fefd60d92930dbdcc7635a2684840dc3c2a550b1e4f10fea3422af600c6f9"
+    }
+  }
+}
