@@ -33,6 +33,7 @@
   "baseline": "delivered191 e81684de4bac49c06df599b1a4270d8ddaab6881",
   "changed": [
     "ARCHITECTURE.md",
+    "app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt",
     "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerCatalogue.kt",
     "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerSeries.kt",
     "app/src/test/java/com/rabie/tv2/CataloguePageCoordinatorTest.kt",
@@ -47,7 +48,8 @@
     "data/src/main/java/com/rabie/tv2/data/sources/StalkerEpisodesRepository.kt",
     "data/src/main/java/com/rabie/tv2/data/sources/StalkerPageRepository.kt",
     "data/src/main/java/com/rabie/tv2/data/sources/StalkerSeriesTreeRepository.kt",
-    "data/src/main/java/com/rabie/tv2/data/sources/VolleyStalkerTransport.kt"
+    "data/src/main/java/com/rabie/tv2/data/sources/VolleyStalkerTransport.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CataloguePageCoordinator.kt"
   ],
   "added_files": [],
   "deleted_files": [],
