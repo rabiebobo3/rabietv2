@@ -45,6 +45,7 @@
     "app/src/test/java/com/rabie/tv2/StalkerLiveRepositoryTest.kt",
     "app/src/test/java/com/rabie/tv2/StalkerPageRepositoryTest.kt",
     "app/src/test/java/com/rabie/tv2/StalkerSeriesProcessorTest.kt",
+    "app/src/test/java/com/rabie/tv2/StalkerSessionCoordinatorTest.kt",
     "app/src/test/java/com/rabie/tv2/StalkerTreeRequestsTest.kt",
     "data/build.gradle",
     "data/src/main/java/com/rabie/tv2/data/sources/CatalogueReplySource.kt",
@@ -56,7 +57,8 @@
     "data/src/main/java/com/rabie/tv2/data/sources/StalkerSeriesTreeRepository.kt",
     "data/src/main/java/com/rabie/tv2/data/sources/VolleyStalkerTransport.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CataloguePageCoordinator.kt",
-    "domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerContentCoordinator.kt"
+    "domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerContentCoordinator.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSessionCoordinator.kt"
   ],
   "added_files": [],
   "deleted_files": [],
