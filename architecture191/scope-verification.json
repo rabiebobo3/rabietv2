@@ -40,6 +40,7 @@
     "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerSeries.kt",
     "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerSession.kt",
     "app/src/test/java/com/rabie/tv2/CataloguePageCoordinatorTest.kt",
+    "app/src/test/java/com/rabie/tv2/StalkerCategoryPagesTest.kt",
     "app/src/test/java/com/rabie/tv2/StalkerCategoryRepositoryTest.kt",
     "app/src/test/java/com/rabie/tv2/StalkerExtractionTest.kt",
     "app/src/test/java/com/rabie/tv2/StalkerPageRepositoryTest.kt",
