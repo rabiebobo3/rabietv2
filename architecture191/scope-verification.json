@@ -55,7 +55,8 @@
     "data/src/main/java/com/rabie/tv2/data/sources/StalkerSeriesProcessor.kt",
     "data/src/main/java/com/rabie/tv2/data/sources/StalkerSeriesTreeRepository.kt",
     "data/src/main/java/com/rabie/tv2/data/sources/VolleyStalkerTransport.kt",
-    "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CataloguePageCoordinator.kt"
+    "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CataloguePageCoordinator.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerContentCoordinator.kt"
   ],
   "added_files": [],
   "deleted_files": [],
