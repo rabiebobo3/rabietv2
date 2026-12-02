@@ -1,7 +1,7 @@
 {
-  "app_tests": 656,
+  "app_tests": 657,
   "domain_tests": 227,
-  "total": 883,
+  "total": 884,
   "failures": 0,
   "real_device_test": false
 }
