@@ -23,8 +23,6 @@
   "protected_series_functions": [
     "getSeriesId",
     "fetchStalkerSeriesTree",
-    "processStalkerSeriesItems",
-    "addStalkerEpisodesFromArray",
     "fetchStalkerEpisodes",
     "isSameMacPortalSeason",
     "finishEpisodesLoad",
@@ -40,6 +38,7 @@
     "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerSeries.kt",
     "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerSession.kt",
     "app/src/test/java/com/rabie/tv2/CataloguePageCoordinatorTest.kt",
+    "app/src/test/java/com/rabie/tv2/Evidence185RegressionTest.kt",
     "app/src/test/java/com/rabie/tv2/StalkerCategoryPagesTest.kt",
     "app/src/test/java/com/rabie/tv2/StalkerCategoryRepositoryTest.kt",
     "app/src/test/java/com/rabie/tv2/StalkerExtractionTest.kt",
@@ -51,6 +50,7 @@
     "data/src/main/java/com/rabie/tv2/data/sources/StalkerCategoryRepository.kt",
     "data/src/main/java/com/rabie/tv2/data/sources/StalkerEpisodesRepository.kt",
     "data/src/main/java/com/rabie/tv2/data/sources/StalkerPageRepository.kt",
+    "data/src/main/java/com/rabie/tv2/data/sources/StalkerSeriesProcessor.kt",
     "data/src/main/java/com/rabie/tv2/data/sources/StalkerSeriesTreeRepository.kt",
     "data/src/main/java/com/rabie/tv2/data/sources/VolleyStalkerTransport.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CataloguePageCoordinator.kt"
