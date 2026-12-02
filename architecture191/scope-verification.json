@@ -1,4 +1,6 @@
 {
+  "direct_state_access_only_in_session": true,
+  "legacy_page_aliases_removed": true,
   "episode_sender_callback_and_distinct_headers_verified": true,
   "series_single_response_repository_and_test_adapter_verified": true,
   "transport_callback_and_url_relocation_verified": [
@@ -36,6 +38,7 @@
     "app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt",
     "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerCatalogue.kt",
     "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerSeries.kt",
+    "app/src/main/java/com/rabie/tv2/features/sources/MainStalkerSession.kt",
     "app/src/test/java/com/rabie/tv2/CataloguePageCoordinatorTest.kt",
     "app/src/test/java/com/rabie/tv2/StalkerCategoryRepositoryTest.kt",
     "app/src/test/java/com/rabie/tv2/StalkerExtractionTest.kt",
@@ -61,7 +64,6 @@
     "features/playback",
     "features/offline",
     "MainStalker.kt",
-    "MainStalkerSession.kt",
     "MainStalkerLiveGroups.kt",
     "MainXtream.kt",
     "MainM3u.kt",
