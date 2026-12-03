@@ -1,0 +1,22 @@
+{
+  "apk": "RabieTV2-191-xtream-owner-trial.apk",
+  "bytes": 6586036,
+  "sha256": "0b6cda5385e84640e1cbc5ee40febd2194c8e09183fd6143dd8efbfa2d77709a",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "version_code": 191,
+  "version_bumped": false,
+  "package": "com.rabie.tv2",
+  "assembleRelease": "PASS (R8/lint/signing enabled)",
+  "tests": {
+    "app_tests": 702,
+    "domain_tests": 241,
+    "total": 943,
+    "failures": 0,
+    "real_device_test": false
+  },
+  "source_reference": "4418629f8dfe8a81254cbd9babef87be90c3e0a4",
+  "architecture_plan_complete": false,
+  "production_change": "Xtream session owns three credentials,three category maps,response/time caches;Activity compatibility accessors;credential rollback inside owner;provider byte-identical;see xtream-owner191-proof.json",
+  "device_test": false,
+  "ota": false
+}
