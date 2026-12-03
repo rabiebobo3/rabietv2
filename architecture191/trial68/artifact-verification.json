@@ -1,0 +1,22 @@
+{
+  "apk": "RabieTV2-191-cache-restoration-trial.apk",
+  "bytes": 6579099,
+  "sha256": "16daf5678a59b1de0b5dadade2acd71e018bbc26856c152611ec79b12764c021",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "version_code": 191,
+  "version_bumped": false,
+  "package": "com.rabie.tv2",
+  "assembleRelease": "PASS (R8/lint/signing enabled)",
+  "tests": {
+    "app_tests": 693,
+    "domain_tests": 228,
+    "total": 921,
+    "failures": 0,
+    "real_device_test": false
+  },
+  "source_reference": "95d38acf8b37ea1889c7bd802273947f6eee7bb0",
+  "architecture_plan_complete": false,
+  "production_change": "snapshot-owned cache restoration, see cache-restoration191-proof.json",
+  "device_test": false,
+  "ota": false
+}
