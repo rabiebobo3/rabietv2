@@ -1,0 +1,17 @@
+{
+  "baseline": "user fixed7 Drive MD5 verified",
+  "changed": [
+    "app/build.gradle",
+    "app/src/main/java/com/rabie/tv2/core/diagnostics/Diag.java",
+    "app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt",
+    "app/src/main/java/com/rabie/tv2/features/sources/MainXtream.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/XtreamCatalogueLoader.kt"
+  ],
+  "added": [
+    "app/src/test/java/com/rabie/tv2/core/diagnostics/DiagSafetyTest.java",
+    "domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/XtreamCompletion191Test.kt"
+  ],
+  "deleted": [],
+  "all_other_files_byte_identical_to_fixed7": true,
+  "device_acceptance": false
+}
