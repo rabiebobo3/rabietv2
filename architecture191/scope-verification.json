@@ -71,7 +71,10 @@
     "domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSessionCoordinator.kt",
     "domain/src/test/kotlin/com/rabie/tv2/StalkerReconnectEndpointTest.kt"
   ],
-  "added_files": [],
+  "added_files": [
+    "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191.kt",
+    "domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191Test.kt"
+  ],
   "deleted_files": [],
   "version_and_app_build_configuration_unchanged": true,
   "parser_body_verbatim_after_method_rename": true,
