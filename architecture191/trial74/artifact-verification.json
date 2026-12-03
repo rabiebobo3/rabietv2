@@ -1,0 +1,22 @@
+{
+  "apk": "RabieTV2-191-refresh-transaction-trial.apk",
+  "bytes": 6586293,
+  "sha256": "bb40619162a90a3f93f2db0b9c933705e9d5b2cff84dac61ef145999dc2fe8de",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "version_code": 191,
+  "version_bumped": false,
+  "package": "com.rabie.tv2",
+  "assembleRelease": "PASS (R8/lint/signing enabled)",
+  "tests": {
+    "app_tests": 702,
+    "domain_tests": 237,
+    "total": 939,
+    "failures": 0,
+    "real_device_test": false
+  },
+  "source_reference": "182e5ef45abb126849af55a4da323827715e32e5",
+  "architecture_plan_complete": false,
+  "production_change": "Complete refresh rollback capture/publication/ordered undo orchestration in existing CatalogueRefreshState191;platform effects remain adapters;see refresh-transaction191-proof.json",
+  "device_test": false,
+  "ota": false
+}
