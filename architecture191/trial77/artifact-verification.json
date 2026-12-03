@@ -1,0 +1,22 @@
+{
+  "apk": "RabieTV2-191-xtream-boundary-trial.apk",
+  "bytes": 6588456,
+  "sha256": "794ba58f8e7b2159ef2c7e4df8959bb3348f7bba34b066445e3cc4bfa6a7d277",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "version_code": 191,
+  "version_bumped": false,
+  "package": "com.rabie.tv2",
+  "assembleRelease": "PASS (R8/lint/signing enabled)",
+  "tests": {
+    "app_tests": 707,
+    "domain_tests": 250,
+    "total": 957,
+    "failures": 0,
+    "real_device_test": false
+  },
+  "source_reference": "a6c9b117ea1874fe83ca16b639eb37a3d1a3bfde",
+  "architecture_plan_complete": false,
+  "production_change": "Xtream provider session/client binding outside Activity;8legacy state properties removed;configure/url policy relocated unchanged;6appfiles exact owner-access rewrite;see xtream-boundary191-proof.json",
+  "device_test": false,
+  "ota": false
+}
