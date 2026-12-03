@@ -1,0 +1,22 @@
+{
+  "apk": "RabieTV2-191-rollback-snapshot-trial.apk",
+  "bytes": 6583640,
+  "sha256": "eff788fa67a658686d018962ec172ab04ee65312be04c6deea2a8b0749c92919",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "version_code": 191,
+  "version_bumped": false,
+  "package": "com.rabie.tv2",
+  "assembleRelease": "PASS (R8/lint/signing enabled)",
+  "tests": {
+    "app_tests": 699,
+    "domain_tests": 236,
+    "total": 935,
+    "failures": 0,
+    "real_device_test": false
+  },
+  "source_reference": "703bd6b50a58c29b80ffebaf1f5755d53db01b38",
+  "architecture_plan_complete": false,
+  "production_change": "catalogue rollback snapshot capture/storage/restore in existing refresh owner;old screen map-copy helper removed;see refresh-snapshot191-proof.json",
+  "device_test": false,
+  "ota": false
+}
