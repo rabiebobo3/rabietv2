@@ -1,0 +1,20 @@
+{
+  "apk": "RabieTV2-191-completion-trial78.apk",
+  "bytes": 6587272,
+  "sha256": "95c3b7bc629c7b5920cbd0c1740d1c36c953b87faed135a059aca6359354ba22",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "version_code": 191,
+  "package": "com.rabie.tv2",
+  "tests": {
+    "app_tests": 707,
+    "domain_tests": 252,
+    "total": 959,
+    "failures": 0,
+    "real_device_test": false
+  },
+  "source_reference": "a034932609bfa717576c5dec9feef921fff1bd1d",
+  "assembleRelease": "PASS with R8/lint/signing; retry580mheap400mmetaspace",
+  "device_test": false,
+  "ota": false,
+  "architecture_plan_complete": false
+}
