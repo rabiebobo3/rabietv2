@@ -1,4 +1,5 @@
 {
+  "cache_save_policy_original_order_and_effects_verified": true,
   "cache_restoration_algorithm_matches_original_after_explicit_effect_substitutions": true,
   "cache_port_concrete_effects_verified": true,
   "direct_state_access_only_in_session": true,
@@ -63,6 +64,7 @@
     "data/src/main/java/com/rabie/tv2/data/sources/VolleyStalkerTransport.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CataloguePageCoordinator.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/SmartCacheCodec.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/SmartCacheRepository.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPortalEndpoint.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectEndpoint.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectTopUp.kt",
