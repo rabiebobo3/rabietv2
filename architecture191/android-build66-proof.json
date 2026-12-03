@@ -1,0 +1,37 @@
+{
+  "reference_commit": "28059f8c9d2147824820a228b48bcec0d5d378b2",
+  "source_and_tests_identical_to65": true,
+  "production_changes": false,
+  "android_sdk": 34,
+  "jdk": 17,
+  "kotlin": "1.9.22",
+  "gradle": "8.5",
+  "compilation": {
+    "domain": "Gradle PASS",
+    "data": "Gradle Kotlin/Java PASS",
+    "resources": "AGP release resource generation PASS",
+    "app": "direct Kotlin compiler against Gradle-resolved Android classpath PASS; javac PASS"
+  },
+  "tests": {
+    "app_tests": 690,
+    "domain_tests": 228,
+    "total": 918,
+    "failures": 0,
+    "real_device_test": false
+  },
+  "gradle_test_task": "Stopped: resource pressure at compileReleaseKotlin, not a success; completed app compilation/tests using compile_setup.py, compile-app.sh and run_tests.py",
+  "classpath_restore": "First configuration.asPath attempt failed ambiguous Android variants; resolved actual compileReleaseKotlin.libraries and testReleaseUnitTest.classpath instead",
+  "apk_created": false,
+  "device_test": false,
+  "logs_sha256": {
+    "release-kotlin.log": "1336541f065a39916fa74463874b891444d454963779388aeba97cbec9706d82",
+    "main-javac.log": "b7f245655ae7c01429b5bf68721513c3b3eb561d0d4bc551d3e300f4dde2f257",
+    "app-test-compile.log": "9322ab1816562855caab70c8d3b7b4465e70bc2c367fec8cbef80141fd34befa",
+    "app-test-javac.log": "a4b0ffa4812029b5ea2e840c9f0b057ea9e86bb24c148e1dd5917c43ac3827f6",
+    "app-junit.txt": "3e744a68b1fbb17fe367cc043f210d9546a78fea847460f1438e5b6d22d6f29e",
+    "domain-test-compile.log": "de7e7731cf4cc3a172a328cafec8c4d8d32bb27ec68ba88de5d2f12fdc0546e6",
+    "domain-junit.txt": "e9367047b0ec35a32633adf227b0b0e7fa28365a1cb7cb520248791ba9db3ca1",
+    "test-results.json": "516ca661f55425962f269bf5720933853df8aa99f026fd5ab74cdc5fca1d3ccf",
+    "classpath-restore66b.log": "e144eed13c0848ab2ca628534994014ce946b77f2d3e2319353cfc5ab0c946fb"
+  }
+}
