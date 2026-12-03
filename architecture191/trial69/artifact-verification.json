@@ -1,0 +1,22 @@
+{
+  "apk": "RabieTV2-191-cache-save-trial.apk",
+  "bytes": 6580049,
+  "sha256": "4ac6446d657f324ddd9c136b64ba2c84b3752eb9d544b69a448ec21aab1d4150",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "version_code": 191,
+  "version_bumped": false,
+  "package": "com.rabie.tv2",
+  "assembleRelease": "PASS (R8/lint/signing enabled)",
+  "tests": {
+    "app_tests": 696,
+    "domain_tests": 228,
+    "total": 924,
+    "failures": 0,
+    "real_device_test": false
+  },
+  "source_reference": "e20ed868fd4449a814dd8cdc3095ddc8dbbb0241",
+  "architecture_plan_complete": false,
+  "production_change": "cache save sequencing in existing repository, see cache-save191-proof.json",
+  "device_test": false,
+  "ota": false
+}
