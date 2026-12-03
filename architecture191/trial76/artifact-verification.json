@@ -1,0 +1,22 @@
+{
+  "apk": "RabieTV2-191-integrated-ownership-trial.apk",
+  "bytes": 6587865,
+  "sha256": "da3fa569f28e737fc26c648917387d784b1314f713138fc2de928ae95f2c2d5c",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "version_code": 191,
+  "version_bumped": false,
+  "package": "com.rabie.tv2",
+  "assembleRelease": "PASS (R8/lint/signing enabled)",
+  "tests": {
+    "app_tests": 705,
+    "domain_tests": 247,
+    "total": 952,
+    "failures": 0,
+    "real_device_test": false
+  },
+  "source_reference": "33893cf90fc9888e249f55cfbc70c1b0bbce89a2",
+  "architecture_plan_complete": false,
+  "production_change": "Integrated ownership:9catalogue storage fields,active source/shared scope+failover,Android3preference handles+fresh server repository binding;legacy provider/player files unchanged;see runtime-batch191-proof.json",
+  "device_test": false,
+  "ota": false
+}
