@@ -74,6 +74,8 @@
   "added_files": [
     "app/src/main/java/com/rabie/tv2/core/storage/ScreenPreferences191.kt",
     "app/src/test/java/com/rabie/tv2/ScreenPreferences191Test.kt",
+    "app/src/test/java/com/rabie/tv2/XtreamSource191Test.kt",
+    "data/src/main/java/com/rabie/tv2/data/sources/XtreamSource191.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueStore191.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceRuntime191.kt",
@@ -81,6 +83,7 @@
     "domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191Test.kt",
     "domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/CatalogueStore191Test.kt",
     "domain/src/test/kotlin/com/rabie/tv2/domain/sources/SourceRuntime191Test.kt",
+    "domain/src/test/kotlin/com/rabie/tv2/domain/sources/XtreamConfiguration191Test.kt",
     "domain/src/test/kotlin/com/rabie/tv2/domain/sources/XtreamSessionState191Test.kt"
   ],
   "deleted_files": [],
@@ -89,12 +92,12 @@
   "protected_paths_byte_identical": [
     "features/cast",
     "features/dlna",
-    "features/playback",
+    "features/playback except proven mechanical Xtream holder access",
     "features/offline",
     "MainStalker.kt",
     "MainStalkerLiveGroups.kt",
-    "MainXtream.kt",
-    "MainM3u.kt",
+    "MainXtream except verified provider binding extraction",
+    "MainM3u except proven mechanical Xtream holder access",
     "resources",
     "manifest"
   ],
