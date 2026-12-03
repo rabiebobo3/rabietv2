@@ -72,9 +72,15 @@
     "domain/src/test/kotlin/com/rabie/tv2/StalkerReconnectEndpointTest.kt"
   ],
   "added_files": [
+    "app/src/main/java/com/rabie/tv2/core/storage/ScreenPreferences191.kt",
+    "app/src/test/java/com/rabie/tv2/ScreenPreferences191Test.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueStore191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceRuntime191.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/sources/XtreamSessionState191.kt",
     "domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191Test.kt",
+    "domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/CatalogueStore191Test.kt",
+    "domain/src/test/kotlin/com/rabie/tv2/domain/sources/SourceRuntime191Test.kt",
     "domain/src/test/kotlin/com/rabie/tv2/domain/sources/XtreamSessionState191Test.kt"
   ],
   "deleted_files": [],
