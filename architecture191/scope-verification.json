@@ -73,7 +73,9 @@
   ],
   "added_files": [
     "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191.kt",
-    "domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191Test.kt"
+    "domain/src/main/kotlin/com/rabie/tv2/domain/sources/XtreamSessionState191.kt",
+    "domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191Test.kt",
+    "domain/src/test/kotlin/com/rabie/tv2/domain/sources/XtreamSessionState191Test.kt"
   ],
   "deleted_files": [],
   "version_and_app_build_configuration_unchanged": true,
