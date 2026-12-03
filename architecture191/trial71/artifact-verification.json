@@ -1,0 +1,22 @@
+{
+  "apk": "RabieTV2-191-refresh-owner-trial.apk",
+  "bytes": 6583036,
+  "sha256": "e7c2a10338e2c9c9eb987ec27af146d13d7c931f8670f88ddfd8e0dd725b7756",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "version_code": 191,
+  "version_bumped": false,
+  "package": "com.rabie.tv2",
+  "assembleRelease": "PASS (R8/lint/signing enabled)",
+  "tests": {
+    "app_tests": 699,
+    "domain_tests": 233,
+    "total": 932,
+    "failures": 0,
+    "real_device_test": false
+  },
+  "source_reference": "438f38c160063e893bf3767634163b1a39145ac6",
+  "architecture_plan_complete": false,
+  "production_change": "one domain refresh state/completion owner;6 screen aliases removed;2 compatibility aliases retained;see refresh-owner191-proof.json",
+  "device_test": false,
+  "ota": false
+}
