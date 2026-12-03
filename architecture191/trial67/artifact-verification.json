@@ -1,0 +1,22 @@
+{
+  "apk": "RabieTV2-191-architecture-trial.apk",
+  "bytes": 6578184,
+  "sha256": "7345fadd472fee75e7b5fb3aebea9f9d285e1708f559c6ab2c50b3eb01bd9d47",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "version_code": 191,
+  "version_bumped": false,
+  "package": "com.rabie.tv2",
+  "assembleRelease": "PASS",
+  "tests": {
+    "app_tests": 690,
+    "domain_tests": 228,
+    "total": 918,
+    "failures": 0,
+    "real_device_test": false
+  },
+  "source_reference": "b15838feafcc8ab424d12000e1fd5b6ff7733413",
+  "architecture_plan_complete": false,
+  "production_changed_this_step": false,
+  "device_test": false,
+  "ota": false
+}
