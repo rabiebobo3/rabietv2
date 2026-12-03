@@ -1,0 +1,23 @@
+{
+  "apk": "RabieTV2-191-cache-lifecycle-trial.apk",
+  "bytes": 6581420,
+  "sha256": "070163e9b3bfc570eefeb62e583feb049f9b35b73c23733e6865a182fd8938b2",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "version_code": 191,
+  "version_bumped": false,
+  "package": "com.rabie.tv2",
+  "assembleRelease": "PASS (R8/lint/signing enabled)",
+  "tests": {
+    "app_tests": 699,
+    "domain_tests": 228,
+    "total": 927,
+    "failures": 0,
+    "real_device_test": false
+  },
+  "source_reference": "fbe61abc13c9443e8da13b41e8f24b4f12addfb5",
+  "cache_policy_separation_complete": true,
+  "architecture_plan_complete": false,
+  "production_change": "cache read/validity/delete/index-freshness policies in existing repository; see cache-lifecycle191-proof.json",
+  "device_test": false,
+  "ota": false
+}
