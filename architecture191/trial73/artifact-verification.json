@@ -1,0 +1,22 @@
+{
+  "apk": "RabieTV2-191-session-rollback-trial.apk",
+  "bytes": 6583944,
+  "sha256": "ce0f00fadeca737f366854ca1d1f72b6213e7cc13ad889cb06c8d4129aa6f47e",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "version_code": 191,
+  "version_bumped": false,
+  "package": "com.rabie.tv2",
+  "assembleRelease": "PASS (R8/lint/signing enabled)",
+  "tests": {
+    "app_tests": 702,
+    "domain_tests": 236,
+    "total": 938,
+    "failures": 0,
+    "real_device_test": false
+  },
+  "source_reference": "fe51dca21ab78463740f865ad020690907233b9f",
+  "architecture_plan_complete": false,
+  "production_change": "MAC/Portal credential and accepted identity refresh snapshot/undo in existing session holder;see session-rollback191-proof.json",
+  "device_test": false,
+  "ota": false
+}
