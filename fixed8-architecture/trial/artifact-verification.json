@@ -1,0 +1,26 @@
+{
+  "apk": "RabieTV2-191-fixed8-architecture-trial.apk",
+  "bytes": 5623061,
+  "sha256": "d243f03ce7e70899e0f86d0fa916facc1aa87e06813c0710c86a9aa27da0e000",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "source_reference": "f556254e63d3af16c8fc255be8c4f50cdc37ec7c",
+  "tests": {
+    "app_tests": 713,
+    "domain_tests": 251,
+    "total": 964,
+    "failures": 0,
+    "real_device_test": false
+  },
+  "assembleRelease": "PASS R8/lint/resource shrinking/signing enabled;540heap320meta retry",
+  "baseline": {
+    "drive_id": "1JHufH6CBzeCvd9xFLrwa3i9jkK3fx3Gx",
+    "bytes": 3277639,
+    "md5": "ec5ad6f8df0d7377daac64787a39458b",
+    "sha256": "d265263761cf555dad6fe9b08765feebda9a8d71a39705ac0fe1fc120d6e74c7",
+    "zip_crc": "PASS"
+  },
+  "version_code": 191,
+  "device_test": false,
+  "ota": false,
+  "architecture_plan_complete": false
+}
