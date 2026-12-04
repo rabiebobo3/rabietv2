@@ -1,0 +1,18 @@
+{
+  "baseline": "user fixed8 verified MD5 ec5ad6f8df0d7377daac64787a39458b",
+  "changed": [
+    "app/src/main/java/com/rabie/tv2/core/diagnostics/Diag.java",
+    "app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt",
+    "app/src/main/java/com/rabie/tv2/features/sources/xtream/MainXtream.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/XtreamCatalogueLoader.kt"
+  ],
+  "added": [
+    "app/src/test/java/com/rabie/tv2/core/diagnostics/DiagPrivacyTest.java",
+    "domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/XtreamCompletion191Test.kt"
+  ],
+  "deleted": [],
+  "all_other_files": "byte-identical",
+  "local_properties": "machine-only settings preserved separately; excluded from distribution",
+  "version_and_build_and_resources_and_manifest_unchanged": true,
+  "device_test": false
+}
