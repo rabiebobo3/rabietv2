@@ -1,0 +1,16 @@
+{
+  "baseline": "f93c7a0b8eb0d4717d30ba06e04743b0ff479781",
+  "modified": [
+    "app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt",
+    "app/src/main/java/com/rabie/tv2/features/playback/MainLiveRecovery.kt"
+  ],
+  "added": [
+    "app/src/main/java/com/rabie/tv2/features/main/runtime/MainLiveWatch191.kt",
+    "app/src/main/java/com/rabie/tv2/features/main/runtime/MainRecoverySession191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/screen/LiveWatch191.kt"
+  ],
+  "existing_production_unchanged": 336,
+  "deleted": 0,
+  "scope_replay": "PASS",
+  "device_test": false
+}
