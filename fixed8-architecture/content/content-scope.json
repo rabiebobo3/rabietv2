@@ -1,0 +1,15 @@
+{
+  "baseline": "fixed8 loading checkpoint f6fa5fe9aafaaaf3a3f70364b324f1283d39037a",
+  "changed": [
+    "app/src/main/java/com/rabie/tv2/features/sources/xtream/MainXtream.kt"
+  ],
+  "added": [
+    "data/src/main/java/com/rabie/tv2/data/sources/XtreamCatalogueContent191.kt",
+    "app/src/test/java/com/rabie/tv2/XtreamCatalogueContent191Test.kt"
+  ],
+  "deleted": [],
+  "all_other_source_files": "byte-identical",
+  "old_binding_bodies": "exact copy after explicit store/session/predicate/generic substitutions",
+  "frozen_test": "source-copy verified",
+  "device_test": false
+}
