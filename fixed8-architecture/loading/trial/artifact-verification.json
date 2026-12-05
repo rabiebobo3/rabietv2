@@ -1,0 +1,19 @@
+{
+  "apk": "RabieTV2-191-fixed8-loading-state-trial.apk",
+  "bytes": 5623196,
+  "sha256": "8beb323b07127d2bf06214e2e57697f5f7ce925cdff0284e4e9ab3df58c759bd",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "source_reference": "f6fa5fe9aafaaaf3a3f70364b324f1283d39037a",
+  "tests": {
+    "app_tests": 716,
+    "domain_tests": 251,
+    "total": 967,
+    "failures": 0,
+    "real_device_test": false
+  },
+  "assembleRelease": "PASS R8/lint/resource shrinking/signing;520heap400meta retry",
+  "version_code": 191,
+  "device_test": false,
+  "ota": false,
+  "architecture_plan_complete": false
+}
