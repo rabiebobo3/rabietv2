@@ -1,0 +1,15 @@
+{
+  "baseline": "content 0e2dcb83790a1323b9b3994636c6c1bfa9f2358e",
+  "changed": [
+    "app/src/main/java/com/rabie/tv2/features/main/navigation/MainNavigation.kt"
+  ],
+  "added": [
+    "app/src/main/java/com/rabie/tv2/presentation/catalogue/CatalogueBrowsing191.kt",
+    "app/src/test/java/com/rabie/tv2/CatalogueBrowsing191Test.kt"
+  ],
+  "deleted": [],
+  "all_other_source_files": "byte-identical",
+  "groups_and_items": "exact legacy blocks after explicit port/generic/facade substitutions",
+  "ui_scheduling_provider_calls_focus_back": "unchanged",
+  "device_test": false
+}
