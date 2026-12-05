@@ -1,0 +1,31 @@
+{
+  "baseline": "04cfaa7b80a15622d84ec1782a2342bfc1998fca",
+  "changed": [
+    "app/src/main/java/com/rabie/tv2/features/catalogue/MainRefresh.kt",
+    "app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt",
+    "app/src/main/java/com/rabie/tv2/features/main/ui/MainDialogs.kt"
+  ],
+  "added": [
+    "app/src/main/java/com/rabie/tv2/features/main/ui/MainAdapterEvents191.kt",
+    "app/src/main/java/com/rabie/tv2/features/main/ui/MainSettingsDialogEvents191.kt",
+    "app/src/main/java/com/rabie/tv2/presentation/adapters/CatalogueGroupAdapter191.kt",
+    "app/src/main/java/com/rabie/tv2/presentation/adapters/CatalogueItemAdapter191.kt",
+    "app/src/main/java/com/rabie/tv2/presentation/adapters/CatalogueManageAdapter191.kt",
+    "app/src/main/java/com/rabie/tv2/presentation/adapters/CatalogueServerAdapter191.kt",
+    "app/src/main/java/com/rabie/tv2/presentation/adapters/CatalogueSideAdapter191.kt",
+    "app/src/main/java/com/rabie/tv2/presentation/adapters/RowEvents191.kt",
+    "app/src/main/java/com/rabie/tv2/presentation/dialogs/ScreenNavigationDialogs191.kt",
+    "app/src/main/java/com/rabie/tv2/presentation/dialogs/ScreenSettingsDialogs191.kt",
+    "app/src/test/java/android/database/Observable.java",
+    "app/src/test/java/com/rabie/tv2/CatalogueAdapters191Test.kt"
+  ],
+  "deleted": [],
+  "all_other_source_files": "byte-identical",
+  "callback_bodies": "exact originals after receiver/return-label/context qualifier substitutions",
+  "renderers": "five event-driven generic/standalone Android renderers; no MainActivity/storage/network/player dependency",
+  "compatibility": "five small legacy subclasses retained; no binding/listener implementations in MainActivity",
+  "dialogs": "root and exit references owned by screen navigation dialog owner; settings/kids UI separated from feature effects",
+  "test_limit": "JVM observer shim only; no actual Android view inflation/rendering/device acceptance",
+  "architecture_complete": false,
+  "ota": false
+}
