@@ -1,0 +1,27 @@
+{
+  "baseline": "7f4b07f661967975764e0c9a9f376f80d4021f89",
+  "changed": [
+    "app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt"
+  ],
+  "added": [
+    "app/src/main/java/com/rabie/tv2/features/main/runtime/MainBootstrap191.kt",
+    "app/src/main/java/com/rabie/tv2/features/main/runtime/MainLifecycle191.kt",
+    "app/src/main/java/com/rabie/tv2/features/main/runtime/MainRemote191.kt",
+    "app/src/test/java/com/rabie/tv2/RuntimePlatformConstants191Test.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/screen/ScreenBootstrap191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/screen/ScreenLifecycle191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/screen/ScreenRemote191.kt",
+    "domain/src/test/kotlin/com/rabie/tv2/ScreenBootstrap191Test.kt",
+    "domain/src/test/kotlin/com/rabie/tv2/ScreenLifecycle191Test.kt",
+    "domain/src/test/kotlin/com/rabie/tv2/ScreenRemote191Test.kt"
+  ],
+  "deleted": [],
+  "all_other_source_files": "byte-identical",
+  "bootstrap": "34 original ordered statement segments; exact bodies after explicit receiver qualifier substitution",
+  "lifecycle": "6 delegated callbacks; super positions and legacy exception/player-release/delay sequencing compared against frozen baseline",
+  "remote": "original dispatch transformed to lazy-read platform-free port; effect and fallback matrix tests",
+  "no_provider_player_cast_dlna_resources_build_file_edits": true,
+  "device_test": false,
+  "architecture_complete": false,
+  "ota": false
+}
