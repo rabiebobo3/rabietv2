@@ -1,0 +1,27 @@
+{
+  "baseline": "0e2dcb83790a1323b9b3994636c6c1bfa9f2358e",
+  "changed": [
+    "app/src/main/java/com/rabie/tv2/features/catalogue/MainSmartCache.kt",
+    "app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt",
+    "app/src/main/java/com/rabie/tv2/features/main/navigation/MainNavigation.kt",
+    "app/src/main/java/com/rabie/tv2/features/main/navigation/MainSearch.kt",
+    "app/src/main/java/com/rabie/tv2/features/main/ui/MainDialogs.kt",
+    "app/src/main/java/com/rabie/tv2/features/main/ui/MainUi.kt"
+  ],
+  "added": [
+    "app/src/main/java/com/rabie/tv2/core/storage/PersonalLibraryPreferences191.kt",
+    "app/src/main/java/com/rabie/tv2/features/main/navigation/MainBrowseProjection191.kt",
+    "app/src/test/java/com/rabie/tv2/CatalogueBrowseIntegrated191Test.kt",
+    "app/src/test/java/com/rabie/tv2/PersonalLibraryIntegrated191Test.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueBrowseProjection191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/library/PersonalLibrary191.kt"
+  ],
+  "deleted": [],
+  "all_other_files": "byte-identical",
+  "replay": "exact explicit substitutions verified",
+  "library_algorithms": "exact baseline bodies after model/factory/clock substitutions",
+  "browse_algorithms": "exact baseline bodies after model/supplier/order-adapter substitutions",
+  "no_provider_player_cast_dlna_config_resource_edits": true,
+  "device_test": false,
+  "architecture_complete": false
+}
