@@ -1,0 +1,15 @@
+{
+  "baseline": "content 0e2dcb83790a1323b9b3994636c6c1bfa9f2358e",
+  "changed": [
+    "app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt"
+  ],
+  "added": [
+    "app/src/main/java/com/rabie/tv2/core/storage/UserLibrary191.kt",
+    "app/src/test/java/com/rabie/tv2/UserLibrary191Test.kt"
+  ],
+  "deleted": [],
+  "all_other_source_files": "byte-identical",
+  "body_transformation": "eight frozen bodies with explicit generic/provider/clock substitutions only",
+  "frozen_comparison_source": "verified",
+  "device_test": false
+}
