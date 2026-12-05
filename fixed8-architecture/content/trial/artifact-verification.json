@@ -1,0 +1,20 @@
+{
+  "apk": "RabieTV2-191-fixed8-content-trial.apk",
+  "bytes": 5623627,
+  "sha256": "01d27ebd62251590c44f4894bcdb55e137bb8418aacb319bd6b9dfe9e90e5215",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "package": "com.rabie.tv2",
+  "versionCode": 191,
+  "tests": {
+    "app": 719,
+    "domain": 251,
+    "total": 970,
+    "result": "PASS"
+  },
+  "full_app_compilation": true,
+  "release_build": "PASS R8/lint/shrink/sign; first attempt heap OOM, retry 620m heap 360m metaspace; packaging rerun with original signing environment",
+  "device_test": false,
+  "architecture_complete": false,
+  "ota": false,
+  "source_commit": "0e2dcb83790a1323b9b3994636c6c1bfa9f2358e"
+}
