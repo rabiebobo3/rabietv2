@@ -1,0 +1,26 @@
+{
+  "apk": "RabieTV2-191-fixed8-ui-trial.apk",
+  "bytes": 5626262,
+  "sha256": "e0022d1d21cc5a1aaae0a690550d0ddb1fc4d1f520b61b7b538c2cff99740772",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "package": "com.rabie.tv2",
+  "versionCode": 191,
+  "tests": {
+    "app": 740,
+    "domain": 251,
+    "total": 991,
+    "result": "PASS",
+    "new_contract_tests": 9,
+    "observer_registry": "test-only JVM substitute; no Android rendering tests"
+  },
+  "full_app_compilation": true,
+  "release_build": "PASS R8/lint/shrink/sign",
+  "successful_build_log": "adapters-release-retry.log",
+  "test_shim_not_in_dex_classdefs": true,
+  "dex_class_count": 4383,
+  "device_test": false,
+  "architecture_complete": false,
+  "ota": false,
+  "source_commit": "7f4b07f661967975764e0c9a9f376f80d4021f89",
+  "build_note": "Full first pass completed lint then stopped after R8 stalled; cached retry620m heap360m metaspace completed in4m59s with same sources and original signer"
+}
