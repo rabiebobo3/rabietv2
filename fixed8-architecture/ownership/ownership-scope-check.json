@@ -1,0 +1,18 @@
+{
+  "baseline": "f94c429296f7845a795d0b076fe3e120f5b6de63",
+  "modified": [
+    "app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt",
+    "app/src/main/java/com/rabie/tv2/features/main/navigation/MainNavigation.kt"
+  ],
+  "added": [
+    "app/src/main/java/com/rabie/tv2/features/main/runtime/MainInput191.kt",
+    "app/src/main/java/com/rabie/tv2/features/main/runtime/MainNovaSession191.kt",
+    "app/src/main/java/com/rabie/tv2/features/main/runtime/MainViewBindings191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/screen/ScreenInputResults191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/screen/ScreenInputRouter191.kt"
+  ],
+  "existing_production_unchanged": 331,
+  "deleted": 0,
+  "scope_replay": "PASS",
+  "device_test": false
+}
