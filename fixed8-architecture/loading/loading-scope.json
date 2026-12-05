@@ -1,0 +1,15 @@
+{
+  "baseline": "repaired fixed8 pinned Git f556254e63d3af16c8fc255be8c4f50cdc37ec7c",
+  "changed": [
+    "app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt",
+    "app/src/main/java/com/rabie/tv2/features/main/ui/MainUi.kt",
+    "app/src/main/java/com/rabie/tv2/presentation/catalogue/CatalogueScreenState.kt"
+  ],
+  "added": [
+    "app/src/test/java/com/rabie/tv2/CatalogueLoading191Test.kt"
+  ],
+  "deleted": [],
+  "all_other_source_files": "byte-identical",
+  "ui_scheduler_and_guards": "only exact arithmetic and state substitutions;140/260ms callbacks and catches unchanged",
+  "device_test": false
+}
