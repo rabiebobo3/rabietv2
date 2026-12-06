@@ -1,0 +1,29 @@
+{
+  "baseline": "872171a3a9cd67021e2a4eccdf832e4751e0b882",
+  "modified": [
+    "app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt",
+    "app/src/main/java/com/rabie/tv2/features/main/ui/MainSurface.kt",
+    "app/src/main/java/com/rabie/tv2/features/playback/MainLiveRecovery.kt",
+    "app/src/main/java/com/rabie/tv2/features/playback/MainPlayer.kt",
+    "app/src/main/java/com/rabie/tv2/features/playback/MainQualityTools.kt"
+  ],
+  "added": [
+    "app/src/main/java/com/rabie/tv2/features/main/ui/MainSurfaceCoordinator191.kt",
+    "app/src/main/java/com/rabie/tv2/features/playback/MainFreezeGuard191.kt",
+    "app/src/main/java/com/rabie/tv2/features/playback/MainHeartbeat191.kt",
+    "app/src/main/java/com/rabie/tv2/features/playback/MainPlaybackResources191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/playback/FreezeGuard191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/playback/Heartbeat191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackLinkCache191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/playback/SmartPlaybackState191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/playback/SmartQuality191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/playback/SurfaceCoordinator191.kt"
+  ],
+  "existing_production_unchanged": 336,
+  "deleted": 0,
+  "scope_replay": "PASS",
+  "heartbeat_transport": "PASS",
+  "pure_policy_boundary": "PASS",
+  "real_device_test": false,
+  "ota": false
+}
