@@ -1,0 +1,18 @@
+{
+  "apk_bytes": 13279795,
+  "apk_sha256": "4cac3e5860a7c27b56a64b1dae42215d707e5af66f84d2ed50d636dedfc5e414",
+  "dex_classes": 17035,
+  "expected_components_present": [
+    "Lcom/rabie/tv2/features/dlna/control/DlnaControlTransport191;",
+    "Lcom/rabie/tv2/features/dlna/live/DlnaProxyServer191;",
+    "Lcom/rabie/tv2/features/dlna/media/DlnaMediaHttp191;",
+    "Lcom/rabie/tv2/features/dlna/discovery/DlnaDiscovery191;"
+  ],
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "package": "com.rabie.tv2",
+  "version_code": 191,
+  "build_type": "debug",
+  "minified": false,
+  "device_test": false,
+  "tmdb_key_configured": false
+}
