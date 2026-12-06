@@ -1,0 +1,27 @@
+{
+  "apk": "RabieTV2-191-fixed8-playback-trial.apk",
+  "bytes": 5630821,
+  "sha256": "18a2ba095b819565392b8747d4608b9b477dd8e8e431b7f02345077226015140",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "package": "com.rabie.tv2",
+  "versionCode": 191,
+  "tests": {
+    "app": 748,
+    "domain": 329,
+    "total": 1077,
+    "result": "PASS",
+    "new_contract_tests": 47,
+    "scope": "new policy/port tests; previous test-only observer registry retained; no Android rendering or device tests"
+  },
+  "full_app_compilation": true,
+  "release_build": "PASS R8/lint/shrink/sign",
+  "successful_build_log": "completion-release.log",
+  "test_shim_not_in_dex_classdefs": true,
+  "clean_kotlin_class_count": 506,
+  "gradle_class_outputs_match_clean_compile": true,
+  "dex_class_count": 4416,
+  "device_test": false,
+  "architecture_complete": false,
+  "ota": false,
+  "source_commit": "9f823e9ad6cfa403abe7492fb308a53330dea3fa"
+}
