@@ -1,0 +1,54 @@
+{
+  "source_commit": "7f410c163c96492440877fb53da79ed87c1028da",
+  "tests": {
+    "domain": 445,
+    "app": 819,
+    "android_robolectric": 4,
+    "total": 1268
+  },
+  "release_compile": "PASS",
+  "release_lint": "PASS",
+  "r8": "PASS: full-mode R8 8.2.47, exact AGP dump inputs; standalone JVM",
+  "resource_shrinking": "PASS",
+  "signature_v1_v2": "PASS",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "signer_certificate_type": "existing Android Debug certificate, unchanged",
+  "apk_dex_matches_r8": true,
+  "compiled_baseline_profile_packaged": true,
+  "original_r3_preserved_sha256_verified": true,
+  "device_provider_receiver_acceptance": false,
+  "tmdb_key_configured": false,
+  "ota": false,
+  "previous_five_gaps_retained": true,
+  "project_inventory_and_owner_guard": true,
+  "inventoried_production_files_and_resources": 385,
+  "project_organization_scope": [
+    "three-module file ownership and build guard",
+    "project-wide conservative Kotlin import cleanup",
+    "shared account and subscription policies",
+    "home row selection versus renderer",
+    "home background repository",
+    "personal library UI versus pin preferences",
+    "prayer astronomy versus Android effects",
+    "cross-source network repository with stale-result gate",
+    "Nova adapter organization",
+    "current versus historical documentation"
+  ],
+  "artifacts": {
+    "RabieTV2-191-r3-project-organized.apk": {
+      "bytes": 5641916,
+      "sha256": "40d2dc9503bb260012522a7a7ea8a0f449e3a2d5bd88c2dbfd29deb40ce96ce5"
+    },
+    "RabieTV2-191-r3-project-source.zip": {
+      "bytes": 2437168,
+      "sha256": "5178bf99197a6ba9802186bc43c613292c2056bb61815dc829eb17847d19f14f"
+    }
+  },
+  "previous_architecture_apk_preserved": true,
+  "lint_counts": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 445,
+    "Information": 0
+  }
+}
