@@ -1,0 +1,41 @@
+{
+  "source_commit": "c810c1c9a378a1f2c2f256fe1265e7aa56411aba",
+  "tests": {
+    "domain": 385,
+    "app": 814,
+    "android_robolectric": 4,
+    "total": 1203
+  },
+  "release_compile": "PASS",
+  "release_lint": "PASS",
+  "r8": "PASS: full-mode R8 8.2.47, exact AGP dump inputs; standalone JVM",
+  "resource_shrinking": "PASS",
+  "signature_v1_v2": "PASS",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "signer_certificate_type": "existing Android Debug certificate, unchanged",
+  "apk_dex_matches_r8": true,
+  "compiled_baseline_profile_packaged": true,
+  "original_r3_preserved_sha256_verified": true,
+  "device_provider_receiver_acceptance": false,
+  "tmdb_key_configured": false,
+  "ota": false,
+  "all_possible_architecture_work_complete": false,
+  "coded_followup_scope": "Source/playlist/page/voice/permission/pending playback identities; DLNA command extraction, cancellation and upstream ownership; Cast pending-counter invalidation",
+  "artifacts": {
+    "RabieTV2-191-r3-hardening-trial.apk": {
+      "bytes": 5637108,
+      "sha256": "1548b6243298b9ec61d5729a12e10d3183e52507d5e0613fa1b84cc92aea4591"
+    },
+    "RabieTV2-191-r3-hardening-source.zip": {
+      "bytes": 2413018,
+      "sha256": "7d347c3a1514b007ad60a1b64a9805aa006518ffde771105da6616d42d6764b5"
+    }
+  },
+  "full_release_lint": {
+    "analysis": "standalone app/data analysis and report; exact AGP lint classpath/models/arguments",
+    "errors": 0,
+    "fatal_errors": 0,
+    "lint_internal_errors": 0,
+    "nonfatal_warnings": 452
+  }
+}
