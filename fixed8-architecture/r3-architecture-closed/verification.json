@@ -1,0 +1,46 @@
+{
+  "source_commit": "ef26d5fe6cd033009963bec4595521786eb352fb",
+  "tests": {
+    "domain": 421,
+    "app": 815,
+    "android_robolectric": 4,
+    "total": 1240
+  },
+  "release_compile": "PASS",
+  "release_lint": "PASS",
+  "r8": "PASS: full-mode R8 8.2.47, exact AGP dump inputs; standalone JVM",
+  "resource_shrinking": "PASS",
+  "signature_v1_v2": "PASS",
+  "signer_sha256": "51b6a7ea651605cc3e46fa74dd581e9250e9c2853ec6a5291ffbd84f2f4cd622",
+  "signer_certificate_type": "existing Android Debug certificate, unchanged",
+  "apk_dex_matches_r8": true,
+  "compiled_baseline_profile_packaged": true,
+  "original_r3_preserved_sha256_verified": true,
+  "device_provider_receiver_acceptance": false,
+  "tmdb_key_configured": false,
+  "ota": false,
+  "five_agreed_architecture_gaps_closed": true,
+  "closed_scope": [
+    "source load orchestration",
+    "search results and voice policy",
+    "movie DLNA orchestration",
+    "playback start and Media3 boundary",
+    "domain model migration"
+  ],
+  "artifacts": {
+    "RabieTV2-191-r3-architecture-trial.apk": {
+      "bytes": 5639582,
+      "sha256": "358bcd921d2146e74fdaba48577dc554f6212e8d208c316995b0c1fa78515eb9"
+    },
+    "RabieTV2-191-r3-architecture-source.zip": {
+      "bytes": 2429728,
+      "sha256": "2133f66e7432ed5f690ae71e51fec49cb15769082f6567a47ae14862768bb6f4"
+    }
+  },
+  "lint_counts": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 449,
+    "Information": 0
+  }
+}
