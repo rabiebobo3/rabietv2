@@ -6,7 +6,7 @@ import org.junit.Test;
 class PlaybackStartCoordinator191Test {
     private class Host : PlaybackStartCoordinator191.Port<String> {
         val events = arrayListOf<String>(); var live = false; var player = true; var cast = false; var saved = 20000L
-        var failSeek = false; var failPrepare = false; var sticky = false
+        var failSeek = false; var failPrepare = false; var failMetadata = false; var sticky = false
         override fun resetNova() { events.add("reset") }
         override fun inspectOrigin(channel: String) { events.add("origin") }
         override fun loading() { events.add("loading") }
@@ -22,7 +22,7 @@ class PlaybackStartCoordinator191Test {
         override fun favoriteIcons() { events.add("favorites") }
         override fun isLive(channel: String) = live
         override fun needsMetadata(channel: String) = true
-        override fun metadata(channel: String) { events.add("metadata") }
+        override fun metadata(channel: String) { events.add("metadata"); if (failMetadata) throw IllegalArgumentException("metadata failure") }
         override fun epgAvailable() = true
         override fun epg(channel: String) { events.add("epg") }
         override fun savedPosition(channel: String): Long { events.add("saved"); return saved }
@@ -59,5 +59,10 @@ class PlaybackStartCoordinator191Test {
         assertNull(PlaybackResumePolicy191.offer(false, 90000, 100000))
         assertEquals(85000L, PlaybackResumePolicy191.offer(false, 85000, 100000))
         assertEquals(20000L, PlaybackResumePolicy191.offer(false, 20000, 0))
+    }
+    @Test fun metadataFailureDoesNotPreventPlayback() {
+        val h = Host(); h.failMetadata = true; start(h)
+        assertTrue(h.events.contains("metadata")); assertTrue(h.events.contains("error"))
+        assertTrue(h.events.contains("prepare:20000")); assertTrue(h.events.contains("play"))
     }
 }

@@ -45,7 +45,7 @@ class PlaybackStartCoordinator191<C>(private val port: Port<C>) {
         guarded { port.quieten() }
         port.freeze(); port.deferFailover(); port.savePrevious(); port.assign(channel)
         port.history(channel); port.floating(); port.info(channel); port.logo(channel); port.favoriteIcons()
-        if (!port.isLive(channel) && port.needsMetadata(channel)) port.metadata(channel)
+        if (!port.isLive(channel) && port.needsMetadata(channel)) guarded { port.metadata(channel) }
         val live = port.isLive(channel)
         if (live && port.epgAvailable()) port.epg(channel)
         val resume = if (forcedPosition > 0) forcedPosition else port.savedPosition(channel)
