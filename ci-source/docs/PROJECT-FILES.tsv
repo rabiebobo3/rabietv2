@@ -39,6 +39,7 @@ app/src/main/java/com/rabie/tv2/features/cast/live/LiveCastHandoff160.java	app f
 app/src/main/java/com/rabie/tv2/features/cast/live/LiveCastSource159.java	app feature / cast / live
 app/src/main/java/com/rabie/tv2/features/cast/service/CastOptionsProvider.kt	app feature / cast / service
 app/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt	app feature / cast / service
+app/src/main/java/com/rabie/tv2/features/cast/service/CastProxySessionOwner191.kt	app feature / cast / service
 app/src/main/java/com/rabie/tv2/features/cast/ui/CastSessionOwner191.kt	app feature / cast / ui
 app/src/main/java/com/rabie/tv2/features/cast/ui/MainCast.kt	app feature / cast / ui
 app/src/main/java/com/rabie/tv2/features/catalogue/README.md	app resources/configuration
@@ -61,6 +62,7 @@ app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaCastService.kt	app featur
 app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaLiveStream191.kt	app feature / dlna / live
 app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaProxyServer191.java	app feature / dlna / live
 app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaRelay163.java	app feature / dlna / live
+app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaServiceSessionOwner191.kt	app feature / dlna / live
 app/src/main/java/com/rabie/tv2/features/dlna/live/MainDlna.kt	app feature / dlna / live
 app/src/main/java/com/rabie/tv2/features/dlna/media/DlnaMediaHttp191.kt	app feature / dlna / media
 app/src/main/java/com/rabie/tv2/features/dlna/media/MainMediaHttp187.kt	app feature / dlna / media
@@ -489,7 +491,9 @@ domain/src/main/kotlin/com/rabie/tv2/domain/sources/ScopedTextTransport191.kt	do
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/ServerRepository.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/ServerVerification191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceActivationScope.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceLoadCommand191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceLoadCoordinator191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceLoadDispatcher191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceRuntime191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerApiUrl.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerContentCoordinator.kt	domain / sources

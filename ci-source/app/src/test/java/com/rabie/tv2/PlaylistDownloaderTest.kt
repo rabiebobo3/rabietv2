@@ -101,4 +101,31 @@ class PlaylistDownloaderTest {
         assertTrue(connection.disconnected); assertEquals(0, dir.listFiles()!!.size)
     }
 
+    @Test fun cancelClosesAllConcurrentConnectionsAndRejectsNewDownloads() = withDirectory { dir ->
+        val reading = java.util.concurrent.CountDownLatch(2)
+        val released = java.util.concurrent.CountDownLatch(1)
+        val connections = java.util.Collections.synchronizedList(mutableListOf<Connection>())
+        val downloader = HttpPlaylistDownloader(dir) {
+            val body = object : InputStream() {
+                override fun read(): Int { reading.countDown(); released.await(); return -1 }
+                override fun close() { released.countDown() }
+            }
+            Connection(200, body).also { connections.add(it) }
+        }
+        val executor = java.util.concurrent.Executors.newFixedThreadPool(2)
+        try {
+            val tasks = (1..2).map { executor.submit<File> { downloader.download("http://fixture/") {} } }
+            assertTrue(reading.await(5, java.util.concurrent.TimeUnit.SECONDS))
+            downloader.cancel()
+            tasks.forEach { future ->
+                try { future.get(5, java.util.concurrent.TimeUnit.SECONDS); fail("cancelled download succeeded") }
+                catch (_: java.util.concurrent.ExecutionException) {}
+            }
+            assertEquals(2, connections.size)
+            assertTrue(connections.all { it.disconnected })
+            assertEquals(0, dir.listFiles()!!.size)
+            try { downloader.download("http://fixture/") {}; fail("cancelled owner reused") }
+            catch (_: InterruptedIOException) {}
+        } finally { released.countDown(); executor.shutdownNow() }
+    }
 }

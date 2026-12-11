@@ -23,14 +23,20 @@ class HttpPlaylistDownloader(
         openConnection: (String) -> HttpURLConnection = { URL(it).openConnection() as HttpURLConnection }
     ) : this(cacheDirectory, openConnection, MAX_BYTES)
     private val cancelled = AtomicBoolean(false)
-    @Volatile private var activeConnection: HttpURLConnection? = null
+    private val connectionsLock = Any()
+    private val activeConnections = java.util.Collections.newSetFromMap(
+        java.util.IdentityHashMap<HttpURLConnection, Boolean>()
+    )
 
     companion object { private const val MAX_BYTES = 128L * 1024 * 1024 }
 
     /** Interrupts a blocked connect/read when the owning source activation is revoked. */
     fun cancel() {
-        cancelled.set(true)
-        activeConnection?.disconnect()
+        val connections = synchronized(connectionsLock) {
+            cancelled.set(true)
+            activeConnections.toList()
+        }
+        connections.forEach { it.disconnect() }
     }
 
     override fun download(url: String, checkCancelled: () -> Unit): File {
@@ -39,8 +45,10 @@ class HttpPlaylistDownloader(
         try {
             if (cancelled.get()) throw InterruptedIOException("Playlist download cancelled")
             connection = openConnection(url.trim())
-            activeConnection = connection
-            if (cancelled.get()) throw InterruptedIOException("Playlist download cancelled")
+            synchronized(connectionsLock) {
+                if (cancelled.get()) throw InterruptedIOException("Playlist download cancelled")
+                activeConnections.add(connection)
+            }
             connection.connectTimeout = 15000
             connection.readTimeout = 25000
             connection.instanceFollowRedirects = true
@@ -72,7 +80,7 @@ class HttpPlaylistDownloader(
             throw error
         } finally {
             connection?.disconnect()
-            if (activeConnection === connection) activeConnection = null
+            synchronized(connectionsLock) { activeConnections.remove(connection) }
         }
     }
 }

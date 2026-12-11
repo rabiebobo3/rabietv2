@@ -1,13 +1,20 @@
 package com.rabie.tv2
 
-import android.net.Uri;
-import android.widget.Toast;
-import com.rabie.tv2.domain.model.ServerRecord;
-import com.rabie.tv2.domain.sources.SourceLoadCoordinator191;
+import android.net.Uri
+import android.widget.Toast
+import com.rabie.tv2.domain.model.ServerRecord
+import com.rabie.tv2.domain.sources.SourceLoadCoordinator191
+import com.rabie.tv2.domain.sources.SourceLoadDispatcher191
 
-/** Only resource-name/platform adapters; dispatch/admission/reset policy is outside the screen. */
+/** Android/resource adapter. Protocol execution is bound independently from session policy. */
 internal fun SourceLoadAdapter191Scope191.createSourceLoader191(): SourceLoadCoordinator191 {
     val screen = this
+    val dispatcher = SourceLoadDispatcher191(
+        playlist = { command -> screen.fetchM3U(command.url) },
+        localFile = { command -> screen.readLocalM3U(Uri.parse(command.path)) },
+        xtream = { command -> screen.fetchXtreamData(command.url, command.username, command.password) },
+        stalker = { command -> screen.fetchStalkerMacPortal(command.portalUrl) }
+    )
     return SourceLoadCoordinator191(object : SourceLoadCoordinator191.Port {
         override var forceReload: Boolean
             get() = screen.navigationState191.forceReload
@@ -29,13 +36,11 @@ internal fun SourceLoadAdapter191Scope191.createSourceLoader191(): SourceLoadCoo
             screen.xtreamSessionState191.clearCatalogue191()
         }
         override fun armWatchdog() {
-            screen.smartPlayback191.watchdogArmed = true; screen.smartPlayback191.watchdogT = System.currentTimeMillis(); screen.smartPlayback191.m3uRetries = 0
+            screen.smartPlayback191.watchdogArmed = true
+            screen.smartPlayback191.watchdogT = System.currentTimeMillis()
+            screen.smartPlayback191.m3uRetries = 0
         }
-        override fun playlist(url: String) = screen.fetchM3U(url)
-        override fun local(path: String) = screen.readLocalM3U(Uri.parse(path))
-        override fun xtream(url: String, username: String, password: String) = screen.fetchXtreamData(url, username, password)
-        override fun mac(url: String) = screen.fetchStalkerMacPortal(url)
         override fun noServer() { Toast.makeText(screen, "لا يوجد سيرفر مفعّل — فعّل سيرفراً من الإعدادات أو سجّل دخولك", Toast.LENGTH_LONG).show() }
         override fun failed(error: Exception) { Toast.makeText(screen, "⚠️ خطأ في التحميل", Toast.LENGTH_SHORT).show() }
-    })
+    }, dispatcher)
 }

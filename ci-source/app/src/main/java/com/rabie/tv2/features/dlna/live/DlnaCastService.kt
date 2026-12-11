@@ -13,14 +13,8 @@ import android.os.PowerManager;
 
 class DlnaCastService : Service() {
     companion object {
-        val proxy191 = com.rabie.tv2.features.dlna.live.DlnaProxyServer191 { error ->
-            com.rabie.tv2.core.diagnostics.Diag.swallowed(error)
-        }
-        var lastCtrl: String = ""
-        var lastSvc: String = "urn:schemas-upnp-org:service:AVTransport:1"
-        var lastTitle: String = ""
-        var wake: PowerManager.WakeLock? = null
-        private var wifi: android.net.wifi.WifiManager.WifiLock? = null
+        internal val sessionOwner191 = DlnaServiceSessionOwner191()
+        val proxy191 get() = sessionOwner191.proxy
 
         fun lanIp(): String { try { var e: java.util.Enumeration<java.net.NetworkInterface> = java.net.NetworkInterface.getNetworkInterfaces(); while (e.hasMoreElements()) { var nif: java.net.NetworkInterface = e.nextElement(); var ae: java.util.Enumeration<java.net.InetAddress> = nif.getInetAddresses(); while (ae.hasMoreElements()) { var ad: java.net.InetAddress = ae.nextElement(); if (!ad.isLoopbackAddress() && (ad is java.net.Inet4Address)) { var st: String = ad.getHostAddress(); if (st.startsWith("192.168.") || st.startsWith("10.") || st.startsWith("172.")) return st } } } } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }; return "" }
 
@@ -33,11 +27,11 @@ class DlnaCastService : Service() {
 
         fun proxyUrl(u: String): String = proxy191.url(u, lanIp())
 
-        fun startCast(ctx: Context, title: String, ctrl: String, svc: String) { try { lastTitle = title; if (!ctrl.isEmpty()) lastCtrl = ctrl; if (!svc.isEmpty()) lastSvc = svc
+        fun startCast(ctx: Context, title: String, ctrl: String, svc: String) { try { sessionOwner191.lastTitle = title; if (!ctrl.isEmpty()) sessionOwner191.lastControlUrl = ctrl; if (!svc.isEmpty()) sessionOwner191.lastServiceType = svc
 var it2: Intent = Intent(ctx, DlnaCastService::class.java); it2.setAction("START")
 if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(it2) else ctx.startService(it2) } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) } }
 
-        fun stopCast(ctx: Context) { try { var lc: String = lastCtrl; var ls: String = lastSvc
+        fun stopCast(ctx: Context) { try { var lc: String = sessionOwner191.lastControlUrl; var ls: String = sessionOwner191.lastServiceType
 Thread({ try { if (!lc.isEmpty()) { var H: String = "<?xml version=\"1.0\" encoding=\"utf-8\"?><s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" s:encodingStyle=\"http://schemas.xmlsoap.org/soap/encoding/\"><s:Body><u:Stop xmlns:u=\"" + ls + "\"><InstanceID>0</InstanceID></u:Stop></s:Body></s:Envelope>"; var c: java.net.HttpURLConnection = com.rabie.tv2.features.dlna.live.DlnaProxyServer191.track(java.net.URL(lc).openConnection() as java.net.HttpURLConnection); c.setRequestMethod("POST"); c.setConnectTimeout(2500); c.setReadTimeout(2500); c.setDoOutput(true); c.setRequestProperty("Content-Type", "text/xml; charset=\"utf-8\""); c.setRequestProperty("SOAPAction", "\"" + ls + "#Stop\""); var os: java.io.OutputStream = c.getOutputStream(); os.write(H.toByteArray()); os.close(); try { c.getInputStream().close() } catch (e2: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e2) }; com.rabie.tv2.features.dlna.live.DlnaProxyServer191.release(c) } } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) } }).start()
 var it3: Intent = Intent(ctx, DlnaCastService::class.java); it3.setAction("STOP"); try { ctx.startService(it3) } catch (e3: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e3) } } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) } }
 
@@ -126,28 +120,23 @@ var wT: Int = (if (target > 2) target / 2 else 1); Thread.sleep((wT * 1000).toLo
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         var act: String = intent?.getAction() ?: "START"
         if (act.equals("STOP")) {
-            val ctrl = lastCtrl; val svc = lastSvc
+            val ctrl = sessionOwner191.lastControlUrl; val svc = sessionOwner191.lastServiceType
             if (ctrl.isNotEmpty()) Thread { try {
                 val body = "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><u:Stop xmlns:u=\"$svc\"><InstanceID>0</InstanceID></u:Stop></s:Body></s:Envelope>"
                 val c = java.net.URL(ctrl).openConnection() as java.net.HttpURLConnection
                 try { c.requestMethod = "POST"; c.connectTimeout = 2500; c.readTimeout = 2500; c.doOutput = true; c.setRequestProperty("Content-Type", "text/xml; charset=utf-8"); c.setRequestProperty("SOAPAction", "\"$svc#Stop\""); c.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }; c.responseCode } finally { com.rabie.tv2.features.dlna.live.DlnaProxyServer191.release(c) }
             } catch (e: Exception) { android.util.Log.w("RabieDLNA", "Stop command failed", e) } }.start()
-            try { wifi?.let { if (it.isHeld) it.release() } } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
- proxy191.stop(); try { com.rabie.tv2.MovieRelay172.shutdown() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }; try { com.rabie.tv2.MovieRelay174.shutdown() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }; try { if (wake != null && wake!!.isHeld) wake!!.release() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }; stopForeground(true); stopSelf(); return android.app.Service.START_NOT_STICKY }
-        try { var pm: PowerManager = getSystemService(Context.POWER_SERVICE) as PowerManager; if (wake == null) wake = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Rabie:dlnacast"); wake!!.setReferenceCounted(false); wake!!.acquire(6L * 3600000L) } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
+            sessionOwner191.releaseWifiLock()
+ proxy191.stop(); try { com.rabie.tv2.MovieRelay172.shutdown() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }; try { com.rabie.tv2.MovieRelay174.shutdown() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }; sessionOwner191.releaseWakeLock(); stopForeground(true); stopSelf(); return android.app.Service.START_NOT_STICKY }
+        sessionOwner191.acquireWakeLock(this)
         try { startForeground(5150, buildNotif()) } catch (e: Exception) { android.util.Log.e("RabieDLNA", "Foreground notification failed", e); stopSelf(); return START_NOT_STICKY }
-        try {
-            val wm = applicationContext.getSystemService(Context.WIFI_SERVICE) as android.net.wifi.WifiManager
-            if (wifi == null) wifi = wm.createWifiLock(android.net.wifi.WifiManager.WIFI_MODE_FULL_HIGH_PERF, "Rabie:dlna-wifi").apply { setReferenceCounted(false) }
-            if (wifi?.isHeld != true) wifi?.acquire()
-        } catch (e: Exception) { android.util.Log.w("RabieDLNA", "Wi-Fi lock unavailable", e) }
+        sessionOwner191.acquireWifiLock(this)
         return android.app.Service.START_NOT_STICKY }
     override fun onDestroy() {
         proxy191.stop()
         try { com.rabie.tv2.MovieRelay172.shutdown() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
         try { com.rabie.tv2.MovieRelay174.shutdown() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
-        try { wifi?.let { if (it.isHeld) it.release() }; wifi = null } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
-        try { wake?.let { if (it.isHeld) it.release() }; wake = null } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
+        sessionOwner191.destroyLocks()
         super.onDestroy()
     }
     private fun buildNotif(): Notification { try { var nm: NotificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -155,7 +144,7 @@ if (Build.VERSION.SDK_INT >= 26) { var ch: NotificationChannel = NotificationCha
 var bldr: Notification.Builder = (if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, "dlna_cast") else Notification.Builder(this))
 val open = PendingIntent.getActivity(this, 5152, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0))
 bldr.setContentIntent(open)
-bldr.setContentTitle("📡 البث يعمل إلى الشاشة").setContentText(if (lastTitle.isEmpty()) "القناة تُبث الآن — الهاتف هو المصدر" else lastTitle).setSmallIcon(android.R.drawable.ic_media_play).setOngoing(true)
+bldr.setContentTitle("📡 البث يعمل إلى الشاشة").setContentText(if (sessionOwner191.lastTitle.isEmpty()) "القناة تُبث الآن — الهاتف هو المصدر" else sessionOwner191.lastTitle).setSmallIcon(android.R.drawable.ic_media_play).setOngoing(true)
 try { var si: PendingIntent = PendingIntent.getService(this, 5151, Intent(this, DlnaCastService::class.java).setAction("STOP"), (if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0)); bldr.addAction(android.R.drawable.ic_delete, "⏹ إيقاف البث", si) } catch (eA: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eA) }
 return bldr.build() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }; return Notification() }
 }

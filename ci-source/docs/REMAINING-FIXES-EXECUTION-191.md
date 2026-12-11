@@ -90,3 +90,9 @@ Cancellation is local: it interrupts a probe or local SOAP/relay I/O, but it can
 - No DLNA/Cast feature was removed or disabled.
 - No user data format, settings key, provider URL, provider header, retry policy, or timeout was changed in this batch.
 - No OTA or APK replacement was performed.
+
+## تحديث r4.1 — حالة MainActivity والمالكين
+
+هذا الملف يحتفظ بسجل تنفيذ r3 التاريخي؛ لا تستخدم ملاحظة «full responsibility split of MainActivity was not completed» كحالة r4.1 الحالية. في r4.1 أصبح `MainActivity.kt` مدخلًا خفيفًا لدورة الحياة يمرر إلى `MainScreenComposition191`، مع 54 binding contracts و350 Actions. قياس `tools/measure_main_activity.py` على شجرة r4.1 الحالية يثبت خاصية مفوضة واحدة فقط، دون حقول خلفية أو `lateinit` في Activity. كما أن فحص الامتدادات القديمة يعطي صفرًا وفق مطابقة الأسماء البسيطة في `tools/feature_coupling.py`؛ لا يعني ذلك أن كل اعتماد runtime قد اختفى.
+
+أضيف في متابعة r4.1 مالكا خدمة مستقلان: `DlnaServiceSessionOwner191` لموارد خدمة DLNA، و`CastProxySessionOwner191` لجيل طلب البروكسي وcallback الجاهزية. تفاصيلهما والتحقق المتاح في `docs/R4.1-ARCHITECTURE-STATUS-191-AR.md`. تبقى اختبارات Gradle/Robolectric وAndroid compile/Lint/R8/APK وقبول الأجهزة غير منفذة في البيئة الحالية بسبب تعذر تنزيل Gradle 8.5 وعدم توفر Android SDK ومفاتيح التوقيع.

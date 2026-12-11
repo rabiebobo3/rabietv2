@@ -3,7 +3,7 @@ package com.rabie.tv2.domain.sources
 import com.rabie.tv2.domain.model.ServerRecord;
 
 /** Owns source dispatch and one-load-per-session admission; platform effects remain explicit ports. */
-class SourceLoadCoordinator191(private val port: Port) {
+class SourceLoadCoordinator191(private val port: Port, private val dispatcher: SourceLoadDispatcher191) {
     enum class Kind { PLAYLIST, LOCAL, XTREAM, MAC, UNKNOWN }
     interface Port {
         var forceReload: Boolean
@@ -14,10 +14,6 @@ class SourceLoadCoordinator191(private val port: Port) {
         fun modeAfterLoad()
         fun resetCatalogue()
         fun armWatchdog()
-        fun playlist(url: String)
-        fun local(path: String)
-        fun xtream(url: String, username: String, password: String)
-        fun mac(url: String)
         fun noServer()
         fun failed(error: Exception)
     }
@@ -29,13 +25,7 @@ class SourceLoadCoordinator191(private val port: Port) {
             if (port.activeServerId.isNotEmpty()) {
                 port.armWatchdog()
                 for (server in port.servers()) if (server.id == port.activeServerId) {
-                    when (port.kind(server)) {
-                        Kind.PLAYLIST -> port.playlist(server.url)
-                        Kind.LOCAL -> if (server.filePath != null && server.filePath.isNotEmpty()) port.local(server.filePath)
-                        Kind.XTREAM -> port.xtream(server.url, server.username, server.password)
-                        Kind.MAC -> port.mac(server.url + (if (server.url.contains("?")) "&" else "?") + "mac=" + server.mac)
-                        Kind.UNKNOWN -> {}
-                    }
+                    SourceLoadPlanner191.plan(port.kind(server), server)?.let(dispatcher::dispatch)
                     return
                 }
             }

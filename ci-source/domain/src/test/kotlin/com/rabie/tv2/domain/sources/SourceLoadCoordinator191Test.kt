@@ -17,40 +17,43 @@ class SourceLoadCoordinator191Test {
         override fun modeAfterLoad() { events.add("mode") }
         override fun resetCatalogue() { events.add("reset") }
         override fun armWatchdog() { events.add("watchdog") }
-        override fun playlist(url: String) { events.add("playlist:$url") }
-        override fun local(path: String) { events.add("local:$path") }
-        override fun xtream(url: String, username: String, password: String) { events.add("xtream:$url:$username:$password") }
-        override fun mac(url: String) { events.add("mac:$url") }
         override fun noServer() { events.add("no-server") }
         override fun failed(error: Exception) { events.add("failed:${error.message}") }
     }
+    private fun coordinator(host: Host) = SourceLoadCoordinator191(host, SourceLoadDispatcher191(
+        playlist = { host.events.add("playlist:${it.url}") },
+        localFile = { host.events.add("local:${it.path}") },
+        xtream = { host.events.add("xtream:${it.url}:${it.username}:${it.password}") },
+        stalker = { host.events.add("mac:${it.portalUrl}") }
+    ))
+
     @Test fun loadedSessionDoesNotResetOrFetch() {
-        val h = Host(); h.loadedThisSession = true; SourceLoadCoordinator191(h).load(); assertEquals(listOf("mode"), h.events)
+        val h = Host(); h.loadedThisSession = true; coordinator(h).load(); assertEquals(listOf("mode"), h.events)
     }
     @Test fun forcedRefreshClearsFlagThenResetsAndDispatches() {
-        val h = Host(); h.loadedThisSession = true; h.forceReload = true; SourceLoadCoordinator191(h).load()
+        val h = Host(); h.loadedThisSession = true; h.forceReload = true; coordinator(h).load()
         assertFalse(h.forceReload); assertEquals(listOf("reset", "watchdog", "servers", "playlist:http://host/path"), h.events)
     }
     @Test fun macUrlPreservesExistingQueryAndRawMac() {
-        val h = Host(); h.type = SourceLoadCoordinator191.Kind.MAC; h.entry.url += "?x=1"; SourceLoadCoordinator191(h).load()
+        val h = Host(); h.type = SourceLoadCoordinator191.Kind.MAC; h.entry.url += "?x=1"; coordinator(h).load()
         assertEquals("mac:http://host/path?x=1&mac=00:11", h.events.last())
     }
     @Test fun xtreamCredentialsArePassedWithoutRewriting() {
-        val h = Host(); h.type = SourceLoadCoordinator191.Kind.XTREAM; SourceLoadCoordinator191(h).load()
+        val h = Host(); h.type = SourceLoadCoordinator191.Kind.XTREAM; coordinator(h).load()
         assertEquals("xtream:http://host/path:u:p", h.events.last())
     }
     @Test fun emptyLocalPathDoesNotFallThroughToAnotherSource() {
-        val h = Host(); h.type = SourceLoadCoordinator191.Kind.LOCAL; SourceLoadCoordinator191(h).load()
+        val h = Host(); h.type = SourceLoadCoordinator191.Kind.LOCAL; coordinator(h).load()
         assertEquals(listOf("reset", "watchdog", "servers"), h.events)
     }
     @Test fun localSourceDispatchesExistingPath() {
-        val h = Host(); h.type = SourceLoadCoordinator191.Kind.LOCAL; h.entry.filePath = "content://same"; SourceLoadCoordinator191(h).load()
+        val h = Host(); h.type = SourceLoadCoordinator191.Kind.LOCAL; h.entry.filePath = "content://same"; coordinator(h).load()
         assertEquals("local:content://same", h.events.last())
     }
     @Test fun absentActiveSourceShowsNoticeAfterResetWithoutWatchdog() {
-        val h = Host(); h.activeServerId = ""; SourceLoadCoordinator191(h).load(); assertEquals(listOf("reset", "no-server"), h.events)
+        val h = Host(); h.activeServerId = ""; coordinator(h).load(); assertEquals(listOf("reset", "no-server"), h.events)
     }
     @Test fun errorsUseTheSameFailureBoundary() {
-        val h = Host(); h.failure = IllegalStateException("failed"); SourceLoadCoordinator191(h).load(); assertEquals("failed:failed", h.events.last())
+        val h = Host(); h.failure = IllegalStateException("failed"); coordinator(h).load(); assertEquals("failed:failed", h.events.last())
     }
 }

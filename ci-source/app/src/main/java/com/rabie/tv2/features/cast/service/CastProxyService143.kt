@@ -13,21 +13,18 @@ import java.util.concurrent.Executors;
 /** Cast-only lifetime owner. No references to or commands for DlnaCastService. */
 class CastProxyService143 : Service() {
     companion object {
-        @Volatile var active = false
-            private set
+        internal val sessionOwner191 = CastProxySessionOwner191()
+        val active get() = sessionOwner191.active
         private val main = Handler(Looper.getMainLooper())
-        @Volatile private var generation = 0
-        private var ready: ((String?, String?) -> Unit)? = null
         fun start(context: Context, url: String, live: Boolean, title: String, headers: Map<String, String>, callback: (String?, String?) -> Unit) {
-            generation++
-            ready = callback
+            val ticket = sessionOwner191.begin(callback)
             val intent = Intent(context, CastProxyService143::class.java).setAction("START")
-                .putExtra("url", url).putExtra("live", live).putExtra("title", title).putExtra("generation", generation)
+                .putExtra("url", url).putExtra("live", live).putExtra("title", title).putExtra("generation", ticket)
                 .putExtra("headers", org.json.JSONObject(headers).toString())
             try { if (Build.VERSION.SDK_INT >= 26) context.startForegroundService(intent) else context.startService(intent) }
-            catch (e: Exception) { ready = null; callback(null, "تعذر بدء خدمة Cast في الخلفية") }
+            catch (e: Exception) { sessionOwner191.cancelIfCurrent(ticket); callback(null, "تعذر بدء خدمة Cast في الخلفية") }
         }
-        fun stop(context: Context) { generation++; ready = null; active = false; context.stopService(Intent(context, CastProxyService143::class.java)) }
+        fun stop(context: Context) { sessionOwner191.cancel(); context.stopService(Intent(context, CastProxyService143::class.java)) }
         private fun lanIp(): String? {
             val interfaces = NetworkInterface.getNetworkInterfaces() ?: return null
             var fallback: String? = null
@@ -78,7 +75,7 @@ class CastProxyService143 : Service() {
         override fun onSessionStarted(s: CastSession, id: String) { observeMedia144() }
         override fun onSessionStartFailed(s: CastSession, code: Int) {}
         override fun onSessionEnding(s: CastSession) {}
-        override fun onSessionEnded(s: CastSession, code: Int) { generation++; ready = null; active = false; stopSelf() }
+        override fun onSessionEnded(s: CastSession, code: Int) { sessionOwner191.cancel(); stopSelf() }
         override fun onSessionResuming(s: CastSession, id: String) {}
         override fun onSessionResumed(s: CastSession, suspended: Boolean) { observeMedia144() }
         override fun onSessionResumeFailed(s: CastSession, code: Int) {}
@@ -90,13 +87,14 @@ class CastProxyService143 : Service() {
     }
     override fun onBind(intent: Intent?): IBinder? = null
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (intent?.action == "STOP") { generation++; ready = null; active = false; stopSelf(); return START_NOT_STICKY }
+        if (intent?.action == "STOP") { sessionOwner191.cancel(); stopSelf(); return START_NOT_STICKY }
         val url = intent?.getStringExtra("url") ?: run { stopSelf(); return START_NOT_STICKY }
         diagnosticLive144 = intent.getBooleanExtra("live", false)
         val title = intent.getStringExtra("title") ?: "Rabie TV"
         val id = intent.getIntExtra("generation", -1)
+        if (!sessionOwner191.isCurrent(id)) { stopSelf(startId); return START_NOT_STICKY }
         ownedGeneration = id
-        try { startForeground(6150, notification(title)); active = true }
+        try { startForeground(6150, notification(title)); sessionOwner191.markActive(id, true) }
         catch (e: Exception) { finishReady(id, null, "تعذر إظهار خدمة البث"); stopSelf(); return START_NOT_STICKY }
         try {
             if (wake == null) wake = (getSystemService(POWER_SERVICE) as PowerManager).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Rabie:cast-proxy").apply { setReferenceCounted(false) }
@@ -106,7 +104,7 @@ class CastProxyService143 : Service() {
         } catch (e: Exception) { android.util.Log.w("RabieCastProxy", "Power lock unavailable") }
         relay?.close()
         executor.execute {
-            if (id != generation) return@execute
+            if (!sessionOwner191.isCurrent(id)) return@execute
             val headers = HashMap<String, String>()
             val obj = org.json.JSONObject(intent.getStringExtra("headers") ?: "{}")
             val keys = obj.keys(); while (keys.hasNext()) { val key = keys.next(); headers[key] = obj.getString(key) }
@@ -116,17 +114,17 @@ class CastProxyService143 : Service() {
                 engine = CastRelay143(url, intent.getBooleanExtra("live", false), headers)
                 relay = engine
                 if (!engine.start()) throw java.io.IOException(engine.error())
-                if (id != generation) { engine.close(); return@execute }
+                if (!sessionOwner191.isCurrent(id)) { engine.close(); return@execute }
                 finishReady(id, "http://$ip:${engine.port()}${engine.mediaPath()}", null)
             } catch (e: Exception) {
                 engine?.close()
-                if (id == generation) { finishReady(id, null, "تعذر تجهيز بروكسي Cast؛ تأكد من الشبكة وصلاحية البث"); stopSelf(startId) }
+                if (sessionOwner191.isCurrent(id)) { finishReady(id, null, "تعذر تجهيز بروكسي Cast؛ تأكد من الشبكة وصلاحية البث"); stopSelf(startId) }
             }
         }
         return START_NOT_STICKY
     }
     private fun finishReady(id: Int, url: String?, error: String?) {
-        main.post { if (id == generation) { val callback = ready; ready = null; callback?.invoke(url, error) } }
+        main.post { sessionOwner191.complete(id, url, error) }
     }
     private fun notification(title: String): Notification {
         val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
@@ -142,11 +140,7 @@ class CastProxyService143 : Service() {
     override fun onDestroy() {
         // Retire only this instance's callback generation; a replacement service may already own
         // a newer generation while Android finishes destroying this instance.
-        if (ownedGeneration >= 0 && generation == ownedGeneration) {
-            generation++
-            ready = null
-            active = false
-        }
+        if (ownedGeneration >= 0) sessionOwner191.retireIfCurrent(ownedGeneration)
         try { mediaClient144?.unregisterCallback(mediaCallback144); mediaClient144 = null } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
         try { sessions?.removeSessionManagerListener(sessionListener, CastSession::class.java) } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
         relay?.close(); relay = null; executor.shutdownNow()
