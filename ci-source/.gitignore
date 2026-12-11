@@ -1,0 +1,9 @@
+/.gradle/
+**/build/
+/local.properties
+**/*.keystore
+**/*.jks
+*.log
+
+# Local Firebase project configuration; supply privately when building.
+app/google-services.json

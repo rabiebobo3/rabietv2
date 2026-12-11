@@ -1,0 +1,41 @@
+package com.rabie.tv2;
+
+import org.junit.Test;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import static org.junit.Assert.*;
+
+/** Source boundary checks, deliberately not represented as Android lifecycle tests. */
+public class SourceOwnershipArchitecture191Test {
+    private String source(String relative) throws Exception {
+        return Files.readString(Path.of("src/main/java/com/rabie/tv2/" + relative));
+    }
+    @Test public void sourceResourceOwnerDoesNotRetainScreen() throws Exception {
+        String text = source("features/sources/servers/SourceRequests191.kt");
+        assertFalse(text.contains("MainActivity"));
+        assertFalse(text.contains("import android.app"));
+        assertFalse(text.contains("import android.view"));
+        for (String field : new String[]{"requestQueue", "portalRequestQueue", "stalkerPageRequestQueue"})
+            assertTrue(text.contains("lateinit var " + field + ": RequestQueue"));
+    }
+    @Test public void activityDoesNotReintroduceRequestStorage() throws Exception {
+        String text = source("features/main/MainActivity.kt");
+        assertFalse(text.contains("val sourceRequests191"));
+        assertTrue(source("features/main/composition/MainScreenComposition191.kt").contains("private val sourceRequests191 = SourceRequests191()"));
+        for (String field : new String[]{"requestQueue", "portalRequestQueue", "stalkerPageRequestQueue", "requestTag"})
+            assertFalse(text.matches("(?s).*\\bvar\\s+" + field + "\\b.*"));
+    }
+    @Test public void lifecycleStopsAllOwnedQueues() throws Exception {
+        String text = source("features/main/runtime/MainLifecycle191.kt");
+        for (String call : new String[]{"sourceRequests191.stopCatalogue()", "sourceRequests191.stopPortal()", "sourceRequests191.stopPages()"})
+            assertTrue(call, text.contains(call));
+    }
+    @Test public void cancellationUsesSameOwnerAsLoading() throws Exception {
+        String text = source("features/main/runtime/MainSourceCancellation191.kt");
+        assertTrue(text.contains("sourceRequests191.cancelTagged()"));
+        assertTrue(text.contains("sourceRequests191.playlist.cancelCurrent()"));
+        String m3u = source("features/sources/m3u/MainM3u.kt");
+        assertTrue(m3u.contains("sourceRequests191.playlist.begin("));
+        assertTrue(m3u.contains("sourceRequests191.m3uGeneration.incrementAndGet()"));
+    }
+}

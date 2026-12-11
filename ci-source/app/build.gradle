@@ -1,0 +1,81 @@
+plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.android'; id 'com.google.gms.google-services' }
+def localProps = new Properties()
+def localFile = rootProject.file('local.properties')
+if (localFile.exists()) localFile.withInputStream { localProps.load(it) }
+def tmdbKey = System.getenv('RABIE_TMDB_KEY') ?: localProps.getProperty('TMDB_API_KEY', '')
+
+android {
+namespace 'com.rabie.tv2'
+buildFeatures { buildConfig true }
+compileSdk 34
+defaultConfig { applicationId "com.rabie.tv2"; minSdk 23; targetSdk 34; versionCode 191; versionName "10.9-mac148-complete-191"; buildConfigField "String", "TMDB_API_KEY", "\"${tmdbKey}\"" }
+signingConfigs {
+production {
+ def path = System.getenv("RABIE_KEYSTORE")
+ if (path != null) {
+  storeFile file(path)
+  storePassword System.getenv("RABIE_STORE_PASSWORD")
+  keyAlias System.getenv("RABIE_KEY_ALIAS")
+  keyPassword System.getenv("RABIE_KEY_PASSWORD")
+ }
+}
+}
+buildTypes {
+// Debug uses Android's local debug certificate, never the production signing key.
+debug { signingConfig signingConfigs.debug; minifyEnabled false; }
+release { debuggable false; jniDebuggable false; minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'; signingConfig signingConfigs.production }
+}
+compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+kotlinOptions { jvmTarget = '17' }
+// Explicit so CI reports exist for both variants; not a relaxation (abortOnError stays at its default).
+lint { abortOnError true; checkReleaseBuilds true; htmlReport true; xmlReport true; textReport true }
+packaging {
+ resources {
+  excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE', 'META-INF/LICENSE.txt', 'DebugProbesKt.bin']
+ }
+}
+}
+dependencies {
+implementation project(':domain')
+implementation project(':data')
+testImplementation "junit:junit:4.13.2"
+// Real Android/RecyclerView lifecycle regression tests; test-only, never packaged.
+testImplementation "org.robolectric:robolectric:4.12.2"
+// JVM tests execute real JSON decoding instead of Android stub methods; not shipped.
+testImplementation "org.json:json:20240303"
+implementation 'androidx.appcompat:appcompat:1.6.1'
+implementation 'androidx.media3:media3-exoplayer:1.2.1'
+implementation 'androidx.media3:media3-ui:1.2.1'
+implementation 'androidx.media3:media3-exoplayer-hls:1.2.1'
+implementation 'androidx.recyclerview:recyclerview:1.3.0'
+implementation 'androidx.cardview:cardview:1.0.0'
+implementation 'com.google.android.material:material:1.11.0'
+implementation 'com.android.volley:volley:1.2.1'
+implementation 'com.google.code.gson:gson:2.10.1'
+implementation 'com.github.bumptech.glide:glide:4.16.0'
+implementation 'androidx.mediarouter:mediarouter:1.7.0'
+implementation 'com.google.android.gms:play-services-cast-framework:21.4.0'
+implementation platform('com.google.firebase:firebase-bom:33.7.0')
+implementation 'com.google.firebase:firebase-database'
+implementation 'com.google.firebase:firebase-messaging'
+}
+
+// Robolectric regression tests need an Android sandbox; still test-only, one fork.
+tasks.withType(Test).configureEach {
+ maxHeapSize = "384m"; maxParallelForks = 1
+ systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+}
+
+// Fail closed: never silently create a differently signed distribution APK.
+tasks.configureEach { t ->
+ if (t.name == 'validateSigningRelease') {
+  t.doFirst {
+   ['RABIE_KEYSTORE','RABIE_STORE_PASSWORD','RABIE_KEY_ALIAS','RABIE_KEY_PASSWORD'].each { name ->
+    if (!System.getenv(name)) throw new GradleException("Missing signing environment: " + name)
+   }
+  }
+ }
+}
+
+// Enforce current data/presentation separation; no runtime dependency added.
+apply from: rootProject.file('gradle/architecture-boundaries.gradle')

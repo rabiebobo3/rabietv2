@@ -1,0 +1,86 @@
+name: Prayer 191 isolated build verification
+on:
+  push:
+    branches: ['ci/prayer-191-build-check']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: ci-source
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK
+        run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Prepare CI-only signing key (not an update key)
+        run: |
+          keytool -genkeypair -keystore "$RUNNER_TEMP/ci.keystore" -storepass ci-test-password -keypass ci-test-password -alias ci -keyalg RSA -keysize 2048 -validity 10 -dname 'CN=Temporary CI Test, O=CI, C=US'
+          echo "RABIE_KEYSTORE=$RUNNER_TEMP/ci.keystore" >> "$GITHUB_ENV"
+          echo 'RABIE_STORE_PASSWORD=ci-test-password' >> "$GITHUB_ENV"
+          echo 'RABIE_KEY_ALIAS=ci' >> "$GITHUB_ENV"
+          echo 'RABIE_KEY_PASSWORD=ci-test-password' >> "$GITHUB_ENV"
+          chmod +x gradlew
+      - name: Gradle configuration
+        id: config
+        continue-on-error: true
+        run: ./gradlew --no-daemon help --stacktrace
+      - name: Debug build
+        id: debug
+        if: always() && steps.config.outcome == 'success'
+        continue-on-error: true
+        run: ./gradlew --no-daemon :app:assembleDebug --stacktrace -Dorg.gradle.jvmargs='-Xmx3g -XX:MaxMetaspaceSize=512m'
+      - name: Unit tests
+        id: tests
+        if: always() && steps.config.outcome == 'success'
+        continue-on-error: true
+        run: ./gradlew --no-daemon :domain:check :data:check :app:testDebugUnitTest :app:testReleaseUnitTest --stacktrace -Dorg.gradle.jvmargs='-Xmx3g -XX:MaxMetaspaceSize=512m'
+      - name: Lint
+        id: lint
+        if: always() && steps.config.outcome == 'success'
+        continue-on-error: true
+        run: ./gradlew --no-daemon :app:lintDebug :app:lintRelease :data:lintDebug --stacktrace -Dorg.gradle.jvmargs='-Xmx3g -XX:MaxMetaspaceSize=512m'
+      - name: Release build with R8 and temporary CI signing
+        id: release
+        if: always() && steps.config.outcome == 'success'
+        continue-on-error: true
+        run: ./gradlew --no-daemon :app:assembleRelease --stacktrace -Dorg.gradle.jvmargs='-Xmx3g -XX:MaxMetaspaceSize=512m'
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prayer-191-verification-reports
+          path: |
+            ci-source/**/build/reports/**
+            ci-source/**/build/test-results/**
+          if-no-files-found: ignore
+      - name: Check verification outcomes
+        if: always()
+        env:
+          CONFIG: ${{ steps.config.outcome }}
+          DEBUG: ${{ steps.debug.outcome }}
+          TESTS: ${{ steps.tests.outcome }}
+          LINT: ${{ steps.lint.outcome }}
+          RELEASE: ${{ steps.release.outcome }}
+        run: |
+          echo "configuration=$CONFIG debug=$DEBUG tests=$TESTS lint=$LINT release=$RELEASE"
+          test "$CONFIG" = success && test "$DEBUG" = success && test "$TESTS" = success && test "$LINT" = success && test "$RELEASE" = success
+      - name: Upload CI-signed APKs (not installable as updates)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prayer-191-test-only-not-an-update
+          path: |
+            ci-source/app/build/outputs/apk/debug/*.apk
+            ci-source/app/build/outputs/apk/release/*.apk
+            ci-source/app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: error

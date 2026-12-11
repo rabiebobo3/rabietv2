@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<color name="colorPrimary">#0A1626</color>
+<color name="colorPrimaryDark">#060D18</color>
+<color name="colorAccent">#F5C542</color>
+<color name="white">#FFFFFF</color>
+<color name="blackCrystal">#06080F</color>
+<color name="darkSurface">#0A1626</color>
+<color name="darkCard">#111625</color>
+<color name="neonBlue">#F5C542</color>
+<color name="textPrimary">#FFFFFF</color>
+<color name="textSecondary">#8E9BB0</color>
+<color name="gold_primary">#F5C542</color>
+<color name="gold_soft">#E9BE5A</color>
+<color name="gold_light">#FFDD7A</color>
+<color name="gold_bg_navy">#0A1626</color>
+<color name="gold_navy_deep">#060D18</color>
+<color name="gold_card">#0D1B33</color>
+<color name="gold_stroke">#24385F</color>
+<color name="ic_launcher_bg">#0D1C34</color>
+</resources>

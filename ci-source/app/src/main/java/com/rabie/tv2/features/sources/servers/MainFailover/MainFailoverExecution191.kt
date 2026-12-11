@@ -1,0 +1,137 @@
+package com.rabie.tv2
+
+import android.content.Context.MODE_PRIVATE;
+import android.os.*;
+import android.view.*;
+import android.widget.*;
+import androidx.media3.common.*;
+import androidx.media3.exoplayer.*;
+import androidx.recyclerview.widget.*;
+import com.android.volley.*;
+import com.android.volley.toolbox.*;
+import com.google.android.gms.cast.framework.*;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.FirebaseDatabase;
+import com.rabie.tv2.domain.model.ChannelRecord as Ch;
+import com.rabie.tv2.domain.model.ServerRecord as Server;
+import java.io.*;
+import java.net.URL;
+import java.util.*;
+
+// ═══════════════════════════════════════════════════════════════════
+// MainFailover.kt — السيرفرات الاحتياطية والتحويل عند الفشل
+// (دوال امتداد على MainActivity: نُقلت حرفياً من MainActivity.kt بلا تغيير في المنطق)
+// ═══════════════════════════════════════════════════════════════════
+
+
+internal fun MainFailoverScope191.failoverNext(reason: String) {
+    com.rabie.tv2.domain.sources.FailoverRetryGate(
+        object : com.rabie.tv2.domain.sources.FailoverRetryGate.Port {
+            override val refreshing: Boolean get() = catalogueRefreshState191.active
+            override fun finishRefresh() { finishRefresh151(false) }
+            override val busy: Boolean get() = sourceRuntime191.failover.busy
+            override fun tryLiveBackup(): Boolean =
+                playbackResources191.channelReady && getT(playbackResources191.currentCh).equals("live") && tryBackupForCurrent()
+            override fun incrementFailures() { novaSession191.oldFailN9++ }
+            override fun now(): Long = System.currentTimeMillis()
+            override val quietUntil: Long get() = sourceRuntime191.failover.quietUntil
+            override var earliestAt: Long
+                get() = sourceRuntime191.failover.earliestAt
+                set(value) { sourceRuntime191.failover.earliestAt = value }
+            override fun reprepare() { reprepareCurrent() }
+        }
+    ).next()
+}
+
+
+internal fun MainFailoverScope191.failoverTo(idx: Int, label: String) {
+try {
+val target = com.rabie.tv2.domain.sources.FailoverTargetSelector(
+    object : com.rabie.tv2.domain.sources.FailoverTargetSelector.Port<Server> {
+        override val busy: Boolean get() = sourceRuntime191.failover.busy
+        override val servers: List<Server> get() = sourceRuntime191.failover.servers
+        override val activeId: String get() = sourceRuntime191.activeServerId
+        override var silent: Boolean
+            get() = sourceRuntime191.failover.silent
+            set(value) { sourceRuntime191.failover.silent = value }
+        override fun exhausted() {
+            Toast.makeText(this@failoverTo, "⚠️ لا يوجد سيرفر بديل صالح — كلهم بلا عنوان", Toast.LENGTH_LONG).show()
+        }
+        override fun retry(index: Int, label: String) = failoverTo(index, label)
+    }
+).select(idx, label) ?: return
+com.rabie.tv2.domain.sources.FailoverActivationCoordinator(
+    object : com.rabie.tv2.domain.sources.FailoverActivationCoordinator.Port<Server> {
+        private var readinessScope: (() -> Boolean)? = null
+        override var busy: Boolean
+            get() = sourceRuntime191.failover.busy
+            set(value) { sourceRuntime191.failover.busy = value }
+        override fun resetStall() { recoverySession191.stallCount = 0 }
+        override fun capture(playback: com.rabie.tv2.domain.sources.FailoverActivationCoordinator.Playback) {
+            if (playbackResources191.channelReady) {
+                playback.name = playbackResources191.currentCh.n
+                playback.type = getT(playbackResources191.currentCh)
+                if (playbackResources191.exoPlayer != null) playback.position = playbackResources191.exoPlayer!!.getCurrentPosition()
+            }
+        }
+        override fun stopPlayer() { if (playbackResources191.exoPlayer != null) playbackResources191.exoPlayer!!.stop() }
+        override fun clearLinks() { clearLinkCache() }
+        override fun cancelRequests() { cancelSourceRequests() }
+        override fun clearSession() {
+            stalkerSessionState.token = ""; stalkerSessionState.cookie = ""; stalkerSessionState.basePath = ""; stalkerSessionState.headers.clear();
+            catalogueStore191.stalkerGenres.clear(); catalogueStore191.stalkerMovieCategories.clear(); catalogueStore191.stalkerSeriesCategories.clear()
+        }
+        override fun freshLoad() {
+            navigationState191.forceReload = true; navigationState191.loadedThisSession = false; playbackResources191.skipSmartCacheOnce = true
+        }
+        override fun restoreTargetUrl(target: Server) {
+            if ((target.url == null || target.url!!.trim().isEmpty()) && target.mac != null && !target.mac!!.trim().isEmpty()) {
+                val allS = getServersList()
+                for (sx in allS) if (sx.id.equals(target.id)) { target.url = sx.url; break }
+            }
+        }
+        override fun activate(target: Server) {
+            activateServerForFailover(target) { readinessScope = it }
+            checkNotNull(readinessScope) { "Failover activation did not establish a readiness scope" }
+        }
+        override fun setIndex(index: Int) { sourceRuntime191.failover.index = index }
+        override fun awaitReady(playback: com.rabie.tv2.domain.sources.FailoverActivationCoordinator.Playback) {
+val readinessIsCurrent = checkNotNull(readinessScope)
+val readiness = com.rabie.tv2.domain.sources.FailoverReadinessPoller(
+    object : com.rabie.tv2.domain.sources.FailoverReadinessPoller.Port {
+        override var busy: Boolean
+            get() = sourceRuntime191.failover.busy
+            set(value) { sourceRuntime191.failover.busy = value }
+        override var silent: Boolean
+            get() = sourceRuntime191.failover.silent
+            set(value) { sourceRuntime191.failover.silent = value }
+        override fun catalogueSize(): Int = synchronized(catalogueStore191.database) { catalogueStore191.database.size }
+        override fun later(task: Runnable, delayMillis: Long) { uiTasks191.handler.postDelayed(task, delayMillis) }
+        override fun replay(name: String, type: String, position: Long) = replayOnFailover(name, type, position)
+        override fun next(reason: String) = failoverNext(reason)
+    }, valid = readinessIsCurrent
+)
+readiness.start(playback.name, playback.type, playback.position);
+        }
+    }
+).activate(target, idx);
+} catch (e: Exception) { sourceRuntime191.failover.busy = false; }
+}
+
+
+internal fun MainFailoverScope191.replayOnFailover(name: String, type: String, pos: Long) {
+try {
+var normS: String = name.toLowerCase().replace(" ", "").replace("|", "")
+var best: Ch? = null
+synchronized(catalogueStore191.database) {
+for (c in databaseSnapshot136()) { if (c.isDeleted || !getT(c).equals(type)) continue; var n: String = c.n.toLowerCase().replace(" ", "").replace("|", ""); if (n.equals(normS)) { best = c; break } }
+if (best == null) { for (c in databaseSnapshot136()) { if (c.isDeleted || !getT(c).equals(type)) continue; var n: String = c.n.toLowerCase().replace(" ", "").replace("|", ""); if ((!n.isEmpty() && (n.contains(normS) || normS.contains(n)))) { best = c; break } } }
+}
+if (best != null) {  actuallyPlayChannel(best!!, -1, false, pos); }
+else { failoverNext("القناة غير موجودة على البديل"); }
+} catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
+}
+
+// 📡 قنوات MAC المباشرة: طلب create_link إلزامي (روابط البوابات الصارمة موقّعة لحظياً)
+
+internal fun MainFailoverScope191.stalkerFallback(c: Ch, pos: Int, doubleClick: Boolean) { try { var fb: String = (if (c.cmd != null && !c.cmd!!.isEmpty()) c.cmd else c.u) ?: ""; if (fb.startsWith("ffmpeg ")) fb = fb.substring(7).trim(); if (fb.startsWith("http")) { var pc: Ch = Ch(); pc.n = c.n; pc.u = fb; pc.cmd = c.cmd; pc.g = c.g; pc.l = c.l; pc.id = c.id; pc.pid = c.pid; pc.isF = c.isF; pc.streamType = c.streamType; pc.streamId = c.streamId; playChannel(pc, pos, doubleClick) } else { try { Toast.makeText(this, "⏳ البوابة لم تجهز رابط القناة — أعد المحاولة", Toast.LENGTH_SHORT).show() } catch (eT9: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eT9) }; try { showLoading(false) } catch (eL9: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eL9) } } } catch (e9: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e9) } }

@@ -1,0 +1,82 @@
+package com.rabie.tv2
+
+import android.net.ConnectivityManager;
+import android.os.*;
+import android.os.Build;
+import android.view.*;
+import android.widget.*;
+import androidx.media3.common.*;
+import androidx.media3.exoplayer.*;
+import androidx.recyclerview.widget.*;
+import com.android.volley.*;
+import com.android.volley.toolbox.*;
+import com.bumptech.glide.Glide;
+import com.google.android.gms.cast.framework.*;
+import com.rabie.tv2.domain.screen.LifecyclePlayer191;
+import com.rabie.tv2.domain.screen.ScreenLifecycle191;
+import com.rabie.tv2.domain.screen.ScreenLifecyclePort191;
+import java.io.*;
+import java.util.*;
+
+private class MediaLifecyclePlayer191(val value: ExoPlayer) : LifecyclePlayer191 {
+    override fun isPlaying() = value.isPlaying
+    override fun playbackState() = value.playbackState
+    override fun pause() { value.pause() }
+    override fun stop() { value.stop() }
+    override fun clearMediaItems() { value.clearMediaItems() }
+    override fun release() { value.release() }
+}
+internal fun MainLifecycle191Scope191.createLifecycle191(): ScreenLifecycle191 {
+val screen = this
+return ScreenLifecycle191(object : ScreenLifecyclePort191 {
+    override var foreground: Boolean
+        get() = screen.recoverySession191.liveForeground151
+        set(value) { screen.recoverySession191.liveForeground151 = value }
+    override var liveRetry: Boolean
+        get() = screen.recoverySession191.liveRetry151
+        set(value) { screen.recoverySession191.liveRetry151 = value }
+    override var wasPlaying: Boolean
+        get() = screen.playbackResources191.wasPlayB4Stop9
+        set(value) { screen.playbackResources191.wasPlayB4Stop9 = value }
+    override val casting get() = screen.castOwner191.casting
+    override val castProxyActive get() = CastProxyService143.active
+    override val channelReady get() = screen.playbackResources191.channelReady
+    override val castReady get() = screen.castOwner191.contextReady
+    override val castListenerReady get() = screen.castOwner191.listenerReady
+    override var player: LifecyclePlayer191?
+        get() = screen.playbackResources191.exoPlayer?.let { MediaLifecyclePlayer191(it) }
+        set(value) { screen.playbackResources191.exoPlayer = (value as MediaLifecyclePlayer191?)?.value }
+    override var pendingPlayer: LifecyclePlayer191?
+        get() = screen.novaSession191.novaPendPlayer9?.let { MediaLifecyclePlayer191(it) }
+        set(value) { screen.novaSession191.novaPendPlayer9 = (value as MediaLifecyclePlayer191?)?.value }
+    override fun error(e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
+    override fun removeLiveWatch() { screen.uiTasks191.handler.removeCallbacks(screen.uiTasks191.liveWatch151) }
+    override fun resetLiveGate() { screen.recoverySession191.liveGate151.reset() }
+    override fun savePlayback() { screen.saveCurrentPlaybackTime() }
+    override fun releaseLocks() { screen.releaseSmartLocks() }
+    override fun postDelayed(delay: Long, action: () -> Unit) { screen.uiTasks191.handler.postDelayed({ action() }, delay) }
+    override fun reprepare() { screen.reprepareCurrent() }
+    override fun hideSystemUi() { screen.hideSystemUI() }
+    override fun postLiveWatch() { screen.uiTasks191.handler.post(screen.uiTasks191.liveWatch151) }
+    override fun pipHint() { with(screen) { try { if (android.os.Build.VERSION.SDK_INT >= 26 && playbackResources191.stayFull && playbackResources191.exoPlayer != null && playbackResources191.exoPlayer!!.isPlaying()) { var rb: android.util.Rational = android.util.Rational(16, 9); try { var vs: androidx.media3.common.VideoSize = playbackResources191.exoPlayer!!.getVideoSize(); if (vs.width > 0 && vs.height > 0) rb = android.util.Rational(vs.width, vs.height) } catch (eV: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eV) }; var pB: android.app.PictureInPictureParams.Builder = android.app.PictureInPictureParams.Builder().setAspectRatio(rb); enterPictureInPictureMode(pB.build()) } } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) } } }
+    override fun cancelUltimate() { screen.sourceRequests191.ultimate187Host?.cancel(); screen.sourceRequests191.ultimate187Host = null }
+    override fun invalidateActivation() { screen.invalidateSourceActivation() }
+    override fun unregisterNetwork() { with(screen) { sourceRequests191.networkCallback169?.let { (getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager).unregisterNetworkCallback(it) } } }
+    override fun clearNetworkReference() { screen.sourceRequests191.networkCallback169 = null }
+    override fun traceDestroy() { screen.traceNavigation158("destroy") }
+    override fun advanceCatalogueGeneration() { screen.sourceRequests191.generations.issueCatalogueRequest() }
+    override fun freezeStop() { screen.freezeStop9() }
+    override fun stopGuard() { screen.novaStopGuard9() }
+    override fun cancelPendingStart() { screen.novaSession191.novaStartRun9?.let { screen.uiTasks191.handler.removeCallbacks(it) } }
+    override fun stopHeartbeat() { screen.stopHeartbeat() }
+    override fun stopFloating() { screen.stopFloatingTextTimer() }
+    override fun cancelSources() { screen.cancelSourceRequests() }
+    override fun stopCatalogueQueue() { screen.sourceRequests191.stopCatalogue() }
+    override fun stopPortalQueue() { screen.sourceRequests191.stopPortal() }
+    override fun stopPageQueue() { screen.sourceRequests191.stopPages() }
+    override fun clearMainCallbacks() { screen.uiTasks191.close() }
+    override fun clearHeartbeatCallbacks() { screen.heartbeatTaskOwner191.close() }
+    override fun destroyImages() { Glide.with(screen).onDestroy() }
+    override fun removeCastListener() { screen.castOwner191.close() }
+})
+}

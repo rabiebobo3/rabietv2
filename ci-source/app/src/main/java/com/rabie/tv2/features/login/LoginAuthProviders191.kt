@@ -1,0 +1,15 @@
+package com.rabie.tv2
+
+/** The only place that opens Firebase for the login screen. Presentation receives the handle. */
+internal object LoginAuthProviders191 {
+    fun database(): com.google.firebase.database.DatabaseReference? = try {
+        com.google.firebase.database.FirebaseDatabase.getInstance().getReference()
+    } catch (e: Exception) {
+        com.rabie.tv2.core.diagnostics.Diag.swallowed(e); null
+    }
+
+    fun notifications() {
+        try { com.google.firebase.messaging.FirebaseMessaging.getInstance().subscribeToTopic("all") }
+        catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
+    }
+}
