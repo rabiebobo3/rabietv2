@@ -2,8 +2,8 @@ package com.rabie.tv2
 
 import com.rabie.tv2.data.sources.CrossSourceSearch191
 import com.rabie.tv2.domain.model.ServerRecord
-import com.sun.net.httpserver.HttpServer
-import java.net.InetSocketAddress
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -21,21 +21,18 @@ class CrossSourceSearch191Test {
         assertTrue(search().find(listOf(server("http://unused")), "active", "xtream", "sport", "", 0) { true }.isEmpty())
     }
     @Test fun exactStreamProducesLegacyUrlAndCapacity() {
-        val http = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
-        val queries = arrayListOf<String>()
-        http.createContext("/player_api.php") { exchange ->
-            queries.add(exchange.requestURI.rawQuery)
-            val bytes = "[{\"stream_id\":\"42\",\"name\":\"sport\"}]".toByteArray()
-            exchange.sendResponseHeaders(200, bytes.size.toLong()); exchange.responseBody.use { it.write(bytes) }; exchange.close()
-        }
+        val http = MockWebServer()
+        http.enqueue(MockResponse().setResponseCode(200).setBody("[{\"stream_id\":\"42\",\"name\":\"sport\"}]"))
         http.start()
         try {
-            val base = "http://127.0.0.1:${http.address.port}"
+            val base = http.url("/").toString().trimEnd('/')
             val result = search().find(listOf(server(base)), "active", "xtream", "sport", "", 1) { true }
             assertEquals(1, result.size); assertEquals("$base/live/user/pass/42.m3u8", result.single().u)
             assertEquals(result.single().u, result.single().cmd); assertEquals("backup", result.single().g)
-            assertTrue(queries.single().contains("action=get_live_streams&search=sport"))
-        } finally { http.stop(0) }
+            val request = http.takeRequest(5, java.util.concurrent.TimeUnit.SECONDS)
+            assertNotNull(request)
+            assertTrue(request!!.path!!.contains("action=get_live_streams&search=sport"))
+        } finally { http.shutdown() }
     }
     @Test fun missingCredentialsAreSkipped() { assertTrue(search().find(listOf(server("http://unused").apply { password = "" }), "active", "xtream", "sport", "", 3) { true }.isEmpty()) }
 }

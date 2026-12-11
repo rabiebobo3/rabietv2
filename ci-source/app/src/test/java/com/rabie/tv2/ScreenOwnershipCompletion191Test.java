@@ -8,7 +8,7 @@ import static org.junit.Assert.*;
 /** Structural boundary checks; not a substitute for device acceptance. */
 public class ScreenOwnershipCompletion191Test {
     private String read(String name) throws Exception {
-        return Files.readString(Path.of("src/main/java/com/rabie/tv2/" + name));
+        return new String(Files.readAllBytes(Path.of("src/main/java/com/rabie/tv2/" + name)), java.nio.charset.StandardCharsets.UTF_8);
     }
     @Test public void activityHasNoMutableStorageForwardersOrBusinessFields() throws Exception {
         String activity = read("features/main/MainActivity.kt");
@@ -21,7 +21,7 @@ public class ScreenOwnershipCompletion191Test {
         try (var files = Files.walk(Path.of("src/main/java"))) {
             for (Path file : files.filter(Files::isRegularFile).toList()) {
                 if (!file.toString().endsWith(".kt") && !file.toString().endsWith(".java")) continue;
-                String source = Files.readString(file);
+                String source = new String(Files.readAllBytes(file), java.nio.charset.StandardCharsets.UTF_8);
                 for (String type : new String[]{"FullSideAdapter", "GroupAdapter", "ItemAdapter", "ServerAdapter", "ManageAdapter", "XtreamCallback"})
                     assertFalse(file + " uses nested type " + type, source.contains("MainActivity." + type));
             }

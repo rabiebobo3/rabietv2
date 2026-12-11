@@ -39,6 +39,7 @@ dependencies {
 implementation project(':domain')
 implementation project(':data')
 testImplementation "junit:junit:4.13.2"
+testImplementation "com.squareup.okhttp3:mockwebserver:4.12.0"
 // Real Android/RecyclerView lifecycle regression tests; test-only, never packaged.
 testImplementation "org.robolectric:robolectric:4.12.2"
 // JVM tests execute real JSON decoding instead of Android stub methods; not shipped.

@@ -26,7 +26,7 @@ public class FeatureBoundaries191Test {
         int declarations = 0;
         try (var paths = Files.walk(ROOT)) {
             for (Path file : paths.filter(p -> p.toString().endsWith(".kt")).toList()) {
-                String source = code(Files.readString(file));
+                String source = code(new String(Files.readAllBytes(file), java.nio.charset.StandardCharsets.UTF_8));
                 assertFalse("Activity feature receiver returned: " + file, forbidden(source));
                 Matcher methods = Pattern.compile("\\bfun\\s+(\\w+Scope191)\\.").matcher(source);
                 Set<String> scopes = new HashSet<>();
@@ -47,7 +47,7 @@ public class FeatureBoundaries191Test {
         try (var paths = Files.list(bindings)) {
             for (Path file : paths.filter(p -> p.toString().endsWith("Scope191.kt")).toList()) {
                 scopes++;
-                String source = code(Files.readString(file));
+                String source = code(new String(Files.readAllBytes(file), java.nio.charset.StandardCharsets.UTF_8));
                 String name = file.getFileName().toString().replace(".kt", "");
                 assertTrue(source.contains("internal interface " + name + "Actions"));
                 assertTrue(source.contains("private val actions: " + name + "Actions"));
