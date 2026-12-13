@@ -1,5 +1,5 @@
 package com.rabie.tv2.domain.search
-
+import com.rabie.tv2.domain.model.ChannelRecord
 /** Screen-local search matching/cache ownership. No Android, Activity, provider or player dependency. */
 class SearchSession191(private val diagnostics: (Exception) -> Unit = {}) {
     private val arRgxD = Regex("[\\u064B-\\u0652\\u0640]")

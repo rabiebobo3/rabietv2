@@ -4,6 +4,10 @@ import com.rabie.tv2.domain.catalogue.XtreamCatalogueLoadPort;
 import com.rabie.tv2.domain.catalogue.XtreamCatalogueLoader;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.data.sources.*
+import com.rabie.tv2.presentation.adapters.*
 
 class XtreamCatalogueLoaderTest {
     private class Port : XtreamCatalogueLoadPort {

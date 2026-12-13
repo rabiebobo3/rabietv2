@@ -1,10 +1,9 @@
-package com.rabie.tv2
+package com.rabie.tv2.features.home
 
-import android.content.Intent
 import android.os.Bundle
+import android.content.Intent
 import android.view.KeyEvent
 import com.rabie.tv2.core.ui.AndroidCompatActivityHost191
-import com.rabie.tv2.features.home.HomePresentation191
 
 /** Framework entry point only; presentation and feature state are not exposed. */
 class HomeActivity : androidx.appcompat.app.AppCompatActivity() {

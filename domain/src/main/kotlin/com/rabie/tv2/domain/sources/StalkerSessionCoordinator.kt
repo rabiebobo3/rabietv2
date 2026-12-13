@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.sources
-
 interface StalkerSessionPort {
     val maxRetries: Int
     fun request(url: String, timeoutMillis: Int, success: (String) -> Unit, error: () -> Unit)

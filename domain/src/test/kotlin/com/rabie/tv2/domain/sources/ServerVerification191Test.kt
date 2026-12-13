@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.sources
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class ServerVerification191Test {
     @Test fun closedScreenDoesNotLoadOrChangeTimestamp() {
         val s = ServerVerification191(); assertFalse(s.start(true, false, false, 12) { fail() }); assertEquals(0L, s.lastAttemptAt)

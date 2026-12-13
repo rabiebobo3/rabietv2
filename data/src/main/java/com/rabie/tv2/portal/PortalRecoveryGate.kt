@@ -1,5 +1,4 @@
 package com.rabie.tv2.portal
-
 /** One accepted credential renewal shared by catalogue and media consumers.
  * A caller with an older revision reuses the current accepted revision; it must not
  * handshake again or overwrite a newer token. Cancelled owners cannot publish late renewals. */

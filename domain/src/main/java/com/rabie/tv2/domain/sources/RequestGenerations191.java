@@ -1,7 +1,6 @@
 package com.rabie.tv2.domain.sources;
 
 import java.util.concurrent.atomic.AtomicInteger;
-
 /**
  * Single owner of the request-generation tokens that playback, Cast, DLNA, catalogue session and
  * the source adapters compare against to discard late results.

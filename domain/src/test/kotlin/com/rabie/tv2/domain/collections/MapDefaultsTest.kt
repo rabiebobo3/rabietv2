@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.collections
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class MapDefaultsTest {
     @Test fun existingValueWins() { assertEquals("value",mapOf("key" to "value").valueOrDefaultCompat("key","default")) }
     @Test fun missingValueUsesDefault() { assertEquals("default",mapOf("key" to "value").valueOrDefaultCompat("other","default")) }

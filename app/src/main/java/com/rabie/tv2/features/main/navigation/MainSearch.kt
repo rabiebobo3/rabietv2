@@ -1,4 +1,9 @@
 package com.rabie.tv2.features.main.navigation
+
+import com.rabie.tv2.R
+
+import com.rabie.tv2.features.catalogue.binding.MainSearchScope191
+
 import android.content.Intent;
 import android.os.*;
 import android.os.Build;
@@ -13,20 +18,23 @@ import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.catalogue.binding.MainSearchScope191
-import com.rabie.tv2.features.main.ui.createItemAdapter191
-import com.rabie.tv2.features.main.ui.isAdultContent
-import com.rabie.tv2.features.main.util.addDebug
-import com.rabie.tv2.features.main.util.catalogueSnapshot136
-import com.rabie.tv2.features.main.util.databaseSnapshot136
-import com.rabie.tv2.features.playback.player.MainPlayer.playSmart
-import com.rabie.tv2.features.sources.stalker.isStalkerServer
-import com.rabie.tv2.features.sources.stalker.playStalkerEpisode
-import com.rabie.tv2.features.sources.stalker.playStalkerMovie
-import com.rabie.tv2.R
 import java.io.*;
 import java.util.*;
 import org.json.JSONObject;
+import com.rabie.tv2.application.*
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.core.storage.*
+import com.rabie.tv2.domain.search.*
+import com.rabie.tv2.domain.search.CatalogueSearch191
+import com.rabie.tv2.domain.search.ChannelNameCleaner191
+import com.rabie.tv2.domain.sources.*
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.features.playback.player.MainPlayer.*
 
 // ═══════════════════════════════════════════════════════════════════
 // MainSearch.kt — البحث (نصي وصوتي) وتطبيع الأسماء

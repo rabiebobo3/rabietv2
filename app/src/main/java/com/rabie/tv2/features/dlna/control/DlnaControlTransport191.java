@@ -5,6 +5,9 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.Charset;
+import com.rabie.tv2.core.memory.*;
+import com.rabie.tv2.core.storage.*;
+import com.rabie.tv2.presentation.adapters.*;
 
 /** Owns SOAP control transport and its diagnostic state; has no Android/UI dependency. */
 public final class DlnaControlTransport191 {

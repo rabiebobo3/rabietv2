@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.search
-
 /** Name-cleaning policy and per-session mapping cache; no Android or persistence dependency. */
 class ChannelNameCleaner191(private val mappings: () -> Array<String>) {
     private val leading = Regex("^[#\\*\\|\\-_%\\s]+")

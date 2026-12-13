@@ -4,7 +4,6 @@ import com.rabie.tv2.domain.screen.*;
 import java.lang.reflect.Proxy;
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class ScreenRemote191Test {
  private val keys=RemoteKeys191(0,19,20,23,66,4,21,22,85,82)
  private class Rig {

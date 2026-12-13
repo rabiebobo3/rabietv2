@@ -1,6 +1,9 @@
 package com.rabie.tv2;
 
-import com.rabie.tv2.features.cast.ui.CastSessionOwner191;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.fail;
+
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -8,13 +11,24 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.Set;
 import org.junit.Test;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import com.rabie.tv2.features.cast.ui.CastSessionOwner191;
+import com.rabie.tv2.features.login.*;
+import com.rabie.tv2.features.main.MainActivity;
+import com.rabie.tv2.features.main.runtime.*;
+import com.rabie.tv2.core.storage.*;
+import com.rabie.tv2.features.dlna.control.DlnaControlTransport191;
+import com.rabie.tv2.features.dlna.control.DlnaSend191;
+import com.rabie.tv2.features.dlna.discovery.DlnaDiscovery191;
+import com.rabie.tv2.features.dlna.live.DlnaLiveStream191;
+import com.rabie.tv2.features.dlna.live.DlnaProxyServer191;
+import com.rabie.tv2.features.dlna.media.DlnaMediaHttp191;
+import com.rabie.tv2.features.dlna.movie.MovieDlnaRuntime191;
+import com.rabie.tv2.features.playback.player.Media3Preparation191;
+import com.rabie.tv2.presentation.adapters.*;
 
 /**
  * حراس معمارية ثابتة تقرأ المصدر (لا تشغّل التطبيق). تمنع الرجوع عن حدود تحققت بقياس موثّق:

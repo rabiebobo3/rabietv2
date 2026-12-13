@@ -1,4 +1,5 @@
 package com.rabie.tv2.features.dlna.control
+import com.rabie.tv2.core.diagnostics.Diag
 
 /** DLNA send fallback order and SOAP construction, with no screen/UI dependency. */
 class DlnaSend191(

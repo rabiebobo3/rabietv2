@@ -1,4 +1,5 @@
 package com.rabie.tv2.core.diagnostics;
+import com.rabie.tv2.core.storage.*;
 /** Bounds only the in-memory diagnostic text; does not evict catalogue or playback state. */
 public final class BoundedDiagnosticBuffer {
  private BoundedDiagnosticBuffer(){}

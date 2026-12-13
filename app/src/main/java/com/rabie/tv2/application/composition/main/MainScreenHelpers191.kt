@@ -1,24 +1,26 @@
 package com.rabie.tv2.application.composition.main
 
+import com.rabie.tv2.features.library.*
+import com.rabie.tv2.features.main.navigation.*
+
+import com.rabie.tv2.*
 import com.rabie.tv2.core.ui.tasks.MainUiTasks191
-import com.rabie.tv2.features.catalogue.screen.traceRefresh156
-import com.rabie.tv2.features.catalogue.screen.saveSmartCacheInternal
-import com.rabie.tv2.features.library.saveFavs
-import com.rabie.tv2.features.library.saveWatchHistory
-import com.rabie.tv2.features.playback.smart.createFreezeGuard191
-import com.rabie.tv2.features.playback.smart.createHeartbeat191
-import com.rabie.tv2.features.main.navigation.createChannelNameCleaner191
-import com.rabie.tv2.features.main.navigation.returnToHome
-import com.rabie.tv2.features.main.ui.createSurface191
-import com.rabie.tv2.features.main.runtime.createBootstrap191
-import com.rabie.tv2.features.main.runtime.cancelSourceRequests
-import com.rabie.tv2.features.main.runtime.createSourceCancellation191
-import com.rabie.tv2.features.main.runtime.createLifecycle191
-import com.rabie.tv2.features.main.runtime.createLiveWatch191
-import com.rabie.tv2.features.main.runtime.createInputRouter191
-import com.rabie.tv2.features.main.runtime.createInputResults191
-import com.rabie.tv2.features.main.runtime.createRemote191
-import com.rabie.tv2.features.main.runtime.createUiTasks191
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.playback.smart.*
+import com.rabie.tv2.domain.model.ChannelRecord
+import com.rabie.tv2.domain.playback.FreezeGuard191
+import com.rabie.tv2.domain.playback.Heartbeat191
+import com.rabie.tv2.domain.playback.SurfaceCoordinator191
+import com.rabie.tv2.domain.screen.LiveWatch191
+import com.rabie.tv2.domain.screen.ScreenBootstrap191
+import com.rabie.tv2.domain.screen.ScreenInputResults191
+import com.rabie.tv2.domain.screen.ScreenInputRouter191
+import com.rabie.tv2.domain.screen.ScreenLifecycle191
+import com.rabie.tv2.domain.screen.ScreenRemote191
+import com.rabie.tv2.domain.search.ChannelNameCleaner191
+import com.rabie.tv2.domain.sources.SourceCancellation191
 
 /** Fat-arrow helpers on the screen; each only routes to one binding. */
 internal fun MainScreenComposition191.traceRefresh156(event: kotlin.String): kotlin.Unit = binding_MainRefresh.traceRefresh156(event = event)

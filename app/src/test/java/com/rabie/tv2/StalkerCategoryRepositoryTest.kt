@@ -1,21 +1,25 @@
 package com.rabie.tv2
 
-import com.rabie.tv2.data.sources.StalkerCategoryRepository;
 import com.rabie.tv2.data.sources.StalkerCategoryRepository.Kind;
+import com.rabie.tv2.data.sources.StalkerCategoryRepository;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
-import com.rabie.tv2.features.catalogue.screen.clearLinkCache
-import com.rabie.tv2.features.catalogue.screen.saveSmartCache
-import com.rabie.tv2.features.catalogue.screen.setModeAfterLoad
-import com.rabie.tv2.features.main.navigation.cleanAllNames
-import com.rabie.tv2.features.main.navigation.setMode
-import com.rabie.tv2.features.main.ui.MainUi.showLoading
-import com.rabie.tv2.features.main.util.catalogueSnapshot136
-import com.rabie.tv2.features.sources.servers.MainFailover.failoverNext
-import com.rabie.tv2.features.sources.stalker.fetchStalkerLive
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.Assert.*;
 import org.junit.Test;
-
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.login.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.core.storage.*
+import com.rabie.tv2.data.sources.*
+import com.rabie.tv2.domain.sources.StalkerContentCoordinator
+import com.rabie.tv2.domain.sources.StalkerReconnectTopUp
+import com.rabie.tv2.domain.sources.StalkerSessionState191
+import com.rabie.tv2.features.main.navigation.*
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.features.sources.servers.MainFailover.*
 class StalkerCategoryRepositoryTest {
     private class Transport : TextRequestTransport {
         var url = ""

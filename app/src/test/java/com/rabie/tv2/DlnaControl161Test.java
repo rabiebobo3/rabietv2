@@ -1,10 +1,11 @@
 package com.rabie.tv2;
-import com.rabie.tv2.features.dlna.control.DlnaControl161;
-import java.io.*;
-import java.net.*;
-import java.nio.charset.StandardCharsets;
 import org.junit.Test;
 import static org.junit.Assert.*;
+import java.net.*;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import com.rabie.tv2.core.memory.*;
+import com.rabie.tv2.features.dlna.control.DlnaControl161;
 public class DlnaControl161Test {
  @Test public void plainFault(){assertEquals(701,DlnaControl161.faultCode("<errorCode>701</errorCode>"));}
  @Test public void namespacedFault(){assertEquals(714,DlnaControl161.faultCode("<u:errorCode xmlns:u='urn:test'> 714 </u:errorCode>"));}

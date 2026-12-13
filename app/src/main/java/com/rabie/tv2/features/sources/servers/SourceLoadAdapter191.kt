@@ -1,17 +1,19 @@
 package com.rabie.tv2.features.sources.servers
+
+import com.rabie.tv2.R
+
+import com.rabie.tv2.features.sources.binding.SourceLoadAdapter191Scope191
+
 import android.net.Uri
 import android.widget.Toast
 import com.rabie.tv2.domain.model.ServerRecord
 import com.rabie.tv2.domain.sources.SourceLoadCoordinator191
 import com.rabie.tv2.domain.sources.SourceLoadDispatcher191
-import com.rabie.tv2.features.catalogue.screen.setModeAfterLoad
-import com.rabie.tv2.features.sources.binding.SourceLoadAdapter191Scope191
-import com.rabie.tv2.features.sources.m3u.fetchM3U
-import com.rabie.tv2.features.sources.m3u.parse
-import com.rabie.tv2.features.sources.m3u.readLocalM3U
-import com.rabie.tv2.features.sources.stalker.fetchStalkerMacPortal
-import com.rabie.tv2.features.sources.xtream.fetchXtreamData
-import com.rabie.tv2.R
+import com.rabie.tv2.application.*
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.features.sources.m3u.*
+import com.rabie.tv2.features.sources.xtream.*
 
 /** Android/resource adapter. Protocol execution is bound independently from session policy. */
 internal fun SourceLoadAdapter191Scope191.createSourceLoader191(): SourceLoadCoordinator191 {

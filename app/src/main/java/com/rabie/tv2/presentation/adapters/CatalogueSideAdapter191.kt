@@ -6,6 +6,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.rabie.tv2.R;
 import com.rabie.tv2.domain.model.ChannelRecord;
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.playback.player.MainPlayer.*
 
 open class CatalogueSideAdapter191<T : ChannelRecord> : RecyclerView.Adapter<CatalogueSideAdapter191<T>.VH> {
 var items: MutableList<T> = ArrayList<T>()

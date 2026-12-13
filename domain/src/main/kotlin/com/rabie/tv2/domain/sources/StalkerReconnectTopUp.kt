@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.sources
-
 /** Reconnect continuation only; catalogue state and UI conditions stay at the adapter. */
 class StalkerReconnectTopUp(private val port: Port) {
     interface Port {

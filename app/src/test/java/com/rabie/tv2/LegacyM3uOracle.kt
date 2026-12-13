@@ -1,11 +1,9 @@
 package com.rabie.tv2
 
 import com.rabie.tv2.domain.catalogue.M3uRecord;
-import com.rabie.tv2.features.sources.m3u.addM3UItem
-import com.rabie.tv2.features.sources.m3u.getM3UAttr
-import com.rabie.tv2.features.sources.m3u.parseReader135
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import com.rabie.tv2.features.sources.m3u.*
 
 /** Frozen177 characterization oracle; not shipped. */
 class LegacyM3uOracle {

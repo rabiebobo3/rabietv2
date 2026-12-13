@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.catalogue
 
 import java.io.Reader;
 import java.io.Writer;
-
 /** Existing on-disk envelope; generic entries avoid depending on an Activity model. */
 class SmartCacheSnapshot<T> {
     val entries: MutableList<T> = ArrayList()

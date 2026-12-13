@@ -1,7 +1,6 @@
 package com.rabie.tv2.domain.library
 
 import com.rabie.tv2.domain.model.ChannelRecord;
-
 /** Screen-scoped personal library, independent of Activity, Android and serialization.
  * Legacy identity/copy/dedup/100-entry behavior is intentional; persistence happens after mutation.
  */

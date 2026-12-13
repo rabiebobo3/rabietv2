@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.sources
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class LiveErrorDispatchTest {
     @Test fun portalErrorReachesPortalHandlerBeforeGenericLiveRecovery() {
         var portal=0;var generic=0

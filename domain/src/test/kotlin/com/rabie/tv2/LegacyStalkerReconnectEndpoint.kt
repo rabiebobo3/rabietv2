@@ -2,7 +2,7 @@ package com.rabie.tv2
 
 import com.rabie.tv2.domain.sources.StalkerReconnectEndpoint.Address;
 import com.rabie.tv2.domain.sources.StalkerReconnectEndpoint.Endpoint;
-
+import com.rabie.tv2.domain.sources.StalkerReconnectEndpoint
 /** Frozen original normalization segment; platform parse supplied by tests. */
 object LegacyStalkerReconnectEndpoint {
  fun prepare(url:String,storedMac:String?,parse:(String)->Address):Endpoint? {

@@ -1,8 +1,12 @@
 package com.rabie.tv2.features.dlna.control;
+
 import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
 import java.util.regex.*;
+import com.rabie.tv2.core.storage.*;
+import com.rabie.tv2.domain.sources.*;
+import com.rabie.tv2.presentation.adapters.*;
 
 /** Bounded DLNA SOAP control transport. Diagnostic results never contain URLs or response text. */
 public final class DlnaControl161 {
@@ -11,8 +15,8 @@ public final class DlnaControl161 {
   public final int http, fault;
   public final String error;
   public final String stage, exception;
-  public Result(int http,int fault,String error){this(http,fault,error,"","");}
-  public Result(int http,int fault,String error,String stage,String exception){this.http=http;this.fault=fault;this.error=error;this.stage=stage;this.exception=exception;}
+  Result(int http,int fault,String error){this(http,fault,error,"","");}
+  Result(int http,int fault,String error,String stage,String exception){this.http=http;this.fault=fault;this.error=error;this.stage=stage;this.exception=exception;}
   public boolean success(){return http>=200&&http<300&&fault==0&&error.isEmpty();}
   public String diagnostic(){return (http>0?"HTTP "+http:"HTTP —")+(fault>0?" | UPnP "+fault:"")+(error.isEmpty()?"":" | "+error)+(stage.isEmpty()?"":" | "+stage)+(exception.isEmpty()?"":" | "+exception);}
  }

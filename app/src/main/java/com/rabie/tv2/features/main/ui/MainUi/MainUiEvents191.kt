@@ -1,4 +1,9 @@
 package com.rabie.tv2.features.main.ui.MainUi
+
+import com.rabie.tv2.R
+
+import com.rabie.tv2.features.main.binding.MainUiScope191
+
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -8,23 +13,20 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.core.ui.getT
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.dlna.live.dlnaDiscoverAndPlay
-import com.rabie.tv2.features.library.toggleFav
-import com.rabie.tv2.features.main.binding.MainUiScope191
-import com.rabie.tv2.features.main.navigation.setMode
-import com.rabie.tv2.features.main.navigation.setupVodRemoteControl
-import com.rabie.tv2.features.main.ui.showSettingsMenu
-import com.rabie.tv2.features.playback.player.MainPlayer.cycleAspect
-import com.rabie.tv2.features.playback.player.MainPlayer.playNext
-import com.rabie.tv2.features.playback.player.MainPlayer.playPrev
-import com.rabie.tv2.features.playback.player.MainPlayer.seek
-import com.rabie.tv2.features.playback.player.MainPlayer.showOverlay
-import com.rabie.tv2.features.playback.player.MainPlayer.togglePlay
-import com.rabie.tv2.R
 import java.io.*;
 import java.util.*;
+import com.rabie.tv2.application.*
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.dlna.live.*
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.features.library.*
+import com.rabie.tv2.features.main.navigation.*
+import com.rabie.tv2.features.playback.player.MainPlayer.*
+import com.rabie.tv2.core.ui.getT
+import com.rabie.tv2.features.main.ui.showSettingsMenu
 
 // ═══════════════════════════════════════════════════════════════════
 // MainUi.kt — الواجهة: التهيئة، الأحداث، اللوحة الجانبية، الشعار العائم، التحميل

@@ -1,19 +1,27 @@
 package com.rabie.tv2;
 
+import static org.junit.Assert.*;
+
 import com.rabie.tv2.domain.sources.RequestGenerations191;
 import com.rabie.tv2.domain.sources.SourceCancellation191;
-import com.rabie.tv2.features.dlna.movie.MovieRelay172;
-import com.rabie.tv2.features.dlna.movie.MovieRelay174;
-import com.rabie.tv2.features.sources.servers.SourceRequests191;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.List;
 import org.junit.Test;
-import static org.junit.Assert.*;
+import com.rabie.tv2.features.dlna.movie.MovieRelay172;
+import com.rabie.tv2.features.dlna.movie.MovieRelay174;
+import com.rabie.tv2.features.login.*;
+import com.rabie.tv2.features.main.MainActivity;
+import com.rabie.tv2.features.main.runtime.*;
+import com.rabie.tv2.features.sources.servers.SourceRequests191;
+import com.rabie.tv2.application.composition.main.MainScreenComposition191;
+import com.rabie.tv2.features.sources.binding.MainSourceCancellation191Scope191;
+import com.rabie.tv2.features.sources.session.SourceFeatureSession191;
+import com.rabie.tv2.presentation.adapters.*;
 
 /**
  * Verifies production wiring for {@link SourceCancellation191} and {@link RequestGenerations191}:

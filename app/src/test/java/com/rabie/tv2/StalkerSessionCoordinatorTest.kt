@@ -3,15 +3,25 @@ package com.rabie.tv2
 import com.rabie.tv2.data.sources.StalkerTokenDecoder;
 import com.rabie.tv2.domain.sources.StalkerSessionCoordinator;
 import com.rabie.tv2.domain.sources.StalkerSessionPort;
-import com.rabie.tv2.features.main.navigation.setMode
-import com.rabie.tv2.features.main.ui.MainUi.showLoading
-import com.rabie.tv2.features.sources.m3u.parse
-import com.rabie.tv2.features.sources.servers.MainFailover.failoverNext
-import com.rabie.tv2.features.sources.stalker.fetchStalkerContent
-import com.rabie.tv2.features.sources.stalker.finishStalkerReconnect
 import org.junit.Assert.*;
 import org.junit.Test;
-
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.login.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.core.storage.*
+import com.rabie.tv2.domain.account.*
+import com.rabie.tv2.domain.sources.*
+import com.rabie.tv2.domain.sources.StalkerApiUrl
+import com.rabie.tv2.domain.sources.StalkerPortalEndpoint
+import com.rabie.tv2.domain.sources.StalkerReconnectTopUp
+import com.rabie.tv2.domain.sources.StalkerSessionState191
+import com.rabie.tv2.domain.sources.TextRequestTransport
+import com.rabie.tv2.features.main.navigation.*
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.playback.player.*
+import com.rabie.tv2.features.sources.m3u.*
+import com.rabie.tv2.features.sources.servers.MainFailover.*
 class StalkerSessionCoordinatorTest {
 
     @Test fun actualSessionDeclarationsKeep191DefaultsAndBothAccessorDirections() {

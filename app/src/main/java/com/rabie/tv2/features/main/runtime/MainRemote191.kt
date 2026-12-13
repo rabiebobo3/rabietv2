@@ -1,4 +1,9 @@
 package com.rabie.tv2.features.main.runtime
+
+import com.rabie.tv2.R
+
+import com.rabie.tv2.features.main.binding.MainRemote191Scope191
+
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -8,26 +13,13 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.core.ui.getT
-import com.rabie.tv2.core.ui.rvOf
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import com.rabie.tv2.domain.screen.RemoteKeys191;
 import com.rabie.tv2.domain.screen.ScreenRemote191;
 import com.rabie.tv2.domain.screen.ScreenRemotePort191;
-import com.rabie.tv2.features.catalogue.screen.saveCustomOrder
-import com.rabie.tv2.features.catalogue.screen.saveGroupOrder
-import com.rabie.tv2.features.main.binding.MainRemote191Scope191
-import com.rabie.tv2.features.main.navigation.moveListFocus
-import com.rabie.tv2.features.main.ui.MainUi.hideSidePanelFull
-import com.rabie.tv2.features.main.ui.MainUi.showSidePanelFull
-import com.rabie.tv2.features.main.ui.showSettingsMenu
-import com.rabie.tv2.features.main.ui.toggleFull
-import com.rabie.tv2.features.playback.player.MainPlayer.seek
-import com.rabie.tv2.features.playback.player.MainPlayer.showOverlay
-import com.rabie.tv2.features.playback.player.MainPlayer.togglePlay
-import com.rabie.tv2.R
 import java.io.*;
 import java.util.*;
+import com.rabie.tv2.application.*
 
 internal fun MainRemote191Scope191.createRemote191(): ScreenRemote191<Ch, View, RecyclerView> {
 val screen = this

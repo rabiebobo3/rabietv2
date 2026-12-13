@@ -2,6 +2,7 @@ package com.rabie.tv2
 
 import com.google.gson.Gson;
 import com.rabie.tv2.domain.catalogue.SmartCacheSnapshot;
+import com.rabie.tv2.data.sources.*
 
 object LegacySmartCacheWriter {
  fun <T> write(target: java.io.Writer, nextChunk: (Int, Int) -> MutableList<T>, categories: SmartCacheSnapshot<T>, timestamp: Long, serverId: String) {

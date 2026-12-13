@@ -5,6 +5,8 @@ import com.rabie.tv2.data.sources.StoredServerRepository;
 import com.rabie.tv2.data.storage.PreferencesTextStore;
 import com.rabie.tv2.domain.sources.ServerRepository;
 import com.rabie.tv2.domain.storage.ListCodec;
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.sources.servers.*
 
 /** Android-only preference ownership. No cached repository/preferences alias or eager read.
  * Repository is rebuilt per access with current server preferences, as in the legacy adapter.

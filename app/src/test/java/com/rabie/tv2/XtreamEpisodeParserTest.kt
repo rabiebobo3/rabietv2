@@ -2,9 +2,10 @@ package com.rabie.tv2
 
 import com.google.gson.Gson;
 import com.rabie.tv2.data.sources.XtreamEpisodeParser;
-import com.rabie.tv2.features.sources.m3u.parse
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.domain.model.ChannelRecord
+import com.rabie.tv2.features.sources.m3u.*
 
 class XtreamEpisodeParserTest {
     private class Output {

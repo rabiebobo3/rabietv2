@@ -1,16 +1,19 @@
 package com.rabie.tv2.features.dlna.movie
-import android.content.ClipboardManager;
+
+import com.rabie.tv2.features.dlna.binding.MainMovieDlna174Scope191
+
 import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
-import com.rabie.tv2.DlnaCastService
-import com.rabie.tv2.features.dlna.binding.MainMovieDlna174Scope191
-import com.rabie.tv2.features.dlna.live.dlnaLanIp
-import com.rabie.tv2.features.main.runtime.sourceActivationLease
-import com.rabie.tv2.features.sources.stalker.isStalkerServer
-import com.rabie.tv2.features.sources.stalker.ultimate187Headers
 import java.net.URL;
+import com.rabie.tv2.application.*
+import com.rabie.tv2.features.dlna.live.*
+import com.rabie.tv2.features.dlna.live.DlnaCastService
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.portal.PlaybackDestination
 
 internal fun MainMovieDlna174Scope191.dlnaMovie174(ctrl: String, source: String, title: String, prepared187: Boolean = false) {
  if (!prepared187 && sourceRequests191.ultimate187Host?.handoffKnown(source, com.rabie.tv2.portal.PlaybackDestination.DLNA, ctrl) == true) return

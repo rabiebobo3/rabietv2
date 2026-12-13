@@ -3,6 +3,7 @@ package com.rabie.tv2
 import java.io.File;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.features.login.*
 
 class CatalogueJson135Test {
     @Test fun xtreamArray() {

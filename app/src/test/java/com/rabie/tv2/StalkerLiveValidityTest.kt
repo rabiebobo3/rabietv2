@@ -5,6 +5,8 @@ import com.rabie.tv2.domain.sources.TextRequestTransport;
 import java.io.File;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.domain.model.ChannelRecord
 
 class StalkerLiveValidityTest {
     private class Fixture {

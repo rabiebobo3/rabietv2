@@ -3,6 +3,8 @@ package com.rabie.tv2
 import com.rabie.tv2.features.catalogue.session.CatalogueFeatureSession191
 import org.junit.Assert.*
 import org.junit.Test
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.domain.model.ChannelRecord
 
 class CatalogueFeatureSession191Test {
     private fun session() = CatalogueFeatureSession191({}, {}, {})

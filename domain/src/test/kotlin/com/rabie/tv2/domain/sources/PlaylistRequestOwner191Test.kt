@@ -5,7 +5,6 @@ import org.junit.Test
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
-
 class PlaylistRequestOwner191Test {
     @Test fun delayedARegistrationCannotCancelOrReplaceB() {
         val owner = PlaylistRequestOwner191()

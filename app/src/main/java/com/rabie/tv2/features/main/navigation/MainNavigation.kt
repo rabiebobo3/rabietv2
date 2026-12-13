@@ -1,4 +1,9 @@
 package com.rabie.tv2.features.main.navigation
+
+import com.rabie.tv2.R
+
+import com.rabie.tv2.features.catalogue.binding.MainNavigationScope191
+
 import android.content.Context.INPUT_METHOD_SERVICE;
 import android.content.Intent;
 import android.os.*;
@@ -11,34 +16,28 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.core.navigation.BackRoute154
-import com.rabie.tv2.core.ui.getT
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import com.rabie.tv2.domain.model.ServerRecord as Server;
-import com.rabie.tv2.features.catalogue.binding.MainNavigationScope191
-import com.rabie.tv2.features.catalogue.screen.setModeAfterLoad
-import com.rabie.tv2.features.catalogue.screen.traceRefresh156
-import com.rabie.tv2.features.main.ui.createGroupAdapter191
-import com.rabie.tv2.features.main.ui.createItemAdapter191
-import com.rabie.tv2.features.main.ui.MainUi.hideSidePanelFull
-import com.rabie.tv2.features.main.ui.MainUi.showLoading
-import com.rabie.tv2.features.main.ui.showRootNavigation154
-import com.rabie.tv2.features.main.ui.toggleFull
-import com.rabie.tv2.features.main.util.databaseSnapshot136
-import com.rabie.tv2.features.playback.player.MainPlayer.showOverlay
-import com.rabie.tv2.features.sources.servers.getActiveServer
-import com.rabie.tv2.features.sources.stalker.fetchStalkerEpisodes
-import com.rabie.tv2.features.sources.stalker.fetchStalkerSeriesTree
-import com.rabie.tv2.features.sources.stalker.getSeriesId
-import com.rabie.tv2.features.sources.stalker.isStalkerServer
-import com.rabie.tv2.features.sources.stalker.loadStalkerMoviesInCategory
-import com.rabie.tv2.features.sources.stalker.loadStalkerSeriesInCategory
-import com.rabie.tv2.features.sources.stalker.openStalkerLiveGroup186
-import com.rabie.tv2.features.sources.xtream.fetchXtreamSeriesInfo
-import com.rabie.tv2.HomeActivity
-import com.rabie.tv2.R
 import java.io.*;
 import java.util.*;
+import com.rabie.tv2.application.*
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.core.navigation.BackRoute154
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.home.HomeActivity
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.sources.servers.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.domain.account.*
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.features.sources.xtream.*
+import com.rabie.tv2.presentation.adapters.*
+import com.rabie.tv2.core.ui.getT
+import com.rabie.tv2.features.playback.player.MainPlayer.showOverlay
 
 // ═══════════════════════════════════════════════════════════════════
 // MainNavigation.kt — التنقل: الأوضاع، المعرض، المجلدات، الرجوع، الريموت

@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.sources
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class XtreamConfiguration191Test {
     @Test fun configureKeepsOriginalNormalizationWithoutResettingCategories() {
         val values=listOf("", " http://host/// ", " / ", "ü?&=")

@@ -5,6 +5,9 @@ import com.rabie.tv2.data.sources.StalkerPageRepository;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.domain.model.ChannelRecord
 
 class StalkerPageValidityTest {
     private class Fixture {

@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.playback
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class SurfaceCoordinator191Test {
  private class Player {var pos=1000L;var playing=true;var state=3}
  private class View:SurfaceView191<Player> {

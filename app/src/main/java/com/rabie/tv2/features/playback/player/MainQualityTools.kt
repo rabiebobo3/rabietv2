@@ -1,4 +1,9 @@
 package com.rabie.tv2.features.playback.player
+
+import com.rabie.tv2.R
+
+import com.rabie.tv2.features.playback.binding.MainQualityToolsScope191
+
 import android.content.DialogInterface;
 import android.os.*;
 import android.os.Build;
@@ -10,16 +15,19 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.core.ui.PremiumDialogBuilder152
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.main.util.databaseSnapshot136
-import com.rabie.tv2.features.playback.binding.MainQualityToolsScope191
-import com.rabie.tv2.features.playback.player.MainPlayer.applySmartQ
-import com.rabie.tv2.features.playback.player.MainPlayer.playSmart
-import com.rabie.tv2.features.playback.recovery.primaryLive151
-import com.rabie.tv2.R
 import java.io.*;
 import java.util.*;
+import com.rabie.tv2.application.*
+import com.rabie.tv2.core.ui.PremiumDialogBuilder152
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.domain.playback.SmartQuality191
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.features.playback.player.MainPlayer.*
+import com.rabie.tv2.features.playback.recovery.*
+import com.rabie.tv2.presentation.adapters.*
 
 // ═══════════════════════════════════════════════════════════════════
 // MainQualityTools.kt — الجودة وقائمة الأدوات

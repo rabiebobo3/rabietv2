@@ -2,7 +2,7 @@ package com.rabie.tv2.domain.playback
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
+import com.rabie.tv2.domain.account.*
 class MovieCastCoordinator191Test {
     private class Host : MovieCastCoordinator191.Port<String> {
         var active = true; var ip = "192.168.1.2"; var failSet = false; var failPlay = false

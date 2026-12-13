@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.screen
-
 /** Ordered startup operations. Platform effects live in the Android port; no eager state snapshots.
  * An uncaught operation failure aborts later operations, matching the original onCreate sequence.
  */

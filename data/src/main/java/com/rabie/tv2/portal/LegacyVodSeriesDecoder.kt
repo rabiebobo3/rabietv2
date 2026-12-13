@@ -2,7 +2,6 @@ package com.rabie.tv2.portal
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-
 /** TV$fc: VOD seasons and explicit per-season episode rows are independent requests.
  * Episode tuple is id + season_id + original movie_id. series_number is a label only. */
 data class LegacyVodSeason(val id: String, val name: String, val number: String)

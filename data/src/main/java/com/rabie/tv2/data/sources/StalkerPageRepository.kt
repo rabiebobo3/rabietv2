@@ -4,7 +4,8 @@ import com.rabie.tv2.domain.model.ChannelRecord;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
 import org.json.JSONArray;
 import org.json.JSONObject;
-
+import com.rabie.tv2.domain.sources.StalkerApiUrl
+import com.rabie.tv2.domain.sources.StalkerPageBoundary
 /** Provider paging/mapping. Adapter owns counters, catalogue locks, progress UI and pumping. */
 class StalkerPageRepository<T : ChannelRecord>(
     private val transport: TextRequestTransport,

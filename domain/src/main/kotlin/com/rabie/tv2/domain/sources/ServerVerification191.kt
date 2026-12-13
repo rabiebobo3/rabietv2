@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.sources
-
 /** Owns compatibility verification state and synchronous loader admission, not network authentication. */
 class ServerVerification191 {
     var verified = false

@@ -2,6 +2,7 @@ package com.rabie.tv2.domain.playback
 
 import org.junit.Assert.*
 import org.junit.Test
+import com.rabie.tv2.domain.account.*
 
 class PlaybackPlayerOwner191Test {
     @Test fun staleSelectionCannotPromotePendingPlayer() {

@@ -1,4 +1,7 @@
 package com.rabie.tv2.features.offline.ui
+
+import com.rabie.tv2.features.offline.binding.MainDownloadsScope191
+
 import android.net.Uri;
 import android.os.*;
 import android.util.Base64;
@@ -10,18 +13,19 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.core.ui.extractUrlFromResponse
-import com.rabie.tv2.core.ui.getT
-import com.rabie.tv2.core.ui.PremiumDialogBuilder152
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.main.ui.isAdultContent
-import com.rabie.tv2.features.offline.binding.MainDownloadsScope191
-import com.rabie.tv2.features.offline.core.OfflineDownloads148
-import com.rabie.tv2.features.offline.core.OfflinePolicy148
-import com.rabie.tv2.features.sources.stalker.isStalkerServer
 import java.io.*;
 import java.util.*;
 import org.json.JSONObject;
+import com.rabie.tv2.application.*
+import com.rabie.tv2.core.ui.*
+import com.rabie.tv2.core.ui.PremiumDialogBuilder152
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.offline.core.OfflineDownloads148
+import com.rabie.tv2.features.offline.core.OfflinePolicy148
+import com.rabie.tv2.features.sources.stalker.*
 
 // ═══════════════════════════════════════════════════════════════════
 // MainDownloads.kt — التنزيل للمشاهدة بلا إنترنت (v148)

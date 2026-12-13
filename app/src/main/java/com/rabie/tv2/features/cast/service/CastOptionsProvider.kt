@@ -1,9 +1,11 @@
-package com.rabie.tv2
+package com.rabie.tv2.features.cast.service
 
 import android.content.Context;
 import com.google.android.gms.cast.framework.*;
 import com.google.android.gms.cast.framework.media.CastMediaOptions;
 import com.google.android.gms.cast.framework.media.NotificationOptions;
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
 
 class CastOptionsProvider : OptionsProvider {
  override fun getAdditionalSessionProviders(context: Context): MutableList<SessionProvider>? = null

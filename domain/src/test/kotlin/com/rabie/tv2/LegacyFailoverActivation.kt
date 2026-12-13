@@ -3,6 +3,7 @@ package com.rabie.tv2
 import com.rabie.tv2.domain.model.ServerRecord;
 import com.rabie.tv2.domain.sources.FailoverActivationCoordinator.Playback;
 import com.rabie.tv2.domain.sources.FailoverActivationCoordinator.Port;
+import com.rabie.tv2.domain.sources.FailoverActivationCoordinator
 
 /** Frozen original activation sequence; platform statement boundaries supplied by test port. */
 class LegacyFailoverActivation(private val port:Port<ServerRecord>) {

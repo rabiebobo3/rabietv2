@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.catalogue;
 
 import java.util.*;
 import java.util.regex.Pattern;
-
 /** Stable ordering, independent of Android; old ||| records are a literal delimiter, not escaped text. */
 public final class OrderPolicy {
     private OrderPolicy() {}

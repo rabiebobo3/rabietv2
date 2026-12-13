@@ -9,6 +9,29 @@ import com.rabie.tv2.core.ui.AndroidScreenHost191
 import com.rabie.tv2.features.playback.session.MainPlaybackResources191
 import com.rabie.tv2.features.sources.servers.SourceRequests191
 import com.rabie.tv2.core.contracts.XtreamCallback191
+import com.rabie.tv2.application.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.core.storage.ScreenPreferences191
+import com.rabie.tv2.domain.model.ChannelRecord
+import com.rabie.tv2.domain.model.ServerRecord
+import com.rabie.tv2.domain.playback.FreezeGuard191
+import com.rabie.tv2.domain.playback.PlaybackLinkCache191
+import com.rabie.tv2.domain.playback.PlaybackStartCoordinator191
+import com.rabie.tv2.domain.playback.SmartPlaybackState191
+import com.rabie.tv2.domain.sources.LiveLinkFlight
+import com.rabie.tv2.domain.sources.SourceRuntime191
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.features.playback.player.*
+import com.rabie.tv2.features.playback.player.Media3Preparation191
+import com.rabie.tv2.features.playback.recovery.*
+import com.rabie.tv2.features.sources.servers.MainFailover.*
+import com.rabie.tv2.features.sources.xtream.*
+import com.rabie.tv2.presentation.catalogue.CatalogueScreenState
+import com.rabie.tv2.presentation.catalogue.ScreenNavigationState191
+
 /** Only actions required by MainPlayer.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainPlayerScope191Actions {

@@ -1,4 +1,5 @@
 package com.rabie.tv2.presentation.catalogue
+import com.rabie.tv2.domain.account.*
 
 /** Activity-session paging ownership per kind/category, not one shared counter for every category. */
 class StalkerCategoryPages {

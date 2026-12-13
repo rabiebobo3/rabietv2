@@ -1,4 +1,7 @@
 package com.rabie.tv2.features.cast.ui
+
+import com.rabie.tv2.features.cast.binding.MainCastScope191
+
 import android.content.DialogInterface;
 import android.net.Uri;
 import android.os.*;
@@ -10,28 +13,32 @@ import androidx.media3.exoplayer.*;
 import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
-import com.google.android.gms.cast.framework.*;
 import com.google.android.gms.cast.MediaInfo;
 import com.google.android.gms.cast.MediaLoadOptions;
 import com.google.android.gms.cast.MediaMetadata;
+import com.google.android.gms.cast.framework.*;
 import com.google.android.gms.common.images.WebImage;
-import com.rabie.tv2.CastProxyService143
-import com.rabie.tv2.core.ui.getT
+import java.io.*;
+import java.util.*;
+import com.rabie.tv2.application.*
+import com.rabie.tv2.core.memory.*
 import com.rabie.tv2.core.ui.PremiumDialogBuilder152
-import com.rabie.tv2.features.cast.binding.MainCastScope191
 import com.rabie.tv2.features.cast.live.CastSwitch167
 import com.rabie.tv2.features.cast.live.LiveCast142
 import com.rabie.tv2.features.cast.live.LiveCastHandoff160
 import com.rabie.tv2.features.cast.live.LiveCastSource159
-import com.rabie.tv2.features.main.util.addDebug
-import com.rabie.tv2.features.playback.player.novaStopGuard9
-import com.rabie.tv2.features.playback.recovery.freezeStop9
-import com.rabie.tv2.features.playback.recovery.stopHeartbeat
-import com.rabie.tv2.features.sources.m3u.parse
-import com.rabie.tv2.features.sources.stalker.isStalkerServer
-import com.rabie.tv2.features.sources.stalker.ultimate187Headers
-import java.io.*;
-import java.util.*;
+import com.rabie.tv2.features.cast.service.CastProxyService143
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.domain.account.*
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.features.playback.player.*
+import com.rabie.tv2.features.playback.recovery.*
+import com.rabie.tv2.features.sources.m3u.*
+import com.rabie.tv2.portal.PlaybackDestination
+import com.rabie.tv2.core.ui.getT
 
 // ═══════════════════════════════════════════════════════════════════
 // MainCast.kt — Chromecast: الاتصال والتشغيل على الشاشة

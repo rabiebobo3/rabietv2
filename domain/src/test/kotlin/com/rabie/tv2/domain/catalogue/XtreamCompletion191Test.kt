@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.catalogue
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class XtreamCompletion191Test {
  @Test fun originalCompletionOrderAndFaultBoundariesRemainIdentical(){
   for(kind in listOf("live","movie","series","unknown",""))for(fault in -1..3)for(error in listOf(false,true)){

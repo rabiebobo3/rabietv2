@@ -8,6 +8,9 @@ import com.rabie.tv2.domain.search.SearchSession191
 import com.rabie.tv2.presentation.catalogue.CatalogueScreenState
 import com.rabie.tv2.presentation.catalogue.ScreenNavigationState191
 import com.rabie.tv2.presentation.catalogue.StalkerScreenState191
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.library.saveFavs
+import com.rabie.tv2.features.library.saveWatchHistory
 
 /**
  * Owns mutable state for one Main-screen catalogue session.

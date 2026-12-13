@@ -1,4 +1,5 @@
 package com.rabie.tv2.domain.screen
+import com.rabie.tv2.domain.sources.LiveErrorDispatch
 interface RecoveryGate191 {
  val key: String
  val since: Long

@@ -1,12 +1,13 @@
 package com.rabie.tv2;
 
-import com.rabie.tv2.core.diagnostics.BoundedDiagnostic169;
 import com.rabie.tv2.core.diagnostics.BoundedDiagnosticBuffer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import org.junit.Test;
 import static org.junit.Assert.*;
+import com.rabie.tv2.core.diagnostics.BoundedDiagnostic169;
+import com.rabie.tv2.core.memory.*;
 
 /** Regression coverage for extracting an implementation behind its stable facade. */
 public class DiagnosticArchitectureTest {

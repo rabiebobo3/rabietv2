@@ -3,7 +3,6 @@ package com.rabie.tv2
 import com.rabie.tv2.domain.sources.StalkerRequestCandidates;
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class StalkerRequestCandidatesTest {
     private fun tree(id: String, base: String = "https://portal/stalker_portal"): List<String> {
         val oldCalls = arrayListOf<String>(); val calls = arrayListOf<String>()

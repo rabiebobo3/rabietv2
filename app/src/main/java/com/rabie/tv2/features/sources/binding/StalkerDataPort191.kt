@@ -5,6 +5,7 @@ import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.sources.TextRequestTransport
 import org.json.JSONArray
 import org.json.JSONObject
+import com.rabie.tv2.features.main.runtime.*
 
 /** Stalker feature boundary. Provider decoding, mapping and HTTP adapters stay behind this port. */
 internal interface StalkerDataPort191 {

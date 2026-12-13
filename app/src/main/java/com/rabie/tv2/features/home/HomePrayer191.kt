@@ -1,4 +1,7 @@
 package com.rabie.tv2.features.home
+
+import com.rabie.tv2.R
+
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
@@ -6,9 +9,14 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import com.rabie.tv2.application.*
+import com.rabie.tv2.core.memory.*
 import com.rabie.tv2.core.ui.PremiumDialogBuilder152
 import com.rabie.tv2.features.guide.PrayerManager
-import com.rabie.tv2.R
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.core.storage.*
+import com.rabie.tv2.domain.sources.*
 
 /**
  * Prayer screen, adhan/weather and the location permission result.

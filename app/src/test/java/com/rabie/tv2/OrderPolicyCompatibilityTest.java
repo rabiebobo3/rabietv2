@@ -1,10 +1,11 @@
 package com.rabie.tv2;
 
-import com.rabie.tv2.compat.catalogue.OrderPolicy156;
 import com.rabie.tv2.domain.catalogue.OrderPolicy;
 import java.util.*;
 import org.junit.Test;
 import static org.junit.Assert.*;
+import com.rabie.tv2.compat.catalogue.OrderPolicy156;
+import com.rabie.tv2.features.main.runtime.*;
 
 /** Explicitly validates the retained legacy facade, separately from domain algorithm tests. */
 public class OrderPolicyCompatibilityTest {

@@ -1,7 +1,6 @@
 package com.rabie.tv2.domain.sources
 
 import com.rabie.tv2.domain.model.ServerRecord;
-
 /** Selection only, no server activation/network/player ownership. Exceptions remain caller-owned. */
 class FailoverTargetSelector<T : ServerRecord>(private val port: Port<T>) {
     interface Port<T : ServerRecord> {

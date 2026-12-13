@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.screen
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class SessionLifecycle191Test {
     @Test fun attachRegistersOnceAndCloseRemovesOnce() {
         val s = SessionLifecycle191<Any>(); var adds = 0; var removes = 0

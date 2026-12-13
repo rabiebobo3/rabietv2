@@ -1,4 +1,10 @@
 package com.rabie.tv2.features.sources.stalker
+
+import com.rabie.tv2.features.main.util.ST_WINDOW
+import com.rabie.tv2.features.main.util.ST_MAX_PAGES
+
+import com.rabie.tv2.features.sources.binding.MainStalkerCatalogueScope191
+
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -6,21 +12,19 @@ import androidx.media3.common.*;
 import androidx.media3.exoplayer.*;
 import androidx.recyclerview.widget.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.compat.catalogue.CatalogueStringRequest135
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.main.navigation.renderGallery
-import com.rabie.tv2.features.main.runtime.sourceActivationLease
-import com.rabie.tv2.features.main.ui.isAdultContent
-import com.rabie.tv2.features.main.ui.MainUi.bumpCatLoading
-import com.rabie.tv2.features.main.ui.MainUi.showLoading
-import com.rabie.tv2.features.main.ui.MainUi.startCatLoading
-import com.rabie.tv2.features.main.util.ST_MAX_PAGES
-import com.rabie.tv2.features.main.util.ST_WINDOW
-import com.rabie.tv2.features.sources.binding.MainStalkerCatalogueScope191
-import com.rabie.tv2.features.sources.m3u.loadData
 import java.io.*;
 import java.util.*;
-
+import com.rabie.tv2.application.*
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.domain.catalogue.CataloguePageCoordinator
+import com.rabie.tv2.domain.sources.ScopedTextTransport191
+import com.rabie.tv2.features.main.navigation.*
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.sources.m3u.*
 // ═══════════════════════════════════════════════════════════════════
 // MainStalker.kt — سيرفرات Stalker/MAC: الجلب والتشغيل والحلقات
 // (دوال امتداد على MainActivity: نُقلت حرفياً من MainActivity.kt بلا تغيير في المنطق)

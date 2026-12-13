@@ -4,6 +4,7 @@ import com.rabie.tv2.features.playback.session.MainRecoverySession191
 import com.rabie.tv2.domain.screen.*;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.features.login.*
 
 class MainRecoverySession191Test {
  @Test fun sessionsKeepIndependentMutableRecoveryState() {

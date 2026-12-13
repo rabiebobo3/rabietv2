@@ -1,9 +1,10 @@
 package com.rabie.tv2.core.memory
+
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import java.io.File;
-
+import com.rabie.tv2.core.diagnostics.Diag
 /**
  * 🧹 نظام الذاكرة الحديدي: تنظيف صامت وعميق في الخلفية كل 10 دقائق لأداء انسيابي بلا تشنّجات (مثالي لأجهزة TV ضعيفة الرام).
  */

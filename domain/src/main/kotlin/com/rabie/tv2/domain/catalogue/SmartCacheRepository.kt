@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.catalogue
-
 /** Storage boundary and save sequencing; snapshots own restoration policy, adapters own platform effects. */
 interface SmartCacheRepository<T> {
     fun load(serverId: String, ttlMillis: Long, onReadError: (Throwable) -> Unit,

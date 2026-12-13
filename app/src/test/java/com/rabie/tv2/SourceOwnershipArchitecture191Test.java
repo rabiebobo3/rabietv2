@@ -1,10 +1,15 @@
 package com.rabie.tv2;
 
-import com.rabie.tv2.features.sources.servers.SourceRequests191;
+import org.junit.Test;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import org.junit.Test;
 import static org.junit.Assert.*;
+import com.rabie.tv2.features.main.MainActivity;
+import com.rabie.tv2.features.sources.servers.SourceRequests191;
+import com.rabie.tv2.application.composition.main.MainScreenComposition191;
+import com.rabie.tv2.core.storage.*;
+import com.rabie.tv2.domain.sources.*;
+import com.rabie.tv2.features.sources.session.SourceFeatureSession191;
 
 /** Source boundary checks, deliberately not represented as Android lifecycle tests. */
 public class SourceOwnershipArchitecture191Test {

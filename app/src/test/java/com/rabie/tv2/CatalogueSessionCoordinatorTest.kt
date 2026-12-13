@@ -4,7 +4,8 @@ import com.rabie.tv2.domain.catalogue.CatalogueSessionCoordinator;
 import com.rabie.tv2.domain.catalogue.CatalogueSessionPort;
 import org.junit.Assert.*;
 import org.junit.Test;
-
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.main.runtime.*
 class CatalogueSessionCoordinatorTest {
     private class Port : CatalogueSessionPort {
         var isValid = true

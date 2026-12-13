@@ -8,6 +8,10 @@ import com.rabie.tv2.data.storage.GsonListCodec;
 import com.rabie.tv2.domain.storage.TextStore;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.domain.model.ServerRecord
+import com.rabie.tv2.features.login.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.sources.m3u.*
 
 class RepositoryArchitectureTest {
     private class MemoryStore : TextStore {

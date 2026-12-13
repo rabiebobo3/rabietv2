@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.catalogue
-
 /** Presentation port: state/lifecycle, portal renewal, scheduling and UI belong to adapters. */
 interface CatalogueSessionPort {
     fun valid(): Boolean

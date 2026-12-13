@@ -3,6 +3,16 @@ import com.rabie.tv2.core.ui.tasks.MainUiTasks191
 
 import com.rabie.tv2.core.ui.AndroidBindingContext191
 import com.rabie.tv2.core.ui.AndroidScreenHost191
+import com.rabie.tv2.features.cast.ui.*
+import com.rabie.tv2.features.dlna.live.*
+import com.rabie.tv2.features.dlna.movie.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.domain.catalogue.CatalogueRefreshState191
+import com.rabie.tv2.domain.sources.StalkerSessionState191
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.playback.recovery.*
+import com.rabie.tv2.portal.SessionKey
+
 /** Only actions required by MainPortalComposition191.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainPortalComposition191Scope191Actions {

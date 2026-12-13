@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.playback
-
 /** Return 1 for the first retry, 2 for rescue, 0 for a duplicate callback. */
 class LiveFailureBudget136 {
     private var key = ""

@@ -1,11 +1,9 @@
-package com.rabie.tv2
+package com.rabie.tv2.features.offline.ui
 
-import android.content.Intent
 import android.os.Bundle
+import android.content.Intent
 import android.view.KeyEvent
 import com.rabie.tv2.core.ui.AndroidCompatActivityHost191
-import com.rabie.tv2.features.offline.ui.OfflinePlayerPresentation191
-
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 /** Framework entry point only; presentation and feature state are not exposed. */
 class OfflinePlayerActivity148 : androidx.appcompat.app.AppCompatActivity() {

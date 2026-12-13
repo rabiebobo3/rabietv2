@@ -1,4 +1,9 @@
 package com.rabie.tv2.features.sources.servers
+
+import com.rabie.tv2.R
+
+import com.rabie.tv2.features.sources.binding.MainServersScope191
+
 import android.content.Context.MODE_PRIVATE;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -18,29 +23,30 @@ import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.FirebaseDatabase;
-import com.rabie.tv2.core.ui.PremiumDialogBuilder152
 import com.rabie.tv2.domain.model.ServerRecord as Server;
-import com.rabie.tv2.features.catalogue.screen.clearLinkCache
-import com.rabie.tv2.features.main.runtime.failoverActivationStarted
-import com.rabie.tv2.features.main.runtime.sourceActivationLease
-import com.rabie.tv2.features.main.ui.animateDialogShow
-import com.rabie.tv2.features.main.ui.createServerAdapter191
-import com.rabie.tv2.features.main.ui.MainUi.showLoading
-import com.rabie.tv2.features.main.util.addDebug
-import com.rabie.tv2.features.main.util.databaseSnapshot136
-import com.rabie.tv2.features.playback.player.MainPlayer.saveCurrentPlaybackTime
-import com.rabie.tv2.features.playback.recovery.startLiveVerify
-import com.rabie.tv2.features.sources.binding.MainServersScope191
-import com.rabie.tv2.features.sources.m3u.loadData
-import com.rabie.tv2.LoginActivity
-import com.rabie.tv2.R
 import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.*;
 import org.json.JSONArray;
 import org.json.JSONObject;
-
+import com.rabie.tv2.application.*
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.core.ui.PremiumDialogBuilder152
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.login.LoginActivity
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.domain.sources.ServerRepository
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.features.playback.player.MainPlayer.*
+import com.rabie.tv2.features.playback.recovery.*
+import com.rabie.tv2.features.sources.m3u.*
+import com.rabie.tv2.presentation.adapters.*
+import com.rabie.tv2.presentation.adapters.CatalogueServerAdapter191
 // ═══════════════════════════════════════════════════════════════════
 // MainServers.kt — إدارة السيرفرات: القائمة، السحابة، الفحص، الحساب
 // (دوال امتداد على MainActivity: نُقلت حرفياً من MainActivity.kt بلا تغيير في المنطق)

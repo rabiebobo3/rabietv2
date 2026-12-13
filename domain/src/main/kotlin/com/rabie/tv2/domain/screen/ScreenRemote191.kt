@@ -1,7 +1,6 @@
 package com.rabie.tv2.domain.screen
 
 import java.util.Collections;
-
 /** Values supplied by Android at the boundary; this routing policy imports no platform classes. */
 
 data class RemoteKeys191(

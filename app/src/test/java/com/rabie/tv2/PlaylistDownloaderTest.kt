@@ -7,6 +7,7 @@ import java.net.URL;
 import java.nio.file.Files;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.features.login.*
 
 class PlaylistDownloaderTest {
     private class Connection(private val status: Int, private val body: InputStream) : HttpURLConnection(URL("http://fixture/")) {

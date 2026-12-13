@@ -3,15 +3,13 @@ package com.rabie.tv2
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import com.rabie.tv2.domain.sources.StalkerSeasonIdentity;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
-import com.rabie.tv2.features.main.navigation.findChById
-import com.rabie.tv2.features.main.ui.isAdultContent
-import com.rabie.tv2.features.sources.stalker.fetchStalkerEpisodesRequest
-import com.rabie.tv2.features.sources.stalker.finishEpisodesLoad
-import com.rabie.tv2.features.sources.stalker.getEpisodesForParent
-import com.rabie.tv2.features.sources.stalker.isSameMacPortalSeason
 import org.json.JSONArray;
 import org.json.JSONObject;
-
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.domain.sources.*
+import com.rabie.tv2.features.main.navigation.*
 /** Frozen pre-extraction network response handler; transport/UI seams only. */
 class LegacyStalkerEpisodesRequest(private val transport: TextRequestTransport) {
  val database = arrayListOf<Ch>()

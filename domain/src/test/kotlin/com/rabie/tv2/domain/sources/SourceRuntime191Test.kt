@@ -3,7 +3,6 @@ package com.rabie.tv2.domain.sources
 import com.rabie.tv2.domain.model.ServerRecord;
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class SourceRuntime191Test {
     @Test fun assignmentPreservesCancellationReentryFailureAndSharedLeaseRevocation() {
         for(mode in 0..3) {

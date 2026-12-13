@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.playback
-
 /** Selection/start sequencing only. Media3, widgets, persistence and network are explicit effects. */
 class PlaybackStartCoordinator191<C>(private val port: Port<C>) {
     interface Port<C> {

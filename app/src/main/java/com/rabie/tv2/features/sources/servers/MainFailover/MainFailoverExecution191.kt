@@ -1,4 +1,7 @@
 package com.rabie.tv2.features.sources.servers.MainFailover
+
+import com.rabie.tv2.features.sources.binding.MainFailoverScope191
+
 import android.content.Context.MODE_PRIVATE;
 import android.os.*;
 import android.view.*;
@@ -11,23 +14,27 @@ import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.FirebaseDatabase;
-import com.rabie.tv2.core.ui.getT
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import com.rabie.tv2.domain.model.ServerRecord as Server;
-import com.rabie.tv2.features.catalogue.screen.clearLinkCache
-import com.rabie.tv2.features.catalogue.screen.finishRefresh151
-import com.rabie.tv2.features.main.runtime.cancelSourceRequests
-import com.rabie.tv2.features.main.ui.MainUi.showLoading
-import com.rabie.tv2.features.main.util.databaseSnapshot136
-import com.rabie.tv2.features.playback.player.MainPlayer.actuallyPlayChannel
-import com.rabie.tv2.features.playback.player.MainPlayer.playChannel
-import com.rabie.tv2.features.playback.player.MainPlayer.reprepareCurrent
-import com.rabie.tv2.features.sources.binding.MainFailoverScope191
-import com.rabie.tv2.features.sources.servers.activateServerForFailover
-import com.rabie.tv2.features.sources.servers.getServersList
 import java.io.*;
 import java.net.URL;
 import java.util.*;
+import com.rabie.tv2.application.*
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.sources.servers.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.domain.account.*
+import com.rabie.tv2.domain.sources.FailoverActivationCoordinator
+import com.rabie.tv2.domain.sources.FailoverReadinessPoller
+import com.rabie.tv2.domain.sources.FailoverRetryGate
+import com.rabie.tv2.domain.sources.FailoverTargetSelector
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.features.playback.player.MainPlayer.*
+import com.rabie.tv2.core.ui.getT
 
 // ═══════════════════════════════════════════════════════════════════
 // MainFailover.kt — السيرفرات الاحتياطية والتحويل عند الفشل

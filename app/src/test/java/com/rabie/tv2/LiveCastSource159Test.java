@@ -1,7 +1,8 @@
 package com.rabie.tv2;
-import com.rabie.tv2.features.cast.live.LiveCastSource159;
 import org.junit.Test;
 import static org.junit.Assert.*;
+import com.rabie.tv2.features.cast.live.LiveCastSource159;
+import com.rabie.tv2.features.main.runtime.*;
 public class LiveCastSource159Test {
  @Test public void liveUsesResolvedPortalLink(){assertEquals("https://edge/ch/1?token=abc",LiveCastSource159.select(true,"http://portal/ch/1_","https://edge/ch/1?token=abc"));}
  @Test public void vodUnchanged(){assertEquals("https://vod/movie.mp4",LiveCastSource159.select(false,"https://vod/movie.mp4","https://different/movie.mp4"));}

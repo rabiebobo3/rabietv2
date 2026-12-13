@@ -9,6 +9,13 @@ import android.view.Window
 import androidx.activity.OnBackPressedDispatcher
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleRegistry
+import org.junit.Assert.*
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import com.rabie.tv2.application.*
 import com.rabie.tv2.core.ui.AndroidScreenHost191
 import com.rabie.tv2.features.home.HomeAccount191
 import com.rabie.tv2.features.home.HomeChrome191
@@ -16,22 +23,16 @@ import com.rabie.tv2.features.home.HomeMatches191
 import com.rabie.tv2.features.home.HomePrayer191
 import com.rabie.tv2.features.home.HomePreferences191
 import com.rabie.tv2.features.home.HomeRows191
+import com.rabie.tv2.features.login.*
 import com.rabie.tv2.features.login.LoginAuthController191
 import com.rabie.tv2.features.login.LoginAuthState191
 import com.rabie.tv2.features.login.LoginAuthUi191
 import com.rabie.tv2.features.login.LoginNotifications191
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.updates.*
 import com.rabie.tv2.features.updates.HomeUpdateState191
-import com.rabie.tv2.features.updates.LoginContinuation191
 import com.rabie.tv2.features.updates.LoginUpdateBinding191
 import com.rabie.tv2.features.updates.LoginUpdateState191
-import com.rabie.tv2.features.updates.result191
-import org.junit.Assert.*
-import org.junit.runner.RunWith
-import org.junit.Test
-import org.robolectric.annotation.Config
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
-
 /** Authentication and update scopes are driven only through their explicit ports. */
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, sdk = [28])

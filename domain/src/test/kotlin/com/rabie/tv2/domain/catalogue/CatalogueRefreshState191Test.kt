@@ -2,7 +2,7 @@ package com.rabie.tv2.domain.catalogue
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
+import com.rabie.tv2.domain.account.*
 class CatalogueRefreshState191Test {
     private class Frozen {
         var active=false;var provider=false;var server="";var generation=0

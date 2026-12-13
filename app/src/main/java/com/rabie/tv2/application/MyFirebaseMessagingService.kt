@@ -1,4 +1,6 @@
-package com.rabie.tv2
+package com.rabie.tv2.application
+
+import com.rabie.tv2.R
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -10,6 +12,8 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
+import com.rabie.tv2.features.login.LoginActivity
+import com.rabie.tv2.core.diagnostics.Diag
 
 class MyFirebaseMessagingService : FirebaseMessagingService() {
  public override fun onMessageReceived(msg: RemoteMessage) {

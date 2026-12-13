@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.catalogue
 
 import java.io.BufferedReader;
 import java.util.regex.Pattern;
-
 /**
  * Streaming playlist parser without Android, Activity, network or storage dependencies.
  * The caller owns the reader, catalogue mutations and order assignment.

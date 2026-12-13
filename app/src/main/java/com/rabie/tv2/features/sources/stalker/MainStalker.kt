@@ -1,4 +1,7 @@
 package com.rabie.tv2.features.sources.stalker
+
+import com.rabie.tv2.features.sources.binding.MainStalkerScope191
+
 import android.net.Uri;
 import android.os.*;
 import android.util.Base64;
@@ -10,19 +13,21 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.core.ui.extractUrlFromResponse
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.catalogue.screen.getCachedLink
-import com.rabie.tv2.features.catalogue.screen.putCachedLink
-import com.rabie.tv2.features.main.runtime.sourceActivationLease
-import com.rabie.tv2.features.main.ui.MainUi.showLoading
-import com.rabie.tv2.features.playback.player.MainPlayer.playChannel
-import com.rabie.tv2.features.playback.player.MainPlayer.posKey
-import com.rabie.tv2.features.playback.player.playNovaPlay
-import com.rabie.tv2.features.sources.binding.MainStalkerScope191
 import java.io.*;
 import java.util.*;
 import org.json.JSONObject;
+import com.rabie.tv2.application.*
+import com.rabie.tv2.core.ui.*
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.domain.sources.StalkerPlaybackCommand
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.playback.player.*
+import com.rabie.tv2.features.playback.player.MainPlayer.*
+import com.rabie.tv2.presentation.adapters.*
 
 // ═══════════════════════════════════════════════════════════════════
 // MainStalker.kt — سيرفرات Stalker/MAC: الجلب والتشغيل والحلقات

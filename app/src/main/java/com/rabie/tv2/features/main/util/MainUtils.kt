@@ -1,5 +1,7 @@
 package com.rabie.tv2.features.main.util
-import com.rabie.tv2.CatalogueSafety136
+
+import com.rabie.tv2.features.main.binding.MainUtilsScope191
+
 import android.content.Context.CONNECTIVITY_SERVICE;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
@@ -13,11 +15,15 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.core.diagnostics.BoundedDiagnostic169
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.main.binding.MainUtilsScope191
 import java.io.*;
 import java.util.*;
+import com.rabie.tv2.core.diagnostics.BoundedDiagnostic169
+import com.rabie.tv2.domain.compat.CatalogueSafety136
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.core.storage.*
 
 // ═══════════════════════════════════════════════════════════════════
 // MainUtils.kt — أدوات مساعدة عامة

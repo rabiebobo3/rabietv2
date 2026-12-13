@@ -2,9 +2,11 @@ package com.rabie.tv2
 
 import com.google.gson.Gson;
 import com.rabie.tv2.data.sources.XtreamCatalogueParser;
-import com.rabie.tv2.features.main.ui.isAdultContent
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.data.sources.*
+import com.rabie.tv2.domain.model.ChannelRecord
 
 class XtreamCatalogueParserTest {
     private fun compare(kind: String, json: String?, kids: Boolean = false, repeatLoad: Boolean = false): LegacyXtreamParser {

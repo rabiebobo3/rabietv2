@@ -6,6 +6,7 @@ import javax.xml.transform.*;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 import org.w3c.dom.*;
+import com.rabie.tv2.core.storage.*;
 public final class MovieXml174 {
  private static String xml(Document d)throws Exception {Transformer t=TransformerFactory.newInstance().newTransformer();t.setOutputProperty(OutputKeys.ENCODING,"UTF-8");t.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION,"yes");StringWriter w=new StringWriter();t.transform(new DOMSource(d),new StreamResult(w));return w.toString();}
  private static Element child(Document d,Element p,String ns,String name,String text){Element e=d.createElementNS(ns,name);if(text!=null)e.setTextContent(text);p.appendChild(e);return e;}

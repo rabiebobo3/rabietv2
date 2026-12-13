@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.sources
-
 /** Initial portal input preparation only; UI errors and handshake remain caller-owned. */
 object StalkerPortalEndpoint {
     interface Address {

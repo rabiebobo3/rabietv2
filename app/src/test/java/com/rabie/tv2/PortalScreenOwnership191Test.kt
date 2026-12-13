@@ -1,11 +1,12 @@
 package com.rabie.tv2
 
-import com.rabie.tv2.core.contracts.PortalScreenPort191
-import com.rabie.tv2.core.contracts.PortalScreenSnapshot191
-import com.rabie.tv2.features.sources.stalker.Ultimate187Host
 import com.rabie.tv2.portal.*
 import org.junit.Assert.*
 import org.junit.Test
+import com.rabie.tv2.core.contracts.PortalScreenPort191
+import com.rabie.tv2.core.contracts.PortalScreenSnapshot191
+import com.rabie.tv2.features.login.*
+import com.rabie.tv2.features.sources.stalker.Ultimate187Host
 
 class PortalScreenOwnership191Test {
     private class Port : PortalScreenPort191 {

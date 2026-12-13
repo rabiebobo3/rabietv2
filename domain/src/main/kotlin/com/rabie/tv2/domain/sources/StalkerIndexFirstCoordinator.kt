@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.sources
-
 /** Publish the small browsing index before fetching the full live-channel snapshot.
  * Keeps the existing full live snapshot for global search/offline catalogue compatibility;
  * movie/series entries remain fetched by the existing per-category loaders.

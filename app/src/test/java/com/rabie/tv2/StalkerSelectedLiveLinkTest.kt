@@ -6,6 +6,7 @@ import java.net.URLDecoder;
 import java.net.URLEncoder;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.features.login.*
 
 /** Selected-channel request contract, including a portal with only one valid play token.
  * The scripted portal is not evidence of the user's actual provider policy.

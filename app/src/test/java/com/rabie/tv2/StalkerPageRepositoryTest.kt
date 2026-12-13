@@ -1,15 +1,18 @@
 package com.rabie.tv2
 
 import com.google.gson.Gson;
-import com.rabie.tv2.data.sources.StalkerPageRepository;
 import com.rabie.tv2.data.sources.StalkerPageRepository.Kind;
+import com.rabie.tv2.data.sources.StalkerPageRepository;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
-import com.rabie.tv2.features.main.ui.isAdultContent
-import com.rabie.tv2.features.main.ui.MainUi.bumpCatLoading
-import com.rabie.tv2.features.sources.stalker.pumpStalkerMovies
-import com.rabie.tv2.features.sources.stalker.pumpStalkerSeries
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.features.login.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.domain.catalogue.CataloguePageState
+import com.rabie.tv2.domain.model.ChannelRecord
+import com.rabie.tv2.features.main.ui.MainUi.*
 
 class StalkerPageRepositoryTest {
 

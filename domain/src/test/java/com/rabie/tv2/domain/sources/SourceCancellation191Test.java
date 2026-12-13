@@ -13,7 +13,6 @@ import java.util.concurrent.CyclicBarrier;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.Test;
-
 public class SourceCancellation191Test {
     private static final class Rig {
         final List<String> log = Collections.synchronizedList(new ArrayList<String>());

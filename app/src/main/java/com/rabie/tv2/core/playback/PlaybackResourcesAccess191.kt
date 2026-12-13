@@ -3,6 +3,7 @@ package com.rabie.tv2.core.playback
 import android.widget.TextView
 import androidx.media3.exoplayer.ExoPlayer
 import com.rabie.tv2.domain.model.ChannelRecord
+import com.rabie.tv2.domain.account.*
 
 /**
  * Narrow application-level port for features that coordinate with the active playback session.

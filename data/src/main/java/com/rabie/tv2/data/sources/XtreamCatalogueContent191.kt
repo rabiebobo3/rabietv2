@@ -3,7 +3,6 @@ package com.rabie.tv2.data.sources
 import com.rabie.tv2.domain.catalogue.CatalogueStore191;
 import com.rabie.tv2.domain.model.ChannelRecord;
 import com.rabie.tv2.domain.sources.XtreamSessionState191;
-
 /** Binds provider decoding to live catalogue storage; no Activity, Android, UI or network.
  * Parser is constructed per response after the same category/duplicate snapshot reads.
  * Keep original catch boundaries, separate locks and current collection reads per access.

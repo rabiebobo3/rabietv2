@@ -1,5 +1,8 @@
 package com.rabie.tv2.application.composition.main
 
+import com.rabie.tv2.*
+import com.rabie.tv2.presentation.screen.MainViewBindings191
+
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.ConnectivityManager;
@@ -18,38 +21,41 @@ import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
+import com.rabie.tv2.domain.model.ChannelRecord;
+import com.rabie.tv2.domain.model.ServerRecord;
+import java.io.*;
+import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import com.rabie.tv2.core.memory.*
 import com.rabie.tv2.core.ui.AndroidBindingContext191
 import com.rabie.tv2.core.ui.AndroidScreenHost191
 import com.rabie.tv2.core.ui.BindingCache191
-import com.rabie.tv2.domain.model.ChannelRecord;
-import com.rabie.tv2.domain.model.ServerRecord;
-import com.rabie.tv2.features.catalogue.screen.saveSmartCacheInternal
-import com.rabie.tv2.features.catalogue.screen.traceRefresh156
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.runtime.AndroidInputExtras191
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.playback.smart.*
+import com.rabie.tv2.features.playback.smart.AndroidHeartbeatTaskScheduler191
+import com.rabie.tv2.features.sources.servers.ServerScreenResources191
+import com.rabie.tv2.features.sources.servers.SourceRequests191
+import com.rabie.tv2.core.concurrency.CoalescingTask
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.core.storage.ScreenPreferences191
+import com.rabie.tv2.data.storage.GsonListCodec
+import com.rabie.tv2.domain.account.*
+import com.rabie.tv2.domain.playback.HeartbeatTaskOwner191
+import com.rabie.tv2.domain.sources.LiveLinkFlight
+import com.rabie.tv2.domain.sources.SourceCancellation191
+import com.rabie.tv2.features.cast.session.CastFeatureSession191
+import com.rabie.tv2.features.catalogue.session.CatalogueFeatureSession191
+import com.rabie.tv2.features.dlna.session.DlnaFeatureSession191
+import com.rabie.tv2.features.playback.session.PlaybackFeatureSession191
+import com.rabie.tv2.features.sources.session.SourceFeatureSession191
+import com.rabie.tv2.presentation.dialogs.ScreenNavigationDialogs191
 import com.rabie.tv2.features.library.saveFavs
 import com.rabie.tv2.features.library.saveWatchHistory
 import com.rabie.tv2.features.main.navigation.createChannelNameCleaner191
 import com.rabie.tv2.features.main.navigation.returnToHome
-import com.rabie.tv2.features.main.runtime.AndroidInputExtras191
-import com.rabie.tv2.features.main.runtime.cancelSourceRequests
-import com.rabie.tv2.features.main.runtime.createBootstrap191
-import com.rabie.tv2.features.main.runtime.createInputResults191
-import com.rabie.tv2.features.main.runtime.createInputRouter191
-import com.rabie.tv2.features.main.runtime.createLifecycle191
-import com.rabie.tv2.features.main.runtime.createLiveWatch191
-import com.rabie.tv2.features.main.runtime.createRemote191
-import com.rabie.tv2.features.main.runtime.createSourceCancellation191
-import com.rabie.tv2.features.main.runtime.createUiTasks191
-import com.rabie.tv2.features.main.runtime.voiceResult191
-import com.rabie.tv2.features.main.ui.createSurface191
-import com.rabie.tv2.features.playback.smart.AndroidHeartbeatTaskScheduler191
-import com.rabie.tv2.features.playback.smart.createFreezeGuard191
-import com.rabie.tv2.features.playback.smart.createHeartbeat191
-import com.rabie.tv2.features.sources.servers.ServerScreenResources191
-import com.rabie.tv2.features.sources.servers.SourceRequests191
-import com.rabie.tv2.presentation.screen.MainViewBindings191
-import java.io.*;
-import java.util.*;
-import java.util.concurrent.atomic.AtomicInteger;
 
 /** Private composition root. It constructs capabilities, but is never a feature dependency. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])

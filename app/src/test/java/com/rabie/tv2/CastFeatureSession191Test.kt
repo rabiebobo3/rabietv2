@@ -3,6 +3,7 @@ package com.rabie.tv2
 import com.rabie.tv2.features.cast.session.CastFeatureSession191
 import org.junit.Assert.*
 import org.junit.Test
+import com.rabie.tv2.features.main.runtime.*
 
 class CastFeatureSession191Test {
     @Test fun castSdkSessionOwnerIsNotSharedAcrossScreens() {

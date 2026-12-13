@@ -1,4 +1,5 @@
 package com.rabie.tv2
+import com.rabie.tv2.data.sources.CatalogueReplySource
 
 /** Compatibility for legacy test fixtures: exercise the real injected reader boundary. */
 internal object CatalogueJson135 {

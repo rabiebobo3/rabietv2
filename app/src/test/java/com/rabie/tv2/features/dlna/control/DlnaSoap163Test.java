@@ -1,16 +1,17 @@
-package com.rabie.tv2;
-import com.rabie.tv2.features.dlna.control.DlnaControl161;
-import com.rabie.tv2.features.dlna.control.DlnaSoap163;
-import java.io.*;
-import java.net.*;
-import javax.xml.parsers.*;
+package com.rabie.tv2.features.dlna.control;
 import org.junit.Test;
+import static org.junit.Assert.*;
+import javax.xml.parsers.*;
 import org.w3c.dom.*;
 import org.xml.sax.InputSource;
-import static org.junit.Assert.*;
+import java.io.*;
+import java.net.*;
+import com.rabie.tv2.features.dlna.control.DlnaControl161;
+import com.rabie.tv2.features.dlna.control.DlnaSoap163;
+import com.rabie.tv2.features.sources.m3u.*;
 public class DlnaSoap163Test {
- static final String SERVICE="urn:schemas-upnp-org:service:AVTransport:1";
- static Document parse(String s)throws Exception{return DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(new InputSource(new StringReader(s)));}
+ public static final String SERVICE="urn:schemas-upnp-org:service:AVTransport:1";
+ public static Document parse(String s)throws Exception{return DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(new InputSource(new StringReader(s)));}
  @Test public void ampersandUrlRoundtrip()throws Exception{String u="http://edge/movie.mp4?a=1&b=a%2Fb+Q";Document d=parse(DlnaSoap163.setUri(SERVICE,u,"فيلم", "video/mp4",true));assertEquals(u,d.getElementsByTagName("CurrentURI").item(0).getTextContent());}
  @Test public void nestedTitleEscapedExactlyOnce()throws Exception{String title="فيلم & <عنوان> \"Q\"";Document d=parse(DlnaSoap163.setUri(SERVICE,"http://edge/a?a=1&b=2",title,"video/mp4",true));Document didl=parse(d.getElementsByTagName("CurrentURIMetaData").item(0).getTextContent());assertEquals(title,didl.getElementsByTagName("dc:title").item(0).getTextContent());assertEquals("http://edge/a?a=1&b=2",didl.getElementsByTagName("res").item(0).getTextContent());}
  @Test public void movieNotFalselyTs()throws Exception{Document d=parse(DlnaSoap163.metadata("http://edge/a","Movie","video/mp4"));assertEquals("http-get:*:video/mp4:*",((Element)d.getElementsByTagName("res").item(0)).getAttribute("protocolInfo"));}

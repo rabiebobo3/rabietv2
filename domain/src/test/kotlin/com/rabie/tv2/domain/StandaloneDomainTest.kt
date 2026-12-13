@@ -8,7 +8,7 @@ import com.rabie.tv2.domain.sources.StalkerSeasonIdentity;
 import com.rabie.tv2.domain.sources.XtreamApiAddress;
 import org.junit.Assert.*;
 import org.junit.Test;
-
+import com.rabie.tv2.domain.sources.*
 /** These tests compile/run without depending on :app or any Android classes. */
 class StandaloneDomainTest {
     @Test fun channelModelCanBeConstructedWithoutActivity() {

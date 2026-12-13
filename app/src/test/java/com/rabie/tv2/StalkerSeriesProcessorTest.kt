@@ -3,16 +3,16 @@ package com.rabie.tv2
 import com.google.gson.Gson;
 import com.rabie.tv2.data.sources.StalkerSeasonFolderMapper;
 import com.rabie.tv2.data.sources.StalkerSeriesProcessor;
-import com.rabie.tv2.features.main.navigation.findChById
-import com.rabie.tv2.features.sources.stalker.createStalkerEpisode
-import com.rabie.tv2.features.sources.stalker.fetchStalkerEpisodes
-import com.rabie.tv2.features.sources.stalker.findOrCreateStalkerSeasonFolder
 import java.util.concurrent.atomic.AtomicInteger;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Assert.*;
 import org.junit.Test;
-
+import com.rabie.tv2.features.login.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.core.storage.*
+import com.rabie.tv2.domain.model.ChannelRecord
+import com.rabie.tv2.features.main.navigation.*
 class StalkerSeriesProcessorTest {
 
     @Test fun actualSeriesProcessorAdapterMatchesFrozen191ClassificationAndDeferredCompletion() {

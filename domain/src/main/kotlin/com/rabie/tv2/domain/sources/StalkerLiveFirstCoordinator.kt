@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.sources
-
 /** Genres name the live groups; movies/series must never delay the live download.
  * A nonempty group index alone is not a successful channel download. */
 class StalkerLiveFirstCoordinator(private val port: StalkerContentCoordinator.Port, private val valid: () -> Boolean) {

@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.catalogue
-
 /** Screen adapter owns parsing targets, ready flags, saving and UI dispatch. */
 interface XtreamCatalogueLoadPort {
     fun begin()

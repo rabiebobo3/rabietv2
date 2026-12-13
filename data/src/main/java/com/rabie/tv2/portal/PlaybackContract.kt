@@ -2,7 +2,6 @@ package com.rabie.tv2.portal
 
 import java.net.URI;
 import java.util.Collections;
-
 /** Destination-neutral result. Catalogue commands/IDs must never be sent as media URLs. */
 enum class PlaybackDestination { LOCAL, CAST, DLNA }
 enum class PortalMediaKind { LIVE, MOVIE, EPISODE }

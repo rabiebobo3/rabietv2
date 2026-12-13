@@ -3,7 +3,6 @@ package com.rabie.tv2.domain.sources
 import com.rabie.tv2.domain.model.ServerRecord
 import org.junit.Assert.*
 import org.junit.Test
-
 class SourceLoadPlanner191Test {
     private fun server() = ServerRecord().apply {
         url = "https://portal.example/path?token=x"

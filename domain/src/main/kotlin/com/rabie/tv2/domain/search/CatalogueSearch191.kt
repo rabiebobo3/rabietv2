@@ -1,7 +1,7 @@
 package com.rabie.tv2.domain.search
 
 import com.rabie.tv2.domain.model.ChannelRecord;
-
+import com.rabie.tv2.domain.sources.*
 /** Search filtering and voice selection policy. UI owns only rendering, messages and dispatch. */
 class CatalogueSearch191<T : ChannelRecord>(
     private val session: SearchSession191,

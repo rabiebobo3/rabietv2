@@ -1,6 +1,7 @@
 package com.rabie.tv2.features.dlna.media
+
 import com.rabie.tv2.features.dlna.binding.MainMediaHttp187Scope191
-import com.rabie.tv2.features.sources.stalker.ultimate187Headers
+import com.rabie.tv2.features.sources.stalker.*
 
 /** UI/session adapter only. Redirects and origin policy belong to DlnaMediaHttp191. */
 internal fun MainMediaHttp187Scope191.dlnaOpenMedia187(original: String, target: String): java.net.HttpURLConnection {

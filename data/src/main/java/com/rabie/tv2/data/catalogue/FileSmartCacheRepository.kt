@@ -5,6 +5,7 @@ import com.rabie.tv2.domain.catalogue.SmartCacheRepository;
 import com.rabie.tv2.domain.catalogue.SmartCacheSnapshot;
 import java.io.File;
 import java.io.FileReader;
+import com.rabie.tv2.data.sources.*
 
 /** Existing filenames, freshness checks and oversized-file handling, without Activity access. */
 class FileSmartCacheRepository<T>(

@@ -1,4 +1,6 @@
 package com.rabie.tv2.core.storage
+import com.rabie.tv2.core.diagnostics.Diag
+
 /** Shared Firebase string adapter, independent of screen/auth/update state. */
 internal fun text(c: com.google.firebase.database.DataSnapshot): String = firebaseString191(c)
 

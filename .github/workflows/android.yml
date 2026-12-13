@@ -28,5 +28,5 @@ jobs:
       - name: Domain tests, adapter tests and debug build
         run: |
           ./gradlew :domain:test :app:assembleDebug --stacktrace
-          ./gradlew :app:testDebugUnitTest --tests 'com.rabie.tv2.SourcePortAdapters191Test' --stacktrace
+          ./gradlew :app:testDebugUnitTest --tests 'com.rabie.tv2.PlaylistDownloaderTest' --stacktrace
       # No APK upload, release, or deployment.

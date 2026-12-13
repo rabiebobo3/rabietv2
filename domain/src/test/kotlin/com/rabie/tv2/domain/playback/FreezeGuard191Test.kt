@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.playback
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class FreezeGuard191Test {
  private class Player {var playing=true;var state=3;var pos=1000L;var buffered=5000L;var width=100}
  private class Host:FreezeGuardPort191<Player> {

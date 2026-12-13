@@ -4,7 +4,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.rabie.tv2.domain.collections.valueOrDefaultCompat;
 import com.rabie.tv2.domain.model.ChannelRecord;
-
 /** Decode provider data only; callers own catalogue mutation, ordering and filtering. */
 class XtreamCatalogueParser<T : ChannelRecord>(
     private val createEntry: () -> T,

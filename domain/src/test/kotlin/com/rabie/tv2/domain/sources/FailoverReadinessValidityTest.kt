@@ -3,7 +3,6 @@ package com.rabie.tv2.domain.sources
 import com.rabie.tv2.domain.model.ServerRecord;
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class FailoverReadinessValidityTest {
     private class Fake : FailoverReadinessPoller.Port {
         val state=FailoverState<ServerRecord>().also { it.busy=true; it.silent=true }

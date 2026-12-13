@@ -1,5 +1,6 @@
 package com.rabie.tv2.features.offline.ui
-import android.app.Activity.RESULT_OK
+import com.rabie.tv2.R
+
 import android.app.DownloadManager;
 import android.content.Context;
 import android.net.Uri;
@@ -8,11 +9,16 @@ import android.widget.*;
 import androidx.media3.common.*;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.ui.PlayerView;
+import com.rabie.tv2.application.*
 import com.rabie.tv2.core.ui.AndroidBindingContext191
 import com.rabie.tv2.core.ui.AndroidScreenHost191
+import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.offline.core.OfflineDownloads148
 import com.rabie.tv2.features.offline.core.OfflinePolicy148
-import com.rabie.tv2.R
+import com.rabie.tv2.core.storage.*
+import com.rabie.tv2.features.playback.player.*
+import com.rabie.tv2.features.playback.player.MainPlayer.seek
+import android.app.Activity.RESULT_OK
 
 /** Screen-local presentation. Other features receive only their dedicated state/contracts. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])

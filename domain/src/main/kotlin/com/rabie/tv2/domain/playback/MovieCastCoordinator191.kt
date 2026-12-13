@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.playback
-
 /** Movie receiver orchestration. No Activity, worker, Android, socket or concrete relay dependency. */
 class MovieCastCoordinator191<M>(private val port: Port<M>) {
     interface Port<M> {

@@ -5,7 +5,6 @@ import com.rabie.tv2.domain.sources.FailoverActivationCoordinator.Playback;
 import com.rabie.tv2.domain.sources.FailoverActivationCoordinator;
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class FailoverActivationCoordinatorTest {
     private class Fake(val fail:Set<String>,val captureStage:Int) : FailoverActivationCoordinator.Port<ServerRecord> {
         val trace=arrayListOf<String>()

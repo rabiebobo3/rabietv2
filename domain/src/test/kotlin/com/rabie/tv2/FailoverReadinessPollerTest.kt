@@ -3,7 +3,6 @@ package com.rabie.tv2
 import com.rabie.tv2.domain.sources.FailoverReadinessPoller;
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class FailoverReadinessPollerTest {
     private class Fake(val readyAt:Int, val sizeWhenReady:Int, val readFails:Boolean,
                        val failure:String?, val nextBusy:Boolean) : FailoverReadinessPoller.Port {

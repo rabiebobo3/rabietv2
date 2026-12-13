@@ -3,7 +3,6 @@ package com.rabie.tv2
 import com.rabie.tv2.domain.sources.StalkerContentCoordinator;
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class StalkerContentValidityTest {
     private class Fake(override var silent: Boolean, val items: Int, val groups: Int,
                        val fail: String?, val queuedUi: Boolean) : StalkerContentCoordinator.Port {

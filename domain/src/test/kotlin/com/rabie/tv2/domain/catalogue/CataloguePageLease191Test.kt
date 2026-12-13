@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.catalogue
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class CataloguePageLease191Test {
     @Test fun resetRevokesOldPageBeforeNewCategoryRequests() {
         val state = CataloguePageState(); state.reset191(); val old = state.lease()

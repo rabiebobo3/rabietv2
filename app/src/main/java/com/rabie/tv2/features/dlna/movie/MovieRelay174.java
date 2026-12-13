@@ -1,10 +1,19 @@
 package com.rabie.tv2.features.dlna.movie;
+
 import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicLong;
+import com.rabie.tv2.core.memory.*;
+import com.rabie.tv2.features.dlna.live.*;
+import com.rabie.tv2.core.diagnostics.Diag;
+import com.rabie.tv2.core.storage.*;
+import com.rabie.tv2.domain.account.*;
+import com.rabie.tv2.domain.sources.*;
+import com.rabie.tv2.features.playback.player.*;
+import com.rabie.tv2.presentation.adapters.*;
 
 /** Movie file relay only. Does not remux or claim a raw MP4 is MPEG-TS. */
 public final class MovieRelay174 {
@@ -18,8 +27,8 @@ public final class MovieRelay174 {
  private static volatile String localBase;
  public static final class Entry {
  public final String path,source,mime; public final long size; public final boolean range;
- public final Map<String,String> headers; public final String credentialOrigin;
- public Entry(String s,String m,long n,boolean r,Map<String,String> h,String origin){source=s;mime=m;size=n;range=r;headers=h;credentialOrigin=origin;path="/movie/"+UUID.randomUUID().toString()+extension(m);}
+ final Map<String,String> headers; final String credentialOrigin;
+ Entry(String s,String m,long n,boolean r,Map<String,String> h,String origin){source=s;mime=m;size=n;range=r;headers=h;credentialOrigin=origin;path="/movie/"+UUID.randomUUID().toString()+extension(m);}
  public String url(){return localBase+path;}
  }
  private static String origin(URL u){return u.getProtocol()+"://"+u.getHost().toLowerCase(Locale.ROOT)+":"+(u.getPort()<0?u.getDefaultPort():u.getPort());}
@@ -164,7 +173,7 @@ public final class MovieRelay174 {
   Entry e=new Entry(source,mime(source),-1,false,parent.headers,parent.credentialOrigin);if(!current(owner,id))throw new IOException("Relay replaced");entries.put(e.path,e);entryGenerations.put(e.path,id);return localBase+e.path;
  }
  private static String safe(String s){return s.replace("\r","").replace("\n","");}
- public static final class SoapResult {public final int code;public final String detail;public SoapResult(int c,String d){code=c;detail=d;}}
+ public static final class SoapResult {public final int code;public final String detail;SoapResult(int c,String d){code=c;detail=d;}}
  public static SoapResult post(String ctrl,String service,String action,String body){return post(commandGeneration.get(),ctrl,service,action,body);}
  public static SoapResult post(long ticket,String ctrl,String service,String action,String body){MovieRelaySession191 owner=session;long id=generation.get();if(!current(owner,id)||ticket!=commandGeneration.get())return new SoapResult(-1,"No active movie relay session");HttpURLConnection c=null;OutputStream out=null;InputStream in=null;try{
   c=(HttpURLConnection)new URL(ctrl).openConnection();if(!owner.trackCommand(c))return new SoapResult(-1,"Cancelled");if(ticket!=commandGeneration.get()){owner.untrackCommand(c);c.disconnect();return new SoapResult(-1,"Cancelled");}c.setRequestMethod("POST");c.setConnectTimeout(10000);c.setReadTimeout(20000);c.setDoOutput(true);c.setRequestProperty("Connection","close");c.setRequestProperty("Content-Type","text/xml; charset=\"utf-8\"");c.setRequestProperty("SOAPAction","\""+service+"#"+action+"\"");out=c.getOutputStream();if(!owner.trackCommand(out))return new SoapResult(-1,"Cancelled");if(ticket!=commandGeneration.get()){owner.untrackCommand(out);out.close();return new SoapResult(-1,"Cancelled");}try{out.write(body.getBytes(StandardCharsets.UTF_8));}finally{owner.untrackCommand(out);out.close();out=null;}if(!current(owner,id)||ticket!=commandGeneration.get())return new SoapResult(-1,"Cancelled");int code=c.getResponseCode();if(!owner.isOpen()||ticket!=commandGeneration.get())return new SoapResult(-1,"Cancelled");String detail="HTTP "+code;in=code>=400?c.getErrorStream():c.getInputStream();if(in!=null){if(!owner.trackCommand(in))return new SoapResult(-1,"Cancelled");if(ticket!=commandGeneration.get()){owner.untrackCommand(in);in.close();return new SoapResult(-1,"Cancelled");}try{ByteArrayOutputStream b=new ByteArrayOutputStream();byte[] buf=new byte[1024];int n;while(current(owner,id)&&ticket==commandGeneration.get()&&b.size()<8192&&(n=in.read(buf,0,Math.min(buf.length,8192-b.size())))>0)b.write(buf,0,n);if(!current(owner,id)||ticket!=commandGeneration.get())return new SoapResult(-1,"Cancelled");java.util.regex.Matcher m=java.util.regex.Pattern.compile("<(?:[A-Za-z0-9_]+:)?errorCode>\\s*(\\d+)\\s*</").matcher(b.toString("UTF-8"));if(m.find())detail+=" / UPnP "+m.group(1);}finally{owner.untrackCommand(in);in.close();in=null;}}return new SoapResult(code,detail);

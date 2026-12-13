@@ -1,7 +1,6 @@
 package com.rabie.tv2.domain.search
 
 import java.net.URLEncoder
-
 /** Builds the TMDB search term from a channel name: keeps letters/digits of any script (Arabic included). */
 object TmdbQuery191 {
     private val unsupported = Regex("[^\\p{L}\\p{N}\\s]")

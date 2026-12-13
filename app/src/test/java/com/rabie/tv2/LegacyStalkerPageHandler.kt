@@ -1,10 +1,10 @@
 package com.rabie.tv2
 
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.main.ui.isAdultContent
-import com.rabie.tv2.features.main.ui.MainUi.bumpCatLoading
-import com.rabie.tv2.features.sources.stalker.pumpStalkerMovies
-import com.rabie.tv2.features.sources.stalker.pumpStalkerSeries
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.features.main.ui.MainUi.*
 
 /** Frozen original response handlers with test-only UI/state seams. */
 class LegacyStalkerPageHandler {

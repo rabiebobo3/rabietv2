@@ -1,7 +1,8 @@
 package com.rabie.tv2;
-import com.rabie.tv2.features.cast.live.CastSwitch167;
 import org.junit.Test;
 import static org.junit.Assert.*;
+import com.rabie.tv2.features.cast.live.CastSwitch167;
+import com.rabie.tv2.features.main.runtime.*;
 
 public class CastSwitch167Test {
  private CastSwitch167 gate(){return new CastSwitch167(7,"http://phone/new",1000);}

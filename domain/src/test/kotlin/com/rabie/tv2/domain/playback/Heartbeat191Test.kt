@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.playback
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class Heartbeat191Test {
  private data class Channel(var url:String="url",val type:String="live")
  private class Player:HeartbeatPlayer191 {

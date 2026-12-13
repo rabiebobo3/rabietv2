@@ -7,10 +7,11 @@ import com.rabie.tv2.data.sources.XtreamCatalogueParser;
 import com.rabie.tv2.domain.catalogue.CatalogueStore191;
 import com.rabie.tv2.domain.model.ChannelRecord;
 import com.rabie.tv2.domain.sources.XtreamSessionState191;
-import com.rabie.tv2.features.main.ui.isAdultContent
 import org.junit.Assert.*;
 import org.junit.Test;
-
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.data.sources.*
 class XtreamCatalogueContent191Test {
     private class Frozen(val xtreamSessionState191: XtreamSessionState191,
         val store: CatalogueStore191<ChannelRecord>, val elements:(String?)->Sequence<JsonElement>,

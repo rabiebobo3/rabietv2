@@ -1,9 +1,12 @@
 package com.rabie.tv2.features.catalogue.store;
+
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import com.rabie.tv2.core.memory.*;
+import com.rabie.tv2.core.diagnostics.Diag;
 
 /** Original implementation: streamed download -> validated private snapshot. No provider URLs in filenames. */
 public final class CatalogueStore145 {

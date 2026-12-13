@@ -1,7 +1,7 @@
 package com.rabie.tv2;
-import com.rabie.tv2.core.navigation.BackRoute154;
 import org.junit.Test;
 import static org.junit.Assert.*;
+import com.rabie.tv2.core.navigation.BackRoute154;
 public class BackRoute154Test {
  @Test public void rootRequiresConfirmation(){assertEquals(BackRoute154.Action.CONFIRM_NAVIGATION,BackRoute154.choose(false,false,false,false));}
  @Test public void sidePanelClosesBeforeAnythingElse(){assertEquals(BackRoute154.Action.HIDE_SIDE_PANEL,BackRoute154.choose(true,true,true,true));}

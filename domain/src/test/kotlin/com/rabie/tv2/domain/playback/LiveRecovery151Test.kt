@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.playback
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class LiveRecovery151Test {
  @Test fun exactDeadline(){val g=LiveRecovery151();g.fail("a",100);assertFalse(g.due(6099));assertTrue(g.due(6100))}
  @Test fun retriesDoNotResetDeadline(){val g=LiveRecovery151();g.fail("a",100);g.fail("a",3000);g.fail("a",6000);assertEquals(100,g.since);assertTrue(g.due(6100))}

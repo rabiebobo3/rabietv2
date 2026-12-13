@@ -1,4 +1,5 @@
 package com.rabie.tv2.features.catalogue.store;
+
 /** Reconnecting a portal session never requires clearing an already loaded catalogue. */
 public final class CatalogueSession158 {
     public enum Action { REUSE, WAIT, RENEW_SESSION }

@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.sources
-
 /** Accepted API identity is not the portal root used by referer. */
 object StalkerApiUrl {
     fun portalRoot(base: String): String {

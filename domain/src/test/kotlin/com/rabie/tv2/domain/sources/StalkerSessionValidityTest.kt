@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.sources
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class StalkerSessionValidityTest {
     private class Fixture : StalkerSessionPort {
         override val maxRetries=5

@@ -2,6 +2,7 @@ package com.rabie.tv2
 
 import com.rabie.tv2.domain.model.ServerRecord;
 import com.rabie.tv2.domain.sources.FailoverTargetSelector.Port;
+import com.rabie.tv2.domain.sources.FailoverTargetSelector
 
 /** Frozen original selection prefix. Return-value seam exposes the selected target only. */
 class LegacyFailoverTargetSelector(private val port:Port<ServerRecord>) {

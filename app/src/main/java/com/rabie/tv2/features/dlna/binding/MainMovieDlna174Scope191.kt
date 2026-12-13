@@ -3,6 +3,14 @@ package com.rabie.tv2.features.dlna.binding
 import com.rabie.tv2.core.ui.AndroidBindingContext191
 import com.rabie.tv2.core.ui.AndroidScreenHost191
 import com.rabie.tv2.features.sources.servers.SourceRequests191
+import com.rabie.tv2.features.dlna.live.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.domain.model.ServerRecord
+import com.rabie.tv2.domain.sources.SourceRuntime191
+import com.rabie.tv2.domain.sources.StalkerSessionState191
+import com.rabie.tv2.features.dlna.control.DlnaControlTransport191
+
 /** Only actions required by MainMovieDlna174.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainMovieDlna174Scope191Actions {

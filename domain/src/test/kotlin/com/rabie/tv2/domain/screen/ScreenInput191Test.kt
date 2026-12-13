@@ -2,7 +2,7 @@ package com.rabie.tv2.domain.screen
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
+import com.rabie.tv2.domain.search.*
 class ScreenInput191Test {
  private class Extras(val values: MutableMap<String,String> = mutableMapOf()): InputExtras191 {
   val removed = mutableListOf<String>()

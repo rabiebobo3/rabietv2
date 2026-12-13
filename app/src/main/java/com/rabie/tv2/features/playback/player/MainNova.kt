@@ -1,4 +1,9 @@
 package com.rabie.tv2.features.playback.player
+
+import com.rabie.tv2.R
+
+import com.rabie.tv2.features.playback.binding.MainNovaScope191
+
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -10,17 +15,14 @@ import com.android.volley.toolbox.*;
 import com.bumptech.glide.Glide;
 import com.google.android.gms.cast.framework.*;
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.library.addToWatchHistory
-import com.rabie.tv2.features.library.updateFavIcon
-import com.rabie.tv2.features.library.updateFavPanelButton
-import com.rabie.tv2.features.main.ui.MainUi.showLoading
-import com.rabie.tv2.features.main.ui.MainUi.updateFloatingPermanent
-import com.rabie.tv2.features.playback.binding.MainNovaScope191
-import com.rabie.tv2.features.playback.player.MainPlayer.playChannel
-import com.rabie.tv2.features.playback.player.MainPlayer.updateInfoPanel
-import com.rabie.tv2.R
 import java.io.*;
 import java.util.*;
+import com.rabie.tv2.application.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.features.library.*
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.playback.player.MainPlayer.*
 
 // Nova adapter boundary: MainNova. Existing provider/playback order retained.
 

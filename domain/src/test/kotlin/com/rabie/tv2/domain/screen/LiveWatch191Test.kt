@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.screen
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class LiveWatch191Test {
  private class Gate:RecoveryGate191 {
   override var key="a";override var since=-1L;override var sent=false

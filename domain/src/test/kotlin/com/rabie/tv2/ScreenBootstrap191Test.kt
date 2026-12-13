@@ -4,7 +4,6 @@ import com.rabie.tv2.domain.screen.*;
 import java.lang.reflect.Proxy;
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class ScreenBootstrap191Test {
  private val expected=listOf("guards","layout","backdrop","network","systemUi","cutout","queues","refreshListener","picker","preferences","cast","views","players","events","search","smallPlayerFocus","sidePanel","floating","remoteFocus","splash","homeIntent","favourites","history","hidden","cacheRestore","keyboard","progress","heartbeat","nameMap","cacheMigration","failover","backPress","background","kidsNotice")
  private fun port(events:MutableList<String>,fail:String?=null)=Proxy.newProxyInstance(ScreenBootstrapPort191::class.java.classLoader,arrayOf(ScreenBootstrapPort191::class.java)){_,m,_->events.add(m.name);if(m.name==fail)throw IllegalStateException("step");null}as ScreenBootstrapPort191

@@ -4,6 +4,8 @@ import com.rabie.tv2.presentation.screen.MainViewBindings191
 
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.features.login.*
+import com.rabie.tv2.features.main.runtime.*
 
 class MainOwnership191Test {
  @Test fun viewBindingsBeginUninitializedAndKeepLateinitExceptions() {

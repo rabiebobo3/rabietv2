@@ -4,7 +4,6 @@ import com.rabie.tv2.domain.sources.StalkerPortalEndpoint.Address;
 import com.rabie.tv2.domain.sources.StalkerPortalEndpoint;
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class StalkerPortalEndpointTest {
     private fun compare(path: String? = "/portal/c/", query: String? = "00:1a:79:12:34:56",
                         host: String? = "portal.test", port: Int = -1, scheme: String? = "http"):

@@ -5,11 +5,14 @@ import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
 import com.rabie.tv2.domain.model.ChannelRecord;
 import com.rabie.tv2.domain.model.ServerRecord;
-import com.rabie.tv2.features.playback.player.MainPlayer.formatTime
 import com.rabie.tv2.presentation.adapters.*;
 import com.rabie.tv2.presentation.dialogs.*;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.playback.player.MainPlayer.*
 
 /** Local contract tests. No Android views are inflated or rendered by these tests. */
 class CatalogueAdapters191Test {
@@ -90,8 +93,8 @@ class CatalogueAdapters191Test {
         val types=listOf(CatalogueItemAdapter191::class.java,CatalogueSideAdapter191::class.java,CatalogueGroupAdapter191::class.java,CatalogueServerAdapter191::class.java,CatalogueManageAdapter191::class.java,ItemRowEvents191::class.java,GroupRowEvents191::class.java,SideRowEvents191::class.java,ServerRowEvents191::class.java)
         for(type in types) {
             assertNull(type.enclosingClass)
-            assertFalse(type.declaredFields.any{it.name=="this$0" || it.type.name=="com.rabie.tv2.MainActivity"})
-            for(constructor in type.declaredConstructors)assertFalse(constructor.parameterTypes.any{it.name=="com.rabie.tv2.MainActivity"})
+            assertFalse(type.declaredFields.any{it.name=="this$0" || it.type.name=="com.rabie.tv2.features.main.MainActivity"})
+            for(constructor in type.declaredConstructors)assertFalse(constructor.parameterTypes.any{it.name=="com.rabie.tv2.features.main.MainActivity"})
         }
     }
     @Test fun adapterFactoriesReturnIndependentRenderersWithoutNestedActivityWrappers() {
@@ -113,8 +116,8 @@ class CatalogueAdapters191Test {
     @Test fun dialogRenderersDoNotDependOnMainActivityOrOwnFeatureState() {
         for(type in listOf(ScreenNavigationDialogs191::class.java,ScreenSettingsDialogs191::class.java)) {
             assertNull(type.enclosingClass)
-            assertFalse(type.declaredFields.any{it.type.name=="com.rabie.tv2.MainActivity"})
-            for(constructor in type.declaredConstructors)assertFalse(constructor.parameterTypes.any{it.name=="com.rabie.tv2.MainActivity"})
+            assertFalse(type.declaredFields.any{it.type.name=="com.rabie.tv2.features.main.MainActivity"})
+            for(constructor in type.declaredConstructors)assertFalse(constructor.parameterTypes.any{it.name=="com.rabie.tv2.features.main.MainActivity"})
         }
         assertEquals(2,ScreenNavigationDialogs191::class.java.declaredFields.count{it.type.name=="androidx.appcompat.app.AlertDialog"})
     }

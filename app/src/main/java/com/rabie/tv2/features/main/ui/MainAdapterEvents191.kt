@@ -1,4 +1,7 @@
 package com.rabie.tv2.features.main.ui
+
+import com.rabie.tv2.features.main.binding.MainAdapterEvents191Scope191
+
 import android.content.DialogInterface;
 import android.os.*;
 import android.os.Build;
@@ -10,47 +13,26 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.core.ui.getT
-import com.rabie.tv2.core.ui.PremiumDialogBuilder152
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import com.rabie.tv2.domain.model.ServerRecord as Server;
-import com.rabie.tv2.features.catalogue.screen.collectSideEpisodes
-import com.rabie.tv2.features.catalogue.screen.saveCustomOrder
-import com.rabie.tv2.features.catalogue.screen.saveGroupOrder
-import com.rabie.tv2.features.library.favKey
-import com.rabie.tv2.features.library.isCatPinned
-import com.rabie.tv2.features.library.isFav
-import com.rabie.tv2.features.library.toggleCatPin
-import com.rabie.tv2.features.library.toggleFavFor
-import com.rabie.tv2.features.library.updateFavIcon
-import com.rabie.tv2.features.library.updateFavPanelButton
-import com.rabie.tv2.features.main.binding.MainAdapterEvents191Scope191
-import com.rabie.tv2.features.main.navigation.findCategoryId
-import com.rabie.tv2.features.main.navigation.hasChildren
-import com.rabie.tv2.features.main.navigation.openFolder
-import com.rabie.tv2.features.main.navigation.renderGallery
-import com.rabie.tv2.features.main.navigation.setMode
-import com.rabie.tv2.features.main.ui.MainUi.hideSidePanelFull
-import com.rabie.tv2.features.main.ui.MainUi.refreshFullSideList
-import com.rabie.tv2.features.main.ui.MainUi.showLoading
-import com.rabie.tv2.features.offline.ui.askDownload148
-import com.rabie.tv2.features.offline.ui.canDownload148
-import com.rabie.tv2.features.playback.player.MainPlayer.formatTime
-import com.rabie.tv2.features.playback.player.MainPlayer.playChannel
-import com.rabie.tv2.features.playback.player.MainPlayer.playSmart
-import com.rabie.tv2.features.playback.player.MainPlayer.posKey
-import com.rabie.tv2.features.sources.servers.activateServer
-import com.rabie.tv2.features.sources.servers.deleteServer
-import com.rabie.tv2.features.sources.servers.showServerForm
-import com.rabie.tv2.features.sources.stalker.isStalkerServer
-import com.rabie.tv2.features.sources.stalker.loadStalkerMoviesInCategory
-import com.rabie.tv2.features.sources.stalker.loadStalkerSeriesInCategory
-import com.rabie.tv2.features.sources.stalker.openStalkerLiveGroup186
-import com.rabie.tv2.features.sources.stalker.playStalkerEpisode
-import com.rabie.tv2.features.sources.stalker.playStalkerMovie
 import com.rabie.tv2.presentation.adapters.*;
 import java.io.*;
 import java.util.*;
+import com.rabie.tv2.application.*
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.core.ui.PremiumDialogBuilder152
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.offline.ui.*
+import com.rabie.tv2.features.sources.servers.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.features.library.*
+import com.rabie.tv2.features.main.navigation.*
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.playback.player.MainPlayer.*
+import com.rabie.tv2.core.ui.getT
 
 /** Screen event wiring. Renderers never know MainActivity or invoke provider/player APIs.
  * These callbacks retain original bind-time captures, current position reads and delayed scheduling.

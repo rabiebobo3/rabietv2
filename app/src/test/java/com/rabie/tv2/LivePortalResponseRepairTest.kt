@@ -1,9 +1,9 @@
 package com.rabie.tv2
 
-import com.rabie.tv2.core.ui.extractUrlFromResponse
 import com.rabie.tv2.data.sources.StalkerResponseDecoder;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.core.ui.extractUrlFromResponse
 
 class LivePortalResponseRepairTest {
     private val url = "http://stream.example:8080/live/5.ts?token=opaque"

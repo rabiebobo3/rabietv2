@@ -1,7 +1,8 @@
 package com.rabie.tv2;
-import com.rabie.tv2.core.diagnostics.BoundedDiagnostic169;
 import org.junit.Test;
 import static org.junit.Assert.*;
+import com.rabie.tv2.core.diagnostics.BoundedDiagnostic169;
+import com.rabie.tv2.core.memory.*;
 public class BoundedDiagnostic169Test {
  @Test public void preservesShortLog(){StringBuilder s=new StringBuilder("a");BoundedDiagnostic169.append(s,"bc",10);assertEquals("abc",s.toString());}
  @Test public void keepsNewest(){StringBuilder s=new StringBuilder("123456");BoundedDiagnostic169.append(s,"789",6);assertEquals("456789",s.toString());}

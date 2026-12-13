@@ -1,10 +1,12 @@
 package com.rabie.tv2.features.login
-import android.app.Activity.RESULT_OK
+
+import com.rabie.tv2.R
+
 import android.app.UiModeManager;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.KeyEvent;
@@ -16,21 +18,26 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
-import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseReference;
+import com.rabie.tv2.application.*
 import com.rabie.tv2.application.CrashGuard
 import com.rabie.tv2.core.navigation.ExitConfirm154
 import com.rabie.tv2.core.ui.AndroidBindingContext191
 import com.rabie.tv2.core.ui.AndroidScreenHost191
-import com.rabie.tv2.features.main.ui.MainUi.hideSystemUI
-import com.rabie.tv2.features.main.ui.showUnifiedExitDialog
+import com.rabie.tv2.features.home.HomeActivity
+import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.offline.core.OfflineDownloads148
-import com.rabie.tv2.features.updates.LoginContinuation191 as Next
+import com.rabie.tv2.features.updates.*
 import com.rabie.tv2.features.updates.LoginUpdateBinding191
 import com.rabie.tv2.features.updates.LoginUpdateState191
-import com.rabie.tv2.features.updates.result191
-import com.rabie.tv2.HomeActivity
-import com.rabie.tv2.R
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.core.storage.*
+
+
+import com.rabie.tv2.features.updates.LoginContinuation191 as Next
+
+import android.app.Activity.RESULT_OK
 
 /** Screen-local presentation. Other features receive only their dedicated state/contracts. */
 internal class LoginPresentation191(host: AndroidScreenHost191) : AndroidBindingContext191(host) {

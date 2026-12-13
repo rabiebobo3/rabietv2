@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.sources
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class ScopedTextTransport191Test {
     private class Fake : TextRequestTransport {
         var requests = 0

@@ -2,6 +2,7 @@ package com.rabie.tv2
 
 import org.json.JSONArray;
 import org.json.JSONObject;
+import com.rabie.tv2.data.sources.*
 
 /** Frozen pre-extraction mapping bodies, test-only. */
 class LegacyStalkerCategories {

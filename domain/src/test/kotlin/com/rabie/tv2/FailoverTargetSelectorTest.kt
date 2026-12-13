@@ -4,6 +4,7 @@ import com.rabie.tv2.domain.model.ServerRecord;
 import com.rabie.tv2.domain.sources.FailoverTargetSelector;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.domain.account.*
 
 class FailoverTargetSelectorTest {
     private class Fake(val values: List<ServerRecord>, val initiallyBusy: Boolean,

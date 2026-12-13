@@ -1,25 +1,22 @@
 package com.rabie.tv2.features.playback.smart
+
+import com.rabie.tv2.features.playback.binding.MainHeartbeat191Scope191
+
 import android.view.View;
-import com.rabie.tv2.core.ui.getT
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import com.rabie.tv2.domain.playback.*;
-import com.rabie.tv2.features.main.runtime.sourceActivationLease
-import com.rabie.tv2.features.main.ui.MainUi.showLoading
-import com.rabie.tv2.features.main.util.addDebug
-import com.rabie.tv2.features.playback.binding.MainHeartbeat191Scope191
-import com.rabie.tv2.features.playback.player.MainPlayer.applySmartQ
-import com.rabie.tv2.features.playback.player.MainPlayer.pictureFrozen135
-import com.rabie.tv2.features.playback.player.MainPlayer.reprepareCurrent
-import com.rabie.tv2.features.playback.player.MainPlayer.swapStreamFmt
-import com.rabie.tv2.features.playback.player.MainPlayer.updateSmartHud
-import com.rabie.tv2.features.playback.recovery.primaryLive151
-import com.rabie.tv2.features.playback.recovery.recoverLive135
-import com.rabie.tv2.features.playback.recovery.startMirrorRace
-import com.rabie.tv2.features.playback.recovery.tryReturnToPrimary
-import com.rabie.tv2.features.sources.servers.MainFailover.failoverNext
-import com.rabie.tv2.features.sources.stalker.isStalkerServer
-import com.rabie.tv2.features.sources.stalker.playStalkerEpisode
-import com.rabie.tv2.features.sources.stalker.playStalkerMovie
+import com.rabie.tv2.features.guide.PrayerManager
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.core.storage.*
+import com.rabie.tv2.domain.account.*
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.features.playback.player.MainPlayer.*
+import com.rabie.tv2.features.playback.recovery.*
+import com.rabie.tv2.features.sources.servers.MainFailover.*
+import com.rabie.tv2.core.ui.getT
 
 
 /** Android scheduling adapter. The heartbeat Handler is private to this owner and is closed

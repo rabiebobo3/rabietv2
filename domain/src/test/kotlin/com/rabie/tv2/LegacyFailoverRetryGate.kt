@@ -1,6 +1,7 @@
 package com.rabie.tv2
 
 import com.rabie.tv2.domain.sources.FailoverRetryGate.Port;
+import com.rabie.tv2.domain.sources.FailoverRetryGate
 
 /** Frozen original full retry function with exact state/time/platform seams. */
 class LegacyFailoverRetryGate(private val port:Port) {

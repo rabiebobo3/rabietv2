@@ -1,4 +1,7 @@
 package com.rabie.tv2.features.main.ui
+
+import com.rabie.tv2.features.main.binding.MainSurfaceScope191
+
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -9,10 +12,13 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.features.main.binding.MainSurfaceScope191
-import com.rabie.tv2.features.playback.player.MainPlayer.aspectMode
 import java.io.*;
 import java.util.*;
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.domain.playback.SurfaceCoordinator191
+import com.rabie.tv2.features.playback.player.MainPlayer.*
 
 // ═══════════════════════════════════════════════════════════════════
 // MainSurface.kt — تبديل الشاشة الصغيرة/الكبيرة وربط السطح

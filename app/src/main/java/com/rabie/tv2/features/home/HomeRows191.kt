@@ -1,13 +1,21 @@
 package com.rabie.tv2.features.home
+
+import com.rabie.tv2.R
+
 import android.content.Intent
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import com.rabie.tv2.application.*
 import com.rabie.tv2.core.ui.PremiumDialogBuilder152
-import com.rabie.tv2.MainActivity
-import com.rabie.tv2.R
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.domain.home.HomeRowsPolicy191
+import com.rabie.tv2.presentation.home.*
+import com.rabie.tv2.presentation.home.HomeRowRenderer191
 
 /** Home content rows and their picker; preferences and files come from the screen wallet. */
 internal class HomeRows191(private val screen: HomePresentation191) {

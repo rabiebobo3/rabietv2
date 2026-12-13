@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.playback
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class PlaybackStartCoordinator191Test {
     private class Host : PlaybackStartCoordinator191.Port<String> {
         val events = arrayListOf<String>(); var live = false; var player = true; var cast = false; var saved = 20000L

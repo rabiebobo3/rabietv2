@@ -2,7 +2,7 @@ package com.rabie.tv2
 
 import com.rabie.tv2.domain.sources.StalkerContentCoordinator.Port;
 import java.util.concurrent.atomic.AtomicInteger;
-
+import com.rabie.tv2.domain.sources.StalkerContentCoordinator
 /** Frozen original control flow with Android/catalogue boundaries replaced by test port. */
 class LegacyStalkerContentFlow(private val port:Port) {
  private fun runOnUiThread(r:Runnable) = port.ui { r.run() }

@@ -5,6 +5,13 @@ import java.nio.file.*;
 import java.util.*;
 import java.util.regex.*;
 import static org.junit.Assert.*;
+import com.rabie.tv2.features.main.MainActivity;
+import com.rabie.tv2.features.main.runtime.*;
+import com.rabie.tv2.features.sources.servers.*;
+import com.rabie.tv2.application.composition.main.MainScreenComposition191;
+import com.rabie.tv2.core.storage.*;
+import com.rabie.tv2.features.sources.binding.MainM3uScope191;
+import com.rabie.tv2.features.sources.m3u.*;
 
 /** Fail-closed source guards plus compiled Kotlin contracts; not a symbolic Kotlin parser. */
 public class FeatureBoundaries191Test {

@@ -1,7 +1,6 @@
 package com.rabie.tv2.domain.account
 
 import java.util.Locale
-
 /** Login/session admission decisions; Firebase, tokens, preferences and messages are effects. */
 object AccountAdmission191 {
     enum class Rejection { MISSING_PASSWORD, WRONG_PASSWORD, BLOCKED, EXPIRED, PASSWORD_CHANGED }

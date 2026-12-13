@@ -3,7 +3,7 @@ package com.rabie.tv2.data.sources
 import com.rabie.tv2.domain.model.ChannelRecord;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
 import org.json.JSONObject;
-
+import com.rabie.tv2.domain.sources.StalkerApiUrl
 /** Independent per-genre browsing route. A candidate is mapped off-screen and published
  * only after all metadata pages are available; the previous group remains on failure. */
 class StalkerLiveGroupRepository<T : ChannelRecord>(

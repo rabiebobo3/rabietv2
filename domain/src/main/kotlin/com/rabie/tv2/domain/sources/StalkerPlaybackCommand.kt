@@ -1,7 +1,6 @@
 package com.rabie.tv2.domain.sources
 
 import java.net.URI;
-
 object StalkerPlaybackCommand {
     fun direct(command: String): String? {
         val clean = command.trim().removePrefix("ffmpeg ").trim()

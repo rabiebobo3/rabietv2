@@ -2,7 +2,8 @@ package com.rabie.tv2
 
 import com.rabie.tv2.domain.sources.StalkerPortalEndpoint.Address;
 import com.rabie.tv2.domain.sources.StalkerPortalEndpoint.Endpoint;
-
+import com.rabie.tv2.domain.sources.*
+import com.rabie.tv2.domain.sources.StalkerPortalEndpoint
 /** Frozen original try-body with Android parsing supplied as a test seam. */
 object LegacyStalkerPortalEndpoint {
  fun prepare(portalUrl:String,parse:(String)->Address):Endpoint {

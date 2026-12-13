@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.search
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class SearchSession191Test {
     @Test fun arabicNormalizationKeepsLegacyBehavior() {
         val s = SearchSession191()

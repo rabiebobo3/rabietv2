@@ -3,7 +3,7 @@ package com.rabie.tv2
 import com.rabie.tv2.core.concurrency.CoalescingTask;
 import org.junit.Assert.*;
 import org.junit.Test;
-
+import com.rabie.tv2.features.login.*
 class CoalescingTaskTest {
     @Test fun disallowedRequestDoesNotScheduleWork() {
         val task = CoalescingTask({ false }, { fail("Must not launch") }, { fail("Must not run") })

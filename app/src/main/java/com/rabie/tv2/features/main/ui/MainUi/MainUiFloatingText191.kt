@@ -1,4 +1,5 @@
 package com.rabie.tv2.features.main.ui.MainUi
+
 import com.rabie.tv2.features.main.binding.MainUiScope191
 
 import android.os.*;
@@ -13,6 +14,9 @@ import com.google.android.gms.cast.framework.*;
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import java.io.*;
 import java.util.*;
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
 
 // ═══════════════════════════════════════════════════════════════════
 // MainUi.kt — الواجهة: التهيئة، الأحداث، اللوحة الجانبية، الشعار العائم، التحميل

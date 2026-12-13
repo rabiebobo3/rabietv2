@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.sources
-
 /** Reconnect-only normalization. Initial portal login has different validation semantics. */
 object StalkerReconnectEndpoint {
     interface Address {

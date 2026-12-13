@@ -3,6 +3,7 @@ package com.rabie.tv2
 import com.rabie.tv2.presentation.catalogue.CatalogueScreenState;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.features.main.runtime.*
 
 class CatalogueLoading191Test {
     private class Previous {

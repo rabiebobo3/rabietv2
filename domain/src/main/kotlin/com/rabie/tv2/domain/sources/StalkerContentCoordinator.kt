@@ -1,7 +1,6 @@
 package com.rabie.tv2.domain.sources
 
 import java.util.concurrent.atomic.AtomicInteger;
-
 /** Load ordering only. UI dispatch, shared counters and catalogue ownership remain at the port. */
 class StalkerContentCoordinator(
     private val port: Port,

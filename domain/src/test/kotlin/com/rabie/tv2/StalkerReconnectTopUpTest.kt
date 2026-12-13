@@ -3,7 +3,6 @@ package com.rabie.tv2
 import com.rabie.tv2.domain.sources.StalkerReconnectTopUp;
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class StalkerReconnectTopUpTest {
     private class Fake(val inline: Boolean, val queued: Boolean, val fail: String?) : StalkerReconnectTopUp.Port {
         val trace= arrayListOf<String>()

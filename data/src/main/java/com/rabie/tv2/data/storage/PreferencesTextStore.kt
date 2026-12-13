@@ -2,7 +2,6 @@ package com.rabie.tv2.data.storage
 
 import android.content.SharedPreferences;
 import com.rabie.tv2.domain.storage.TextStore;
-
 /** Only this adapter knows Android preferences and asynchronous apply semantics. */
 class PreferencesTextStore(private val preferences: SharedPreferences) : TextStore {
     override fun read(key: String, defaultValue: String?): String? =

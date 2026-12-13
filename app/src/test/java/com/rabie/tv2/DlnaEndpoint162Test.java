@@ -1,8 +1,10 @@
 package com.rabie.tv2;
-import com.rabie.tv2.features.dlna.control.DlnaControl161;
-import com.rabie.tv2.features.dlna.control.DlnaEndpoint162;
 import org.junit.Test;
 import static org.junit.Assert.*;
+import com.rabie.tv2.core.memory.*;
+import com.rabie.tv2.features.dlna.control.DlnaControl161;
+import com.rabie.tv2.features.dlna.control.DlnaEndpoint162;
+import com.rabie.tv2.features.sources.m3u.*;
 public class DlnaEndpoint162Test {
  private String xml(String base,String control){return "<root xmlns='urn:schemas-upnp-org:device-1-0'>"+base+"<device><friendlyName>TV &amp; Box</friendlyName><serviceList><service><serviceType>urn:schemas-upnp-org:service:AVTransport:1</serviceType><controlURL>"+control+"</controlURL></service></serviceList></device></root>";}
  @Test public void absoluteNotPrepended(){assertEquals("http://tv:123/av/control",DlnaEndpoint162.resolve("http://tv:80/desc.xml","","http://tv:123/av/control"));}

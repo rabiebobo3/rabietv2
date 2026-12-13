@@ -1,4 +1,6 @@
 package com.rabie.tv2.features.login
+import com.rabie.tv2.core.diagnostics.Diag
+
 /** The only place that opens Firebase for the login screen. Presentation receives the handle. */
 internal object LoginAuthProviders191 {
     fun database(): com.google.firebase.database.DatabaseReference? = try {

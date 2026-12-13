@@ -4,6 +4,8 @@ import com.rabie.tv2.features.dlna.control.DlnaControlTransport191;
 import com.rabie.tv2.features.dlna.control.DlnaSend191;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.login.*
 
 class DlnaSend191Test {
     private val control = DlnaControlTransport191 { }

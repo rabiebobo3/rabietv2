@@ -8,6 +8,14 @@ import com.rabie.tv2.core.ui.AndroidScreenHost191
 import com.rabie.tv2.features.cast.ui.CastSessionOwner191
 import com.rabie.tv2.core.playback.PlaybackResourcesAccess191
 import com.rabie.tv2.features.sources.servers.SourceRequests191
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.domain.playback.HeartbeatTaskOwner191
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.playback.player.*
+import com.rabie.tv2.features.playback.player.MainPlayer.*
+import com.rabie.tv2.features.playback.recovery.*
+
 /** Only actions required by MainLifecycle191.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainLifecycle191Scope191Actions {

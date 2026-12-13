@@ -3,7 +3,6 @@ package com.rabie.tv2
 import com.rabie.tv2.domain.sources.FailoverRetryGate;
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class FailoverRetryGateTest {
     private class Fake(val refresh:Boolean,val isBusy:Boolean,val rescued:Boolean,val quiet:Long,
                        earliest:Long,val times:List<Long>,val fail:String?) : FailoverRetryGate.Port {

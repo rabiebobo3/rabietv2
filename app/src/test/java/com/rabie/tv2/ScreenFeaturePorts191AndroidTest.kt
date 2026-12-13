@@ -1,4 +1,11 @@
 package com.rabie.tv2
+import com.rabie.tv2.application.composition.main.MainScreenComposition191
+import com.rabie.tv2.features.sources.binding.MainStalkerSessionScope191
+import com.rabie.tv2.features.sources.binding.MainUltimate187CatalogueScope191
+import com.rabie.tv2.features.sources.binding.MainStalkerScope191
+import com.rabie.tv2.features.catalogue.binding.MainSmartCacheScope191
+import com.rabie.tv2.features.playback.binding.MainPlayerScope191
+
 import android.content.Context
 import android.content.Intent
 import android.view.View
@@ -9,28 +16,19 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleRegistry
-import com.rabie.tv2.application.composition.main.MainScreenComposition191
-import com.rabie.tv2.core.ui.AndroidScreenHost191
 import com.rabie.tv2.domain.model.ChannelRecord
-import com.rabie.tv2.features.catalogue.binding.MainSmartCacheScope191
-import com.rabie.tv2.features.catalogue.screen.clearLinkCache
-import com.rabie.tv2.features.catalogue.screen.getCachedLink
-import com.rabie.tv2.features.catalogue.screen.putCachedLink
-import com.rabie.tv2.features.playback.binding.MainPlayerScope191
-import com.rabie.tv2.features.playback.player.MainPlayer.posKey
-import com.rabie.tv2.features.playback.recovery.primaryLive151
-import com.rabie.tv2.features.sources.binding.MainStalkerScope191
-import com.rabie.tv2.features.sources.binding.MainStalkerSessionScope191
-import com.rabie.tv2.features.sources.binding.MainUltimate187CatalogueScope191
-import com.rabie.tv2.features.sources.stalker.stalkerApi9
-import com.rabie.tv2.features.sources.stalker.ultimate187Headers
 import org.junit.Assert.*
-import org.junit.runner.RunWith
 import org.junit.Test
-import org.robolectric.annotation.Config
+import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
-
+import org.robolectric.annotation.Config
+import com.rabie.tv2.core.ui.AndroidScreenHost191
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.features.playback.player.MainPlayer.*
+import com.rabie.tv2.features.playback.recovery.*
 /** Production composition graph and bounded bindings, without provider/network startup. */
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, sdk = [28])

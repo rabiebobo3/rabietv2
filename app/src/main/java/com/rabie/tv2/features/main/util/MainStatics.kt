@@ -1,4 +1,5 @@
 package com.rabie.tv2.features.main.util
+
 // ==== statics ====
 var SMART_CACHE_TTL: Long = 6 * 60 * 60 * 1000L
 var SMART_CACHE_KEY: String =   "smart_cache_data"    

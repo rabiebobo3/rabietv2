@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.playback
 
 import org.junit.Assert.*
 import org.junit.Test
-
 class HeartbeatTaskOwner191Test {
     private class Queue : HeartbeatTaskScheduler191 {
         val heartbeat = mutableListOf<Runnable>()

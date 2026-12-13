@@ -8,6 +8,11 @@ import java.io.StringReader;
 import java.io.StringWriter;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.login.*
+import com.rabie.tv2.core.storage.*
+import com.rabie.tv2.data.sources.*
+import com.rabie.tv2.domain.model.ChannelRecord
 
 class SmartCacheCodecTest {
     private val codec = GsonSmartCacheCodec(com.rabie.tv2.domain.model.ChannelRecord::class.java)

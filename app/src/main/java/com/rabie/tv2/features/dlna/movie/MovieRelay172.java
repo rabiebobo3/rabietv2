@@ -1,9 +1,16 @@
 package com.rabie.tv2.features.dlna.movie;
+
 import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicLong;
+import com.rabie.tv2.core.memory.*;
+import com.rabie.tv2.features.dlna.live.*;
+import com.rabie.tv2.core.storage.*;
+import com.rabie.tv2.domain.sources.*;
+import com.rabie.tv2.features.playback.player.*;
+import com.rabie.tv2.presentation.adapters.*;
 
 /** Single-resource movie relay. Every start owns a cancellable resource generation. */
 public final class MovieRelay172 {
@@ -12,8 +19,8 @@ public final class MovieRelay172 {
  private static final AtomicLong generation = new AtomicLong();
  private static final AtomicLong commandGeneration = new AtomicLong();
  private static final class Entry {
-  public final String path,source,mime; public final long generation;
-  public Entry(String s,long g){source=s;mime=mime(s);generation=g;path="/movie/"+UUID.randomUUID().toString()+extension(mime);}
+  final String path,source,mime; final long generation;
+  Entry(String s,long g){source=s;mime=mime(s);generation=g;path="/movie/"+UUID.randomUUID().toString()+extension(mime);}
  }
  public static String mime(String source) {
   String p;try{p=new URL(source).getPath().toLowerCase(Locale.ROOT);}catch(Exception e){p=source.toLowerCase(Locale.ROOT);}
@@ -59,7 +66,7 @@ public final class MovieRelay172 {
   finally{if(body!=null){owner.untrack(body);try{body.close();}catch(IOException ignored){}}if(c!=null){owner.untrack(c);c.disconnect();}}
  }
  private static String safe(String s){return s.replace("\r","").replace("\n","");}
- public static final class SoapResult {public final int code;public final String detail;public SoapResult(int c,String d){code=c;detail=d;}}
+ public static final class SoapResult {public final int code;public final String detail;SoapResult(int c,String d){code=c;detail=d;}}
  /** SOAP commands are children of the current relay generation and are interrupted by shutdown/replacement. */
  public static SoapResult post(String ctrl,String service,String action,String body){return post(commandGeneration.get(),ctrl,service,action,body);}
  public static SoapResult post(long ticket,String ctrl,String service,String action,String body){MovieRelaySession191 owner=session;if(owner==null||!owner.isOpen()||ticket!=commandGeneration.get())return new SoapResult(-1,"Cancelled");HttpURLConnection c=null;OutputStream out=null;InputStream in=null;

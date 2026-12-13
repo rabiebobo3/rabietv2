@@ -1,4 +1,5 @@
 package com.rabie.tv2.core.contracts
+
 import com.rabie.tv2.portal.*
 
 /** Immutable screen input to the portal session; the runtime does not read an Activity. */

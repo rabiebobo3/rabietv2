@@ -1,4 +1,11 @@
 package com.rabie.tv2.features.main.runtime
+
+import com.rabie.tv2.features.home.WELCOME_SHOWN
+
+import com.rabie.tv2.R
+
+import com.rabie.tv2.features.main.binding.MainBootstrap191Scope191
+
 import android.content.Context.MODE_PRIVATE;
 import android.net.ConnectivityManager;
 import android.os.*;
@@ -13,51 +20,31 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.application.CrashGuard
-import com.rabie.tv2.core.memory.MemoryManager
-import com.rabie.tv2.core.network.BoundedHurlStack135
 import com.rabie.tv2.domain.screen.ScreenBootstrap191;
 import com.rabie.tv2.domain.screen.ScreenBootstrapPort191;
-import com.rabie.tv2.features.cast.ui.initCast
-import com.rabie.tv2.features.catalogue.screen.installRefreshListener151
-import com.rabie.tv2.features.catalogue.screen.loadSmartCache
-import com.rabie.tv2.features.catalogue.screen.setModeAfterLoad
-import com.rabie.tv2.features.catalogue.screen.traceNavigation158
-import com.rabie.tv2.features.home.WELCOME_SHOWN
-import com.rabie.tv2.features.library.loadFavs
-import com.rabie.tv2.features.library.loadWatchHistory
-import com.rabie.tv2.features.main.binding.MainBootstrap191Scope191
-import com.rabie.tv2.features.main.navigation.handleHomeIntent
-import com.rabie.tv2.features.main.navigation.setupBackPress
-import com.rabie.tv2.features.main.navigation.setupRemoteControl
-import com.rabie.tv2.features.main.navigation.setupSearch
-import com.rabie.tv2.features.main.ui.loadDeletedItems
-import com.rabie.tv2.features.main.ui.MainUi.applyBackground
-import com.rabie.tv2.features.main.ui.MainUi.hideSystemUI
-import com.rabie.tv2.features.main.ui.MainUi.initFloatingPermanent
-import com.rabie.tv2.features.main.ui.MainUi.initializeUI
-import com.rabie.tv2.features.main.ui.MainUi.initSidePanelFull
-import com.rabie.tv2.features.main.ui.MainUi.setupEventListeners
-import com.rabie.tv2.features.main.ui.MainUi.setupSmallPlayerFocus
-import com.rabie.tv2.features.main.ui.MainUi.startSplashAnimation
-import com.rabie.tv2.features.main.util.addDebug
-import com.rabie.tv2.features.main.util.SESSION_SPLASH_SHOWN
-import com.rabie.tv2.features.playback.player.MainPlayer.initializePlayers
-import com.rabie.tv2.features.playback.player.MainPlayer.reprepareCurrent
-import com.rabie.tv2.features.playback.player.MainPlayer.updateProgress
-import com.rabie.tv2.features.playback.recovery.startHeartbeat
-import com.rabie.tv2.features.playback.recovery.startLiveVerify
-import com.rabie.tv2.features.sources.servers.applyPendingFirebaseServer
-import com.rabie.tv2.features.sources.servers.getActiveServer
-import com.rabie.tv2.features.sources.servers.getFileName
-import com.rabie.tv2.features.sources.servers.MainFailover.loadFailoverServers
-import com.rabie.tv2.features.sources.servers.maybeShowFirebaseWelcome
-import com.rabie.tv2.features.sources.stalker.reconnectStalkerIfNeeded
-import com.rabie.tv2.features.sources.xtream.configureXtream
-import com.rabie.tv2.R
 import java.io.*;
 import java.net.URL;
 import java.util.*;
+import com.rabie.tv2.application.*
+import com.rabie.tv2.application.CrashGuard
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.core.memory.MemoryManager
+import com.rabie.tv2.core.network.BoundedHurlStack135
+import com.rabie.tv2.features.cast.ui.*
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.sources.servers.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.features.main.navigation.*
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.features.playback.player.MainPlayer.*
+import com.rabie.tv2.features.playback.recovery.*
+import com.rabie.tv2.features.sources.servers.MainFailover.*
+import com.rabie.tv2.features.sources.xtream.*
+import com.rabie.tv2.features.library.loadFavs
+import com.rabie.tv2.features.library.loadWatchHistory
 
 /** Android startup effects; statement bodies retain their original order and catch boundaries. */
 internal fun MainBootstrap191Scope191.createBootstrap191(): ScreenBootstrap191 {

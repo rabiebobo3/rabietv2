@@ -7,7 +7,8 @@ import com.rabie.tv2.domain.sources.XtreamApiAddress;
 import com.rabie.tv2.domain.sources.XtreamSessionState191;
 import org.junit.Assert.*;
 import org.junit.Test;
-
+import com.rabie.tv2.features.login.*
+import com.rabie.tv2.features.main.runtime.*
 class XtreamSource191Test {
     @Test fun sourceBindingMatchesOldClientForCacheValidityOfflineMutationAndLateResponses() {
         for(mask in 0..127){

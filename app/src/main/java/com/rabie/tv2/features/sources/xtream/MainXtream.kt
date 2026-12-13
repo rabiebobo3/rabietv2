@@ -1,6 +1,7 @@
 package com.rabie.tv2.features.sources.xtream
 
-import com.rabie.tv2.*
+import com.rabie.tv2.features.sources.binding.MainXtreamScope191
+
 import android.net.Uri;
 import android.os.*;
 import android.view.*;
@@ -12,25 +13,23 @@ import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
 import com.google.gson.JsonElement;
-import com.rabie.tv2.core.contracts.XtreamCallback191
+import com.rabie.tv2.core.contracts.XtreamCallback191;
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.catalogue.screen.finishRefresh151
-import com.rabie.tv2.features.catalogue.screen.saveSmartCache
-import com.rabie.tv2.features.catalogue.screen.setModeAfterLoad
-import com.rabie.tv2.features.main.navigation.findChById
-import com.rabie.tv2.features.main.navigation.renderGallery
-import com.rabie.tv2.features.main.runtime.sourceActivationLease
-import com.rabie.tv2.features.main.ui.isAdultContent
-import com.rabie.tv2.features.main.ui.MainUi.showLoading
-import com.rabie.tv2.features.main.ui.MainUi.startCatLoading
-import com.rabie.tv2.features.main.util.catalogueSnapshot136
-import com.rabie.tv2.features.main.util.isNetworkAvailable
-import com.rabie.tv2.features.main.util.XTREAM_CACHE_TTL
-import com.rabie.tv2.features.sources.binding.MainXtreamScope191
-import com.rabie.tv2.features.sources.servers.MainFailover.failoverNext
-import com.rabie.tv2.features.sources.xtream.CatalogueJson135
 import java.io.*;
 import java.util.*;
+import com.rabie.tv2.application.*
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.domain.account.*
+import com.rabie.tv2.domain.catalogue.XtreamCatalogueLoadPort
+import com.rabie.tv2.domain.catalogue.XtreamCatalogueLoader
+import com.rabie.tv2.features.main.navigation.*
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.features.sources.servers.MainFailover.*
 
 // ═══════════════════════════════════════════════════════════════════
 // MainXtream.kt — سيرفرات Xtream Codes

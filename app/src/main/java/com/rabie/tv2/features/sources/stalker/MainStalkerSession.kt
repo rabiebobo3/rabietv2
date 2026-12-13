@@ -1,23 +1,32 @@
 package com.rabie.tv2.features.sources.stalker
+
+import com.rabie.tv2.R
+
+import com.rabie.tv2.features.sources.binding.MainStalkerSessionScope191
+
 import android.net.Uri;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import com.rabie.tv2.domain.model.ServerRecord as Server;
-import com.rabie.tv2.features.catalogue.screen.clearLinkCache
-import com.rabie.tv2.features.catalogue.screen.saveSmartCache
-import com.rabie.tv2.features.catalogue.screen.setModeAfterLoad
-import com.rabie.tv2.features.main.navigation.cleanAllNames
-import com.rabie.tv2.features.main.navigation.setMode
-import com.rabie.tv2.features.main.runtime.sourceActivationLease
-import com.rabie.tv2.features.main.ui.MainUi.showLoading
-import com.rabie.tv2.features.main.util.catalogueSnapshot136
-import com.rabie.tv2.features.main.util.isNetworkAvailable
-import com.rabie.tv2.features.sources.binding.MainStalkerSessionScope191
-import com.rabie.tv2.features.sources.m3u.parse
-import com.rabie.tv2.features.sources.servers.getActiveServer
-import com.rabie.tv2.features.sources.servers.getServersList
-import com.rabie.tv2.features.sources.servers.MainFailover.failoverNext
-import com.rabie.tv2.R
+import com.rabie.tv2.application.*
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.sources.servers.*
+import com.rabie.tv2.domain.catalogue.CatalogueSessionCoordinator
+import com.rabie.tv2.domain.catalogue.CatalogueSessionPort
+import com.rabie.tv2.domain.sources.ScopedTextTransport191
+import com.rabie.tv2.domain.sources.StalkerContentCoordinator
+import com.rabie.tv2.domain.sources.StalkerPortalEndpoint
+import com.rabie.tv2.domain.sources.StalkerReconnectTopUp
+import com.rabie.tv2.domain.sources.TextRequestTransport
+import com.rabie.tv2.features.main.navigation.*
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.features.playback.player.*
+import com.rabie.tv2.features.sources.m3u.*
+import com.rabie.tv2.features.sources.servers.MainFailover.*
+import com.rabie.tv2.presentation.adapters.*
 
 // Android/platform adapters for preserved191 session flows; state and transition policy live in the domain owner.
 

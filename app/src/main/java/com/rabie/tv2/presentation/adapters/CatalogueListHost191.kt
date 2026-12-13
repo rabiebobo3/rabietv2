@@ -3,7 +3,6 @@ package com.rabie.tv2.presentation.adapters
 import android.os.Handler;
 import android.os.Looper;
 import androidx.recyclerview.widget.RecyclerView;
-
 /** Owns screen list transactions and the group adapter; no source/player/Activity dependency. */
 internal class CatalogueListHost191 {
     private val main = Handler(Looper.getMainLooper())

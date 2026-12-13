@@ -6,6 +6,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import com.bumptech.glide.Glide;
 import com.rabie.tv2.R;
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.core.diagnostics.Diag
 
 /** Renders rows without disk, source selection, navigation or Activity ownership. */
 class HomeRowRenderer191(private val context: Context, private val onSelect: (String, String) -> Unit) {

@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.screen
-
 interface InputExtras191 {
     fun getStringExtra(key: String): String?
     fun removeExtra(key: String)

@@ -3,7 +3,6 @@ package com.rabie.tv2
 import com.rabie.tv2.domain.search.ChannelNameCleaner191
 import org.junit.Assert.*
 import org.junit.Test
-
 class ChannelNameCleaner191Test {
     @Test fun preservesLegacyTrimmingAndLanguageRemoval() {
         val cleaner = ChannelNameCleaner191 { emptyArray() }

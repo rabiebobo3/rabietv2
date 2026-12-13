@@ -2,6 +2,15 @@ package com.rabie.tv2.features.catalogue.binding
 
 import com.rabie.tv2.core.ui.AndroidBindingContext191
 import com.rabie.tv2.core.ui.AndroidScreenHost191
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.core.storage.ScreenPreferences191
+import com.rabie.tv2.domain.catalogue.CatalogueRefreshState191
+import com.rabie.tv2.domain.catalogue.OrderRepository
+import com.rabie.tv2.domain.model.ChannelRecord
+import com.rabie.tv2.domain.model.ServerRecord
+import com.rabie.tv2.domain.sources.SourceRuntime191
+import com.rabie.tv2.presentation.catalogue.CatalogueScreenState
+
 /** Only actions required by MainOrder.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainOrderScope191Actions {

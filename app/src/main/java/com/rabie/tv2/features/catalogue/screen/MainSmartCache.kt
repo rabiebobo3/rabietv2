@@ -1,4 +1,7 @@
 package com.rabie.tv2.features.catalogue.screen
+
+import com.rabie.tv2.features.catalogue.binding.MainSmartCacheScope191
+
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -8,17 +11,19 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.core.ui.getT
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.catalogue.binding.MainSmartCacheScope191
-import com.rabie.tv2.features.main.ui.isAdultContent
-import com.rabie.tv2.features.main.util.addDebug
-import com.rabie.tv2.features.main.util.databaseSnapshot136
-import com.rabie.tv2.features.main.util.LINK_CACHE_TTL_MS
-import com.rabie.tv2.features.main.util.SMART_CACHE_TTL
-import com.rabie.tv2.features.sources.stalker.isStalkerServer
 import java.io.*;
 import java.util.*;
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.domain.account.*
+import com.rabie.tv2.domain.catalogue.SmartCacheRepository
+import com.rabie.tv2.domain.catalogue.SmartCacheSnapshot
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.core.ui.getT
 
 // ═══════════════════════════════════════════════════════════════════
 // MainSmartCache.kt — كاش الكتالوج وكاش الروابط

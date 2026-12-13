@@ -2,6 +2,14 @@ package com.rabie.tv2.features.main.binding
 
 import com.rabie.tv2.core.ui.AndroidBindingContext191
 import com.rabie.tv2.core.ui.AndroidScreenHost191
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.domain.model.ChannelRecord
+import com.rabie.tv2.domain.model.ServerRecord
+import com.rabie.tv2.presentation.adapters.GroupRowEvents191
+import com.rabie.tv2.presentation.adapters.ItemRowEvents191
+import com.rabie.tv2.presentation.adapters.ServerRowEvents191
+import com.rabie.tv2.presentation.adapters.SideRowEvents191
+
 /** Only actions required by MainAdapterComposition191.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainAdapterComposition191Scope191Actions {

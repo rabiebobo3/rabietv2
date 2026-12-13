@@ -1,4 +1,7 @@
 package com.rabie.tv2.features.sources.m3u
+
+import com.rabie.tv2.features.sources.binding.MainM3uScope191
+
 import android.net.Uri;
 import android.os.*;
 import android.view.*;
@@ -9,19 +12,23 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.core.ui.getT
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.catalogue.screen.finishRefresh151
-import com.rabie.tv2.features.catalogue.screen.setModeAfterLoad
-import com.rabie.tv2.features.main.runtime.sourceActivationLease
-import com.rabie.tv2.features.main.ui.isAdultContent
-import com.rabie.tv2.features.main.ui.MainUi.showLoading
-import com.rabie.tv2.features.sources.binding.MainM3uScope191
-import com.rabie.tv2.features.sources.servers.createSourceLoader191
 import java.io.*;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import com.rabie.tv2.application.*
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.sources.servers.*
+import com.rabie.tv2.core.storage.*
+import com.rabie.tv2.domain.account.*
+import com.rabie.tv2.domain.catalogue.M3uPlaylistParser
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.core.ui.getT
 
 // ═══════════════════════════════════════════════════════════════════
 // MainM3u.kt — قوائم M3U والتحميل العام للبيانات

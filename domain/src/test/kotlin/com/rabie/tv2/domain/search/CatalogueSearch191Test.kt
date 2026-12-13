@@ -3,7 +3,7 @@ package com.rabie.tv2.domain.search
 import com.rabie.tv2.domain.model.ChannelRecord;
 import org.junit.Assert.*;
 import org.junit.Test;
-
+import com.rabie.tv2.domain.sources.*
 class CatalogueSearch191Test {
     private val search = CatalogueSearch191<ChannelRecord>(SearchSession191())
     private fun ch(name: String, group: String = "") = ChannelRecord().apply { n = name; g = group; pid = "root" }

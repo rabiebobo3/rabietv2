@@ -4,7 +4,6 @@ import android.util.Base64;
 import java.io.File;
 import java.net.HttpURLConnection;
 import java.net.URL;
-
 /** Disk/network ownership for the optional home backgrounds, independent of any Activity. */
 class HomeBackgroundRepository191(private val directory: File, private val endpoint: String,
                                    private val diagnostic: (Exception) -> Unit) {

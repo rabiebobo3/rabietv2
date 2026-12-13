@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.sources
-
 /** Legacy alternative-server readiness wait; not an authentication or playback check. */
 class FailoverReadinessPoller(
     private val port: Port,

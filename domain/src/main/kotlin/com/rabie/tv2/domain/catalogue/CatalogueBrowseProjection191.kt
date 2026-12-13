@@ -3,7 +3,6 @@ package com.rabie.tv2.domain.catalogue
 import com.rabie.tv2.domain.library.PersonalLibrary191;
 import com.rabie.tv2.domain.model.ChannelRecord;
 import java.util.Collections;
-
 /** Browsing projection only: no views, Activity, provider requests or preferences.
  * Dependencies are suppliers so reads stay at their original sequence points, not eager snapshots.
  */

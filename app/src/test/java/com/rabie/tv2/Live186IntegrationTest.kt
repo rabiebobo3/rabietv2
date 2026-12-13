@@ -3,11 +3,13 @@ package com.rabie.tv2
 import com.rabie.tv2.data.sources.*;
 import com.rabie.tv2.domain.model.ChannelRecord;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
-import com.rabie.tv2.features.catalogue.store.CatalogueStore145
 import java.io.ByteArrayInputStream;
 import java.nio.file.Files;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.features.catalogue.store.CatalogueStore145
+import com.rabie.tv2.features.login.*
+import com.rabie.tv2.features.main.runtime.*
 
 class Live186IntegrationTest {
  private class Transport(val handler:(String,(String)->Unit,(String?)->Unit)->Unit):TextRequestTransport {

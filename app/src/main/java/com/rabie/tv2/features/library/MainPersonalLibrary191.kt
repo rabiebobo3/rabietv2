@@ -1,9 +1,16 @@
 package com.rabie.tv2.features.library
+
+import com.rabie.tv2.R
+
+import com.rabie.tv2.features.library.binding.MainPersonalLibrary191Scope191
+
 import android.widget.Button;
 import android.widget.Toast;
 import com.rabie.tv2.domain.model.ChannelRecord;
-import com.rabie.tv2.features.library.binding.MainPersonalLibrary191Scope191
-import com.rabie.tv2.R
+import com.rabie.tv2.application.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.core.storage.HomePicksPreferences191
+import com.rabie.tv2.domain.library.PersonalLibrary191
 
 /** Personal-library UI adapter; data decisions live in PersonalLibrary191 and preference owners. */
 internal fun MainPersonalLibrary191Scope191.addToWatchHistory(c: ChannelRecord) = personalLibrary191.addToWatchHistory(c)

@@ -6,6 +6,29 @@ import com.rabie.tv2.core.ui.AndroidScreenHost191
 import com.rabie.tv2.core.playback.PlaybackResourcesAccess191
 import com.rabie.tv2.features.sources.servers.ServerScreenResources191
 import com.rabie.tv2.features.sources.servers.SourceRequests191
+import com.rabie.tv2.features.cast.ui.*
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.sources.servers.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.core.storage.ScreenPreferences191
+import com.rabie.tv2.domain.catalogue.CatalogueStore191
+import com.rabie.tv2.domain.model.ChannelRecord
+import com.rabie.tv2.domain.model.ServerRecord
+import com.rabie.tv2.domain.playback.SmartPlaybackState191
+import com.rabie.tv2.domain.sources.SourceRuntime191
+import com.rabie.tv2.features.main.navigation.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.features.playback.player.MainPlayer.*
+import com.rabie.tv2.features.playback.recovery.*
+import com.rabie.tv2.features.sources.servers.MainFailover.*
+import com.rabie.tv2.features.sources.xtream.*
+import com.rabie.tv2.presentation.catalogue.ScreenNavigationState191
+import com.rabie.tv2.features.library.loadFavs
+import com.rabie.tv2.features.library.loadWatchHistory
+
 /** Only actions required by MainBootstrap191.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainBootstrap191Scope191Actions {

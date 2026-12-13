@@ -1,8 +1,9 @@
 package com.rabie.tv2
 
-import com.rabie.tv2.features.cast.live.LiveCast142
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.features.cast.live.LiveCast142
+import com.rabie.tv2.features.main.runtime.*
 
 class LiveCast142Test {
  @Test fun hlsAndMimeAgree() { val r=LiveCast142.sources("http://host/live/user/pass/1.ts"); assertEquals("http://host/live/user/pass/1.m3u8",r[0].url); assertEquals("application/x-mpegURL",r[0].mime); assertEquals("video/mp2t",r[1].mime) }

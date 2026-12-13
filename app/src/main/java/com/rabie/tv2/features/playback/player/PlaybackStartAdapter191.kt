@@ -1,33 +1,24 @@
 package com.rabie.tv2.features.playback.player
+
+import com.rabie.tv2.R
+
+import com.rabie.tv2.features.playback.binding.PlaybackStartAdapter191Scope191
+
 import android.view.View;
 import com.bumptech.glide.Glide;
-import com.rabie.tv2.core.ui.getT
 import com.rabie.tv2.domain.model.ChannelRecord;
 import com.rabie.tv2.domain.playback.PlaybackStartCoordinator191;
-import com.rabie.tv2.features.cast.ui.activeCast167
-import com.rabie.tv2.features.cast.ui.castCurrent
-import com.rabie.tv2.features.library.addToWatchHistory
-import com.rabie.tv2.features.library.updateFavIcon
-import com.rabie.tv2.features.library.updateFavPanelButton
-import com.rabie.tv2.features.main.ui.alignPlaybackStartSurface191
-import com.rabie.tv2.features.main.ui.bindPlaybackStartSurface191
-import com.rabie.tv2.features.main.ui.MainUi.showLoading
-import com.rabie.tv2.features.main.ui.MainUi.updateFloatingPermanent
-import com.rabie.tv2.features.main.ui.toggleFull
-import com.rabie.tv2.features.playback.binding.PlaybackStartAdapter191Scope191
-import com.rabie.tv2.features.playback.player.MainPlayer.fetchShortEpg
-import com.rabie.tv2.features.playback.player.MainPlayer.fetchTMDBInfo
-import com.rabie.tv2.features.playback.player.MainPlayer.formatTime
-import com.rabie.tv2.features.playback.player.MainPlayer.posKey
-import com.rabie.tv2.features.playback.player.MainPlayer.prepareSmart
-import com.rabie.tv2.features.playback.player.MainPlayer.saveCurrentPlaybackTime
-import com.rabie.tv2.features.playback.player.MainPlayer.showSmartHud
-import com.rabie.tv2.features.playback.player.MainPlayer.updateInfoPanel
-import com.rabie.tv2.features.playback.recovery.freezeStart9
-import com.rabie.tv2.features.playback.recovery.isLive
-import com.rabie.tv2.features.playback.recovery.startHeartbeat
-import com.rabie.tv2.features.sources.m3u.parse
-import com.rabie.tv2.R
+import com.rabie.tv2.features.cast.ui.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.core.storage.*
+import com.rabie.tv2.features.library.*
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.playback.player.MainPlayer.*
+import com.rabie.tv2.features.playback.recovery.*
+import com.rabie.tv2.features.sources.m3u.*
+import com.rabie.tv2.core.ui.getT
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal fun PlaybackStartAdapter191Scope191.createPlaybackStart191(): PlaybackStartCoordinator191<ChannelRecord> {

@@ -1,5 +1,9 @@
 package com.rabie.tv2.features.main.ui.MainUi
-import com.rabie.tv2.CatalogueSafety136
+
+import com.rabie.tv2.R
+
+import com.rabie.tv2.features.main.binding.MainUiScope191
+
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -9,19 +13,20 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.core.ui.getT
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.catalogue.screen.collectSideEpisodes
-import com.rabie.tv2.features.main.binding.MainUiScope191
-import com.rabie.tv2.features.main.ui.createFullSideAdapter191
-import com.rabie.tv2.features.main.ui.isAdultContent
-import com.rabie.tv2.features.main.util.addDebug
-import com.rabie.tv2.features.main.util.catalogueSnapshot136
-import com.rabie.tv2.features.main.util.databaseSnapshot136
-import com.rabie.tv2.features.sources.stalker.isStalkerServer
-import com.rabie.tv2.R
 import java.io.*;
 import java.util.*;
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.domain.compat.CatalogueSafety136
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.presentation.adapters.*
+import com.rabie.tv2.core.ui.getT
 
 // ═══════════════════════════════════════════════════════════════════
 // MainUi.kt — الواجهة: التهيئة، الأحداث، اللوحة الجانبية، الشعار العائم، التحميل

@@ -1,4 +1,5 @@
 package com.rabie.tv2.features.guide
+
 import android.content.Context;
 import android.media.MediaPlayer;
 import java.text.SimpleDateFormat;
@@ -6,7 +7,13 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.Locale;
-
+import com.rabie.tv2.application.*
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.core.storage.*
+import com.rabie.tv2.domain.guide.PrayerTimes191
+import com.rabie.tv2.features.playback.player.*
 // ═══════ 🕌 مدير المواقيت: حساب فلكي محلي (بلا إنترنت) + أذان + موقع ═══════
 object PrayerManager {
     val NAMES = arrayOf("الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء")

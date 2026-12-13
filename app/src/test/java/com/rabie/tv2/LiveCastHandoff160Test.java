@@ -1,8 +1,9 @@
 package com.rabie.tv2;
-import com.rabie.tv2.features.cast.live.LiveCastHandoff160;
-import com.rabie.tv2.features.cast.live.LiveCastSource159;
 import org.junit.Test;
 import static org.junit.Assert.*;
+import com.rabie.tv2.features.cast.live.LiveCastHandoff160;
+import com.rabie.tv2.features.cast.live.LiveCastSource159;
+import com.rabie.tv2.features.main.runtime.*;
 public class LiveCastHandoff160Test {
  @Test public void resolvedMacLiveCanHandoff(){assertTrue(LiveCastHandoff160.canHandoff(true,true,true,"https://edge/live.ts?token=x"));}
  @Test public void disconnectedCannot(){assertFalse(LiveCastHandoff160.canHandoff(true,true,false,"https://edge/live.ts"));}

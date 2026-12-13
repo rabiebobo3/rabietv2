@@ -4,6 +4,7 @@ import com.rabie.tv2.presentation.catalogue.CatalogueScreenState;
 import java.util.Stack;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.features.main.runtime.*
 
 class CatalogueScreenStateTest {
     @Test fun initialModeAndParentMatchExistingScreen() {

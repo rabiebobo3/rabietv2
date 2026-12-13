@@ -1,15 +1,19 @@
 package com.rabie.tv2
+import com.rabie.tv2.features.main.util.ST_WINDOW
+import com.rabie.tv2.features.main.util.ST_MAX_PAGES
 
 import com.rabie.tv2.domain.catalogue.CataloguePageCoordinator;
 import com.rabie.tv2.domain.catalogue.CataloguePagePort;
-import com.rabie.tv2.features.main.navigation.renderGallery
-import com.rabie.tv2.features.main.ui.MainUi.showLoading
-import com.rabie.tv2.features.main.util.ST_MAX_PAGES
-import com.rabie.tv2.features.main.util.ST_WINDOW
-import com.rabie.tv2.features.sources.stalker.loadStalkerMoviesPage
-import com.rabie.tv2.features.sources.stalker.loadStalkerSeriesPage
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.data.sources.*
+import com.rabie.tv2.domain.catalogue.CataloguePageState
+import com.rabie.tv2.features.main.navigation.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.presentation.home.*
+import com.rabie.tv2.features.sources.stalker.loadStalkerMoviesPage
+import com.rabie.tv2.features.sources.stalker.loadStalkerSeriesPage
 
 class CataloguePageCoordinatorTest {
     @Test fun actualActivityPageAccessorsPreserveDefaultsAndIndependentStorage() {

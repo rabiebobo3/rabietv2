@@ -1,4 +1,7 @@
 package com.rabie.tv2.features.playback.player.MainPlayer
+
+import com.rabie.tv2.features.playback.binding.MainPlayerScope191
+
 import android.content.DialogInterface;
 import android.os.*;
 import android.util.Base64;
@@ -14,13 +17,16 @@ import com.google.android.gms.cast.framework.*;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import com.rabie.tv2.core.contracts.XtreamCallback191
-import com.rabie.tv2.core.ui.getT
+import com.rabie.tv2.core.contracts.XtreamCallback191;
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.playback.binding.MainPlayerScope191
 import java.io.*;
 import java.util.*;
 import org.json.JSONArray;
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.domain.search.TmdbQuery191
+import com.rabie.tv2.core.ui.getT
 
 // ═══════════════════════════════════════════════════════════════════
 // MainPlayer.kt — المشغل: ExoPlayer، التحضير، التحكم، نسبة العرض، السجل

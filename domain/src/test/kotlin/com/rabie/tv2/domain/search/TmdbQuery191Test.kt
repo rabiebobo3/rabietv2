@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.search
 
 import org.junit.Assert.*
 import org.junit.Test
-
 class TmdbQuery191Test {
     @Test fun arabicLettersAreKeptAndPercentEncodedAsUtf8() {
         assertEquals("فيلم", TmdbQuery191.sanitize("فيلم"))

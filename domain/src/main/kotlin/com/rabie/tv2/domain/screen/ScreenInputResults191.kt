@@ -1,5 +1,5 @@
 package com.rabie.tv2.domain.screen
-
+import com.rabie.tv2.domain.search.*
 interface VoiceResult191 { fun results(): java.util.ArrayList<String>? }
 interface ScreenResultPort191 {
     var voiceAutoPlay: Boolean

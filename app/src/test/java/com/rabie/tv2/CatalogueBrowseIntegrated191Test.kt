@@ -1,18 +1,19 @@
 package com.rabie.tv2
 
-import com.rabie.tv2.core.ui.getT
 import com.rabie.tv2.domain.catalogue.CatalogueBrowseProjection191;
 import com.rabie.tv2.domain.library.PersonalLibrary191;
 import com.rabie.tv2.domain.model.ChannelRecord;
-import com.rabie.tv2.features.catalogue.screen.itemOrderKey156
-import com.rabie.tv2.features.catalogue.screen.readOrder156
-import com.rabie.tv2.features.main.ui.isAdultContent
-import com.rabie.tv2.features.main.util.catalogueSnapshot136
-import com.rabie.tv2.features.main.util.databaseSnapshot136
-import com.rabie.tv2.features.sources.stalker.isStalkerServer
 import java.util.Collections;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.login.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.presentation.adapters.*
+import com.rabie.tv2.core.ui.getT
 
 class CatalogueBrowseIntegrated191Test {
  @Test fun projectionsMatchFrozenAcrossModesProviderCategoriesHiddenKidsAndSavedOrders() {

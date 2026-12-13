@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.sources
-
 /** Keeps the delegate's URL, threading, retry and header policies unchanged.
  * A single captured lease guards admission and both success/failure delivery. */
 class ScopedTextTransport191(

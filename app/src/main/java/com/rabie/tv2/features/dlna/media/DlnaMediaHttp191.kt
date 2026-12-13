@@ -3,6 +3,7 @@ package com.rabie.tv2.features.dlna.media
 import com.rabie.tv2.portal.MediaRequestPolicy;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import com.rabie.tv2.features.dlna.live.DlnaProxyServer191
 
 /** Redirect policy and connection lifecycle, independent of screen/session lookup. */
 class DlnaMediaHttp191(

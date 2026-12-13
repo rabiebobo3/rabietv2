@@ -5,6 +5,7 @@ import com.rabie.tv2.domain.model.ChannelRecord;
 import com.rabie.tv2.domain.model.ServerRecord;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.features.main.MainActivity
 
 class ModelCompatibilityTest {
     private val gson = Gson()
@@ -42,10 +43,10 @@ class ModelCompatibilityTest {
         assertEquals(oldJson, gson.toJson(gson.fromJson(oldJson, com.rabie.tv2.domain.model.ServerRecord::class.java)))
     }
     @Test fun compatibilityClassNamesRemainStable() {
-        assertEquals("com.rabie.tv2.MainActivity\$Ch", Class.forName("com.rabie.tv2.MainActivity\$Ch").name)
-        assertEquals(ChannelRecord::class.java, Class.forName("com.rabie.tv2.MainActivity\$Ch").superclass)
-        assertEquals("com.rabie.tv2.MainActivity\$Server", Class.forName("com.rabie.tv2.MainActivity\$Server").name)
-        assertEquals(ServerRecord::class.java, Class.forName("com.rabie.tv2.MainActivity\$Server").superclass)
+        assertEquals("com.rabie.tv2.features.main.MainActivity\$Ch", Class.forName("com.rabie.tv2.features.main.MainActivity\$Ch").name)
+        assertEquals(ChannelRecord::class.java, Class.forName("com.rabie.tv2.features.main.MainActivity\$Ch").superclass)
+        assertEquals("com.rabie.tv2.features.main.MainActivity\$Server", Class.forName("com.rabie.tv2.features.main.MainActivity\$Server").name)
+        assertEquals(ServerRecord::class.java, Class.forName("com.rabie.tv2.features.main.MainActivity\$Server").superclass)
     }
     @Test fun standaloneModelsHaveNoOuterInstanceAndRetainMutability() {
         val channel = ChannelRecord().apply { n = "test"; resumePos = 42L }

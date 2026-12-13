@@ -6,7 +6,6 @@ import com.rabie.tv2.domain.model.ServerRecord;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import org.json.JSONArray;
-
 /** Synchronous fallback lookup. Caller owns scheduling and stale-result admission, not HTTP/JSON. */
 class CrossSourceSearch191(private val normalize: (String) -> String,
                            private val ratio: (String, String) -> Float,

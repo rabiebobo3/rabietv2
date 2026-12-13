@@ -3,11 +3,11 @@
 # أسماء الملفات الحقيقية وأرقام الأسطر تبقى في آثار الأخطاء (Diag/CrashReport)؛ mapping.txt يعيد أسماء الأصناف والدوال الأصلية
 
 # Manifest-referenced providers
--keep class com.rabie.tv2.CastOptionsProvider { *; }
+-keep class com.rabie.tv2.features.cast.service.CastOptionsProvider { *; }
 
 # Gson serialized models and TypeTokens
--keep class com.rabie.tv2.MainActivity$Ch { *; }
--keep class com.rabie.tv2.MainActivity$Server { *; }
+-keep class com.rabie.tv2.features.main.MainActivity$Ch { *; }
+-keep class com.rabie.tv2.features.main.MainActivity$Server { *; }
 -keep class com.rabie.tv2.domain.model.** { *; }
 -keep class com.rabie.tv2.domain.catalogue.M3uRecord { *; }
 -keep class com.rabie.tv2.domain.catalogue.SmartCacheSnapshot { *; }

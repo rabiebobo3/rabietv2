@@ -4,6 +4,16 @@ import com.rabie.tv2.core.ui.AndroidBindingContext191
 import com.rabie.tv2.core.ui.AndroidScreenHost191
 import com.rabie.tv2.core.playback.PlaybackResourcesAccess191
 import com.rabie.tv2.features.sources.servers.SourceRequests191
+import com.rabie.tv2.features.dlna.movie.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.core.storage.ScreenPreferences191
+import com.rabie.tv2.domain.model.ChannelRecord
+import com.rabie.tv2.domain.model.ServerRecord
+import com.rabie.tv2.domain.sources.SourceRuntime191
+import com.rabie.tv2.features.dlna.control.DlnaControlTransport191
+import com.rabie.tv2.features.dlna.discovery.DlnaDiscovery191
+import com.rabie.tv2.presentation.catalogue.CatalogueScreenState
+
 /** Only actions required by MainDlna.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainDlnaScope191Actions {

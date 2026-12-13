@@ -1,15 +1,15 @@
 package com.rabie.tv2
 
-import com.rabie.tv2.core.ui.extractUrlFromResponse
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.main.navigation.findChById
-import com.rabie.tv2.features.main.ui.isAdultContent
-import com.rabie.tv2.features.sources.stalker.createStalkerEpisode
-import com.rabie.tv2.features.sources.stalker.extractStalkerArray
-import com.rabie.tv2.features.sources.stalker.extractStalkerUrl
-import com.rabie.tv2.features.sources.stalker.isSameMacPortalSeason
 import org.json.JSONArray;
 import org.json.JSONObject;
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.core.ui.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.domain.sources.*
+import com.rabie.tv2.features.main.navigation.*
 
 /** Pre-extraction methods; test-only, no network or Android API calls. */
 class LegacyStalkerDecoder {

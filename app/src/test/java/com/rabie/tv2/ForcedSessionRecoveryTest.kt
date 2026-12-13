@@ -4,7 +4,6 @@ import com.rabie.tv2.domain.catalogue.CatalogueSessionCoordinator;
 import com.rabie.tv2.domain.catalogue.CatalogueSessionPort;
 import org.junit.Assert.*;
 import org.junit.Test;
-
 /** Exercises wait/renew/new-link ordering with the adapter's forced-readiness contract. */
 class ForcedSessionRecoveryTest {
     private class Recovery : CatalogueSessionPort {

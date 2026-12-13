@@ -1,12 +1,22 @@
 package com.rabie.tv2;
 
-import com.rabie.tv2.core.contracts.PortalScreenPort191;
-import com.rabie.tv2.core.contracts.PortalScreenSnapshot191;
-import com.rabie.tv2.features.sources.stalker.Ultimate187Host;
+import org.junit.Test;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import org.junit.Test;
 import static org.junit.Assert.*;
+import com.rabie.tv2.core.contracts.PortalScreenPort191;
+import com.rabie.tv2.core.contracts.PortalScreenSnapshot191;
+import com.rabie.tv2.features.cast.ui.*;
+import com.rabie.tv2.features.dlna.live.*;
+import com.rabie.tv2.features.dlna.movie.*;
+import com.rabie.tv2.features.main.MainActivity;
+import com.rabie.tv2.features.sources.stalker.Ultimate187Host;
+import com.rabie.tv2.application.composition.main.MainScreenComposition191;
+import com.rabie.tv2.core.ui.tasks.MainUiTasks191;
+import com.rabie.tv2.domain.sources.*;
+import com.rabie.tv2.features.main.runtime.*;
+import com.rabie.tv2.presentation.catalogue.ScreenNavigationState191;
+import com.rabie.tv2.presentation.catalogue.StalkerScreenState191;
 
 /** Structural boundary checks; not a substitute for device acceptance. */
 public class ScreenOwnershipCompletion191Test {

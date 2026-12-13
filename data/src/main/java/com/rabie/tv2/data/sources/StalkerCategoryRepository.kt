@@ -3,6 +3,7 @@ package com.rabie.tv2.data.sources
 import com.rabie.tv2.domain.sources.TextRequestTransport;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import com.rabie.tv2.domain.sources.StalkerApiUrl
 
 /** Existing Stalker category requests and mapping, separated from screen state and Volley. */
 class StalkerCategoryRepository(

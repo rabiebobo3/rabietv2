@@ -2,7 +2,6 @@ package com.rabie.tv2.data.sources
 
 import com.rabie.tv2.domain.sources.TextRequestTransport;
 import org.json.JSONArray;
-
 /**191/148 single-response candidate traversal. No implicit page aggregation:
  * transport owns only the requested URL; mutation and completion stay behind ports. */
 class StalkerSeriesTreeRepository(private val transport: TextRequestTransport) {

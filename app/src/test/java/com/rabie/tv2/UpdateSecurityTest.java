@@ -8,6 +8,7 @@ import java.util.*;
 import java.util.zip.GZIPOutputStream;
 import org.junit.Test;
 import static org.junit.Assert.*;
+import com.rabie.tv2.features.login.*;
 
 public class UpdateSecurityTest {
  private Set<String> signer(String s) { return Collections.singleton(s); }

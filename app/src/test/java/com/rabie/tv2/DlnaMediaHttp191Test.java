@@ -5,6 +5,7 @@ import org.junit.Test;
 import java.net.*;
 import java.util.*;
 import static org.junit.Assert.*;
+import com.rabie.tv2.features.login.*;
 
 public class DlnaMediaHttp191Test {
     static final class Connection extends HttpURLConnection {

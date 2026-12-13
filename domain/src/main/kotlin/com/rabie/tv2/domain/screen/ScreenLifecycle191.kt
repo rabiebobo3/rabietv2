@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.screen
-
 interface LifecyclePlayer191 {
     fun isPlaying(): Boolean
     fun playbackState(): Int

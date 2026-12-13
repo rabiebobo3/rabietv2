@@ -1,5 +1,4 @@
 package com.rabie.tv2.domain.playback
-
 /** Monotonic deadline; neither retry nor READY alone counts as recovered media. */
 class LiveRecovery151 {
     var key=""; private set

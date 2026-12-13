@@ -4,7 +4,6 @@ import com.rabie.tv2.domain.sources.StalkerReconnectEndpoint.Address;
 import com.rabie.tv2.domain.sources.StalkerReconnectEndpoint;
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class StalkerReconnectEndpointTest {
     private fun compare(path: String? = "/portal/c/", host: String? = "example.test", port: Int = -1,
                         scheme: String? = "http", mac: String? = "00:1a:79:12:34:56",

@@ -13,6 +13,8 @@ import org.robolectric.annotation.Config;
 import org.robolectric.annotation.LooperMode;
 import static org.junit.Assert.*;
 import static org.robolectric.Shadows.shadowOf;
+import com.rabie.tv2.features.login.*;
+import com.rabie.tv2.presentation.adapters.*;
 
 /** Runs the real AndroidX adapter observer lifecycle, not a fake RecyclerView. */
 @RunWith(RobolectricTestRunner.class)

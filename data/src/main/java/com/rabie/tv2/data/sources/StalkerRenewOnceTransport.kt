@@ -1,7 +1,6 @@
 package com.rabie.tv2.data.sources
 
 import com.rabie.tv2.domain.sources.TextRequestTransport;
-
 /** At most one recovery for a transport-failed page, never for arbitrary JSON text.
  * A recovered page is requested again, not skipped. Upstream reads current headers lazily. */
 class StalkerRenewOnceTransport(

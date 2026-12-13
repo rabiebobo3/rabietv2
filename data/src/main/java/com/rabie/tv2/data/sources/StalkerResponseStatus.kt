@@ -1,7 +1,6 @@
 package com.rabie.tv2.data.sources
 
 import org.json.JSONObject;
-
 /** An error field is a value, not a presence flag. Never accept a positive denial. */
 object StalkerResponseStatus {
     fun hasError(js: JSONObject): Boolean {

@@ -1,7 +1,6 @@
 package com.rabie.tv2.domain.sources
 
 import java.util.concurrent.atomic.AtomicReference;
-
 /**
  * Revocable identity for one screen's source activation. No server, failover, Android or clock state.
  * Visibility of the identity is atomic; work executed after checking a lease is NOT a transaction.

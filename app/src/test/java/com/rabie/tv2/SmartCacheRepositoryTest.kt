@@ -7,7 +7,13 @@ import java.io.*;
 import java.nio.file.Files;
 import org.junit.Assert.*;
 import org.junit.Test;
-
+import com.rabie.tv2.application.*
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.login.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.data.sources.*
+import com.rabie.tv2.domain.catalogue.SmartCacheRepository
+import com.rabie.tv2.presentation.adapters.*
 class SmartCacheRepositoryTest {
     private data class RestoredEntry191(val id:String,val group:String,val kind:String,
         val removed:Boolean=false,val adult:Boolean=false)

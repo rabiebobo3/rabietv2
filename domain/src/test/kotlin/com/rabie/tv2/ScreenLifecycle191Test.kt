@@ -4,7 +4,6 @@ import com.rabie.tv2.domain.screen.*;
 import java.lang.reflect.Proxy;
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class ScreenLifecycle191Test {
  private class Rig(val mask:Int, val failAt:Int=-1) {
   val events=arrayListOf<String>();val scheduled=arrayListOf<()->Unit>();var count=0

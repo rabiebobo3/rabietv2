@@ -3,8 +3,11 @@ package com.rabie.tv2.presentation.dialogs
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import android.content.Context;
-import com.rabie.tv2.core.navigation.ExitConfirm154
-import com.rabie.tv2.core.ui.PremiumDialogBuilder152
+import com.rabie.tv2.core.navigation.ExitConfirm154;
+import com.rabie.tv2.core.ui.PremiumDialogBuilder152;
+import com.rabie.tv2.application.*
+import com.rabie.tv2.features.main.MainActivity
+
 /** Owns navigation confirmation UI for one screen; no provider, player or MainActivity dependency. */
 class ScreenNavigationDialogs191(
     private val activity: Context,

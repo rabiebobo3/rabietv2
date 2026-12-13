@@ -1,7 +1,7 @@
 package com.rabie.tv2
 
 import com.rabie.tv2.domain.sources.FailoverReadinessPoller.Port;
-
+import com.rabie.tv2.domain.sources.FailoverReadinessPoller
 /** Frozen original poll segment, only catalogue/handler/replay/state seam substitutions. */
 class LegacyFailoverReadinessPoller(private val port:Port) {
  fun start(sName:String,sType:String,sPos:Long) {

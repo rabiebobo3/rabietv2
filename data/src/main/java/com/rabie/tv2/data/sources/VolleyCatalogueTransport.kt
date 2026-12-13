@@ -5,7 +5,6 @@ import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.Response;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
-
 /** Keeps existing file-backed parsing dispatcher, request tag, headers and retry policy. */
 class VolleyCatalogueTransport(
     private val queue: RequestQueue,

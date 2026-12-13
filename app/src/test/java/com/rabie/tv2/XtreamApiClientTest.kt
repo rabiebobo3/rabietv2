@@ -4,6 +4,7 @@ import com.rabie.tv2.data.sources.XtreamApiClient;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.features.login.*
 
 class XtreamApiClientTest {
     private class Transport : TextRequestTransport {

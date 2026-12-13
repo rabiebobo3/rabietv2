@@ -6,6 +6,7 @@ import com.rabie.tv2.domain.catalogue.SmartCacheCodec;
 import com.rabie.tv2.domain.catalogue.SmartCacheSnapshot;
 import java.io.Reader;
 import java.io.Writer;
+import com.rabie.tv2.data.sources.*
 
 /** Streaming legacy format. Limits/partial recovery intentionally unchanged in refactor. */
 class GsonSmartCacheCodec<T>(private val entryType: Class<T>) : SmartCacheCodec<T> {

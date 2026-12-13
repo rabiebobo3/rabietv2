@@ -6,6 +6,11 @@ import com.rabie.tv2.domain.storage.ListCodec;
 import java.lang.reflect.Proxy;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.features.login.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.sources.servers.*
+import com.rabie.tv2.core.storage.*
+import com.rabie.tv2.features.sources.m3u.*
 
 class ScreenPreferences191Test {
     private class Prefs(val name:String,val events:MutableList<String>) {

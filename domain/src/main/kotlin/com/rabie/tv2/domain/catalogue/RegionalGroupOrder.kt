@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.catalogue
 
 import java.text.Normalizer;
 import java.util.Locale;
-
 /** Country grouping is applied AFTER saved order: custom positions are retained within
  * each country, but an old mixed order cannot scatter countries again. Names/IDs untouched. */
 object RegionalGroupOrder {

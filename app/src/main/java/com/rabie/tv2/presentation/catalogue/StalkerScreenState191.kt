@@ -2,6 +2,7 @@ package com.rabie.tv2.presentation.catalogue
 
 import com.rabie.tv2.domain.catalogue.CataloguePageState
 import java.util.Collections
+import com.rabie.tv2.data.sources.*
 
 /** Stable paging identities for one screen; resets must mutate these same page-state objects. */
 class StalkerScreenState191 {

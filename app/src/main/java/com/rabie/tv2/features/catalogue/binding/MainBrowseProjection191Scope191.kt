@@ -2,6 +2,15 @@ package com.rabie.tv2.features.catalogue.binding
 
 import com.rabie.tv2.core.ui.AndroidBindingContext191
 import com.rabie.tv2.core.ui.AndroidScreenHost191
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.domain.catalogue.CatalogueStore191
+import com.rabie.tv2.domain.library.PersonalLibrary191
+import com.rabie.tv2.domain.model.ChannelRecord
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.presentation.catalogue.ScreenNavigationState191
+
 /** Only actions required by MainBrowseProjection191.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainBrowseProjection191Scope191Actions {

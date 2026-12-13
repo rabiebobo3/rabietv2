@@ -1,19 +1,26 @@
 package com.rabie.tv2.features.dlna.live;
-import com.rabie.tv2.features.dlna.control.DlnaControl161;
+
 import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.regex.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.regex.*;
+import com.rabie.tv2.core.memory.*;
+import com.rabie.tv2.features.dlna.control.DlnaControl161;
+import com.rabie.tv2.features.main.runtime.*;
+import com.rabie.tv2.core.diagnostics.Diag;
+import com.rabie.tv2.core.storage.*;
+import com.rabie.tv2.domain.sources.*;
+import com.rabie.tv2.presentation.adapters.*;
 
 /** DLNA-only HTTP file relay. Does not transcode or touch Google Cast/legacy live HLS. */
 public final class DlnaRelay163 implements Closeable {
  public interface Events { void event(String value); }
  private static final class Source {
-  public final String url,mime; public final Map<String,String> headers; public final AtomicLong bytes=new AtomicLong();
-  public Source(String u,String m,Map<String,String> h){url=u;mime=m;headers=new HashMap<>(h);}
+  final String url,mime; final Map<String,String> headers; final AtomicLong bytes=new AtomicLong();
+  Source(String u,String m,Map<String,String> h){url=u;mime=m;headers=new HashMap<>(h);}
  }
  private final Map<String,Source> routes=Collections.synchronizedMap(new LinkedHashMap<String,Source>());
  private final Set<Socket> clients=Collections.synchronizedSet(new HashSet<Socket>());
@@ -45,7 +52,7 @@ public final class DlnaRelay163 implements Closeable {
  public long bytes(String path){Source s=routes.get(path);return s==null?0:s.bytes.get();}
  private void event(String v){if(events!=null)try{events.event(v);}catch (Exception ignored) { com.rabie.tv2.core.diagnostics.Diag.swallowed(ignored); }}
  private static boolean http(URL u){return u.getProtocol().equalsIgnoreCase("http")||u.getProtocol().equalsIgnoreCase("https");}
- public static boolean sameOrigin(URL a,URL b){return a.getProtocol().equalsIgnoreCase(b.getProtocol())&&a.getHost().equalsIgnoreCase(b.getHost())&&effectivePort(a)==effectivePort(b);}
+ static boolean sameOrigin(URL a,URL b){return a.getProtocol().equalsIgnoreCase(b.getProtocol())&&a.getHost().equalsIgnoreCase(b.getHost())&&effectivePort(a)==effectivePort(b);}
  private static int effectivePort(URL u){return u.getPort()<0?u.getDefaultPort():u.getPort();}
  private HttpURLConnection open(Source src,String method,String range) throws Exception {
   URL origin=new URL(src.url),target=origin;

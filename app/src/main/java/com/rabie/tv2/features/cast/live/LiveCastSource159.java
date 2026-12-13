@@ -1,5 +1,7 @@
 package com.rabie.tv2.features.cast.live;
+
 import java.net.URI;
+import com.rabie.tv2.features.main.runtime.*;
 
 /** Source selection only. No networking, URL rewrites, player commands or DLNA changes. */
 public final class LiveCastSource159 {
@@ -9,7 +11,7 @@ public final class LiveCastSource159 {
         if (http(preparedUri)) return preparedUri;
         return legacySource;
     }
-    public static boolean http(String value) {
+    static boolean http(String value) {
         if (value == null || value.isEmpty()) return false;
         try {
             URI uri = new URI(value);

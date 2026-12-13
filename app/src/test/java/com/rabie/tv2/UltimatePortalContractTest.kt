@@ -9,6 +9,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.features.login.*
 
 /** Fake-provider contracts derived from the inspected Ultimate497 APK; not device proof. */
 class UltimatePortalContractTest {

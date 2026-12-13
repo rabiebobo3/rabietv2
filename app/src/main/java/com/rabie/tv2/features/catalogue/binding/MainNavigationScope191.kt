@@ -4,6 +4,32 @@ import com.rabie.tv2.presentation.screen.MainViewBindings191
 
 import com.rabie.tv2.core.ui.AndroidBindingContext191
 import com.rabie.tv2.core.ui.AndroidScreenHost191
+import com.rabie.tv2.application.*
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.sources.servers.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.core.storage.ScreenPreferences191
+import com.rabie.tv2.domain.catalogue.CatalogueBrowseProjection191
+import com.rabie.tv2.domain.catalogue.CatalogueRefreshState191
+import com.rabie.tv2.domain.catalogue.CatalogueStore191
+import com.rabie.tv2.domain.library.PersonalLibrary191
+import com.rabie.tv2.domain.model.ChannelRecord
+import com.rabie.tv2.domain.model.ServerRecord
+import com.rabie.tv2.domain.screen.ScreenInputRouter191
+import com.rabie.tv2.domain.search.SearchSession191
+import com.rabie.tv2.domain.sources.StalkerSessionState191
+import com.rabie.tv2.features.main.navigation.*
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.features.sources.xtream.*
+import com.rabie.tv2.presentation.adapters.CatalogueGroupAdapter191
+import com.rabie.tv2.presentation.adapters.CatalogueItemAdapter191
+import com.rabie.tv2.presentation.catalogue.CatalogueScreenState
+import com.rabie.tv2.presentation.catalogue.ScreenNavigationState191
+import com.rabie.tv2.features.playback.player.MainPlayer.showOverlay
+
 /** Only actions required by MainNavigation.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainNavigationScope191Actions {

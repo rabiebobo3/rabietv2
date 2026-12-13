@@ -1,4 +1,5 @@
 package com.rabie.tv2.core.diagnostics;
+
 import com.rabie.tv2.core.diagnostics.BoundedDiagnosticBuffer;
 
 /** Compatibility facade: keeps existing callers and JVM names stable. */

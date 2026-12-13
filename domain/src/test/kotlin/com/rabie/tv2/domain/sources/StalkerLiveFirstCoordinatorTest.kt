@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.sources
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class StalkerLiveFirstCoordinatorTest {
     private class Port : StalkerContentCoordinator.Port {
         override var silent=false

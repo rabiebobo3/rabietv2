@@ -6,6 +6,8 @@ import com.rabie.tv2.domain.sources.TextRequestTransport;
 import com.rabie.tv2.presentation.catalogue.StalkerCategoryPages;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.domain.model.ChannelRecord
+import com.rabie.tv2.features.sources.m3u.*
 
 class StalkerPageBackgroundTest {
     private class Transport : TextRequestTransport {

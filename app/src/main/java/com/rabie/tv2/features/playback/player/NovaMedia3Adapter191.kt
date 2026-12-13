@@ -1,4 +1,7 @@
 package com.rabie.tv2.features.playback.player
+
+import com.rabie.tv2.features.playback.binding.NovaMedia3Adapter191Scope191
+
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -8,28 +11,22 @@ import androidx.media3.ui.PlayerView;
 import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
-import com.google.android.gms.cast.framework.*;
 import com.google.android.gms.cast.MediaMetadata;
-import com.rabie.tv2.core.ui.getT
+import com.google.android.gms.cast.framework.*;
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.cast.live.LiveCastHandoff160
-import com.rabie.tv2.features.cast.ui.activeCast167
-import com.rabie.tv2.features.cast.ui.castCurrent
-import com.rabie.tv2.features.cast.ui.playOnCast
-import com.rabie.tv2.features.main.ui.applyBoxN
-import com.rabie.tv2.features.main.ui.applyResizeN
-import com.rabie.tv2.features.main.ui.bindPlayerSurface191
-import com.rabie.tv2.features.main.ui.detachPlayerSurfaces191
-import com.rabie.tv2.features.main.ui.MainUi.showLoading
-import com.rabie.tv2.features.main.ui.moveSurfaceN
-import com.rabie.tv2.features.playback.binding.NovaMedia3Adapter191Scope191
-import com.rabie.tv2.features.playback.player.MainPlayer.aspectMode
-import com.rabie.tv2.features.playback.player.MainPlayer.prepareSmart
-import com.rabie.tv2.features.playback.player.MainPlayer.prepareSmartCore
-import com.rabie.tv2.features.playback.recovery.handleLiveError136
-import com.rabie.tv2.features.sources.stalker.isStalkerServer
 import java.io.*;
 import java.util.*;
+import com.rabie.tv2.features.cast.live.LiveCastHandoff160
+import com.rabie.tv2.features.cast.ui.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.domain.account.*
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.playback.player.MainPlayer.*
+import com.rabie.tv2.features.playback.recovery.*
+import com.rabie.tv2.core.ui.getT
 
 // Nova adapter boundary: NovaMedia3Adapter191. Existing provider/playback order retained.
 

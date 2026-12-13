@@ -3,8 +3,12 @@ package com.rabie.tv2.presentation.dialogs
 import android.content.Context;
 import android.widget.*;
 import androidx.appcompat.app.AlertDialog;
-import com.rabie.tv2.core.ui.PremiumDialogBuilder152
+import com.rabie.tv2.core.ui.PremiumDialogBuilder152;
 import com.rabie.tv2.R;
+import com.rabie.tv2.application.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.core.storage.*
 
 interface SettingsDialogEvents191 {
     val isKidsMode: Boolean

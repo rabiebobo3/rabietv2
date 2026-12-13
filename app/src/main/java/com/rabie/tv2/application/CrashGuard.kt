@@ -1,8 +1,9 @@
 package com.rabie.tv2.application
+
 import android.content.Context;
 import android.content.Intent;
-import com.rabie.tv2.CrashReportActivity
-
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.core.diagnostics.Diag
 /**
  * 🛡️ حارس الحماية (نسخة التشخيص 2):
  * أي عطل → حفظ الأثر في ملف + فتح شاشة التقرير في "عملية منفصلة" (تعيش حتى بعد موت التطبيق)

@@ -1,4 +1,7 @@
 package com.rabie.tv2.features.playback.player
+
+import com.rabie.tv2.features.playback.binding.NovaRecoveryAdapter191Scope191
+
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -8,23 +11,22 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.core.ui.getT
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.main.navigation.cleanChName
-import com.rabie.tv2.features.main.runtime.sourceActivationLease
-import com.rabie.tv2.features.main.ui.MainUi.showLoading
-import com.rabie.tv2.features.main.ui.MainUi.zapCardHide116
-import com.rabie.tv2.features.playback.binding.NovaRecoveryAdapter191Scope191
-import com.rabie.tv2.features.playback.player.MainPlayer.pictureFrozen135
-import com.rabie.tv2.features.playback.recovery.handleLiveError136
-import com.rabie.tv2.features.playback.recovery.primaryLive151
-import com.rabie.tv2.features.playback.recovery.recoverLive135
-import com.rabie.tv2.features.sources.servers.MainFailover.tryBackupForCurrent
-import com.rabie.tv2.features.sources.stalker.isStalkerServer
-import com.rabie.tv2.features.sources.stalker.reconnectStalkerIfNeeded
 import java.io.*;
 import java.util.*;
 import org.json.JSONObject;
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.domain.catalogue.CatalogueSessionCoordinator
+import com.rabie.tv2.domain.catalogue.CatalogueSessionPort
+import com.rabie.tv2.features.main.navigation.*
+import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.features.playback.player.MainPlayer.*
+import com.rabie.tv2.features.playback.recovery.*
+import com.rabie.tv2.features.sources.servers.MainFailover.*
+import com.rabie.tv2.core.ui.getT
 
 // Nova adapter boundary: NovaRecoveryAdapter191. Existing provider/playback order retained.
 

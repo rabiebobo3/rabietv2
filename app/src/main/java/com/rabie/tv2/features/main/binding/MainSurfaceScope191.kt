@@ -3,6 +3,9 @@ import com.rabie.tv2.presentation.screen.MainViewBindings191
 
 import com.rabie.tv2.core.ui.AndroidBindingContext191
 import com.rabie.tv2.core.ui.AndroidScreenHost191
+import com.rabie.tv2.domain.playback.SurfaceCoordinator191
+import com.rabie.tv2.features.playback.player.MainPlayer.*
+
 /** Only actions required by MainSurface.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainSurfaceScope191Actions {

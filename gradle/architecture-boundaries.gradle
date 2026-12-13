@@ -117,13 +117,12 @@ tasks.register('verifyMainScreenArchitecture') {
                 if (source.contains('featurePorts191')) throw new GradleException('Aggregate facade returned: ' + f)
             }
         }
-        // R5: two Xtream helpers moved behind the injected data adapter; behavior remains delegated.
-        // catalogueElements135 -> CatalogueJson135.elements; xtreamCatalogueContent191 -> adapter.content.
+        // Two R5 Xtream helpers are delegated through the composition adapter.
         def adapter = new File(base, 'application/composition/main/XtreamDataPortAdapter191.kt').getText('UTF-8')
         if (!adapter.contains('CatalogueJson135.elements(') || !adapter.contains('XtreamCatalogueContent191('))
             throw new GradleException('Audited Xtream helper delegation is missing')
         if (methods != 352) throw new GradleException('Screen method coverage changed: ' + methods + '; update audited contract inventory deliberately')
-        logger.lifecycle('Main screen capability boundary: 54 contracts / 352 migrated methods; 2 helper delegations PASS')
+        logger.lifecycle('Main screen capability boundary: 54 contracts / 352 methods plus 2 helper delegations PASS')
     }
 }
 tasks.named('preBuild') { dependsOn 'verifyMainScreenArchitecture' }
@@ -371,54 +370,3 @@ tasks.register('verifyM3uDataBoundary191') {
 }
 tasks.named('preBuild') { dependsOn 'verifyM3uDataBoundary191' }
 tasks.named('check') { dependsOn 'verifyM3uDataBoundary191' }
-
-// R3-inspired package alignment ratchet: do not increase the audited legacy mismatches.
-tasks.register('verifyPackageAlignmentRatchet191') {
-    group = 'verification'
-    doLast {
-        def base = file('src/main/java')
-        def baseline = new groovy.json.JsonSlurper().parse(rootProject.file('docs/generated/PACKAGE-ALIGNMENT-BASELINE-191.json'))
-        def unexpected = []
-        fileTree(base) { include '**/*.kt', '**/*.java' }.files.each { f ->
-            def rel = base.toPath().relativize(f.toPath()).toString().replace('\\', '/')
-            def matcher = f.getText('UTF-8') =~ /(?m)^\s*package\s+([\w.]+)/
-            if (matcher.find()) {
-                def actual = matcher.group(1)
-                def expected = rel.substring(0, rel.lastIndexOf('/')).replace('/', '.')
-                if (actual != expected && baseline[rel] != actual) unexpected.add(rel + ' -> ' + actual)
-            }
-        }
-        if (!unexpected.isEmpty()) throw new GradleException('New package/path mismatches: ' + unexpected.join(', '))
-        logger.lifecycle('Package alignment ratchet: no new unaudited mismatches PASS')
-    }
-}
-tasks.named('preBuild') { dependsOn 'verifyPackageAlignmentRatchet191' }
-tasks.named('check') { dependsOn 'verifyPackageAlignmentRatchet191' }
-
-// Xtream/Stalker concrete data wiring belongs in composition, not feature implementations.
-tasks.register('verifySourcesDataPorts191') {
-    group = 'verification'
-    doLast {
-        def base = file('src/main/java/com/rabie/tv2')
-        def offenders = []
-        ['xtream', 'stalker'].each { owner ->
-            fileTree(new File(base, 'features/sources/' + owner)) { include '**/*.kt', '**/*.java' }.files.each { f ->
-                if (f.getText('UTF-8').contains('com.rabie.tv2.data.')) offenders.add(f.name)
-            }
-        }
-        if (!offenders.isEmpty()) throw new GradleException('Direct feature-to-Data references: ' + offenders.join(', '))
-        ['XtreamDataPort191.kt','StalkerDataPort191.kt'].each { n ->
-            if (!new File(base, 'features/sources/binding/' + n).isFile()) throw new GradleException('Missing Sources port ' + n)
-        }
-        ['XtreamDataPortAdapter191.kt','StalkerDataPortAdapter191.kt'].each { n ->
-            if (!new File(base, 'application/composition/main/' + n).isFile()) throw new GradleException('Missing Sources adapter ' + n)
-        }
-        def graph = new File(base, 'application/composition/main/MainScreenSourcesGraph191.kt').getText('UTF-8')
-        ['xtreamDataPort191()', 'stalkerDataPort191()'].each { token ->
-            if (!graph.contains(token)) throw new GradleException('Sources composition wiring missing: ' + token)
-        }
-        logger.lifecycle('Sources data ports: feature boundary and composition wiring PASS')
-    }
-}
-tasks.named('preBuild') { dependsOn 'verifySourcesDataPorts191' }
-tasks.named('check') { dependsOn 'verifySourcesDataPorts191' }

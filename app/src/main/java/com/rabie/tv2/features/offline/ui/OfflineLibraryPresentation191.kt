@@ -1,16 +1,19 @@
 package com.rabie.tv2.features.offline.ui
+
 import android.app.*;
-import android.app.Activity.RESULT_OK
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.*;
 import android.view.*;
 import android.widget.*;
+import com.rabie.tv2.application.*
 import com.rabie.tv2.core.ui.AndroidWindowContext191
 import com.rabie.tv2.core.ui.AndroidWindowHost191
+import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.offline.core.OfflineDownloads148
 import com.rabie.tv2.features.offline.core.OfflinePolicy148
-import com.rabie.tv2.OfflinePlayerActivity148
+import com.rabie.tv2.core.storage.*
+import android.app.Activity.RESULT_OK
 
 /** Screen-local presentation. Other features receive only their dedicated state/contracts. */
 internal class OfflineLibraryPresentation191(host: AndroidWindowHost191) : AndroidWindowContext191(host) {

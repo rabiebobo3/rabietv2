@@ -4,7 +4,6 @@ import com.rabie.tv2.domain.sources.StalkerPageBoundary;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
 import org.json.JSONArray;
 import org.json.JSONObject;
-
 /** Complete a single ordered_list candidate before mapping its seasons/episodes.
  * Metadata owns paging; errors never publish a partial candidate as complete.
  * Source ownership/cancellation remains in the upstream activation lease.

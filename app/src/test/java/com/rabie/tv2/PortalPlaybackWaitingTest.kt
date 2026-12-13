@@ -5,7 +5,7 @@ import com.rabie.tv2.domain.catalogue.CatalogueSessionPort;
 import com.rabie.tv2.domain.sources.SourceActivationScope;
 import org.junit.Assert.*;
 import org.junit.Test;
-
+import com.rabie.tv2.core.memory.*
 class PortalPlaybackWaitingTest {
     private class Fixture:CatalogueSessionPort {
         val scope=SourceActivationScope();val lease=scope.lease()

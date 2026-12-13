@@ -1,11 +1,11 @@
 package com.rabie.tv2.features.sources.stalker
 
-import com.rabie.tv2.*
-import com.rabie.tv2.domain.sources.*;
-import com.rabie.tv2.features.catalogue.screen.clearLinkCache
-import com.rabie.tv2.features.main.navigation.renderGallery
-import com.rabie.tv2.features.main.ui.MainUi.showLoading
 import com.rabie.tv2.features.sources.binding.MainStalkerLiveGroupsScope191
+
+import com.rabie.tv2.domain.sources.*;
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.navigation.*
+import com.rabie.tv2.features.main.ui.MainUi.*
 
 /** Same group list and gallery, independent portal per-genre route. */
 internal fun MainStalkerLiveGroupsScope191.openStalkerLiveGroup186(name: String) {

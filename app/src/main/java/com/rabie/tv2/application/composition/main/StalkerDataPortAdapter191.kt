@@ -7,6 +7,8 @@ import com.rabie.tv2.domain.sources.TextRequestTransport
 import com.rabie.tv2.features.sources.binding.StalkerDataPort191
 import org.json.JSONArray
 import org.json.JSONObject
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.sources.stalker.*
 
 /** All concrete Stalker Data implementations are bound here, at the application composition edge. */
 internal class StalkerDataPortAdapter191 : StalkerDataPort191 {

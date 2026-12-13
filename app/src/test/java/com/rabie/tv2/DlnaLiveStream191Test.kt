@@ -8,6 +8,9 @@ import java.net.Socket;
 import java.net.URL;
 import org.junit.Assert.*;
 import org.junit.Test;
+import com.rabie.tv2.features.dlna.live.*
+import com.rabie.tv2.features.login.*
+import com.rabie.tv2.core.storage.*
 
 class DlnaLiveStream191Test {
     private class Connection(url: String, private val bytes: ByteArray) : HttpURLConnection(URL(url)) {

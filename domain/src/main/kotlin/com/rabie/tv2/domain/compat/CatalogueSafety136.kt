@@ -1,5 +1,4 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.domain.compat
 object CatalogueSafety136 {
     fun <T> snapshot(list: MutableList<T>): List<T> = synchronized(list) { ArrayList(list) }
 }

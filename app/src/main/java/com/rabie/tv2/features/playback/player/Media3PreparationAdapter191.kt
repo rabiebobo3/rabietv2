@@ -1,10 +1,12 @@
 package com.rabie.tv2.features.playback.player
-import com.rabie.tv2.core.ui.getT
+
 import com.rabie.tv2.features.playback.binding.Media3PreparationAdapter191Scope191
+
 import com.rabie.tv2.features.playback.player.Media3Preparation191;
-import com.rabie.tv2.features.sources.stalker.isStalkerServer
-import com.rabie.tv2.features.sources.stalker.stalkerApi9
-import com.rabie.tv2.features.sources.stalker.ultimate187Headers
+import com.rabie.tv2.features.sources.stalker.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.domain.sources.StalkerApiUrl
+import com.rabie.tv2.core.ui.getT
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal fun Media3PreparationAdapter191Scope191.createMedia3Preparation191(): Media3Preparation191 {

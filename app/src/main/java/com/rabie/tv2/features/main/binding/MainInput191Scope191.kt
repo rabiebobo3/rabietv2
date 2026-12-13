@@ -4,6 +4,17 @@ import com.rabie.tv2.presentation.screen.MainViewBindings191
 
 import com.rabie.tv2.core.ui.AndroidBindingContext191
 import com.rabie.tv2.core.ui.AndroidScreenHost191
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.features.sources.servers.*
+import com.rabie.tv2.domain.catalogue.CatalogueStore191
+import com.rabie.tv2.domain.model.ChannelRecord
+import com.rabie.tv2.domain.search.SearchSession191
+import com.rabie.tv2.features.main.navigation.*
+import com.rabie.tv2.presentation.catalogue.CatalogueScreenState
+import com.rabie.tv2.presentation.catalogue.ScreenNavigationState191
+import com.rabie.tv2.features.main.ui.showSettingsMenu
+
 /** Only actions required by MainInput191.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainInput191Scope191Actions {

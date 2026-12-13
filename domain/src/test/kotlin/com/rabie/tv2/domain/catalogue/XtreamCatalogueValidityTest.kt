@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.catalogue
 
 import org.junit.Assert.*;
 import org.junit.Test;
-
 class XtreamCatalogueValidityTest {
     private class Fake : XtreamCatalogueLoadPort {
         var valid=true

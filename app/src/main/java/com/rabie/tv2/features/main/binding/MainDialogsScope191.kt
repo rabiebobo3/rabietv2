@@ -3,6 +3,20 @@ import com.rabie.tv2.presentation.screen.MainViewBindings191
 
 import com.rabie.tv2.core.ui.AndroidBindingContext191
 import com.rabie.tv2.core.ui.AndroidScreenHost191
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.ui.*
+import com.rabie.tv2.core.storage.PersonalLibraryPreferences191
+import com.rabie.tv2.domain.catalogue.CatalogueStore191
+import com.rabie.tv2.domain.library.PersonalLibrary191
+import com.rabie.tv2.domain.model.ChannelRecord
+import com.rabie.tv2.features.library.*
+import com.rabie.tv2.features.main.navigation.*
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.presentation.catalogue.CatalogueScreenState
+import com.rabie.tv2.presentation.catalogue.ScreenNavigationState191
+import com.rabie.tv2.presentation.dialogs.ScreenNavigationDialogs191
+import com.rabie.tv2.presentation.dialogs.ScreenSettingsDialogs191
+
 /** Only actions required by MainDialogs.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainDialogsScope191Actions {

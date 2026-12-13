@@ -1,4 +1,9 @@
 package com.rabie.tv2.features.main.ui
+
+import com.rabie.tv2.R
+
+import com.rabie.tv2.features.main.binding.MainDialogsScope191
+
 import android.content.DialogInterface;
 import android.os.*;
 import android.view.*;
@@ -10,19 +15,21 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.core.ui.getT
-import com.rabie.tv2.core.ui.PremiumDialogBuilder152
-import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.catalogue.screen.saveSmartCache
-import com.rabie.tv2.features.library.libraryPreferences191
-import com.rabie.tv2.features.main.binding.MainDialogsScope191
-import com.rabie.tv2.features.main.navigation.setMode
-import com.rabie.tv2.features.main.util.addDebug
-import com.rabie.tv2.features.main.util.databaseSnapshot136
 import com.rabie.tv2.presentation.adapters.ManageAdapter191;
-import com.rabie.tv2.R
+import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import java.io.*;
 import java.util.*;
+import com.rabie.tv2.application.*
+import com.rabie.tv2.core.ui.PremiumDialogBuilder152
+import com.rabie.tv2.features.catalogue.screen.*
+import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.features.library.*
+import com.rabie.tv2.features.main.navigation.*
+import com.rabie.tv2.features.main.util.*
+import com.rabie.tv2.presentation.dialogs.*
+import com.rabie.tv2.core.ui.getT
 
 // ═══════════════════════════════════════════════════════════════════
 // MainDialogs.kt — النوافذ الحوارية: الإخفاء، الإدارة، الإعدادات، الخروج
