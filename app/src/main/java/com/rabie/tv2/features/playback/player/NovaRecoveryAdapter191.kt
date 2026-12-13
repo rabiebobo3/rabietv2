@@ -1,0 +1,276 @@
+package com.rabie.tv2
+
+import com.rabie.tv2.features.playback.binding.NovaRecoveryAdapter191Scope191
+
+import android.os.*;
+import android.view.*;
+import android.widget.*;
+import androidx.media3.common.*;
+import androidx.media3.exoplayer.*;
+import androidx.recyclerview.widget.*;
+import com.android.volley.*;
+import com.android.volley.toolbox.*;
+import com.google.android.gms.cast.framework.*;
+import com.rabie.tv2.domain.model.ChannelRecord as Ch;
+import java.io.*;
+import java.util.*;
+import org.json.JSONObject;
+
+// Nova adapter boundary: NovaRecoveryAdapter191. Existing provider/playback order retained.
+
+@androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
+internal fun NovaRecoveryAdapter191Scope191.novaError9(error: PlaybackException) {
+if (!novaSession191.novaOn9 && handleLiveError136()) return
+try {
+var httpC: Int = -1
+try { httpC = (error.cause as? androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException)?.responseCode ?: -1 } catch (eHC: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eHC) }
+try {
+var nm: String = error.errorCodeName
+novaSession191.novaLastErr9 = nm + (if (httpC > 0) " · http=" + httpC else "")
+var nmC: String = (if (playbackResources191.channelReady && playbackResources191.currentCh.n != null) playbackResources191.currentCh.n else "")
+
+} catch (eD9: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eD9) }
+if (httpC == 458 || httpC == 401) {
+    if (novaRecoverSessionAfterLinkFailure9()) return
+    novaFail9("رفض السيرفر التشغيل بعد تجديد الجلسة")
+    return
+}
+if (httpC == 429 || httpC == 403) {
+if (novaSession191.novaQuick9 < 2) {
+var secs: Int = if (novaSession191.novaQuick9 == 0) 3 else 5
+novaSession191.novaQuick9++
+
+var my: Int = novaSession191.novaSeq9
+uiTasks191.handler.postDelayed({ ->
+try {
+if (my == novaSession191.novaSeq9 && novaSession191.novaCh9 != null && novaSession191.novaQ9.size > 0) {
+novaSession191.novaPend9 = -1
+var uu: String = novaSession191.novaQ9.get(Math.min(novaSession191.novaCand9, novaSession191.novaQ9.size - 1))
+novaStart9(uu)
+}
+} catch (eQ1: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eQ1) }
+}, secs * 1000L)
+return
+}
+novaSession191.novaQuick9 = 0
+novaFail9("السيرفر رفض الاتصال (" + httpC + ") — انتظر دقيقة ثم أعد المحاولة")
+return
+}
+var ioErr: Boolean = error.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED || error.errorCode == PlaybackException.ERROR_CODE_IO_UNSPECIFIED || error.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT || error.errorCode == PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS
+if (ioErr) {
+try { novaSession191.novaPhase9 = "انقطاع — طلب رابط بعد صبر الحرس" } catch (eP1: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eP1) }
+novaRefill9("انقطاع الاتصال")
+return }
+if (novaSession191.novaCand9 + 1 < novaSession191.novaQ9.size) { novaSession191.novaCand9++; novaResolve9(); return }
+if (novaRecoverSessionAfterLinkFailure9()) return
+novaFail9("فشل التشغيل")
+} catch (eNE: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eNE) }
+}
+
+/** refill8453 حرفياً: تجديد الوصلة قبل النفاد — تهدئة 12ث · حد 3 · صفر عند النجاح */
+@androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
+internal fun NovaRecoveryAdapter191Scope191.novaRefill9(why: String) {
+try {
+if (novaSession191.novaCh9 == null || novaSession191.novaRefillBusy9) return
+var now: Long = System.currentTimeMillis()
+if (now - novaSession191.novaRefillAt9 < 12000L) return
+if (novaSession191.novaRefillN9 >= 4) { try { novaFail9("تعذّر التشغيل بعد كل المحاولات") } catch (eRF9: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eRF9) } ; return }
+novaSession191.novaRefillBusy9 = true
+novaSession191.novaRefillAt9 = now
+novaSession191.novaRefillN9++
+novaFetchLink9(novaSession191.novaCh9!!, true)
+} catch (eNF: Exception) { novaSession191.novaRefillBusy9 = false }
+}
+
+/** recover8449 حرفياً: ① البديل/HLS ⇒ ② تجديد جلسة البوابة ⇒ ③ إعادة اتصال خلال 3 ثوانٍ */
+@androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
+internal fun NovaRecoveryAdapter191Scope191.novaRecover9(why: String) {
+try {
+if (novaSession191.novaRecoverBusy9) return
+if (novaSession191.novaCh9 == null) return
+var sinceR: Long = if (novaSession191.novaClosedAt9 > 0L) System.currentTimeMillis() - novaSession191.novaClosedAt9 else 60001L
+if (sinceR < 60000L) { try { novaSession191.novaPhase9 = "صبر الحرس قبل أي محاولة…" } catch (ePR: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(ePR) }; novaFetchLink9(novaSession191.novaCh9!!, true); return }
+novaSession191.novaStallStep9 = (novaSession191.novaStallStep9 % 3) + 1
+var step: Int = novaSession191.novaStallStep9
+if (step == 1) {
+if (novaSession191.novaCand9 + 1 < novaSession191.novaQ9.size) { novaSession191.novaCand9++; novaResolve9() }
+else { novaSession191.novaStallStep9 = 2; novaRecover9("لا بديل") }
+} else if (step == 2) {
+try { reconnectStalkerIfNeeded() } catch (eR4: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eR4) }
+novaFetchLink9(novaSession191.novaCh9!!, true)
+} else {
+
+var my: Int = novaSession191.novaSeq9
+var c3: Ch? = novaSession191.novaCh9
+uiTasks191.handler.postDelayed({ ->
+try {
+novaSession191.novaRecoverBusy9 = false
+if (my == novaSession191.novaSeq9 && c3 != null) novaFetchLink9(c3, false)
+} catch (eR5: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eR5) }
+}, 3000L)
+}
+} catch (eNC: Exception) { novaSession191.novaRecoverBusy9 = false }
+}
+
+@androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
+internal fun NovaRecoveryAdapter191Scope191.novaFail9(msg: String) {
+try { zapCardHide116() } catch (eZC3: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eZC3) }
+try {
+try { if (playbackResources191.channelReady && getT(playbackResources191.currentCh).equals("live") && tryBackupForCurrent()) return } catch (eBF9: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eBF9) }
+if (novaSession191.novaShadowI9 < novaSession191.novaShadowQ9.size) {
+var sh: Ch = novaSession191.novaShadowQ9.get(novaSession191.novaShadowI9)
+novaSession191.novaShadowI9++
+
+playNovaPlay(sh, novaSession191.novaPosI9)
+return
+}
+} catch (eSH: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eSH) }
+try {
+if (!novaSession191.novaXBuilt9) { if (!novaSession191.novaXbusy9) { novaSession191.novaXBuilt9 = true; novaSession191.novaXbusy9 = true; novaBuildCross9(msg) }; return }
+if (novaSession191.novaXI9 < novaSession191.novaXQ9.size) {
+var xC: Ch = novaSession191.novaXQ9.get(novaSession191.novaXI9)
+novaSession191.novaXI9++
+
+try { var mk9: String = cleanChName(if (novaSession191.novaCh9 != null && novaSession191.novaCh9!!.n != null) novaSession191.novaCh9!!.n else ""); if (!mk9.isEmpty() && !xC.g.isEmpty()) { var joM9: org.json.JSONObject = org.json.JSONObject(screenPreferences191.settingsPref.getString("shadow_mem9", "{}") ?: "{}"); if (joM9.has(mk9) || joM9.length() < 30) { joM9.put(mk9, xC.g); screenPreferences191.settingsPref.edit().putString("shadow_mem9", joM9.toString()).apply() } } } catch (eM9: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eM9) }
+playNovaPlay(xC, novaSession191.novaPosI9)
+return
+}
+} catch (eXH: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eXH) }
+try {
+novaSession191.novaOn9 = false
+novaStopGuard9()
+try { novaSession191.novaStartRun9?.let { uiTasks191.handler.removeCallbacks(it) } } catch (eX1: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eX1) }
+showLoading(false)
+var nmF: String = (if (novaSession191.novaCh9 != null && novaSession191.novaCh9!!.n != null) novaSession191.novaCh9!!.n else "")
+
+} catch (eNX: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eNX) }
+}
+
+/** create_link جديد — القديم ميت قبل الطلب دائماً · قراءة الرد حرفياً كما في playStalkerLive */
+/** Kept for source compatibility. Resolving neighbours can consume a portal play session. */
+@androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
+internal fun NovaRecoveryAdapter191Scope191.novaArmStartWatch9() {
+try { novaSession191.novaStartRun9?.let { uiTasks191.handler.removeCallbacks(it) } } catch (eS0: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eS0) }
+var my: Int = novaSession191.novaSeq9
+var r: Runnable = object : Runnable {
+public override fun run() {
+try {
+if (my != novaSession191.novaSeq9 || isFinishing || isDestroyed) return
+if (novaSession191.novaStarted9) return
+var st: Int = try { playbackResources191.exoPlayer!!.getPlaybackState() } catch (eS2: Exception) { -1 }
+if (st != androidx.media3.common.Player.STATE_IDLE && st != androidx.media3.common.Player.STATE_ENDED) { uiTasks191.handler.postDelayed(this, 15000); return }
+if (novaSession191.novaCand9 + 1 < novaSession191.novaQ9.size) { novaSession191.novaCand9++; novaResolve9(); return }
+uiTasks191.handler.postDelayed(this, 20000)
+} catch (eS3: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eS3) }
+}
+}
+novaSession191.novaStartRun9 = r
+uiTasks191.handler.postDelayed(r, 25000)
+}
+
+/** liveGuard حرفياً: تجميع >12ث ⇒ سلّم · وقوف >3.5ث ⇒ قفزة حافة ×2 ثم سلّم · جاهز-لا-يعمل ⇒ استئناف · مخزن منخفض ⇒ refill */
+@androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
+internal fun NovaRecoveryAdapter191Scope191.novaArmGuard9() {
+try {
+if (novaSession191.novaGuardOn9) return
+novaSession191.novaGuardOn9 = true
+var r: Runnable = object : Runnable {
+public override fun run() {
+try {
+if (!novaSession191.novaGuardOn9) return
+if(primaryLive151()){uiTasks191.handler.postDelayed(this,1000);return}
+var p: androidx.media3.exoplayer.ExoPlayer? = playbackResources191.exoPlayer
+var c: Ch? = novaSession191.novaCh9
+var now: Long = System.currentTimeMillis()
+if (p == null || c == null || !novaSession191.novaOn9) { uiTasks191.handler.postDelayed(this, 1000); return }
+try { if (now < sourceRuntime191.failover.quietUntil) { uiTasks191.handler.postDelayed(this, 1000); return } } catch (eG0: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eG0) }
+try {
+if (pictureFrozen135() && recoverLive135()) { uiTasks191.handler.postDelayed(this, 1000); return }
+var st: Int = p.getPlaybackState()
+if (st == androidx.media3.common.Player.STATE_BUFFERING) {
+if (novaSession191.novaBufFrom9 == 0L) novaSession191.novaBufFrom9 = now
+else if (now - novaSession191.novaBufFrom9 > 12000L) { novaSession191.novaBufFrom9 = 0L; if (!recoverLive135()) novaRecover9("تجميع طويل") }
+} else novaSession191.novaBufFrom9 = 0L
+if (st == androidx.media3.common.Player.STATE_READY && p.isPlaying()) {
+var pos: Long = try { p.getCurrentPosition() } catch (eG1: Exception) { 0L }
+if (pos != novaSession191.novaPosVal9) { novaSession191.novaPosVal9 = pos; novaSession191.novaPosAt9 = now }
+else if (novaSession191.novaPosAt9 != 0L && now - novaSession191.novaPosAt9 > 3500L) {
+novaSession191.novaPosAt9 = 0L
+if (recoverLive135()) { uiTasks191.handler.postDelayed(this, 1000); return }
+if (novaSession191.novaJumpN9 < 2 && now - novaSession191.novaJumpAt9 > 15000L) {
+novaSession191.novaJumpN9++; novaSession191.novaJumpAt9 = now
+try {
+var tgt: Long = p.getBufferedPosition() - 1200L
+if (tgt < 0) tgt = 0
+p.seekTo(tgt); p.setPlayWhenReady(true); p.play()
+} catch (eG2: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eG2) }
+} else { novaSession191.novaJumpN9 = 0; novaRecover9("الصورة واقفة") }
+}
+} else if (st == androidx.media3.common.Player.STATE_READY && !p.isPlaying()) {
+if (novaSession191.novaPosAt9 == 0L) { novaSession191.novaPosAt9 = now; novaSession191.novaPosVal9 = -2 }
+else if (novaSession191.novaPosVal9 == -2L && now - novaSession191.novaPosAt9 > 3500L) {
+novaSession191.novaPosVal9 = -1; novaSession191.novaPosAt9 = 0L
+try { p.setPlayWhenReady(true); p.play() } catch (eG3: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eG3) }
+}
+} else novaSession191.novaPosVal9 = -1
+try {
+if (st == androidx.media3.common.Player.STATE_READY && p.isPlaying()) {
+var buf: Long = p.getBufferedPosition() - p.getCurrentPosition()
+if (buf < 4000L && novaSession191.novaRefillN9 < 3 && novaSession191.novaPosAt9 > 0L && now - novaSession191.novaPosAt9 > 2500L) { novaRefill9("المخزن على وشك النفاد") }
+}
+} catch (eG4: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eG4) }
+} catch (eG5: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eG5) }
+uiTasks191.handler.postDelayed(this, 1000)
+} catch (eGR: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eGR) }
+}
+}
+uiTasks191.handler.postDelayed(r, 1000)
+} catch (eGA: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eGA) }
+}
+
+@androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
+internal fun NovaRecoveryAdapter191Scope191.novaStopGuard9() { try { novaSession191.novaGuardOn9 = false } catch (eG6: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eG6) } }
+
+/** playNovaPlay — الباب الواحد: إيقاف كامل (القديم ميت) ⇒ create_link جديد ⇒ قائمة مصادر ⇒ تشغيل */
+@androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
+internal fun NovaRecoveryAdapter191Scope191.novaRecoverSessionAfterLinkFailure9(): Boolean {
+    val channel = novaSession191.novaCh9 ?: return false
+    if (novaSession191.novaRenewed9 || !novaSession191.novaOn9 || !isStalkerServer()) return false
+    novaSession191.novaRenewed9 = true
+    val selection = ++novaSession191.novaSeq9
+    val activation = sourceActivationLease(sourceRuntime191.activeServerId)
+    novaSession191.novaPend9 = -1
+    novaSession191.novaRefillBusy9 = false
+    var renewalRequested = false
+    val port = object : com.rabie.tv2.domain.catalogue.CatalogueSessionPort {
+        override fun valid() = activation() && novaSession191.novaOn9 && selection == novaSession191.novaSeq9 && novaSession191.novaCh9 === channel
+        override fun ready() = renewalRequested && stalkerSessionState.basePath.isNotEmpty() && stalkerSessionState.token.isNotEmpty()
+        override fun reconnecting(): Boolean {
+            if (stalkerSessionState.reconnectOnly) renewalRequested = true
+            return stalkerSessionState.reconnectOnly
+        }
+        override fun renew() {
+            if (!valid()) return
+            renewalRequested = true
+            stalkerSessionState.token = "" // A failed-to-start renewal must not accept the previous token.
+            reconnectStalkerIfNeeded(force = true)
+        }
+        override fun resumeCatalogue() {
+            if (!valid()) return
+            novaSession191.novaQ9.clear()
+            novaSession191.novaCand9 = 0
+            novaSession191.novaQuick9 = 0
+            novaFetchLink9(channel, true)
+        }
+        override fun showWaiting() {
+            if (valid()) { novaSession191.novaPhase9 = "تجديد الجلسة قبل طلب رابط جديد…"; showLoading(true) }
+        }
+        override fun showTimeout() {
+            if (valid()) novaFail9("لم يكتمل تجديد جلسة السيرفر؛ القوائم محفوظة")
+        }
+        override fun post(work: Runnable, delayMillis: Long) { uiTasks191.handler.postDelayed(work, delayMillis) }
+        override fun nowMillis() = android.os.SystemClock.elapsedRealtime()
+    }
+    com.rabie.tv2.domain.catalogue.CatalogueSessionCoordinator(port).start()
+    return true
+}

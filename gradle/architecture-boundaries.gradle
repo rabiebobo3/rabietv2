@@ -1,0 +1,424 @@
+// Source-level guard for the separation already achieved. Not a runtime/lifecycle proof.
+// Android storage/Volley adapters remain allowed. Root compatibility facades are presentation callers only.
+def dataViolations = { String text ->
+    def out = []
+    if (text =~ /\bMainActivity\b/) out.add('Activity ownership must not return to data')
+    if (text =~ /\bcom\.rabie\.tv2\.features\./) out.add('data must not depend on features')
+    if (text =~ /\bandroid(?:x)?\.(?:app\.(?:Activity|Fragment)|fragment\.|lifecycle\.(?:ViewModel|AndroidViewModel)|(?:appcompat|activity)\.)/) out.add('UI lifecycle dependency in data')
+    if (text =~ /(?m)^\s*import\s+com\.rabie\.tv2\.\*/) out.add('wildcard root import hides ownership')
+    if (text =~ /(?m)^\s*import\s+com\.rabie\.tv2\.(?!(?:domain|data|core)\.)/) out.add('data must not import root presentation/compatibility classes')
+    return out
+}
+
+tasks.register('testArchitectureRules') {
+    group = 'verification'
+    description = 'Checks source-guard detection fixtures, not application behavior.'
+    doLast {
+        def blocked = [
+            'import com.rabie.tv2.MainActivity',
+            'class Bad(val owner: com.rabie.tv2.MainActivity)',
+            'import com.rabie.tv2.MainActivity as Owner',
+            'import com.rabie.tv2.features.catalogue.Ui',
+            'import android.app.Activity',
+            'import androidx.appcompat.app.AppCompatActivity',
+            'import androidx.lifecycle.ViewModel',
+            'import com.rabie.tv2.*',
+            'import com.rabie.tv2.CatalogueStringRequest135',
+            'import com.rabie.tv2.OrderPolicy156'
+        ]
+        def allowed = [
+            'import android.content.SharedPreferences',
+            'import com.android.volley.RequestQueue',
+            'import com.rabie.tv2.domain.model.ChannelRecord',
+            'import java.io.File'
+        ]
+        blocked.each { assert !dataViolations(it).isEmpty(): 'Expected rejection: ' + it }
+        allowed.each { assert dataViolations(it).isEmpty(): 'Unexpected rejection: ' + it }
+        logger.lifecycle('Architecture source-guard fixtures: 14 PASS (not app unit tests)')
+    }
+}
+
+tasks.register('verifyDataArchitecture') {
+    group = 'verification'
+    description = 'Rejects Activity/UI ownership references in current data adapters.'
+    dependsOn 'testArchitectureRules'
+    doLast {
+        def sources = fileTree(rootProject.file('data/src/main/java/com/rabie/tv2/data')) { include '**/*.kt', '**/*.java' }.files
+        if (sources.isEmpty()) throw new GradleException('Data source scope unexpectedly empty')
+        def bad = []
+        sources.each { f ->
+            dataViolations(f.getText('UTF-8')).each { message -> bad.add(project.relativePath(f) + ': ' + message) }
+        }
+        if (!bad.isEmpty()) throw new GradleException(bad.join('\n'))
+        logger.lifecycle('Data source architecture guard: ' + sources.size() + ' Kotlin/Java files PASS')
+    }
+}
+
+// Run both at the ordinary verification gate and before compiling/building Android variants.
+// Keep the pre-existing independent :domain dependency guard in its own module.
+tasks.named('check') { dependsOn 'verifyDataArchitecture', ':domain:verifyDomainBoundary' }
+tasks.named('preBuild') { dependsOn 'verifyDataArchitecture', ':domain:verifyDomainBoundary' }
+
+// All app production source must have an explicit feature/shared owner; no root dumping ground.
+tasks.register('verifyProjectOrganization') {
+    group = 'verification'
+    description = 'Enforces project-wide production source placement and the tracked file inventory.'
+    doLast {
+        def allowed = ['application', 'core', 'compat', 'features', 'presentation', 'castproxy']
+        def featureOwners = ['main', 'home', 'login', 'updates', 'guide', 'sources', 'catalogue', 'playback', 'cast', 'dlna', 'offline', 'library']
+        def base = file('src/main/java/com/rabie/tv2')
+        def entries = rootProject.file('docs/generated/PROJECT-FILES.tsv').readLines('UTF-8').drop(1).collect { it.split('\t')[0] } as Set
+        ['app', 'data', 'domain'].each { module ->
+            fileTree(rootProject.file(module + '/src/main')).files.each { f ->
+                def path = rootProject.relativePath(f)
+                if (!entries.contains(path)) throw new GradleException('Uninventoried production file: ' + path + '; update tools/audit_project.py inventory')
+            }
+        }
+        fileTree(base) { include '**/*.kt', '**/*.java' }.files.each { f ->
+            def parts = base.toPath().relativize(f.toPath()).toString().split('/')
+            if (parts.length < 2 || !allowed.contains(parts[0])) throw new GradleException('Source has no owner: ' + f)
+            if (parts[0] == 'features' && !featureOwners.contains(parts[1])) throw new GradleException('Unknown feature: ' + f)
+        }
+        logger.lifecycle('Project-wide production file ownership/inventory PASS')
+    }
+}
+tasks.named('preBuild') { dependsOn 'verifyProjectOrganization' }
+tasks.named('check') { dependsOn 'verifyProjectOrganization' }
+
+// The screen composition graph is a construction boundary, never a feature dependency.
+tasks.register('verifyMainScreenArchitecture') {
+    group = 'verification'
+    description = 'Rejects Activity feature extensions and implicit whole-screen binding dependencies.'
+    doLast {
+        def base = file('src/main/java/com/rabie/tv2')
+        def scopes = fileTree(new File(base, 'features')) { include '**/binding/*Scope191.kt' }.files
+        if (scopes.size() != 54) throw new GradleException('Expected 54 feature-owned binding contracts, got ' + scopes.size())
+        scopes.each { f ->
+            def source = f.getText('UTF-8')
+            def own = f.name.replace('.kt', '')
+            def parts = base.toPath().relativize(f.toPath()).toString().split('/')
+            if (parts.length != 4 || parts[0] != 'features' || parts[2] != 'binding') throw new GradleException('Binding contract outside feature binding owner: ' + f)
+            def expectedPackage = 'com.rabie.tv2.features.' + parts[1] + '.binding'
+            def packageMatch = source =~ /(?m)^package\s+([\w.]+)\s*$/
+            if (!packageMatch.find() || packageMatch.group(1) != expectedPackage) throw new GradleException('Binding package does not match its feature owner: ' + f)
+            if (!source.contains('private val actions: ' + own + 'Actions')) throw new GradleException('Missing explicit action contract: ' + f)
+            if (source =~ /\b(?:MainActivity|MainScreenComposition191|ScreenFeaturePorts191)\b/) throw new GradleException('Whole-screen dependency in ' + f)
+            (source =~ /\b(\w+Scope191)\b/).each { match ->
+                if (match[1] != own) throw new GradleException('Binding depends on foreign binding in ' + f)
+            }
+        }
+        def methods = 0
+        fileTree(base) { include '**/*.kt' }.files.each { f ->
+            def source = f.getText('UTF-8')
+            if (source =~ /\bfun\s+MainActivity\s*\./) throw new GradleException('Activity feature extension returned: ' + f)
+            methods += (source =~ /\bfun\s+\w+Scope191\s*\./).count
+            if (source =~ /\bfun\s+\w+Scope191\s*\./) {
+                if (source.contains('MainScreenComposition191')) throw new GradleException('Feature reaches composition graph: ' + f)
+                if (source.contains('featurePorts191')) throw new GradleException('Aggregate facade returned: ' + f)
+            }
+        }
+        // R5: two Xtream helpers moved behind the injected data adapter; behavior remains delegated.
+        // catalogueElements135 -> CatalogueJson135.elements; xtreamCatalogueContent191 -> adapter.content.
+        def adapter = new File(base, 'application/composition/main/XtreamDataPortAdapter191.kt').getText('UTF-8')
+        if (!adapter.contains('CatalogueJson135.elements(') || !adapter.contains('XtreamCatalogueContent191('))
+            throw new GradleException('Audited Xtream helper delegation is missing')
+        if (methods != 352) throw new GradleException('Screen method coverage changed: ' + methods + '; update audited contract inventory deliberately')
+        logger.lifecycle('Main screen capability boundary: 54 contracts / 352 migrated methods; 2 helper delegations PASS')
+    }
+}
+tasks.named('preBuild') { dependsOn 'verifyMainScreenArchitecture' }
+tasks.named('check') { dependsOn 'verifyMainScreenArchitecture' }
+
+// Project-wide lifecycle separation: framework entry points forward only.
+tasks.register('verifyActivityBoundaries') {
+    group = 'verification'
+    description = 'Rejects feature/UI ownership, feature extensions and state in every Activity entry point.'
+    doLast {
+        def base = file('src/main/java/com/rabie/tv2')
+        def controllers = ['HomePresentation191.kt','LoginPresentation191.kt','OfflinePlayerPresentation191.kt','OfflineLibraryPresentation191.kt','CrashReportPresentation191.kt','LoginAuthController191.kt','LoginUpdateBinding191.kt']
+        def activities = fileTree(base) { include '**/*Activity*.kt' }.files
+        if (activities.size() < 6) throw new GradleException('Activity scan unexpectedly small: ' + activities.size())
+        def checked = new TreeSet()
+        activities.each { f ->
+            def text = f.getText('UTF-8')
+            def acm = java.util.regex.Pattern.compile('class\\s+(\\w+)\\s*:\\s*(?:androidx\\.appcompat\\.app\\.AppCompatActivity|android\\.app\\.Activity)\\s*\\(\\)').matcher(text)
+            def cls = acm.find() ? acm.group(1) : null
+            if (cls != null) {
+                checked.add(cls)
+                if (text =~ /(?:^|\n)\s*(?:private|internal)\s+val\s+\w+\s*=/ && (text =~ /features\.|FirebaseDatabase|SharedPreferences/)) throw new GradleException('State/feature logic inside Activity: ' + f)
+                if (text =~ /fun\s+(?:com\.rabie\.tv2\.)?(?:HomeActivity|LoginActivity|OfflinePlayerActivity148|OfflineLibraryActivity148|CrashReportActivity)\s*\./) throw new GradleException('Activity feature extension returned: ' + f)
+                def lines = text.readLines().findAll { it ==~ /.*\boverride\s+fun\b.*/ && !it.contains('screen.') }
+                if (!lines.isEmpty()) throw new GradleException('Activity override does not forward: ' + f + ' ' + lines)
+            }
+            if (f.name in controllers) throw new GradleException('Presentation/controller still declared in an Activity file: ' + f)
+        }
+        ['HomeActivity','LoginActivity','OfflinePlayerActivity148','OfflineLibraryActivity148','CrashReportActivity'].each { if (!checked.contains(it)) throw new GradleException('Missing lifecycle-only Activity: ' + it) }
+        def login = fileTree(base) { include 'features/login/*.kt' }.files.findAll { it.name != 'LoginActivity.kt' }.collect { it.getText('UTF-8') }.join('\n')
+        if (login =~ /\bLoginActivity\b/) throw new GradleException('Login feature still depends on its Activity type')
+        if (login =~ /SearchView|EditText\s+\w+\s*[,)]/) throw new GradleException('Login service/controller receives a view')
+        def home = fileTree(base) { include 'features/home/*.kt' }.files.findAll { it.name != 'HomeActivity.kt' }.collect { it.getText('UTF-8') }.join('\n')
+        if (home =~ /\\bHomeActivity\\b/) throw new GradleException('Home feature still depends on its Activity type')
+        def updates = fileTree(base) { include 'features/updates/*.kt' }.files.collect { it.getText('UTF-8') }.join('\n')
+        if (updates =~ /\b(?:HomeActivity|LoginActivity)\b/) throw new GradleException('Update scope depends on a whole screen Activity')
+        if (!updates.contains('internal class HomeUpdateBinding191') || !updates.contains('internal class LoginUpdateBinding191')) throw new GradleException('Typed update state/providers missing')
+        def auth = file('src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt').getText('UTF-8')
+        if (auth =~ /\b(?:Activity|AppCompatActivity|EditText|Button|TextView|ProgressBar|AlertDialog)\b/) throw new GradleException('Auth controller depends on Android views/Activity')
+        if (!auth.contains('interface LoginAuthUi191') || !auth.contains('class LoginAuthState191')) throw new GradleException('Explicit authentication port/state missing')
+        def offline = file('src/main/java/com/rabie/tv2/features/offline/core/OfflineDownloads148.kt').getText('UTF-8')
+        if (offline =~ /fun\s+\w+\(\s*a:\s*Activity/) throw new GradleException('Offline downloads require an Activity')
+        logger.lifecycle('Activity lifecycle boundary: ' + checked.size() + ' entry points forward only; auth/update/offline dependencies explicit PASS')
+    }
+}
+tasks.named('preBuild') { dependsOn 'verifyActivityBoundaries' }
+tasks.named('check') { dependsOn 'verifyActivityBoundaries' }
+
+// Feature-internal ownership: no screen file may swallow several independent features again.
+tasks.register('verifyFeatureOwnership') {
+    group = 'verification'
+    description = 'Caps screen file size, forbids direct Firebase/preferences access outside owners, and requires typed update continuations.'
+    doLast {
+        def base = file('src/main/java/com/rabie/tv2')
+        def caps = ['features/home/HomePresentation191.kt':220, 'features/login/LoginPresentation191.kt':220,
+                    'features/updates/LoginActivityUpdates.kt':320, 'features/updates/HomeActivityUpdates.kt':200]
+        caps.each { name, cap ->
+            def f = new File(base, name)
+            if (!f.exists()) throw new GradleException('Missing owner file: ' + name)
+            def count = f.getText('UTF-8').readLines().size()
+            if (count > cap) throw new GradleException(name + ' grew to ' + count + ' lines; split the feature instead of growing the screen (cap ' + cap + ')')
+        }
+        def home = fileTree(base) { include 'features/home/*.kt' }.files.findAll { it.name != 'HomeAccountGateway191.kt' }
+        home.each { f ->
+            def text = f.getText('UTF-8')
+            if (text.contains('FirebaseDatabase')) throw new GradleException('Home screen reaches Firebase directly: ' + f)
+            if (text =~ /getSharedPreferences/ && f.name != 'HomePreferences191.kt') throw new GradleException('Home screen opens preferences directly: ' + f)
+            if (text =~ /\bHomeActivity\b/ && f.name != 'HomeActivity.kt') throw new GradleException('Home owner depends on the Activity: ' + f)
+        }
+        def login = fileTree(base) { include 'features/login/*.kt' }.files.findAll { it.name != 'LoginActivity.kt' && it.name != 'LoginAuthController191.kt' }
+        login.each { f ->
+            def text = f.getText('UTF-8')
+            if (text.contains('FirebaseDatabase') && f.name != 'LoginAuthProviders191.kt') throw new GradleException('Login screen reaches Firebase directly: ' + f)
+            if (text =~ /getSharedPreferences/ && f.name != 'LoginPreferences191.kt') throw new GradleException('Login screen opens preferences directly: ' + f)
+        }
+        def updates = fileTree(base) { include 'features/updates/*.kt' }.files.collect { it.getText('UTF-8') }.join('\n')
+        if (updates =~ /pendingNext:\s*Any\?/) throw new GradleException('Update continuation must stay typed as LoginContinuation191')
+        if (updates =~ /\bsval\(/) throw new GradleException('Update scope must use the shared Firebase value adapter')
+        def owners = ['HomeChrome191.kt','HomePrayer191.kt','HomeMatches191.kt','HomeRows191.kt','HomeAccount191.kt','HomePreferences191.kt','HomeAccountGateway191.kt']
+        owners.each { if (!new File(base, 'features/home/' + it).exists()) throw new GradleException('Missing home owner: ' + it) }
+        logger.lifecycle('Feature ownership: home split into 7 owners, login 4 owners, updates typed PASS')
+    }
+}
+tasks.named('preBuild') { dependsOn 'verifyFeatureOwnership' }
+tasks.named('check') { dependsOn 'verifyFeatureOwnership' }
+
+// Feature session owners are the only mutable-state roots for their screen-scoped feature state.
+tasks.register('verifyFeatureSessionOwnership') {
+    group = 'verification'
+    description = 'Enforces Sources/Catalogue/Playback/Cast/DLNA session ownership and PlayerView routing.'
+    doLast {
+        def base = rootProject.projectDir
+        def source = { String path ->
+            def f = new File(base, path)
+            if (!f.isFile()) throw new GradleException('Missing feature ownership source: ' + path)
+            f.getText('UTF-8')
+        }
+        def requireAll = { String path, List<String> tokens ->
+            def text = source(path)
+            tokens.each { token -> if (!text.contains(token)) throw new GradleException(path + ' missing ownership contract: ' + token) }
+            text
+        }
+        def composition = source('app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt')
+        requireAll('app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt', [
+            'val requests = SourceRequests191()', 'val stalker = StalkerSessionState191()',
+            'val xtream = XtreamSessionState191()', 'val verification = ServerVerification191()',
+            'val runtime = SourceRuntime191<ServerRecord>'
+        ])
+        requireAll('app/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt', [
+            'val store = CatalogueStore191', 'val screen = CatalogueScreenState',
+            'val navigation = ScreenNavigationState191()', 'val refresh = CatalogueRefreshState191()',
+            'val stalkerScreen = StalkerScreenState191()', 'val search = SearchSession191',
+            'val personalLibrary = PersonalLibrary191'
+        ])
+        def catalogue = source('app/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt')
+        if (catalogue.contains('StalkerSessionState191')) throw new GradleException('Stalker protocol session state belongs to Sources, not Catalogue')
+        requireAll('app/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt', [
+            'val playerOwner = PlaybackPlayerOwner191', 'val nova = MainNovaSession191(playerOwner)',
+            'val recovery = MainRecoverySession191()', 'val smart = SmartPlaybackState191()',
+            'val linkCache = PlaybackLinkCache191', 'val resources = MainPlaybackResources191(playerOwner)'
+        ])
+        def playerOwner = requireAll('domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackPlayerOwner191.kt', [
+            'class PlaybackPlayerOwner191<P : Any>', 'fun promotePending(', 'fun takePending()', 'fun takeActive()'
+        ])
+        if (playerOwner =~ /(?m)^\s*import\s+(android|androidx)\./) throw new GradleException('Domain player owner must remain platform independent')
+        requireAll('app/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt', ['val sdk = CastSessionOwner191()', 'fun close()'])
+        requireAll('app/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt', ['val control = DlnaControlTransport191', 'val discovery = DlnaDiscovery191', 'control.cancelCommand()', 'discovery.close()'])
+        ['playbackFeatureSession191', 'catalogueFeatureSession191', 'sourceFeatureSession191', 'castFeatureSession191', 'dlnaFeatureSession191'].each { owner ->
+            if (!composition.contains('private val ' + owner + ' =')) throw new GradleException('Main screen must construct its own ' + owner)
+        }
+        ['catalogueFeatureSession191.closeSearch()', 'dlnaFeatureSession191.close()', 'castFeatureSession191.close()'].each { close ->
+            if (!composition.contains(close)) throw new GradleException('Main screen destroy does not close ' + close)
+        }
+        def surface = requireAll('domain/src/main/kotlin/com/rabie/tv2/domain/playback/SurfaceCoordinator191.kt', [
+            'fun detachBothViews()', 'fun bindCurrentView(', 'fun bindSpecificView('
+        ])
+        ['app/src/main/java/com/rabie/tv2/features/playback/player/NovaMedia3Adapter191.kt',
+         'app/src/main/java/com/rabie/tv2/features/playback/player/PlaybackStartAdapter191.kt',
+         'app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverBackup191.kt'].each { path ->
+            def text = source(path)
+            if (text.contains('.smallPV.setPlayer(') || text.contains('.fullPV.setPlayer(')) throw new GradleException('PlayerView binding bypasses SurfaceCoordinator191: ' + path)
+        }
+        ['app/src/test/java/com/rabie/tv2/SourceFeatureSession191Test.kt',
+         'app/src/test/java/com/rabie/tv2/CatalogueFeatureSession191Test.kt',
+         'app/src/test/java/com/rabie/tv2/PlaybackFeatureSession191Test.kt',
+         'app/src/test/java/com/rabie/tv2/CastFeatureSession191Test.kt',
+         'app/src/test/java/com/rabie/tv2/CastProxySessionOwner191Test.kt',
+         'app/src/test/java/com/rabie/tv2/DlnaFeatureSession191Test.kt',
+         'app/src/test/java/com/rabie/tv2/DlnaServiceSessionOwner191Test.kt',
+         'domain/src/test/kotlin/com/rabie/tv2/domain/playback/PlaybackPlayerOwner191Test.kt',
+         'domain/src/test/kotlin/com/rabie/tv2/domain/playback/SurfaceCoordinator191Test.kt',
+         'domain/src/test/kotlin/com/rabie/tv2/domain/sources/SourceLoadPlanner191Test.kt',
+         'domain/src/test/kotlin/com/rabie/tv2/domain/sources/SourceLoadDispatcher191Test.kt'].each { path ->
+            if (!new File(base, path).isFile()) throw new GradleException('Missing feature session ownership test: ' + path)
+        }
+        logger.lifecycle('Feature session ownership: Sources/Catalogue/Playback/Cast/DLNA + SurfaceCoordinator PASS')
+    }
+}
+tasks.named('preBuild') { dependsOn 'verifyFeatureSessionOwnership' }
+tasks.named('check') { dependsOn 'verifyFeatureSessionOwnership' }
+
+// Cross-feature playback access is expressed through application-level ports, never concrete
+// Playback feature resource/session classes.
+tasks.register('verifyPlaybackFeaturePort191') {
+    group = 'verification'
+    description = 'Enforces Playback resource/session ports across feature boundaries.'
+    doLast {
+        def base = file('src/main/java/com/rabie/tv2')
+        def contractFile = new File(base, 'core/playback/PlaybackResourcesAccess191.kt')
+        def sessionPortFile = new File(base, 'core/playback/PlaybackSessionAccess191.kt')
+        def implementationFile = new File(base, 'features/playback/session/MainPlaybackResources191.kt')
+        def novaImplementationFile = new File(base, 'features/playback/session/MainNovaSession191.kt')
+        def recoveryImplementationFile = new File(base, 'features/playback/session/MainRecoverySession191.kt')
+        [contractFile, sessionPortFile, implementationFile, novaImplementationFile, recoveryImplementationFile].each { f ->
+            if (!f.isFile()) throw new GradleException('Playback port/implementation is missing: ' + f)
+        }
+        def contract = contractFile.getText('UTF-8')
+        def sessionPorts = sessionPortFile.getText('UTF-8')
+        def implementation = implementationFile.getText('UTF-8')
+        def novaImplementation = novaImplementationFile.getText('UTF-8')
+        def recoveryImplementation = recoveryImplementationFile.getText('UTF-8')
+        ['val channelReady: Boolean', 'val currentCh: ChannelRecord', 'var exoPlayer: ExoPlayer?',
+         'var skipSmartCacheOnce: Boolean', 'var vodReady116: Boolean', 'var seriesReady116: Boolean'].each { token ->
+            if (!contract.contains(token)) throw new GradleException('Playback resource port missing: ' + token)
+        }
+        ['interface NovaSessionAccess191', 'interface RecoverySessionAccess191', 'fun takePendingPlayer(): ExoPlayer?'].each { token ->
+            if (!sessionPorts.contains(token)) throw new GradleException('Playback session port missing: ' + token)
+        }
+        if (!implementation.contains(': PlaybackResourcesAccess191')) throw new GradleException('Playback resource owner does not implement its port')
+        if (!novaImplementation.contains(': NovaSessionAccess191')) throw new GradleException('Nova session does not implement its port')
+        if (!recoveryImplementation.contains(': RecoverySessionAccess191')) throw new GradleException('Recovery session does not implement its port')
+        def violations = []
+        fileTree(new File(base, 'features')) { include '**/*.kt', '**/*.java' }.files.each { f ->
+            def rel = base.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+            if (rel.startsWith('features/playback/')) return
+            def source = f.getText('UTF-8')
+            if (source.contains('features.playback.session.MainPlaybackResources191') ||
+                source.contains('features.playback.session.MainNovaSession191') ||
+                source.contains('features.playback.session.MainRecoverySession191')) violations.add(rel)
+        }
+        if (!violations.isEmpty()) throw new GradleException('Non-Playback features depend on concrete Playback owners: ' + violations.join(', '))
+        logger.lifecycle('Playback feature ports: 3 implementations/contracts; zero cross-feature concrete dependencies PASS')
+    }
+}
+tasks.named('preBuild') { dependsOn 'verifyPlaybackFeaturePort191' }
+tasks.named('check') { dependsOn 'verifyPlaybackFeaturePort191' }
+
+// Catalogue consumes repository contracts; concrete Data adapters are wired by the composition root.
+tasks.register('verifyCatalogueDataBoundary191') {
+    group = 'verification'
+    description = 'Rejects direct Data implementation references from the Catalogue feature.'
+    doLast {
+        def base = file('src/main/java/com/rabie/tv2')
+        def catalogueFiles = fileTree(new File(base, 'features/catalogue')) { include '**/*.kt', '**/*.java' }.files
+        def bad = []
+        catalogueFiles.each { f ->
+            if (f.getText('UTF-8').contains('com.rabie.tv2.data.')) bad.add(f)
+        }
+        if (!bad.isEmpty()) throw new GradleException('Catalogue feature directly references Data: ' + bad.join(', '))
+        def orderScope = new File(base, 'features/catalogue/binding/MainOrderScope191.kt').getText('UTF-8')
+        def cacheScope = new File(base, 'features/catalogue/binding/MainSmartCacheScope191.kt').getText('UTF-8')
+        if (!orderScope.contains('domain.catalogue.OrderRepository')) throw new GradleException('Order binding must depend on the domain repository contract')
+        if (!cacheScope.contains('domain.catalogue.SmartCacheRepository')) throw new GradleException('Smart cache binding must depend on the domain repository contract')
+        logger.lifecycle('Catalogue/Data boundary: domain repository contracts; zero direct Data references PASS')
+    }
+}
+tasks.named('preBuild') { dependsOn 'verifyCatalogueDataBoundary191' }
+tasks.named('check') { dependsOn 'verifyCatalogueDataBoundary191' }
+
+tasks.register('verifyM3uDataBoundary191') {
+    group = 'verification'
+    description = 'Keeps M3U transport implementation in Data behind the cancellable Domain contract.'
+    doLast {
+        def base = file('src/main/java/com/rabie/tv2')
+        def m3u = new File(base, 'features/sources/m3u/MainM3u.kt').getText('UTF-8')
+        def scope = new File(base, 'features/sources/binding/MainM3uScope191.kt').getText('UTF-8')
+        def downloader = rootProject.file('data/src/main/java/com/rabie/tv2/data/sources/HttpPlaylistDownloader.kt').getText('UTF-8')
+        def contract = rootProject.file('domain/src/main/kotlin/com/rabie/tv2/domain/sources/CancellablePlaylistDownloader191.kt').getText('UTF-8')
+        if (m3u.contains('data.sources.HttpPlaylistDownloader')) throw new GradleException('M3U feature constructs the Data downloader directly')
+        if (!scope.contains('CancellablePlaylistDownloader191')) throw new GradleException('M3U binding lacks cancellable Domain downloader contract')
+        if (!downloader.contains(': CancellablePlaylistDownloader191')) throw new GradleException('HTTP downloader does not implement cancellable Domain contract')
+        if (!contract.contains('interface CancellablePlaylistDownloader191')) throw new GradleException('Cancellable playlist contract is missing')
+        logger.lifecycle('M3U/Data boundary: cancellable Domain contract and injected Data adapter PASS')
+    }
+}
+tasks.named('preBuild') { dependsOn 'verifyM3uDataBoundary191' }
+tasks.named('check') { dependsOn 'verifyM3uDataBoundary191' }
+
+// R3-inspired package alignment ratchet: do not increase the audited legacy mismatches.
+tasks.register('verifyPackageAlignmentRatchet191') {
+    group = 'verification'
+    doLast {
+        def base = file('src/main/java')
+        def baseline = new groovy.json.JsonSlurper().parse(rootProject.file('docs/generated/PACKAGE-ALIGNMENT-BASELINE-191.json'))
+        def unexpected = []
+        fileTree(base) { include '**/*.kt', '**/*.java' }.files.each { f ->
+            def rel = base.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+            def matcher = f.getText('UTF-8') =~ /(?m)^\s*package\s+([\w.]+)/
+            if (matcher.find()) {
+                def actual = matcher.group(1)
+                def expected = rel.substring(0, rel.lastIndexOf('/')).replace('/', '.')
+                if (actual != expected && baseline[rel] != actual) unexpected.add(rel + ' -> ' + actual)
+            }
+        }
+        if (!unexpected.isEmpty()) throw new GradleException('New package/path mismatches: ' + unexpected.join(', '))
+        logger.lifecycle('Package alignment ratchet: no new unaudited mismatches PASS')
+    }
+}
+tasks.named('preBuild') { dependsOn 'verifyPackageAlignmentRatchet191' }
+tasks.named('check') { dependsOn 'verifyPackageAlignmentRatchet191' }
+
+// Xtream/Stalker concrete data wiring belongs in composition, not feature implementations.
+tasks.register('verifySourcesDataPorts191') {
+    group = 'verification'
+    doLast {
+        def base = file('src/main/java/com/rabie/tv2')
+        def offenders = []
+        ['xtream', 'stalker'].each { owner ->
+            fileTree(new File(base, 'features/sources/' + owner)) { include '**/*.kt', '**/*.java' }.files.each { f ->
+                if (f.getText('UTF-8').contains('com.rabie.tv2.data.')) offenders.add(f.name)
+            }
+        }
+        if (!offenders.isEmpty()) throw new GradleException('Direct feature-to-Data references: ' + offenders.join(', '))
+        ['XtreamDataPort191.kt','StalkerDataPort191.kt'].each { n ->
+            if (!new File(base, 'features/sources/binding/' + n).isFile()) throw new GradleException('Missing Sources port ' + n)
+        }
+        ['XtreamDataPortAdapter191.kt','StalkerDataPortAdapter191.kt'].each { n ->
+            if (!new File(base, 'application/composition/main/' + n).isFile()) throw new GradleException('Missing Sources adapter ' + n)
+        }
+        def graph = new File(base, 'application/composition/main/MainScreenSourcesGraph191.kt').getText('UTF-8')
+        ['xtreamDataPort191()', 'stalkerDataPort191()'].each { token ->
+            if (!graph.contains(token)) throw new GradleException('Sources composition wiring missing: ' + token)
+        }
+        logger.lifecycle('Sources data ports: feature boundary and composition wiring PASS')
+    }
+}
+tasks.named('preBuild') { dependsOn 'verifySourcesDataPorts191' }
+tasks.named('check') { dependsOn 'verifySourcesDataPorts191' }

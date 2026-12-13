@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#05050A" android:padding="16dp">
+  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="☁️ سيرفرات RabiePro" android:textColor="#F5C542" android:textSize="18sp" android:textStyle="bold" android:layout_marginBottom="12dp" />
+  <Button android:id="@+id/btnRefreshCloud" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="🔄 تحديث" android:background="@drawable/round_btn_orange" android:textColor="#000" android:textStyle="bold" android:padding="10dp" android:focusable="true" android:layout_marginBottom="12dp" />
+  <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true" android:background="#0A0A14" android:padding="8dp">
+    <LinearLayout android:id="@+id/cloudServersContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" />
+  </ScrollView>
+  <Button android:id="@+id/btnMainRabieProServer" android:layout_width="match_parent" android:layout_height="48dp" android:text="⭐ سيرفر Rabie Pro الرئيسي" android:background="@drawable/round_btn_orange" android:textColor="#000" android:textStyle="bold" android:layout_marginBottom="8dp" android:focusable="true" />
+  <Button android:id="@+id/btnCloseCloud" android:layout_width="match_parent" android:layout_height="44dp" android:text="إغلاق" android:textColor="#FFF" android:background="@drawable/tab_button_style" android:layout_marginTop="8dp" android:focusable="true" />
+</LinearLayout>
