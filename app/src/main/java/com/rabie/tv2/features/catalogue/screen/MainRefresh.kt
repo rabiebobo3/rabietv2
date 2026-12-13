@@ -1,7 +1,4 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.catalogue.binding.MainRefreshScope191
-
+package com.rabie.tv2.features.catalogue.screen
 import android.content.Context.MODE_PRIVATE;
 import android.net.Uri;
 import android.os.*;
@@ -13,7 +10,24 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
+import com.rabie.tv2.core.ui.rvOf
 import com.rabie.tv2.domain.model.ServerRecord as Server;
+import com.rabie.tv2.features.catalogue.binding.MainRefreshScope191
+import com.rabie.tv2.features.main.navigation.cleanAllNames
+import com.rabie.tv2.features.main.navigation.renderGallery
+import com.rabie.tv2.features.main.navigation.setMode
+import com.rabie.tv2.features.main.runtime.cancelSourceRequests
+import com.rabie.tv2.features.main.ui.MainUi.showLoading
+import com.rabie.tv2.features.main.util.catalogueSnapshot136
+import com.rabie.tv2.features.main.util.databaseSnapshot136
+import com.rabie.tv2.features.main.util.isNetworkAvailable
+import com.rabie.tv2.features.sources.m3u.loadData
+import com.rabie.tv2.features.sources.m3u.parse
+import com.rabie.tv2.features.sources.servers.exportHomeSummary
+import com.rabie.tv2.features.sources.servers.getServersList
+import com.rabie.tv2.features.sources.servers.saveServersList
+import com.rabie.tv2.features.sources.stalker.isStalkerServer
+import com.rabie.tv2.R
 import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URL;

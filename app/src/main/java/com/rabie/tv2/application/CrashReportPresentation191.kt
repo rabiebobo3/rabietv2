@@ -1,18 +1,17 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.application
+/**
+ * تعرض أثر العطل كاملاً وتبقى ظاهرة حتى يضغط المستخدم الإغلاق.
+ * 📋 شاشة التشخيص — تعمل في عملية ":crash" المنفصلة:
+ */
+import android.app.Activity.RESULT_OK
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ScrollView;
 import android.widget.TextView;
-
-/**
- * 📋 شاشة التشخيص — تعمل في عملية ":crash" المنفصلة:
- * تعرض أثر العطل كاملاً وتبقى ظاهرة حتى يضغط المستخدم الإغلاق.
- */
-
-import android.app.Activity.RESULT_OK
+import com.rabie.tv2.core.ui.AndroidWindowContext191
+import com.rabie.tv2.core.ui.AndroidWindowHost191
 
 /** Screen-local presentation. Other features receive only their dedicated state/contracts. */
 internal class CrashReportPresentation191(host: AndroidWindowHost191) : AndroidWindowContext191(host) {

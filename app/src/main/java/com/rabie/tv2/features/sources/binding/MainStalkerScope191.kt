@@ -1,9 +1,8 @@
 package com.rabie.tv2.features.sources.binding
 
-import com.rabie.tv2.AndroidBindingContext191
-import com.rabie.tv2.AndroidScreenHost191
-import com.rabie.tv2.SourceRequests191
-
+import com.rabie.tv2.core.ui.AndroidBindingContext191
+import com.rabie.tv2.core.ui.AndroidScreenHost191
+import com.rabie.tv2.features.sources.servers.SourceRequests191
 /** Only actions required by MainStalker.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainStalkerScope191Actions {
@@ -26,14 +25,14 @@ internal class MainStalkerScope191(
     host: AndroidScreenHost191,
     private val provide_playbackLinkCache191: () -> com.rabie.tv2.domain.playback.PlaybackLinkCache191<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_screenPreferences191: () -> com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord>,
-    private val provide_sourceRequests191: () -> com.rabie.tv2.SourceRequests191,
+    private val provide_sourceRequests191: () -> com.rabie.tv2.features.sources.servers.SourceRequests191,
     private val provide_sourceRuntime191: () -> com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord>,
     private val provide_stalkerSessionState: () -> com.rabie.tv2.domain.sources.StalkerSessionState191,
     private val actions: MainStalkerScope191Actions
 ) : AndroidBindingContext191(host) {
     internal val playbackLinkCache191: com.rabie.tv2.domain.playback.PlaybackLinkCache191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_playbackLinkCache191()
     internal val screenPreferences191: com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_screenPreferences191()
-    internal val sourceRequests191: com.rabie.tv2.SourceRequests191 get() = provide_sourceRequests191()
+    internal val sourceRequests191: com.rabie.tv2.features.sources.servers.SourceRequests191 get() = provide_sourceRequests191()
     internal val sourceRuntime191: com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_sourceRuntime191()
     internal val stalkerSessionState: com.rabie.tv2.domain.sources.StalkerSessionState191 get() = provide_stalkerSessionState()
     internal fun deferPortalPlayback(resume: () -> kotlin.Unit): kotlin.Boolean = actions.deferPortalPlayback(resume = resume)

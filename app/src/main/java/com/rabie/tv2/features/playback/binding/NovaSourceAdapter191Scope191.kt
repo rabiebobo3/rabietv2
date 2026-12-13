@@ -1,25 +1,24 @@
 package com.rabie.tv2.features.playback.binding
 import com.rabie.tv2.features.playback.session.MainNovaSession191
 
-import com.rabie.tv2.AndroidBindingContext191
-import com.rabie.tv2.AndroidScreenHost191
-import com.rabie.tv2.PortalScreenSnapshot191
-import com.rabie.tv2.SourceRequests191
-import com.rabie.tv2.Ultimate187Host
-
+import com.rabie.tv2.core.ui.AndroidBindingContext191
+import com.rabie.tv2.core.ui.AndroidScreenHost191
+import com.rabie.tv2.core.contracts.PortalScreenSnapshot191
+import com.rabie.tv2.features.sources.servers.SourceRequests191
+import com.rabie.tv2.features.sources.stalker.Ultimate187Host
 /** Only actions required by NovaSourceAdapter191.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface NovaSourceAdapter191Scope191Actions {
     fun catalogueSnapshot136(map: kotlin.collections.Map<kotlin.String, kotlin.collections.MutableList<com.rabie.tv2.domain.model.ChannelRecord>>): kotlin.collections.Map<kotlin.String, kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord>>
     fun cleanChName(raw: kotlin.String): kotlin.String
-    fun createUltimate187Host191(): com.rabie.tv2.Ultimate187Host
+    fun createUltimate187Host191(): com.rabie.tv2.features.sources.stalker.Ultimate187Host
     fun getServersList(): kotlin.collections.MutableList<com.rabie.tv2.domain.model.ServerRecord>
     fun novaFail9(msg: kotlin.String): kotlin.Unit
     fun novaResolve9(): kotlin.Unit
     fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean
     fun swapStreamFmt(u: kotlin.String): kotlin.String
     fun ultimate187Headers(url: kotlin.String): kotlin.collections.Map<kotlin.String, kotlin.String>?
-    fun ultimate187Snapshot191(): com.rabie.tv2.PortalScreenSnapshot191
+    fun ultimate187Snapshot191(): com.rabie.tv2.core.contracts.PortalScreenSnapshot191
 }
 
 /** Explicit per-binding dependencies; no Activity, composition root or whole-screen facade. */
@@ -31,7 +30,7 @@ internal class NovaSourceAdapter191Scope191(
     private val provide_novaSession191: () -> com.rabie.tv2.features.playback.session.MainNovaSession191,
     private val provide_screenPreferences191: () -> com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord>,
     private val provide_searchSession191: () -> com.rabie.tv2.domain.search.SearchSession191,
-    private val provide_sourceRequests191: () -> com.rabie.tv2.SourceRequests191,
+    private val provide_sourceRequests191: () -> com.rabie.tv2.features.sources.servers.SourceRequests191,
     private val provide_sourceRuntime191: () -> com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord>,
     private val provide_stalkerSessionState: () -> com.rabie.tv2.domain.sources.StalkerSessionState191,
     private val actions: NovaSourceAdapter191Scope191Actions
@@ -41,17 +40,17 @@ internal class NovaSourceAdapter191Scope191(
     internal val novaSession191: com.rabie.tv2.features.playback.session.MainNovaSession191 get() = provide_novaSession191()
     internal val screenPreferences191: com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_screenPreferences191()
     internal val searchSession191: com.rabie.tv2.domain.search.SearchSession191 get() = provide_searchSession191()
-    internal val sourceRequests191: com.rabie.tv2.SourceRequests191 get() = provide_sourceRequests191()
+    internal val sourceRequests191: com.rabie.tv2.features.sources.servers.SourceRequests191 get() = provide_sourceRequests191()
     internal val sourceRuntime191: com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_sourceRuntime191()
     internal val stalkerSessionState: com.rabie.tv2.domain.sources.StalkerSessionState191 get() = provide_stalkerSessionState()
     internal fun catalogueSnapshot136(map: kotlin.collections.Map<kotlin.String, kotlin.collections.MutableList<com.rabie.tv2.domain.model.ChannelRecord>>): kotlin.collections.Map<kotlin.String, kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord>> = actions.catalogueSnapshot136(map = map)
     internal fun cleanChName(raw: kotlin.String): kotlin.String = actions.cleanChName(raw = raw)
-    internal fun createUltimate187Host191(): com.rabie.tv2.Ultimate187Host = actions.createUltimate187Host191()
+    internal fun createUltimate187Host191(): com.rabie.tv2.features.sources.stalker.Ultimate187Host = actions.createUltimate187Host191()
     internal fun getServersList(): kotlin.collections.MutableList<com.rabie.tv2.domain.model.ServerRecord> = actions.getServersList()
     internal fun novaFail9(msg: kotlin.String): kotlin.Unit = actions.novaFail9(msg = msg)
     internal fun novaResolve9(): kotlin.Unit = actions.novaResolve9()
     internal fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = actions.sourceActivationLease(expectedServerId = expectedServerId)
     internal fun swapStreamFmt(u: kotlin.String): kotlin.String = actions.swapStreamFmt(u = u)
     internal fun ultimate187Headers(url: kotlin.String): kotlin.collections.Map<kotlin.String, kotlin.String>? = actions.ultimate187Headers(url = url)
-    internal fun ultimate187Snapshot191(): com.rabie.tv2.PortalScreenSnapshot191 = actions.ultimate187Snapshot191()
+    internal fun ultimate187Snapshot191(): com.rabie.tv2.core.contracts.PortalScreenSnapshot191 = actions.ultimate187Snapshot191()
 }

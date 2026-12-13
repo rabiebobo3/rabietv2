@@ -1,5 +1,5 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.core.ui
+import com.rabie.tv2.RescueNames136
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 

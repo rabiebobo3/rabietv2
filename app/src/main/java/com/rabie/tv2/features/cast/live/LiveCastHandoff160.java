@@ -1,4 +1,4 @@
-package com.rabie.tv2;
+package com.rabie.tv2.features.cast.live;
 /** Only resolved live HTTP(S) streams in an already-active Cast session may skip local preparation. */
 public final class LiveCastHandoff160 {
  private LiveCastHandoff160() {}

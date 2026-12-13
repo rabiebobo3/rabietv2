@@ -1,5 +1,4 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.features.cast.ui
 import android.content.Context;
 import com.google.android.gms.cast.framework.CastContext;
 import com.google.android.gms.cast.framework.CastSession;

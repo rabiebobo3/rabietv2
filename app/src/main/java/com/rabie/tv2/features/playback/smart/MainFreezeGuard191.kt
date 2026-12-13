@@ -1,9 +1,11 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.playback.binding.MainFreezeGuard191Scope191
-
+package com.rabie.tv2.features.playback.smart
 import androidx.media3.exoplayer.ExoPlayer;
+import com.rabie.tv2.core.ui.getT
 import com.rabie.tv2.domain.playback.*;
+import com.rabie.tv2.features.main.ui.rebindN
+import com.rabie.tv2.features.playback.binding.MainFreezeGuard191Scope191
+import com.rabie.tv2.features.playback.player.MainPlayer.reprepareCurrent
+import com.rabie.tv2.features.playback.recovery.primaryLive151
 
 internal fun MainFreezeGuard191Scope191.createFreezeGuard191(): FreezeGuard191<ExoPlayer> {
  val screen = this
@@ -26,7 +28,7 @@ internal fun MainFreezeGuard191Scope191.createFreezeGuard191(): FreezeGuard191<E
   override fun wallTime() = System.currentTimeMillis()
   override fun elapsedRealtime() = android.os.SystemClock.elapsedRealtime()
   override fun primaryLive151() = screen.primaryLive151()
-  override fun currentIsLive() = com.rabie.tv2.getT(screen.playbackResources191.currentCh).equals("live")
+  override fun currentIsLive() = com.rabie.tv2.core.ui.getT(screen.playbackResources191.currentCh).equals("live")
   override fun isPlaying(player: ExoPlayer) = player.isPlaying
   override fun playbackState(player: ExoPlayer) = player.playbackState
   override fun position(player: ExoPlayer) = player.currentPosition

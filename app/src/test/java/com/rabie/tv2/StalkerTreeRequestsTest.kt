@@ -4,6 +4,15 @@ import com.google.gson.Gson;
 import com.rabie.tv2.data.sources.StalkerEpisodesRepository;
 import com.rabie.tv2.data.sources.StalkerSeriesTreeRepository;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
+import com.rabie.tv2.features.main.navigation.findChById
+import com.rabie.tv2.features.main.navigation.renderGallery
+import com.rabie.tv2.features.main.ui.isAdultContent
+import com.rabie.tv2.features.main.ui.MainUi.showLoading
+import com.rabie.tv2.features.sources.stalker.extractStalkerArray
+import com.rabie.tv2.features.sources.stalker.finishEpisodesLoad
+import com.rabie.tv2.features.sources.stalker.getEpisodesForParent
+import com.rabie.tv2.features.sources.stalker.isSameMacPortalSeason
+import com.rabie.tv2.features.sources.stalker.processStalkerSeriesItems
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Assert.*;

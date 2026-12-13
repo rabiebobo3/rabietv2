@@ -1,7 +1,4 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.main.binding.MainRemote191Scope191
-
+package com.rabie.tv2.features.main.runtime
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -11,10 +8,24 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
+import com.rabie.tv2.core.ui.getT
+import com.rabie.tv2.core.ui.rvOf
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import com.rabie.tv2.domain.screen.RemoteKeys191;
 import com.rabie.tv2.domain.screen.ScreenRemote191;
 import com.rabie.tv2.domain.screen.ScreenRemotePort191;
+import com.rabie.tv2.features.catalogue.screen.saveCustomOrder
+import com.rabie.tv2.features.catalogue.screen.saveGroupOrder
+import com.rabie.tv2.features.main.binding.MainRemote191Scope191
+import com.rabie.tv2.features.main.navigation.moveListFocus
+import com.rabie.tv2.features.main.ui.MainUi.hideSidePanelFull
+import com.rabie.tv2.features.main.ui.MainUi.showSidePanelFull
+import com.rabie.tv2.features.main.ui.showSettingsMenu
+import com.rabie.tv2.features.main.ui.toggleFull
+import com.rabie.tv2.features.playback.player.MainPlayer.seek
+import com.rabie.tv2.features.playback.player.MainPlayer.showOverlay
+import com.rabie.tv2.features.playback.player.MainPlayer.togglePlay
+import com.rabie.tv2.R
 import java.io.*;
 import java.util.*;
 
@@ -42,7 +53,7 @@ override val fullVisible get() = screen.screenViews191.fullCont.visibility == Vi
 override val sideVisible get() = screen.screenViews191.sidePanelFull.visibility == View.VISIBLE
 override val overlayVisible get() = screen.screenViews191.overlay.visibility == View.VISIBLE
 override val seekFocused get() = screen.screenViews191.seekBar.hasFocus()
-override fun getT(item: Ch) = com.rabie.tv2.getT(item)
+override fun getT(item: Ch) = com.rabie.tv2.core.ui.getT(item)
 override fun itemMoved(from: Int, to: Int) { screen.screenViews191.rvI.adapter!!.notifyItemMoved(from, to) }
 override fun itemsChanged() { screen.screenViews191.rvI.adapter!!.notifyDataSetChanged() }
 override fun scrollItems(position: Int) { screen.screenViews191.rvI.scrollToPosition(position) }
@@ -55,7 +66,7 @@ override fun orderConfirmed() { Toast.makeText(screen, "✅ تم تثبيت ال
 override fun hideSidePanelFull() { screen.hideSidePanelFull() }
 override fun showSidePanelFull() { screen.showSidePanelFull() }
 override fun getCurrentFocus(): View? = screen.currentFocus
-override fun rvOf(view: View) = com.rabie.tv2.rvOf(view)
+override fun rvOf(view: View) = com.rabie.tv2.core.ui.rvOf(view)
 override fun moveListFocus(list: RecyclerView?, direction: Int) = screen.moveListFocus(list!!, direction)
 override fun toggleFull(full: Boolean) { screen.toggleFull(full) }
 override fun showOverlay() { screen.showOverlay() }

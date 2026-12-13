@@ -1,8 +1,17 @@
 package com.rabie.tv2
 
-import com.rabie.tv2.data.sources.StalkerCategoryRepository.Kind;
 import com.rabie.tv2.data.sources.StalkerCategoryRepository;
+import com.rabie.tv2.data.sources.StalkerCategoryRepository.Kind;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
+import com.rabie.tv2.features.catalogue.screen.clearLinkCache
+import com.rabie.tv2.features.catalogue.screen.saveSmartCache
+import com.rabie.tv2.features.catalogue.screen.setModeAfterLoad
+import com.rabie.tv2.features.main.navigation.cleanAllNames
+import com.rabie.tv2.features.main.navigation.setMode
+import com.rabie.tv2.features.main.ui.MainUi.showLoading
+import com.rabie.tv2.features.main.util.catalogueSnapshot136
+import com.rabie.tv2.features.sources.servers.MainFailover.failoverNext
+import com.rabie.tv2.features.sources.stalker.fetchStalkerLive
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.Assert.*;
 import org.junit.Test;

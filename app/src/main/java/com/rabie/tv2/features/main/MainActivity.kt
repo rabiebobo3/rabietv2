@@ -1,7 +1,5 @@
 package com.rabie.tv2
 
-import com.rabie.tv2.application.composition.main.MainScreenComposition191
-
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -10,6 +8,8 @@ import android.view.View
 import androidx.activity.result.ActivityResultCallback
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.appcompat.app.AppCompatActivity
+import com.rabie.tv2.application.composition.main.MainScreenComposition191
+import com.rabie.tv2.core.ui.AndroidCompatActivityHost191
 
 /** Android entry point only. Feature state and wiring live in the private composition root. */
 class MainActivity : AppCompatActivity() {

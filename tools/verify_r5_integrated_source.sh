@@ -11,6 +11,7 @@ run() {
 }
 run tools/audit_project.py
 run tools/r5_feature_dependency_graph.py
+run tools/feature_import_edges191.py
 for tool in tools/verify_*191.py; do
   run "$tool"
 done

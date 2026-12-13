@@ -1,10 +1,9 @@
 package com.rabie.tv2.features.sources.binding
 
-import com.rabie.tv2.AndroidBindingContext191
-import com.rabie.tv2.AndroidScreenHost191
+import com.rabie.tv2.core.ui.AndroidBindingContext191
+import com.rabie.tv2.core.ui.AndroidScreenHost191
 import com.rabie.tv2.core.playback.PlaybackResourcesAccess191
-import com.rabie.tv2.ServerScreenResources191
-
+import com.rabie.tv2.features.sources.servers.ServerScreenResources191
 /** Only actions required by MainServers.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainServersScope191Actions {
@@ -29,7 +28,7 @@ internal class MainServersScope191(
     private val provide_navigationState191: () -> com.rabie.tv2.presentation.catalogue.ScreenNavigationState191,
     private val provide_playbackResources191: () -> com.rabie.tv2.core.playback.PlaybackResourcesAccess191,
     private val provide_screenPreferences191: () -> com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord>,
-    private val provide_serverScreen191: () -> com.rabie.tv2.ServerScreenResources191,
+    private val provide_serverScreen191: () -> com.rabie.tv2.features.sources.servers.ServerScreenResources191,
     private val provide_serverVerification191: () -> com.rabie.tv2.domain.sources.ServerVerification191,
     private val provide_sourceRuntime191: () -> com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord>,
     private val actions: MainServersScope191Actions
@@ -38,7 +37,7 @@ internal class MainServersScope191(
     internal val navigationState191: com.rabie.tv2.presentation.catalogue.ScreenNavigationState191 get() = provide_navigationState191()
     internal val playbackResources191: com.rabie.tv2.core.playback.PlaybackResourcesAccess191 get() = provide_playbackResources191()
     internal val screenPreferences191: com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_screenPreferences191()
-    internal val serverScreen191: com.rabie.tv2.ServerScreenResources191 get() = provide_serverScreen191()
+    internal val serverScreen191: com.rabie.tv2.features.sources.servers.ServerScreenResources191 get() = provide_serverScreen191()
     internal val serverVerification191: com.rabie.tv2.domain.sources.ServerVerification191 get() = provide_serverVerification191()
     internal val sourceRuntime191: com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_sourceRuntime191()
     internal fun addDebug(msg: kotlin.String): kotlin.Unit = actions.addDebug(msg = msg)

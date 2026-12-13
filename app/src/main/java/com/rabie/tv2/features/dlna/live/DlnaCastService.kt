@@ -1,5 +1,7 @@
 package com.rabie.tv2
 
+import com.rabie.tv2.features.dlna.movie.MovieRelay172
+import com.rabie.tv2.features.dlna.movie.MovieRelay174
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -10,6 +12,8 @@ import android.content.Intent;
 import android.os.Build;
 import android.os.IBinder;
 import android.os.PowerManager;
+import com.rabie.tv2.core.memory.H
+import com.rabie.tv2.features.dlna.live.DlnaServiceSessionOwner191
 
 class DlnaCastService : Service() {
     companion object {
@@ -127,15 +131,15 @@ var wT: Int = (if (target > 2) target / 2 else 1); Thread.sleep((wT * 1000).toLo
                 try { c.requestMethod = "POST"; c.connectTimeout = 2500; c.readTimeout = 2500; c.doOutput = true; c.setRequestProperty("Content-Type", "text/xml; charset=utf-8"); c.setRequestProperty("SOAPAction", "\"$svc#Stop\""); c.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }; c.responseCode } finally { com.rabie.tv2.features.dlna.live.DlnaProxyServer191.release(c) }
             } catch (e: Exception) { android.util.Log.w("RabieDLNA", "Stop command failed", e) } }.start()
             sessionOwner191.releaseWifiLock()
- proxy191.stop(); try { com.rabie.tv2.MovieRelay172.shutdown() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }; try { com.rabie.tv2.MovieRelay174.shutdown() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }; sessionOwner191.releaseWakeLock(); stopForeground(true); stopSelf(); return android.app.Service.START_NOT_STICKY }
+ proxy191.stop(); try { com.rabie.tv2.features.dlna.movie.MovieRelay172.shutdown() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }; try { com.rabie.tv2.features.dlna.movie.MovieRelay174.shutdown() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }; sessionOwner191.releaseWakeLock(); stopForeground(true); stopSelf(); return android.app.Service.START_NOT_STICKY }
         sessionOwner191.acquireWakeLock(this)
         try { startForeground(5150, buildNotif()) } catch (e: Exception) { android.util.Log.e("RabieDLNA", "Foreground notification failed", e); stopSelf(); return START_NOT_STICKY }
         sessionOwner191.acquireWifiLock(this)
         return android.app.Service.START_NOT_STICKY }
     override fun onDestroy() {
         proxy191.stop()
-        try { com.rabie.tv2.MovieRelay172.shutdown() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
-        try { com.rabie.tv2.MovieRelay174.shutdown() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
+        try { com.rabie.tv2.features.dlna.movie.MovieRelay172.shutdown() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
+        try { com.rabie.tv2.features.dlna.movie.MovieRelay174.shutdown() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
         sessionOwner191.destroyLocks()
         super.onDestroy()
     }

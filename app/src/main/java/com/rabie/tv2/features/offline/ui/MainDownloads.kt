@@ -1,7 +1,4 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.offline.binding.MainDownloadsScope191
-
+package com.rabie.tv2.features.offline.ui
 import android.net.Uri;
 import android.os.*;
 import android.util.Base64;
@@ -13,7 +10,15 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
+import com.rabie.tv2.core.ui.extractUrlFromResponse
+import com.rabie.tv2.core.ui.getT
+import com.rabie.tv2.core.ui.PremiumDialogBuilder152
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
+import com.rabie.tv2.features.main.ui.isAdultContent
+import com.rabie.tv2.features.offline.binding.MainDownloadsScope191
+import com.rabie.tv2.features.offline.core.OfflineDownloads148
+import com.rabie.tv2.features.offline.core.OfflinePolicy148
+import com.rabie.tv2.features.sources.stalker.isStalkerServer
 import java.io.*;
 import java.util.*;
 import org.json.JSONObject;

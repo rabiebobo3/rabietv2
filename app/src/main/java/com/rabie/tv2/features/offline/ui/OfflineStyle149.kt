@@ -1,5 +1,4 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.features.offline.ui
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.Color;

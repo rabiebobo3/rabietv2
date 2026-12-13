@@ -1,5 +1,4 @@
-package com.rabie.tv2;
-
+package com.rabie.tv2.features.cast.live;
 /** Per-LOAD observation only. It neither launches/stops a receiver nor guesses decoded picture success. */
 public final class CastSwitch167 {
  public enum Outcome { STALE, WAITING, PLAYING, PAUSED, TIMED_OUT }

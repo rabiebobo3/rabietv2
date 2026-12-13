@@ -1,12 +1,18 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.main.binding.MainSurfaceCoordinator191Scope191
-
+package com.rabie.tv2.features.main.ui
 import android.view.TextureView;
 import android.view.View;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.ui.PlayerView;
 import com.rabie.tv2.domain.playback.*;
+import com.rabie.tv2.features.main.binding.MainSurfaceCoordinator191Scope191
+import com.rabie.tv2.features.main.ui.MainUi.refreshFullSideList
+import com.rabie.tv2.features.main.ui.MainUi.startFloatingTextTimer
+import com.rabie.tv2.features.main.ui.MainUi.stopFloatingTextTimer
+import com.rabie.tv2.features.playback.player.bridge9
+import com.rabie.tv2.features.playback.player.MainPlayer.aspectMode
+import com.rabie.tv2.features.playback.player.MainPlayer.reprepareCurrent
+import com.rabie.tv2.features.playback.player.MainPlayer.showOverlay
+import com.rabie.tv2.features.playback.recovery.startHeartbeat
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 private open class AndroidSurfaceElement191(val view: View): SurfaceElement191 {

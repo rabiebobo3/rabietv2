@@ -1,7 +1,7 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.features.home
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import com.rabie.tv2.core.ui.PremiumDialogBuilder152
 
 /**
  * Account dialog window policy. The account fields come from HomeAccountGateway191 in the data

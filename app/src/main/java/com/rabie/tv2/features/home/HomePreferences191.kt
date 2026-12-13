@@ -1,5 +1,4 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.features.home
 import android.content.Context
 import android.content.SharedPreferences
 

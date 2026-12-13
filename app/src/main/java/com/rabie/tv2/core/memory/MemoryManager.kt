@@ -1,5 +1,4 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.core.memory
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;

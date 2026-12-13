@@ -1,7 +1,4 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.catalogue.binding.MainSearchScope191
-
+package com.rabie.tv2.features.main.navigation
 import android.content.Intent;
 import android.os.*;
 import android.os.Build;
@@ -16,6 +13,17 @@ import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
+import com.rabie.tv2.features.catalogue.binding.MainSearchScope191
+import com.rabie.tv2.features.main.ui.createItemAdapter191
+import com.rabie.tv2.features.main.ui.isAdultContent
+import com.rabie.tv2.features.main.util.addDebug
+import com.rabie.tv2.features.main.util.catalogueSnapshot136
+import com.rabie.tv2.features.main.util.databaseSnapshot136
+import com.rabie.tv2.features.playback.player.MainPlayer.playSmart
+import com.rabie.tv2.features.sources.stalker.isStalkerServer
+import com.rabie.tv2.features.sources.stalker.playStalkerEpisode
+import com.rabie.tv2.features.sources.stalker.playStalkerMovie
+import com.rabie.tv2.R
 import java.io.*;
 import java.util.*;
 import org.json.JSONObject;

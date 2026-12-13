@@ -1,5 +1,6 @@
 package com.rabie.tv2;
 
+import com.rabie.tv2.core.diagnostics.BoundedDiagnostic169;
 import com.rabie.tv2.core.diagnostics.BoundedDiagnosticBuffer;
 import java.util.ArrayList;
 import java.util.List;
@@ -46,7 +47,7 @@ public class DiagnosticArchitectureTest {
     }
 
     @Test public void stableFacadeRemainsResolvable() throws Exception {
-        assertNotNull(Class.forName("com.rabie.tv2.BoundedDiagnostic169")
+        assertNotNull(Class.forName("com.rabie.tv2.core.diagnostics.BoundedDiagnostic169")
                 .getMethod("append", StringBuilder.class, String.class, int.class));
         assertNotNull(Class.forName("com.rabie.tv2.core.diagnostics.BoundedDiagnosticBuffer"));
     }

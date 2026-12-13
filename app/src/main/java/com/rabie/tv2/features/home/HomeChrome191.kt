@@ -1,5 +1,4 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.features.home
 import android.content.Intent
 import android.view.View
 import android.widget.Button
@@ -9,6 +8,9 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.bumptech.glide.Glide
+import com.rabie.tv2.core.ui.PremiumDialogBuilder152
+import com.rabie.tv2.features.guide.PrayerManager
+import com.rabie.tv2.R
 
 /**
  * Backgrounds, clock, hero banner and launcher entry. Owns its own rotation index only;

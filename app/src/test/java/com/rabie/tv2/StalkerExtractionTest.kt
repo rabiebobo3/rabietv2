@@ -1,9 +1,16 @@
 package com.rabie.tv2
 
 import com.google.gson.Gson;
+import com.rabie.tv2.core.ui.extractUrlFromResponse
 import com.rabie.tv2.data.sources.StalkerEpisodeMapper;
 import com.rabie.tv2.data.sources.StalkerResponseDecoder;
 import com.rabie.tv2.domain.sources.StalkerSeasonIdentity;
+import com.rabie.tv2.features.main.navigation.findChById
+import com.rabie.tv2.features.main.ui.isAdultContent
+import com.rabie.tv2.features.sources.stalker.createStalkerEpisode
+import com.rabie.tv2.features.sources.stalker.extractStalkerArray
+import com.rabie.tv2.features.sources.stalker.extractStalkerUrl
+import com.rabie.tv2.features.sources.stalker.isSameMacPortalSeason
 import org.json.JSONObject;
 import org.junit.Assert.*;
 import org.junit.Test;

@@ -1,6 +1,13 @@
 package com.rabie.tv2
 
+import com.rabie.tv2.core.ui.extractUrlFromResponse
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
+import com.rabie.tv2.features.main.navigation.findChById
+import com.rabie.tv2.features.main.ui.isAdultContent
+import com.rabie.tv2.features.sources.stalker.createStalkerEpisode
+import com.rabie.tv2.features.sources.stalker.extractStalkerArray
+import com.rabie.tv2.features.sources.stalker.extractStalkerUrl
+import com.rabie.tv2.features.sources.stalker.isSameMacPortalSeason
 import org.json.JSONArray;
 import org.json.JSONObject;
 

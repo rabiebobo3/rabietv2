@@ -1,39 +1,126 @@
 package com.rabie.tv2.application.composition.main
 
-import com.rabie.tv2.*
-import com.rabie.tv2.features.dlna.binding.MainMediaHttp187Scope191Actions
-import com.rabie.tv2.features.dlna.binding.MainMovieDlna174Scope191Actions
-import com.rabie.tv2.features.playback.binding.MainQualityToolsScope191Actions
-import com.rabie.tv2.features.playback.binding.NovaRecoveryAdapter191Scope191Actions
-import com.rabie.tv2.features.playback.binding.MainLiveRecoveryScope191Actions
-import com.rabie.tv2.features.playback.binding.MainNovaScope191Actions
-import com.rabie.tv2.features.playback.binding.NovaSourceAdapter191Scope191Actions
-import com.rabie.tv2.features.playback.binding.MainFreezeGuard191Scope191Actions
-import com.rabie.tv2.features.playback.binding.MainPlayerScope191Actions
-import com.rabie.tv2.features.playback.binding.MainHeartbeat191Scope191Actions
-import com.rabie.tv2.features.main.binding.MainSurfaceScope191Actions
-import com.rabie.tv2.features.playback.binding.NovaMedia3Adapter191Scope191Actions
-import com.rabie.tv2.features.playback.binding.Media3PreparationAdapter191Scope191Actions
-import com.rabie.tv2.features.main.binding.MainSurfaceCoordinator191Scope191Actions
-import com.rabie.tv2.features.main.binding.MainLiveWatch191Scope191Actions
-import com.rabie.tv2.features.playback.binding.PlaybackStartAdapter191Scope191Actions
-
+import com.rabie.tv2.features.cast.ui.activeCast167
+import com.rabie.tv2.features.cast.ui.castCurrent
+import com.rabie.tv2.features.cast.ui.playOnCast
 import com.rabie.tv2.features.dlna.binding.MainMediaHttp187Scope191
+import com.rabie.tv2.features.dlna.binding.MainMediaHttp187Scope191Actions
 import com.rabie.tv2.features.dlna.binding.MainMovieDlna174Scope191
-import com.rabie.tv2.features.playback.binding.MainFreezeGuard191Scope191
-import com.rabie.tv2.features.playback.binding.MainHeartbeat191Scope191
-import com.rabie.tv2.features.playback.binding.MainLiveRecoveryScope191
+import com.rabie.tv2.features.dlna.binding.MainMovieDlna174Scope191Actions
+import com.rabie.tv2.features.dlna.live.dlnaLanIp
+import com.rabie.tv2.features.library.addToWatchHistory
+import com.rabie.tv2.features.library.updateFavIcon
+import com.rabie.tv2.features.library.updateFavPanelButton
 import com.rabie.tv2.features.main.binding.MainLiveWatch191Scope191
-import com.rabie.tv2.features.playback.binding.MainNovaScope191
-import com.rabie.tv2.features.playback.binding.MainPlayerScope191
-import com.rabie.tv2.features.playback.binding.MainQualityToolsScope191
+import com.rabie.tv2.features.main.binding.MainLiveWatch191Scope191Actions
 import com.rabie.tv2.features.main.binding.MainSurfaceCoordinator191Scope191
+import com.rabie.tv2.features.main.binding.MainSurfaceCoordinator191Scope191Actions
 import com.rabie.tv2.features.main.binding.MainSurfaceScope191
+import com.rabie.tv2.features.main.binding.MainSurfaceScope191Actions
+import com.rabie.tv2.features.main.navigation.cleanChName
+import com.rabie.tv2.features.main.runtime.createUltimate187Host191
+import com.rabie.tv2.features.main.runtime.sourceActivationLease
+import com.rabie.tv2.features.main.runtime.ultimate187Snapshot191
+import com.rabie.tv2.features.main.ui.alignPlaybackStartSurface191
+import com.rabie.tv2.features.main.ui.applyBoxN
+import com.rabie.tv2.features.main.ui.applyResizeN
+import com.rabie.tv2.features.main.ui.bindPlaybackStartSurface191
+import com.rabie.tv2.features.main.ui.bindPlayerSurface191
+import com.rabie.tv2.features.main.ui.detachPlayerSurfaces191
+import com.rabie.tv2.features.main.ui.isAdultContent
+import com.rabie.tv2.features.main.ui.MainUi.refreshFullSideList
+import com.rabie.tv2.features.main.ui.MainUi.showLoading
+import com.rabie.tv2.features.main.ui.MainUi.startFloatingTextTimer
+import com.rabie.tv2.features.main.ui.MainUi.stopFloatingTextTimer
+import com.rabie.tv2.features.main.ui.MainUi.updateFloatingPermanent
+import com.rabie.tv2.features.main.ui.MainUi.zapCardHide116
+import com.rabie.tv2.features.main.ui.MainUi.zapCardShow116
+import com.rabie.tv2.features.main.ui.moveSurfaceN
+import com.rabie.tv2.features.main.ui.rebindN
+import com.rabie.tv2.features.main.ui.toggleFull
+import com.rabie.tv2.features.main.ui.toggleSwapN
+import com.rabie.tv2.features.main.util.addDebug
+import com.rabie.tv2.features.main.util.catalogueSnapshot136
+import com.rabie.tv2.features.main.util.databaseSnapshot136
+import com.rabie.tv2.features.playback.binding.MainFreezeGuard191Scope191
+import com.rabie.tv2.features.playback.binding.MainFreezeGuard191Scope191Actions
+import com.rabie.tv2.features.playback.binding.MainHeartbeat191Scope191
+import com.rabie.tv2.features.playback.binding.MainHeartbeat191Scope191Actions
+import com.rabie.tv2.features.playback.binding.MainLiveRecoveryScope191
+import com.rabie.tv2.features.playback.binding.MainLiveRecoveryScope191Actions
+import com.rabie.tv2.features.playback.binding.MainNovaScope191
+import com.rabie.tv2.features.playback.binding.MainNovaScope191Actions
+import com.rabie.tv2.features.playback.binding.MainPlayerScope191
+import com.rabie.tv2.features.playback.binding.MainPlayerScope191Actions
+import com.rabie.tv2.features.playback.binding.MainQualityToolsScope191
+import com.rabie.tv2.features.playback.binding.MainQualityToolsScope191Actions
 import com.rabie.tv2.features.playback.binding.Media3PreparationAdapter191Scope191
+import com.rabie.tv2.features.playback.binding.Media3PreparationAdapter191Scope191Actions
 import com.rabie.tv2.features.playback.binding.NovaMedia3Adapter191Scope191
+import com.rabie.tv2.features.playback.binding.NovaMedia3Adapter191Scope191Actions
 import com.rabie.tv2.features.playback.binding.NovaRecoveryAdapter191Scope191
+import com.rabie.tv2.features.playback.binding.NovaRecoveryAdapter191Scope191Actions
 import com.rabie.tv2.features.playback.binding.NovaSourceAdapter191Scope191
+import com.rabie.tv2.features.playback.binding.NovaSourceAdapter191Scope191Actions
 import com.rabie.tv2.features.playback.binding.PlaybackStartAdapter191Scope191
+import com.rabie.tv2.features.playback.binding.PlaybackStartAdapter191Scope191Actions
+import com.rabie.tv2.features.playback.player.bridge9
+import com.rabie.tv2.features.playback.player.buildShadow9
+import com.rabie.tv2.features.playback.player.createMedia3Preparation191
+import com.rabie.tv2.features.playback.player.createPlaybackStart191
+import com.rabie.tv2.features.playback.player.MainPlayer.applySmartQ
+import com.rabie.tv2.features.playback.player.MainPlayer.aspectMode
+import com.rabie.tv2.features.playback.player.MainPlayer.fetchShortEpg
+import com.rabie.tv2.features.playback.player.MainPlayer.fetchTMDBInfo
+import com.rabie.tv2.features.playback.player.MainPlayer.formatTime
+import com.rabie.tv2.features.playback.player.MainPlayer.pictureFrozen135
+import com.rabie.tv2.features.playback.player.MainPlayer.playChannel
+import com.rabie.tv2.features.playback.player.MainPlayer.playSmart
+import com.rabie.tv2.features.playback.player.MainPlayer.posKey
+import com.rabie.tv2.features.playback.player.MainPlayer.prepareSmart
+import com.rabie.tv2.features.playback.player.MainPlayer.prepareSmartCore
+import com.rabie.tv2.features.playback.player.MainPlayer.reprepareCurrent
+import com.rabie.tv2.features.playback.player.MainPlayer.saveCurrentPlaybackTime
+import com.rabie.tv2.features.playback.player.MainPlayer.showOverlay
+import com.rabie.tv2.features.playback.player.MainPlayer.showSmartHud
+import com.rabie.tv2.features.playback.player.MainPlayer.swapStreamFmt
+import com.rabie.tv2.features.playback.player.MainPlayer.updateInfoPanel
+import com.rabie.tv2.features.playback.player.MainPlayer.updateSmartHud
+import com.rabie.tv2.features.playback.player.novaArmGuard9
+import com.rabie.tv2.features.playback.player.novaArmStartWatch9
+import com.rabie.tv2.features.playback.player.novaBuildCross9
+import com.rabie.tv2.features.playback.player.novaError9
+import com.rabie.tv2.features.playback.player.novaFail9
+import com.rabie.tv2.features.playback.player.novaFetchLink9
+import com.rabie.tv2.features.playback.player.novaRecoverSessionAfterLinkFailure9
+import com.rabie.tv2.features.playback.player.novaResolve9
+import com.rabie.tv2.features.playback.player.novaStart9
+import com.rabie.tv2.features.playback.player.novaStopAll9
+import com.rabie.tv2.features.playback.player.novaStopGuard9
+import com.rabie.tv2.features.playback.player.playNovaPlay
+import com.rabie.tv2.features.playback.recovery.freezeStart9
+import com.rabie.tv2.features.playback.recovery.handleLiveError136
+import com.rabie.tv2.features.playback.recovery.liveKey136
+import com.rabie.tv2.features.playback.recovery.primaryLive151
+import com.rabie.tv2.features.playback.recovery.recoverLive135
+import com.rabie.tv2.features.playback.recovery.signalLive151
+import com.rabie.tv2.features.playback.recovery.startHeartbeat
+import com.rabie.tv2.features.playback.recovery.startMirrorRace
+import com.rabie.tv2.features.playback.recovery.tryReturnToPrimary
+import com.rabie.tv2.features.sources.m3u.loadData
+import com.rabie.tv2.features.sources.servers.getServersList
+import com.rabie.tv2.features.sources.servers.MainFailover.failoverNext
+import com.rabie.tv2.features.sources.servers.MainFailover.failoverTo
+import com.rabie.tv2.features.sources.servers.MainFailover.tryBackupForCurrent
+import com.rabie.tv2.features.sources.servers.maybeShowFirebaseWelcome
+import com.rabie.tv2.features.sources.stalker.isStalkerServer
+import com.rabie.tv2.features.sources.stalker.playStalkerEpisode
+import com.rabie.tv2.features.sources.stalker.playStalkerLive
+import com.rabie.tv2.features.sources.stalker.playStalkerMovie
+import com.rabie.tv2.features.sources.stalker.reconnectStalkerIfNeeded
+import com.rabie.tv2.features.sources.stalker.stalkerApi9
+import com.rabie.tv2.features.sources.stalker.ultimate187Headers
+import com.rabie.tv2.features.sources.xtream.fetchXtreamApi
 
 /**
  * Main screen playback: player, surfaces, recoveries and media3 adapters.
@@ -156,7 +243,7 @@ internal fun MainScreenComposition191.provideBinding_MainPlayer(): MainPlayerSco
             override fun createMedia3Preparation191(): com.rabie.tv2.features.playback.player.Media3Preparation191 = binding_Media3PreparationAdapter191.createMedia3Preparation191()
             override fun createPlaybackStart191(): com.rabie.tv2.domain.playback.PlaybackStartCoordinator191<com.rabie.tv2.domain.model.ChannelRecord> = binding_PlaybackStartAdapter191.createPlaybackStart191()
             override fun failoverNext(reason: kotlin.String): kotlin.Unit = binding_MainFailover.failoverNext(reason = reason)
-            override fun fetchXtreamApi(action: kotlin.String?, params: kotlin.collections.MutableMap<kotlin.String, kotlin.String>?, callback: com.rabie.tv2.XtreamCallback191): kotlin.Unit = binding_MainXtream.fetchXtreamApi(action = action, params = params, callback = callback)
+            override fun fetchXtreamApi(action: kotlin.String?, params: kotlin.collections.MutableMap<kotlin.String, kotlin.String>?, callback: com.rabie.tv2.core.contracts.XtreamCallback191): kotlin.Unit = binding_MainXtream.fetchXtreamApi(action = action, params = params, callback = callback)
             override fun handleLiveError136(): kotlin.Boolean = binding_MainLiveRecovery.handleLiveError136()
             override fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean = binding_MainDialogs.isAdultContent(c = c)
             override fun isStalkerServer(): kotlin.Boolean = binding_MainStalkerSession.isStalkerServer()
@@ -279,14 +366,14 @@ internal fun MainScreenComposition191.provideBinding_NovaSourceAdapter191(): Nov
         object : NovaSourceAdapter191Scope191Actions {
             override fun catalogueSnapshot136(map: kotlin.collections.Map<kotlin.String, kotlin.collections.MutableList<com.rabie.tv2.domain.model.ChannelRecord>>): kotlin.collections.Map<kotlin.String, kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord>> = binding_MainUtils.catalogueSnapshot136(map = map)
             override fun cleanChName(raw: kotlin.String): kotlin.String = binding_MainSearch.cleanChName(raw = raw)
-            override fun createUltimate187Host191(): com.rabie.tv2.Ultimate187Host = binding_MainPortalComposition191.createUltimate187Host191()
+            override fun createUltimate187Host191(): com.rabie.tv2.features.sources.stalker.Ultimate187Host = binding_MainPortalComposition191.createUltimate187Host191()
             override fun getServersList(): kotlin.collections.MutableList<com.rabie.tv2.domain.model.ServerRecord> = binding_MainServers.getServersList()
             override fun novaFail9(msg: kotlin.String): kotlin.Unit = binding_NovaRecoveryAdapter191.novaFail9(msg = msg)
             override fun novaResolve9(): kotlin.Unit = binding_MainNova.novaResolve9()
             override fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = binding_MainSourceComposition191.sourceActivationLease(expectedServerId = expectedServerId)
             override fun swapStreamFmt(u: kotlin.String): kotlin.String = binding_MainPlayer.swapStreamFmt(u = u)
             override fun ultimate187Headers(url: kotlin.String): kotlin.collections.Map<kotlin.String, kotlin.String>? = binding_MainUltimate187Catalogue.ultimate187Headers(url = url)
-            override fun ultimate187Snapshot191(): com.rabie.tv2.PortalScreenSnapshot191 = binding_MainPortalComposition191.ultimate187Snapshot191()
+            override fun ultimate187Snapshot191(): com.rabie.tv2.core.contracts.PortalScreenSnapshot191 = binding_MainPortalComposition191.ultimate187Snapshot191()
         }
     )
     }

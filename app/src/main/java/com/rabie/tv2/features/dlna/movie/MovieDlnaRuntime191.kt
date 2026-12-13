@@ -1,7 +1,7 @@
 package com.rabie.tv2.features.dlna.movie
 
-import com.rabie.tv2.MovieRelay174;
-import com.rabie.tv2.MovieXml174;
+import com.rabie.tv2.features.dlna.movie.MovieRelay174
+import com.rabie.tv2.features.dlna.movie.MovieXml174
 import com.rabie.tv2.domain.playback.MovieCastCoordinator191;
 
 /** The shared file relay requires serialized preparation; ownership stays outside the screen. */

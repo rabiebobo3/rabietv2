@@ -1,5 +1,4 @@
-package com.rabie.tv2;
-
+package com.rabie.tv2.features.dlna.control;
 import java.io.StringWriter;
 import java.util.*;
 import javax.xml.parsers.DocumentBuilderFactory;

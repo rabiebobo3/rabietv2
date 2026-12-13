@@ -1,5 +1,4 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.features.offline.core
 /** Pure rules shared by preflight, library and tests. No player/Cast/rescue dependency. */
 object OfflinePolicy148 {
     fun http(url: String): Boolean = try { val u=java.net.URI(url); (u.scheme.equals("http",true)||u.scheme.equals("https",true)) && !u.host.isNullOrEmpty() } catch (_: Exception) {false}

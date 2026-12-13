@@ -1,5 +1,4 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.core.ui
 /**
  * One instance per screen for each lazily built binding, keyed by a stable name.
  * Replaces per-property `lazy` delegates when binding declarations move into separate files.

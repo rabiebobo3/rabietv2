@@ -1,5 +1,4 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.core.ui
 import android.app.Activity
 import android.content.Intent
 import android.view.View

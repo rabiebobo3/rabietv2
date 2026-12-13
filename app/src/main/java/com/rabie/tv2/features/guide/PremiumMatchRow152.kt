@@ -1,10 +1,10 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.features.guide
 import android.content.Context;
 import android.graphics.Typeface;
 import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import com.rabie.tv2.R
 
 /** Presentation only. Receives the existing schedule values without fetching or inventing data. */
 object PremiumMatchRow152 {

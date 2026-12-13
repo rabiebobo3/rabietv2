@@ -1,9 +1,9 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.sources.binding.MainSourceCancellation191Scope191
-
+package com.rabie.tv2.features.main.runtime
 import com.rabie.tv2.core.diagnostics.Diag
 import com.rabie.tv2.domain.sources.SourceCancellation191
+import com.rabie.tv2.features.dlna.movie.MovieRelay172
+import com.rabie.tv2.features.dlna.movie.MovieRelay174
+import com.rabie.tv2.features.sources.binding.MainSourceCancellation191Scope191
 
 /**
  * Production wiring of the source-switch cancellation coordinator.

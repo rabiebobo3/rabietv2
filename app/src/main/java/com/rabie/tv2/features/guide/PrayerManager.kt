@@ -1,5 +1,4 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.features.guide
 import android.content.Context;
 import android.media.MediaPlayer;
 import java.text.SimpleDateFormat;

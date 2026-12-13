@@ -1,8 +1,7 @@
 package com.rabie.tv2.features.catalogue.binding
 
-import com.rabie.tv2.AndroidBindingContext191
-import com.rabie.tv2.AndroidScreenHost191
-
+import com.rabie.tv2.core.ui.AndroidBindingContext191
+import com.rabie.tv2.core.ui.AndroidScreenHost191
 /** Only actions required by MainOrder.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainOrderScope191Actions {

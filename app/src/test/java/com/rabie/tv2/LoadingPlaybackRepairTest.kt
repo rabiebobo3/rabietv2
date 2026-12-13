@@ -1,5 +1,6 @@
 package com.rabie.tv2
 
+import com.rabie.tv2.compat.catalogue.CatalogueStringRequest135
 import com.rabie.tv2.data.sources.CatalogueStringRequest;
 import com.rabie.tv2.data.sources.StalkerPageRepository;
 import com.rabie.tv2.data.sources.XtreamCatalogueParser;

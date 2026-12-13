@@ -1,5 +1,4 @@
-package com.rabie.tv2;
-
+package com.rabie.tv2.features.dlna.movie;
 import java.io.Closeable;
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -14,8 +13,8 @@ import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Owns one movie-relay generation and every blocking resource created by it. */
-final class MovieRelaySession191 implements AutoCloseable {
-    interface Handler { void serve(MovieRelaySession191 owner, Socket socket); }
+public final class MovieRelaySession191 implements AutoCloseable {
+    public interface Handler { void serve(MovieRelaySession191 owner, Socket socket); }
 
     private final AtomicBoolean closed = new AtomicBoolean(false);
     private final Set<Socket> clients = java.util.Collections.newSetFromMap(new ConcurrentHashMap<>());
@@ -33,7 +32,7 @@ final class MovieRelaySession191 implements AutoCloseable {
 
     private MovieRelaySession191(String localBase) { this.localBase = localBase; }
 
-    static MovieRelaySession191 start(String ip, Handler handler) throws IOException {
+    public static MovieRelaySession191 start(String ip, Handler handler) throws IOException {
         ServerSocket server = new ServerSocket(0);
         MovieRelaySession191 session = null;
         try {
@@ -51,8 +50,8 @@ final class MovieRelaySession191 implements AutoCloseable {
         }
     }
 
-    String baseUrl() { return localBase; }
-    boolean isOpen() { return !closed.get(); }
+    public String baseUrl() { return localBase; }
+    public boolean isOpen() { return !closed.get(); }
 
     private void acceptLoop(Handler handler) {
         while (isOpen()) {
@@ -75,46 +74,46 @@ final class MovieRelaySession191 implements AutoCloseable {
         }
     }
 
-    boolean track(Socket socket) {
+    public boolean track(Socket socket) {
         if (socket == null || !isOpen()) { closeQuietly(socket); return false; }
         clients.add(socket);
         if (!isOpen() && clients.remove(socket)) { closeQuietly(socket); return false; }
         return true;
     }
-    void untrack(Socket socket) { if (socket != null) clients.remove(socket); }
+    public void untrack(Socket socket) { if (socket != null) clients.remove(socket); }
 
-    boolean track(HttpURLConnection connection) {
+    public boolean track(HttpURLConnection connection) {
         if (connection == null || !isOpen()) { if (connection != null) connection.disconnect(); return false; }
         upstream.add(connection);
         if (!isOpen() && upstream.remove(connection)) { connection.disconnect(); return false; }
         return true;
     }
-    void untrack(HttpURLConnection connection) { if (connection != null) upstream.remove(connection); }
+    public void untrack(HttpURLConnection connection) { if (connection != null) upstream.remove(connection); }
 
-    boolean track(Closeable stream) {
+    public boolean track(Closeable stream) {
         if (stream == null || !isOpen()) { closeQuietly(stream); return false; }
         streams.add(stream);
         if (!isOpen() && streams.remove(stream)) { closeQuietly(stream); return false; }
         return true;
     }
-    void untrack(Closeable stream) { if (stream != null) streams.remove(stream); }
+    public void untrack(Closeable stream) { if (stream != null) streams.remove(stream); }
 
 
-    boolean trackCommand(HttpURLConnection connection) {
+    public boolean trackCommand(HttpURLConnection connection) {
         if (connection == null || !isOpen()) { if (connection != null) connection.disconnect(); return false; }
         commands.add(connection);
         if (!isOpen() && commands.remove(connection)) { connection.disconnect(); return false; }
         return true;
     }
-    void untrackCommand(HttpURLConnection connection) { if (connection != null) commands.remove(connection); }
-    boolean trackCommand(Closeable stream) {
+    public void untrackCommand(HttpURLConnection connection) { if (connection != null) commands.remove(connection); }
+    public boolean trackCommand(Closeable stream) {
         if (stream == null || !isOpen()) { closeQuietly(stream); return false; }
         commandStreams.add(stream);
         if (!isOpen() && commandStreams.remove(stream)) { closeQuietly(stream); return false; }
         return true;
     }
-    void untrackCommand(Closeable stream) { if (stream != null) commandStreams.remove(stream); }
-    void cancelCommands() {
+    public void untrackCommand(Closeable stream) { if (stream != null) commandStreams.remove(stream); }
+    public void cancelCommands() {
         for (Closeable stream : commandStreams) closeQuietly(stream);
         commandStreams.clear();
         for (HttpURLConnection connection : commands) connection.disconnect();

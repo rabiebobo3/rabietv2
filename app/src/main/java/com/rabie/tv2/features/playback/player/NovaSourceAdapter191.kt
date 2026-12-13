@@ -1,7 +1,4 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.playback.binding.NovaSourceAdapter191Scope191
-
+package com.rabie.tv2.features.playback.player
 import android.net.Uri;
 import android.os.*;
 import android.view.*;
@@ -13,6 +10,16 @@ import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
+import com.rabie.tv2.features.main.navigation.cleanChName
+import com.rabie.tv2.features.main.runtime.createUltimate187Host191
+import com.rabie.tv2.features.main.runtime.sourceActivationLease
+import com.rabie.tv2.features.main.runtime.ultimate187Snapshot191
+import com.rabie.tv2.features.main.util.catalogueSnapshot136
+import com.rabie.tv2.features.playback.binding.NovaSourceAdapter191Scope191
+import com.rabie.tv2.features.playback.player.MainPlayer.swapStreamFmt
+import com.rabie.tv2.features.sources.servers.getServersList
+import com.rabie.tv2.features.sources.stalker.ultimate187Headers
+import com.rabie.tv2.R
 import java.io.*;
 import java.net.URL;
 import java.util.*;

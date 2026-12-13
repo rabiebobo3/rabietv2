@@ -1,7 +1,4 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.main.binding.MainDialogsScope191
-
+package com.rabie.tv2.features.main.ui
 import android.content.DialogInterface;
 import android.os.*;
 import android.view.*;
@@ -13,8 +10,17 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.presentation.adapters.ManageAdapter191;
+import com.rabie.tv2.core.ui.getT
+import com.rabie.tv2.core.ui.PremiumDialogBuilder152
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
+import com.rabie.tv2.features.catalogue.screen.saveSmartCache
+import com.rabie.tv2.features.library.libraryPreferences191
+import com.rabie.tv2.features.main.binding.MainDialogsScope191
+import com.rabie.tv2.features.main.navigation.setMode
+import com.rabie.tv2.features.main.util.addDebug
+import com.rabie.tv2.features.main.util.databaseSnapshot136
+import com.rabie.tv2.presentation.adapters.ManageAdapter191;
+import com.rabie.tv2.R
 import java.io.*;
 import java.util.*;
 

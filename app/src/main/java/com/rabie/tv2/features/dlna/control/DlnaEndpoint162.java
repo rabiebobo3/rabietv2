@@ -1,5 +1,4 @@
-package com.rabie.tv2;
-
+package com.rabie.tv2.features.dlna.control;
 import java.io.StringReader;
 import java.net.URI;
 import java.util.Locale;
@@ -12,7 +11,7 @@ public final class DlnaEndpoint162 {
  private DlnaEndpoint162() {}
  public static final class Endpoint {
   public final String control,service,name;
-  Endpoint(String control,String service,String name){this.control=control;this.service=service;this.name=name;}
+  public Endpoint(String control,String service,String name){this.control=control;this.service=service;this.name=name;}
  }
  private static String local(Node n){String s=n.getLocalName();if(s==null){s=n.getNodeName();int i=s.indexOf(':');if(i>=0)s=s.substring(i+1);}return s;}
  private static String child(Element e,String name){for(Node n=e.getFirstChild();n!=null;n=n.getNextSibling())if(n instanceof Element&&name.equals(local(n)))return n.getTextContent().trim();return "";}

@@ -1,5 +1,4 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.core.ui
 internal fun getT(c: com.rabie.tv2.domain.model.ChannelRecord?): String = com.rabie.tv2.domain.model.ChannelKind191.classify(c)
 
 internal fun extractUrlFromResponse(response: String): String? =

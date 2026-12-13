@@ -1,5 +1,4 @@
-package com.rabie.tv2;
-
+package com.rabie.tv2.features.catalogue.store;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.*;

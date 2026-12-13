@@ -1,7 +1,4 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.main.binding.MainLifecycle191Scope191
-
+package com.rabie.tv2.features.main.runtime
 import android.net.ConnectivityManager;
 import android.os.*;
 import android.os.Build;
@@ -14,9 +11,20 @@ import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.bumptech.glide.Glide;
 import com.google.android.gms.cast.framework.*;
+import com.rabie.tv2.CastProxyService143
 import com.rabie.tv2.domain.screen.LifecyclePlayer191;
 import com.rabie.tv2.domain.screen.ScreenLifecycle191;
 import com.rabie.tv2.domain.screen.ScreenLifecyclePort191;
+import com.rabie.tv2.features.catalogue.screen.traceNavigation158
+import com.rabie.tv2.features.main.binding.MainLifecycle191Scope191
+import com.rabie.tv2.features.main.ui.MainUi.hideSystemUI
+import com.rabie.tv2.features.main.ui.MainUi.stopFloatingTextTimer
+import com.rabie.tv2.features.playback.player.MainPlayer.releaseSmartLocks
+import com.rabie.tv2.features.playback.player.MainPlayer.reprepareCurrent
+import com.rabie.tv2.features.playback.player.MainPlayer.saveCurrentPlaybackTime
+import com.rabie.tv2.features.playback.player.novaStopGuard9
+import com.rabie.tv2.features.playback.recovery.freezeStop9
+import com.rabie.tv2.features.playback.recovery.stopHeartbeat
 import java.io.*;
 import java.util.*;
 

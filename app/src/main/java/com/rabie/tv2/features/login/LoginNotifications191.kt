@@ -1,9 +1,8 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.features.login
 /** Notification topic/subscription policy; owns no account, view or update state. */
 internal class LoginNotifications191(private val context: android.content.Context) {
     fun install() {
-        try { com.rabie.tv2.LoginAuthProviders191.notifications() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
+        try { com.rabie.tv2.features.login.LoginAuthProviders191.notifications() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
     }
     /** The login screen asks for POST_NOTIFICATIONS itself, because only a visible screen may show the prompt. */
     fun needsPrompt(): Boolean = try {

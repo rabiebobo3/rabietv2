@@ -1,7 +1,4 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.catalogue.binding.MainOrderScope191
-
+package com.rabie.tv2.features.catalogue.screen
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -11,8 +8,10 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
+import com.rabie.tv2.compat.catalogue.OrderPolicy156
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import com.rabie.tv2.domain.model.ServerRecord as Server;
+import com.rabie.tv2.features.catalogue.binding.MainOrderScope191
 import java.io.*;
 import java.util.*;
 import org.json.JSONArray;

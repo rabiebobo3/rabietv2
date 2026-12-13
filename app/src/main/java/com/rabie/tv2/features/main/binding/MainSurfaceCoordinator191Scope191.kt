@@ -3,8 +3,8 @@ import com.rabie.tv2.core.ui.tasks.MainUiTasks191
 import com.rabie.tv2.core.playback.RecoverySessionAccess191
 import com.rabie.tv2.presentation.screen.MainViewBindings191
 
-import com.rabie.tv2.AndroidBindingContext191
-import com.rabie.tv2.AndroidScreenHost191
+import com.rabie.tv2.core.ui.AndroidBindingContext191
+import com.rabie.tv2.core.ui.AndroidScreenHost191
 import com.rabie.tv2.core.playback.PlaybackResourcesAccess191
 
 /** Only actions required by MainSurfaceCoordinator191.kt. */

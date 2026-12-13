@@ -1,8 +1,8 @@
 package com.rabie.tv2.features.main.binding
 
-import com.rabie.tv2.AndroidBindingContext191
-import com.rabie.tv2.AndroidScreenHost191
-import com.rabie.tv2.CastSessionOwner191
+import com.rabie.tv2.core.ui.AndroidBindingContext191
+import com.rabie.tv2.core.ui.AndroidScreenHost191
+import com.rabie.tv2.features.cast.ui.CastSessionOwner191
 import com.rabie.tv2.core.playback.PlaybackResourcesAccess191
 
 /** Only actions required by MainSettingsDialogEvents191.kt. */
@@ -23,13 +23,13 @@ internal interface MainSettingsDialogEvents191Scope191Actions {
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal class MainSettingsDialogEvents191Scope191(
     host: AndroidScreenHost191,
-    private val provide_castOwner191: () -> com.rabie.tv2.CastSessionOwner191,
+    private val provide_castOwner191: () -> com.rabie.tv2.features.cast.ui.CastSessionOwner191,
     private val provide_navigationState191: () -> com.rabie.tv2.presentation.catalogue.ScreenNavigationState191,
     private val provide_playbackResources191: () -> com.rabie.tv2.core.playback.PlaybackResourcesAccess191,
     private val provide_screenPreferences191: () -> com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord>,
     private val actions: MainSettingsDialogEvents191Scope191Actions
 ) : AndroidBindingContext191(host) {
-    internal val castOwner191: com.rabie.tv2.CastSessionOwner191 get() = provide_castOwner191()
+    internal val castOwner191: com.rabie.tv2.features.cast.ui.CastSessionOwner191 get() = provide_castOwner191()
     internal val navigationState191: com.rabie.tv2.presentation.catalogue.ScreenNavigationState191 get() = provide_navigationState191()
     internal val playbackResources191: com.rabie.tv2.core.playback.PlaybackResourcesAccess191 get() = provide_playbackResources191()
     internal val screenPreferences191: com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_screenPreferences191()

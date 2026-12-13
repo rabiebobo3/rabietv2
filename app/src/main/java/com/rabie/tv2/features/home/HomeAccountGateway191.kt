@@ -1,12 +1,12 @@
-package com.rabie.tv2
+package com.rabie.tv2.features.home
 
-
+import com.rabie.tv2.core.storage.firebaseString191
 /**
  * Read-only account access for the home screen. Exposes only the fields the screen presents;
  * no DatabaseReference escapes the data layer.
  */
 internal class HomeAccountGateway191 {
-    fun load(user: String, onResult: (com.rabie.tv2.AccountSnapshot191?, String?) -> Unit) {
+    fun load(user: String, onResult: (com.rabie.tv2.features.home.AccountSnapshot191?, String?) -> Unit) {
         try {
             com.google.firebase.database.FirebaseDatabase.getInstance().getReference("users").child(user).get()
                 .addOnSuccessListener { snap ->
@@ -14,12 +14,12 @@ internal class HomeAccountGateway191 {
                     val expiry = value(snap.child("expiry"))
                     val serverId = value(snap.child("server_id"))
                     val blocked = value(snap.child("blocked"))
-                    if (serverId.isEmpty()) { onResult(com.rabie.tv2.AccountSnapshot191(expiry, serverId, blocked, null), null); return@addOnSuccessListener }
+                    if (serverId.isEmpty()) { onResult(com.rabie.tv2.features.home.AccountSnapshot191(expiry, serverId, blocked, null), null); return@addOnSuccessListener }
                     try {
                         com.google.firebase.database.FirebaseDatabase.getInstance().getReference("servers").child(serverId).child("name").get()
-                            .addOnSuccessListener { name -> onResult(com.rabie.tv2.AccountSnapshot191(expiry, serverId, blocked, value(name).ifEmpty { null }), null) }
-                            .addOnFailureListener { onResult(com.rabie.tv2.AccountSnapshot191(expiry, serverId, blocked, null), null) }
-                    } catch (e: Exception) { onResult(com.rabie.tv2.AccountSnapshot191(expiry, serverId, blocked, null), null) }
+                            .addOnSuccessListener { name -> onResult(com.rabie.tv2.features.home.AccountSnapshot191(expiry, serverId, blocked, value(name).ifEmpty { null }), null) }
+                            .addOnFailureListener { onResult(com.rabie.tv2.features.home.AccountSnapshot191(expiry, serverId, blocked, null), null) }
+                    } catch (e: Exception) { onResult(com.rabie.tv2.features.home.AccountSnapshot191(expiry, serverId, blocked, null), null) }
                 }
                 .addOnFailureListener { error -> onResult(null, error.message ?: "network") }
         } catch (e: Exception) { onResult(null, e.message ?: "unavailable") }

@@ -1,9 +1,10 @@
-package com.rabie.tv2;
+package com.rabie.tv2.core.network;
 import android.content.Context;
 import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.toolbox.HttpResponse;
 import com.android.volley.toolbox.HurlStack;
+import com.rabie.tv2.features.catalogue.store.CatalogueStore145;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;

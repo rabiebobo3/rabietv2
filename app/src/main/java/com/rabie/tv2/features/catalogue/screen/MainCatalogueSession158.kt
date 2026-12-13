@@ -1,9 +1,14 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.catalogue.binding.MainCatalogueSession158Scope191
-
+package com.rabie.tv2.features.catalogue.screen
 import android.content.Context;
 import android.widget.Toast;
+import com.rabie.tv2.features.catalogue.binding.MainCatalogueSession158Scope191
+import com.rabie.tv2.features.catalogue.store.CatalogueSession158
+import com.rabie.tv2.features.main.navigation.renderGallery
+import com.rabie.tv2.features.main.ui.MainUi.showLoading
+import com.rabie.tv2.features.sources.stalker.loadStalkerMoviesInCategory
+import com.rabie.tv2.features.sources.stalker.loadStalkerSeriesInCategory
+import com.rabie.tv2.features.sources.stalker.openStalkerLiveGroup186
+import com.rabie.tv2.features.sources.stalker.reconnectStalkerIfNeeded
 
 /** Bounded diagnostics contain only event, mode and random screen ID, not subscription data. */
 internal fun MainCatalogueSession158Scope191.traceNavigation158(event: String) {

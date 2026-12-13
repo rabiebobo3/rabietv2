@@ -1,11 +1,23 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.sources.binding.MainStalkerSessionScope191
-
+package com.rabie.tv2.features.sources.stalker
 import android.net.Uri;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import com.rabie.tv2.domain.model.ServerRecord as Server;
+import com.rabie.tv2.features.catalogue.screen.clearLinkCache
+import com.rabie.tv2.features.catalogue.screen.saveSmartCache
+import com.rabie.tv2.features.catalogue.screen.setModeAfterLoad
+import com.rabie.tv2.features.main.navigation.cleanAllNames
+import com.rabie.tv2.features.main.navigation.setMode
+import com.rabie.tv2.features.main.runtime.sourceActivationLease
+import com.rabie.tv2.features.main.ui.MainUi.showLoading
+import com.rabie.tv2.features.main.util.catalogueSnapshot136
+import com.rabie.tv2.features.main.util.isNetworkAvailable
+import com.rabie.tv2.features.sources.binding.MainStalkerSessionScope191
+import com.rabie.tv2.features.sources.m3u.parse
+import com.rabie.tv2.features.sources.servers.getActiveServer
+import com.rabie.tv2.features.sources.servers.getServersList
+import com.rabie.tv2.features.sources.servers.MainFailover.failoverNext
+import com.rabie.tv2.R
 
 // Android/platform adapters for preserved191 session flows; state and transition policy live in the domain owner.
 

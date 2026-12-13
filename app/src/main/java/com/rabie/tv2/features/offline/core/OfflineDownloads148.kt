@@ -1,11 +1,12 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.features.offline.core
 import android.app.*;
 import android.content.*;
 import android.net.Uri;
 import android.os.*;
 import android.view.*;
 import android.widget.*;
+import com.rabie.tv2.features.sources.m3u.parse
+import com.rabie.tv2.OfflineLibraryActivity148
 import java.io.File;
 import java.net.HttpURLConnection;
 import java.net.URL;

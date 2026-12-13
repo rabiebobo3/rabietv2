@@ -1,7 +1,7 @@
 package com.rabie.tv2;
 
-import static org.junit.Assert.*;
-
+import com.rabie.tv2.features.dlna.control.DlnaEndpoint162;
+import com.rabie.tv2.features.dlna.control.DlnaSoap163;
 import java.io.StringReader;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -12,6 +12,7 @@ import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.xml.sax.InputSource;
+import static org.junit.Assert.*;
 
 /**
  * Pure-JVM contract tests for the DLNA/UPnP SOAP writer and the AVTransport endpoint resolver.

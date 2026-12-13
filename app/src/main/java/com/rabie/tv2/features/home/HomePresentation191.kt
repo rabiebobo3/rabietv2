@@ -1,5 +1,5 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.features.home
+import android.app.Activity.RESULT_OK
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -7,8 +7,20 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
-
-import android.app.Activity.RESULT_OK
+import com.rabie.tv2.application.CrashGuard
+import com.rabie.tv2.core.memory.MemoryManager
+import com.rabie.tv2.core.navigation.ExitConfirm154
+import com.rabie.tv2.core.ui.AndroidBindingContext191
+import com.rabie.tv2.core.ui.AndroidScreenHost191
+import com.rabie.tv2.features.main.ui.MainUi.hideSystemUI
+import com.rabie.tv2.features.main.ui.showUnifiedExitDialog
+import com.rabie.tv2.features.offline.core.OfflineDownloads148
+import com.rabie.tv2.features.updates.checkAppUpdate
+import com.rabie.tv2.features.updates.homeInstallFromFile
+import com.rabie.tv2.features.updates.HomeUpdateBinding191
+import com.rabie.tv2.features.updates.HomeUpdateState191
+import com.rabie.tv2.MainActivity
+import com.rabie.tv2.R
 
 /**
  * Home composition: launcher wiring, lifecycle forwarding and the owners below.

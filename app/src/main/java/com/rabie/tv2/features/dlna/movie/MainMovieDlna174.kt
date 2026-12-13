@@ -1,12 +1,15 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.dlna.binding.MainMovieDlna174Scope191
-
-import android.content.ClipData;
+package com.rabie.tv2.features.dlna.movie
 import android.content.ClipboardManager;
+import android.content.ClipData;
 import android.content.Context;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
+import com.rabie.tv2.DlnaCastService
+import com.rabie.tv2.features.dlna.binding.MainMovieDlna174Scope191
+import com.rabie.tv2.features.dlna.live.dlnaLanIp
+import com.rabie.tv2.features.main.runtime.sourceActivationLease
+import com.rabie.tv2.features.sources.stalker.isStalkerServer
+import com.rabie.tv2.features.sources.stalker.ultimate187Headers
 import java.net.URL;
 
 internal fun MainMovieDlna174Scope191.dlnaMovie174(ctrl: String, source: String, title: String, prepared187: Boolean = false) {

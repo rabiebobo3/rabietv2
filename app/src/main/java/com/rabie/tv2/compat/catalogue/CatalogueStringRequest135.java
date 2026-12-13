@@ -1,4 +1,4 @@
-package com.rabie.tv2;
+package com.rabie.tv2.compat.catalogue;
 import com.android.volley.Response;
 import com.rabie.tv2.data.sources.CatalogueStringRequest;
 /** Retains legacy binary/source identity; dispatcher implementation belongs to data. */

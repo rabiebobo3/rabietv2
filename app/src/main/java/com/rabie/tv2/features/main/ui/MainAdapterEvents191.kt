@@ -1,7 +1,4 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.main.binding.MainAdapterEvents191Scope191
-
+package com.rabie.tv2.features.main.ui
 import android.content.DialogInterface;
 import android.os.*;
 import android.os.Build;
@@ -13,8 +10,44 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
+import com.rabie.tv2.core.ui.getT
+import com.rabie.tv2.core.ui.PremiumDialogBuilder152
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import com.rabie.tv2.domain.model.ServerRecord as Server;
+import com.rabie.tv2.features.catalogue.screen.collectSideEpisodes
+import com.rabie.tv2.features.catalogue.screen.saveCustomOrder
+import com.rabie.tv2.features.catalogue.screen.saveGroupOrder
+import com.rabie.tv2.features.library.favKey
+import com.rabie.tv2.features.library.isCatPinned
+import com.rabie.tv2.features.library.isFav
+import com.rabie.tv2.features.library.toggleCatPin
+import com.rabie.tv2.features.library.toggleFavFor
+import com.rabie.tv2.features.library.updateFavIcon
+import com.rabie.tv2.features.library.updateFavPanelButton
+import com.rabie.tv2.features.main.binding.MainAdapterEvents191Scope191
+import com.rabie.tv2.features.main.navigation.findCategoryId
+import com.rabie.tv2.features.main.navigation.hasChildren
+import com.rabie.tv2.features.main.navigation.openFolder
+import com.rabie.tv2.features.main.navigation.renderGallery
+import com.rabie.tv2.features.main.navigation.setMode
+import com.rabie.tv2.features.main.ui.MainUi.hideSidePanelFull
+import com.rabie.tv2.features.main.ui.MainUi.refreshFullSideList
+import com.rabie.tv2.features.main.ui.MainUi.showLoading
+import com.rabie.tv2.features.offline.ui.askDownload148
+import com.rabie.tv2.features.offline.ui.canDownload148
+import com.rabie.tv2.features.playback.player.MainPlayer.formatTime
+import com.rabie.tv2.features.playback.player.MainPlayer.playChannel
+import com.rabie.tv2.features.playback.player.MainPlayer.playSmart
+import com.rabie.tv2.features.playback.player.MainPlayer.posKey
+import com.rabie.tv2.features.sources.servers.activateServer
+import com.rabie.tv2.features.sources.servers.deleteServer
+import com.rabie.tv2.features.sources.servers.showServerForm
+import com.rabie.tv2.features.sources.stalker.isStalkerServer
+import com.rabie.tv2.features.sources.stalker.loadStalkerMoviesInCategory
+import com.rabie.tv2.features.sources.stalker.loadStalkerSeriesInCategory
+import com.rabie.tv2.features.sources.stalker.openStalkerLiveGroup186
+import com.rabie.tv2.features.sources.stalker.playStalkerEpisode
+import com.rabie.tv2.features.sources.stalker.playStalkerMovie
 import com.rabie.tv2.presentation.adapters.*;
 import java.io.*;
 import java.util.*;
@@ -28,7 +61,7 @@ return object : ItemRowEvents191<Ch> {
     override val mode get() = screen.catalogueScreenState.mode
     override val dragPosition get() = screen.navigationState191.itemDragPos
     override fun resume(c: Ch): Long = screen.screenPreferences191.settingsPref.getLong("pos_" + screen.posKey(c), 0) ?: 0L
-    override fun type(c: Ch): String = com.rabie.tv2.getT(c)
+    override fun type(c: Ch): String = com.rabie.tv2.core.ui.getT(c)
     override fun formatTime(value: Long): String = screen.formatTime(value)
 override fun focus(adapter: CatalogueItemAdapter191<Ch>, h: RecyclerView.ViewHolder, name: TextView?, c: Ch, resumePos: Long, v: View, hasFocus: Boolean) { with(screen) { with(adapter) { if (hasFocus) { if (catalogueScreenState.mode.equals("live")) { try { name!!.setTextColor(0xFFFFE29A.toInt()) } catch (eN: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eN) } }; v.animate().scaleX(1.05f).scaleY(1.05f).setDuration(120).start(); if (android.os.Build.VERSION.SDK_INT >= 23) { try { var gl: android.graphics.drawable.GradientDrawable = android.graphics.drawable.GradientDrawable(); gl.setColor(android.graphics.Color.parseColor(      "#2BF5C542"      )); gl.setStroke(4, android.graphics.Color.parseColor(      "#F5C542"      )); gl.setCornerRadius(20f); v.setForeground(gl); } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) } }; if (screenViews191.ready_tTitle) screenViews191.tTitle.setText(c.n); if (screenViews191.ready_tDesc) { var epgN: String = (navigationState191.epgNowCache[c.id] ?: "") ?: ""; screenViews191.tDesc.setText(c.g + ((if (epgN == null)     ""     else     " • "       + epgN))); }; if (screenViews191.ready_tResumeInfo) { if (resumePos > 10000 && !getT(c).equals(      "live"      )) screenViews191.tResumeInfo.setText(      "▶ متابعة: "       + formatTime(resumePos)); else screenViews191.tResumeInfo.setText(      ""      ); } }
 else { if (catalogueScreenState.mode.equals("live")) { try { name!!.setTextColor(0xFFF8F4E9.toInt()) } catch (eN2: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eN2) } }; v.animate().scaleX(1.0f).scaleY(1.0f).setDuration(120).start(); if (android.os.Build.VERSION.SDK_INT >= 23) { try { v.setForeground(null); } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) } } } } } }
@@ -112,7 +145,7 @@ internal fun MainAdapterEvents191Scope191.sideRowEvents191(): SideRowEvents191<C
 val screen = this
 return object : SideRowEvents191<Ch> {
     override fun resume(c: Ch): Long = screen.screenPreferences191.settingsPref.getLong("pos_" + screen.posKey(c), 0) ?: 0L
-    override fun type(c: Ch): String = com.rabie.tv2.getT(c)
+    override fun type(c: Ch): String = com.rabie.tv2.core.ui.getT(c)
     override fun formatTime(value: Long): String = screen.formatTime(value)
     override fun click(c: Ch, v: View) { with(screen) {   hideSidePanelFull();
 if (      "1"      .equals(c.isF) ||       "series"      .equals(c.streamType) ||       "season"      .equals(c.streamType)) { var epsS: MutableList<Ch>? = collectSideEpisodes(c.id); if (!epsS!!.isEmpty()) { navigationState191.sideExpandId = c.id; refreshFullSideList(); } else Toast.makeText(screen,       "⏳ الحلقات غير محمّلة — افتح المسلسل من قسمه أولاً"      , Toast.LENGTH_SHORT).show(); return; }

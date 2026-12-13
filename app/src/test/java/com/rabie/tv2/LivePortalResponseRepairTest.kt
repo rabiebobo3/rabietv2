@@ -1,5 +1,6 @@
 package com.rabie.tv2
 
+import com.rabie.tv2.core.ui.extractUrlFromResponse
 import com.rabie.tv2.data.sources.StalkerResponseDecoder;
 import org.junit.Assert.*;
 import org.junit.Test;

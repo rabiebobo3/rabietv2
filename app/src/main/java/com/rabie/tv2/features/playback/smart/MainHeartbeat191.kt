@@ -1,10 +1,25 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.playback.binding.MainHeartbeat191Scope191
-
+package com.rabie.tv2.features.playback.smart
 import android.view.View;
+import com.rabie.tv2.core.ui.getT
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import com.rabie.tv2.domain.playback.*;
+import com.rabie.tv2.features.main.runtime.sourceActivationLease
+import com.rabie.tv2.features.main.ui.MainUi.showLoading
+import com.rabie.tv2.features.main.util.addDebug
+import com.rabie.tv2.features.playback.binding.MainHeartbeat191Scope191
+import com.rabie.tv2.features.playback.player.MainPlayer.applySmartQ
+import com.rabie.tv2.features.playback.player.MainPlayer.pictureFrozen135
+import com.rabie.tv2.features.playback.player.MainPlayer.reprepareCurrent
+import com.rabie.tv2.features.playback.player.MainPlayer.swapStreamFmt
+import com.rabie.tv2.features.playback.player.MainPlayer.updateSmartHud
+import com.rabie.tv2.features.playback.recovery.primaryLive151
+import com.rabie.tv2.features.playback.recovery.recoverLive135
+import com.rabie.tv2.features.playback.recovery.startMirrorRace
+import com.rabie.tv2.features.playback.recovery.tryReturnToPrimary
+import com.rabie.tv2.features.sources.servers.MainFailover.failoverNext
+import com.rabie.tv2.features.sources.stalker.isStalkerServer
+import com.rabie.tv2.features.sources.stalker.playStalkerEpisode
+import com.rabie.tv2.features.sources.stalker.playStalkerMovie
 
 
 /** Android scheduling adapter. The heartbeat Handler is private to this owner and is closed
@@ -119,7 +134,7 @@ internal fun MainHeartbeat191Scope191.createHeartbeat191(): Heartbeat191<Ch> {
    set(value) { screen.smartPlayback191.watchdogT = value }
   override fun showLoading(value: Boolean) = screen.showLoading(value)
   override fun wallTime() = System.currentTimeMillis()
-  override fun getT(channel: Ch) = com.rabie.tv2.getT(channel)
+  override fun getT(channel: Ch) = com.rabie.tv2.core.ui.getT(channel)
   override fun channelUrl(channel: Ch) = channel.u
   override fun setChannelUrl(channel: Ch, url: String) { channel.u = url }
   override fun streamType(channel: Ch) = channel.streamType
@@ -135,7 +150,7 @@ internal fun MainHeartbeat191Scope191.createHeartbeat191(): Heartbeat191<Ch> {
   override fun isStalkerServer() = screen.isStalkerServer()
   override fun tryReturnToPrimary() = screen.tryReturnToPrimary()
   override fun startMirrorRace() = screen.startMirrorRace()
-  override fun checkPrayer() = com.rabie.tv2.PrayerManager.checkAndTrigger(screen)
+  override fun checkPrayer() = com.rabie.tv2.features.guide.PrayerManager.checkAndTrigger(screen)
   override fun updateSmartHud() = screen.updateSmartHud()
   override fun updateSpeedChip() { with(screen) {
 try { var mS: androidx.media3.exoplayer.upstream.DefaultBandwidthMeter? = playbackResources191.smartMeter; var spT: android.widget.TextView? = playbackResources191.speedChip; if (mS != null && spT != null && spT.getVisibility() == View.VISIBLE) { var bps: Long = mS.getBitrateEstimate(); var txtS: String = if (bps >= 1000000) String.format(java.util.Locale.US, "📶 %.1f Mbps", bps / 1000000.0) else if (bps >= 1000) "📶 " + (bps / 1000) + " Kbps" else "📶 --"; spT.setText(txtS) } } catch (eSp: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eSp) }

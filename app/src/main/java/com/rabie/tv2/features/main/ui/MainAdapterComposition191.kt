@@ -1,5 +1,4 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.features.main.ui
 import com.rabie.tv2.features.main.binding.MainAdapterComposition191Scope191
 
 import com.rabie.tv2.domain.model.ChannelRecord

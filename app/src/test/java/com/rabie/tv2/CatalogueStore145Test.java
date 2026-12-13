@@ -1,9 +1,10 @@
 package com.rabie.tv2;
-import org.junit.Test;
-import static org.junit.Assert.*;
+import com.rabie.tv2.features.catalogue.store.CatalogueStore145;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import org.junit.Test;
+import static org.junit.Assert.*;
 
 public class CatalogueStore145Test {
     private CatalogueStore145 store() throws Exception { return new CatalogueStore145(Files.createTempDirectory("catalog145").toFile()); }

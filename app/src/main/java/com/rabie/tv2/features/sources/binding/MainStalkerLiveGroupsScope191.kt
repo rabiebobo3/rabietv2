@@ -1,10 +1,9 @@
 package com.rabie.tv2.features.sources.binding
 import com.rabie.tv2.core.ui.tasks.MainUiTasks191
 
-import com.rabie.tv2.AndroidBindingContext191
-import com.rabie.tv2.AndroidScreenHost191
-import com.rabie.tv2.SourceRequests191
-
+import com.rabie.tv2.core.ui.AndroidBindingContext191
+import com.rabie.tv2.core.ui.AndroidScreenHost191
+import com.rabie.tv2.features.sources.servers.SourceRequests191
 /** Only actions required by MainStalkerLiveGroups.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainStalkerLiveGroupsScope191Actions {
@@ -20,12 +19,12 @@ internal interface MainStalkerLiveGroupsScope191Actions {
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal class MainStalkerLiveGroupsScope191(
     host: AndroidScreenHost191,
-    private val provide_sourceRequests191: () -> com.rabie.tv2.SourceRequests191,
+    private val provide_sourceRequests191: () -> com.rabie.tv2.features.sources.servers.SourceRequests191,
     private val provide_stalkerSessionState: () -> com.rabie.tv2.domain.sources.StalkerSessionState191,
     private val provide_uiTasks191: () -> com.rabie.tv2.core.ui.tasks.MainUiTasks191,
     private val actions: MainStalkerLiveGroupsScope191Actions
 ) : AndroidBindingContext191(host) {
-    internal val sourceRequests191: com.rabie.tv2.SourceRequests191 get() = provide_sourceRequests191()
+    internal val sourceRequests191: com.rabie.tv2.features.sources.servers.SourceRequests191 get() = provide_sourceRequests191()
     internal val stalkerSessionState: com.rabie.tv2.domain.sources.StalkerSessionState191 get() = provide_stalkerSessionState()
     internal val uiTasks191: com.rabie.tv2.core.ui.tasks.MainUiTasks191 get() = provide_uiTasks191()
     internal fun stalkerDataPort191(): StalkerDataPort191 = actions.stalkerDataPort191()

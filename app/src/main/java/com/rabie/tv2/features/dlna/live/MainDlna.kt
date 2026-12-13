@@ -1,7 +1,4 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.dlna.binding.MainDlnaScope191
-
+package com.rabie.tv2.features.dlna.live
 import android.content.DialogInterface;
 import android.os.*;
 import android.os.Build;
@@ -14,6 +11,11 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
+import com.rabie.tv2.DlnaCastService
+import com.rabie.tv2.features.dlna.binding.MainDlnaScope191
+import com.rabie.tv2.features.dlna.movie.dlnaMovie174
+import com.rabie.tv2.features.dlna.movie.MovieRelay172
+import com.rabie.tv2.features.main.runtime.sourceActivationLease
 import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URL;

@@ -1,7 +1,4 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.sources.binding.MainStalkerScope191
-
+package com.rabie.tv2.features.sources.stalker
 import android.net.Uri;
 import android.os.*;
 import android.util.Base64;
@@ -13,7 +10,16 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
+import com.rabie.tv2.core.ui.extractUrlFromResponse
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
+import com.rabie.tv2.features.catalogue.screen.getCachedLink
+import com.rabie.tv2.features.catalogue.screen.putCachedLink
+import com.rabie.tv2.features.main.runtime.sourceActivationLease
+import com.rabie.tv2.features.main.ui.MainUi.showLoading
+import com.rabie.tv2.features.playback.player.MainPlayer.playChannel
+import com.rabie.tv2.features.playback.player.MainPlayer.posKey
+import com.rabie.tv2.features.playback.player.playNovaPlay
+import com.rabie.tv2.features.sources.binding.MainStalkerScope191
 import java.io.*;
 import java.util.*;
 import org.json.JSONObject;

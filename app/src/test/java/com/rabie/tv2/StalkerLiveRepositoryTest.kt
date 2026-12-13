@@ -3,6 +3,8 @@ package com.rabie.tv2
 import com.google.gson.Gson;
 import com.rabie.tv2.data.sources.StalkerLiveRepository;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
+import com.rabie.tv2.features.main.ui.isAdultContent
+import com.rabie.tv2.features.sources.stalker.extractStalkerUrl
 import org.junit.Assert.*;
 import org.junit.Test;
 

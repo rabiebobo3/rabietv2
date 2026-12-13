@@ -1,7 +1,4 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.sources.binding.MainM3uScope191
-
+package com.rabie.tv2.features.sources.m3u
 import android.net.Uri;
 import android.os.*;
 import android.view.*;
@@ -12,7 +9,15 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
+import com.rabie.tv2.core.ui.getT
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
+import com.rabie.tv2.features.catalogue.screen.finishRefresh151
+import com.rabie.tv2.features.catalogue.screen.setModeAfterLoad
+import com.rabie.tv2.features.main.runtime.sourceActivationLease
+import com.rabie.tv2.features.main.ui.isAdultContent
+import com.rabie.tv2.features.main.ui.MainUi.showLoading
+import com.rabie.tv2.features.sources.binding.MainM3uScope191
+import com.rabie.tv2.features.sources.servers.createSourceLoader191
 import java.io.*;
 import java.util.*;
 import java.util.regex.Matcher;

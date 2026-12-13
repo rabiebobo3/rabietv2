@@ -1,4 +1,6 @@
 package com.rabie.tv2;
+import com.rabie.tv2.features.dlna.control.DlnaControl161;
+import com.rabie.tv2.features.dlna.control.DlnaEndpoint162;
 import org.junit.Test;
 import static org.junit.Assert.*;
 public class DlnaEndpoint162Test {

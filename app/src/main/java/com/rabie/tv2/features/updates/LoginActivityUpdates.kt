@@ -1,5 +1,4 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.features.updates
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.net.Uri;
@@ -9,8 +8,10 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
-import com.rabie.tv2.LoginContinuation191 as Next;
-
+import com.rabie.tv2.core.storage.firebaseString191
+import com.rabie.tv2.core.ui.PremiumDialogBuilder152
+import com.rabie.tv2.features.sources.m3u.parse
+import com.rabie.tv2.features.updates.LoginContinuation191 as Next
 // Update feature extracted without changing the original flow.
 internal fun LoginUpdateBinding191.checkForUpdate(next: Next) {
 try {

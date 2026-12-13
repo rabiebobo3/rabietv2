@@ -1,7 +1,4 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.playback.binding.MainPlayerScope191
-
+package com.rabie.tv2.features.playback.player.MainPlayer
 import android.content.DialogInterface;
 import android.os.*;
 import android.util.Base64;
@@ -17,8 +14,24 @@ import com.google.android.gms.cast.framework.*;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import com.rabie.tv2.XtreamCallback191;
+import com.rabie.tv2.core.contracts.XtreamCallback191
+import com.rabie.tv2.core.ui.getT
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
+import com.rabie.tv2.features.main.runtime.sourceActivationLease
+import com.rabie.tv2.features.main.ui.applyResizeN
+import com.rabie.tv2.features.main.ui.MainUi.showLoading
+import com.rabie.tv2.features.main.ui.MainUi.zapCardHide116
+import com.rabie.tv2.features.main.util.addDebug
+import com.rabie.tv2.features.playback.binding.MainPlayerScope191
+import com.rabie.tv2.features.playback.player.createMedia3Preparation191
+import com.rabie.tv2.features.playback.player.novaError9
+import com.rabie.tv2.features.playback.recovery.handleLiveError136
+import com.rabie.tv2.features.sources.servers.MainFailover.failoverNext
+import com.rabie.tv2.features.sources.servers.MainFailover.tryBackupForCurrent
+import com.rabie.tv2.features.sources.stalker.isStalkerServer
+import com.rabie.tv2.features.sources.stalker.playStalkerEpisode
+import com.rabie.tv2.features.sources.stalker.playStalkerMovie
+import com.rabie.tv2.features.sources.stalker.reconnectStalkerIfNeeded
 import java.io.*;
 import java.util.*;
 import org.json.JSONArray;

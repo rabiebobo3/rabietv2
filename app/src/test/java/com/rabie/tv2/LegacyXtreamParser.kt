@@ -2,6 +2,7 @@ package com.rabie.tv2
 
 import com.google.gson.JsonObject;
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
+import com.rabie.tv2.features.main.ui.isAdultContent
 
 /** Frozen pre-extraction catalogue parsers; not shipped. */
 class LegacyXtreamParser {

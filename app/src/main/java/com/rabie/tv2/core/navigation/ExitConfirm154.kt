@@ -1,5 +1,4 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.core.navigation
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.TextView;
@@ -7,6 +6,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import com.rabie.tv2.core.ui.PremiumDialogBuilder152
+import com.rabie.tv2.R
 
 /** Only the explicit YES click may finish the task. Dialog failures leave the app open. */
 object ExitConfirm154 {

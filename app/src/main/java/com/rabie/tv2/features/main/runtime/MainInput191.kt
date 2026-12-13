@@ -1,7 +1,4 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.main.binding.MainInput191Scope191
-
+package com.rabie.tv2.features.main.runtime
 import android.app.Activity.RESULT_OK;
 import android.content.Intent;
 import android.content.pm.PackageManager.PERMISSION_GRANTED;
@@ -15,6 +12,13 @@ import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
 import com.rabie.tv2.domain.screen.*;
+import com.rabie.tv2.features.catalogue.screen.refreshFromHome151
+import com.rabie.tv2.features.catalogue.screen.traceNavigation158
+import com.rabie.tv2.features.main.binding.MainInput191Scope191
+import com.rabie.tv2.features.main.navigation.setMode
+import com.rabie.tv2.features.main.navigation.startVoiceSearch
+import com.rabie.tv2.features.main.ui.showSettingsMenu
+import com.rabie.tv2.features.sources.servers.showCloudServersDialog
 import java.io.*;
 import java.util.*;
 

@@ -3,7 +3,7 @@ package com.rabie.tv2.presentation.dialogs
 import android.content.Context;
 import android.widget.*;
 import androidx.appcompat.app.AlertDialog;
-import com.rabie.tv2.PremiumDialogBuilder152;
+import com.rabie.tv2.core.ui.PremiumDialogBuilder152
 import com.rabie.tv2.R;
 
 interface SettingsDialogEvents191 {

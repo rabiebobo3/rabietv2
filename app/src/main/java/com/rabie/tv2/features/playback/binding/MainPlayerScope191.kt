@@ -4,12 +4,11 @@ import com.rabie.tv2.features.playback.session.MainNovaSession191
 import com.rabie.tv2.features.playback.session.MainRecoverySession191
 import com.rabie.tv2.presentation.screen.MainViewBindings191
 
-import com.rabie.tv2.AndroidBindingContext191
-import com.rabie.tv2.AndroidScreenHost191
+import com.rabie.tv2.core.ui.AndroidBindingContext191
+import com.rabie.tv2.core.ui.AndroidScreenHost191
 import com.rabie.tv2.features.playback.session.MainPlaybackResources191
-import com.rabie.tv2.SourceRequests191
-import com.rabie.tv2.XtreamCallback191
-
+import com.rabie.tv2.features.sources.servers.SourceRequests191
+import com.rabie.tv2.core.contracts.XtreamCallback191
 /** Only actions required by MainPlayer.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainPlayerScope191Actions {
@@ -18,7 +17,7 @@ internal interface MainPlayerScope191Actions {
     fun createMedia3Preparation191(): com.rabie.tv2.features.playback.player.Media3Preparation191
     fun createPlaybackStart191(): com.rabie.tv2.domain.playback.PlaybackStartCoordinator191<com.rabie.tv2.domain.model.ChannelRecord>
     fun failoverNext(reason: kotlin.String): kotlin.Unit
-    fun fetchXtreamApi(action: kotlin.String?, params: kotlin.collections.MutableMap<kotlin.String, kotlin.String>?, callback: com.rabie.tv2.XtreamCallback191): kotlin.Unit
+    fun fetchXtreamApi(action: kotlin.String?, params: kotlin.collections.MutableMap<kotlin.String, kotlin.String>?, callback: com.rabie.tv2.core.contracts.XtreamCallback191): kotlin.Unit
     fun handleLiveError136(): kotlin.Boolean
     fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean
     fun isStalkerServer(): kotlin.Boolean
@@ -52,7 +51,7 @@ internal class MainPlayerScope191(
     private val provide_screenPreferences191: () -> com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord>,
     private val provide_screenViews191: () -> com.rabie.tv2.presentation.screen.MainViewBindings191,
     private val provide_smartPlayback191: () -> com.rabie.tv2.domain.playback.SmartPlaybackState191,
-    private val provide_sourceRequests191: () -> com.rabie.tv2.SourceRequests191,
+    private val provide_sourceRequests191: () -> com.rabie.tv2.features.sources.servers.SourceRequests191,
     private val provide_sourceRuntime191: () -> com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord>,
     private val provide_uiTasks191: () -> com.rabie.tv2.core.ui.tasks.MainUiTasks191,
     private val actions: MainPlayerScope191Actions
@@ -68,7 +67,7 @@ internal class MainPlayerScope191(
     internal val screenPreferences191: com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_screenPreferences191()
     internal val screenViews191: com.rabie.tv2.presentation.screen.MainViewBindings191 get() = provide_screenViews191()
     internal val smartPlayback191: com.rabie.tv2.domain.playback.SmartPlaybackState191 get() = provide_smartPlayback191()
-    internal val sourceRequests191: com.rabie.tv2.SourceRequests191 get() = provide_sourceRequests191()
+    internal val sourceRequests191: com.rabie.tv2.features.sources.servers.SourceRequests191 get() = provide_sourceRequests191()
     internal val sourceRuntime191: com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_sourceRuntime191()
     internal val uiTasks191: com.rabie.tv2.core.ui.tasks.MainUiTasks191 get() = provide_uiTasks191()
     internal fun addDebug(msg: kotlin.String): kotlin.Unit = actions.addDebug(msg = msg)
@@ -76,7 +75,7 @@ internal class MainPlayerScope191(
     internal fun createMedia3Preparation191(): com.rabie.tv2.features.playback.player.Media3Preparation191 = actions.createMedia3Preparation191()
     internal fun createPlaybackStart191(): com.rabie.tv2.domain.playback.PlaybackStartCoordinator191<com.rabie.tv2.domain.model.ChannelRecord> = actions.createPlaybackStart191()
     internal fun failoverNext(reason: kotlin.String): kotlin.Unit = actions.failoverNext(reason = reason)
-    internal fun fetchXtreamApi(action: kotlin.String?, params: kotlin.collections.MutableMap<kotlin.String, kotlin.String>?, callback: com.rabie.tv2.XtreamCallback191): kotlin.Unit = actions.fetchXtreamApi(action = action, params = params, callback = callback)
+    internal fun fetchXtreamApi(action: kotlin.String?, params: kotlin.collections.MutableMap<kotlin.String, kotlin.String>?, callback: com.rabie.tv2.core.contracts.XtreamCallback191): kotlin.Unit = actions.fetchXtreamApi(action = action, params = params, callback = callback)
     internal fun handleLiveError136(): kotlin.Boolean = actions.handleLiveError136()
     internal fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean = actions.isAdultContent(c = c)
     internal fun isStalkerServer(): kotlin.Boolean = actions.isStalkerServer()

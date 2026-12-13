@@ -5,6 +5,7 @@ import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
 import com.rabie.tv2.domain.model.ChannelRecord;
 import com.rabie.tv2.domain.model.ServerRecord;
+import com.rabie.tv2.features.playback.player.MainPlayer.formatTime
 import com.rabie.tv2.presentation.adapters.*;
 import com.rabie.tv2.presentation.dialogs.*;
 import org.junit.Assert.*;
@@ -94,7 +95,7 @@ class CatalogueAdapters191Test {
         }
     }
     @Test fun adapterFactoriesReturnIndependentRenderersWithoutNestedActivityWrappers() {
-        val factories = Class.forName("com.rabie.tv2.MainAdapterComposition191Kt")
+        val factories = Class.forName("com.rabie.tv2.features.main.ui.MainAdapterComposition191Kt")
         val renderers = mapOf("createItemAdapter191" to CatalogueItemAdapter191::class.java,
             "createGroupAdapter191" to CatalogueGroupAdapter191::class.java,
             "createFullSideAdapter191" to CatalogueSideAdapter191::class.java,

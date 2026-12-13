@@ -1,5 +1,4 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.features.sources.servers
 import androidx.activity.result.ActivityResultLauncher
 import androidx.appcompat.app.AlertDialog
 

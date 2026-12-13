@@ -1,7 +1,4 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.main.binding.MainUiScope191
-
+package com.rabie.tv2.features.main.ui.MainUi
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -12,6 +9,8 @@ import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
+import com.rabie.tv2.features.main.binding.MainUiScope191
+import com.rabie.tv2.features.playback.recovery.primaryLive151
 import java.io.*;
 import java.util.*;
 

@@ -1,5 +1,4 @@
-package com.rabie.tv2;
-
+package com.rabie.tv2.features.dlna.control;
 import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
@@ -12,8 +11,8 @@ public final class DlnaControl161 {
   public final int http, fault;
   public final String error;
   public final String stage, exception;
-  Result(int http,int fault,String error){this(http,fault,error,"","");}
-  Result(int http,int fault,String error,String stage,String exception){this.http=http;this.fault=fault;this.error=error;this.stage=stage;this.exception=exception;}
+  public Result(int http,int fault,String error){this(http,fault,error,"","");}
+  public Result(int http,int fault,String error,String stage,String exception){this.http=http;this.fault=fault;this.error=error;this.stage=stage;this.exception=exception;}
   public boolean success(){return http>=200&&http<300&&fault==0&&error.isEmpty();}
   public String diagnostic(){return (http>0?"HTTP "+http:"HTTP —")+(fault>0?" | UPnP "+fault:"")+(error.isEmpty()?"":" | "+error)+(stage.isEmpty()?"":" | "+stage)+(exception.isEmpty()?"":" | "+exception);}
  }

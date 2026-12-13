@@ -6,6 +6,8 @@
 
 تطبيق Android (هاتف + Android TV) لعرض القنوات والأفلام والمسلسلات مع Cast وDLNA وتحميل للمشاهدة دون اتصال.
 
+> **R35:** حزم Kotlin/Java في `app` مطابقة الآن لمواقع الملفات (10 استثناءات من Manifest/proguard). التفاصيل وحدود التحقق: [R35-PACKAGE-ALIGNMENT-191-AR.md](docs/architecture/R35-PACKAGE-ALIGNMENT-191-AR.md). لم يُبنَ هذا المصدر بعد.
+
 ## الموديولات
 | الموديول | المسؤولية | يعتمد على |
 |---|---|---|

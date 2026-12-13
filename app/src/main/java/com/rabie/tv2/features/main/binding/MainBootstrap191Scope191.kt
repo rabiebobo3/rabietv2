@@ -1,12 +1,11 @@
 package com.rabie.tv2.features.main.binding
 import com.rabie.tv2.presentation.screen.MainViewBindings191
 
-import com.rabie.tv2.AndroidBindingContext191
-import com.rabie.tv2.AndroidScreenHost191
+import com.rabie.tv2.core.ui.AndroidBindingContext191
+import com.rabie.tv2.core.ui.AndroidScreenHost191
 import com.rabie.tv2.core.playback.PlaybackResourcesAccess191
-import com.rabie.tv2.ServerScreenResources191
-import com.rabie.tv2.SourceRequests191
-
+import com.rabie.tv2.features.sources.servers.ServerScreenResources191
+import com.rabie.tv2.features.sources.servers.SourceRequests191
 /** Only actions required by MainBootstrap191.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainBootstrap191Scope191Actions {
@@ -55,9 +54,9 @@ internal class MainBootstrap191Scope191(
     private val provide_playbackResources191: () -> com.rabie.tv2.core.playback.PlaybackResourcesAccess191,
     private val provide_screenPreferences191: () -> com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord>,
     private val provide_screenViews191: () -> com.rabie.tv2.presentation.screen.MainViewBindings191,
-    private val provide_serverScreen191: () -> com.rabie.tv2.ServerScreenResources191,
+    private val provide_serverScreen191: () -> com.rabie.tv2.features.sources.servers.ServerScreenResources191,
     private val provide_smartPlayback191: () -> com.rabie.tv2.domain.playback.SmartPlaybackState191,
-    private val provide_sourceRequests191: () -> com.rabie.tv2.SourceRequests191,
+    private val provide_sourceRequests191: () -> com.rabie.tv2.features.sources.servers.SourceRequests191,
     private val provide_sourceRuntime191: () -> com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord>,
     private val actions: MainBootstrap191Scope191Actions
 ) : AndroidBindingContext191(host) {
@@ -66,9 +65,9 @@ internal class MainBootstrap191Scope191(
     internal val playbackResources191: com.rabie.tv2.core.playback.PlaybackResourcesAccess191 get() = provide_playbackResources191()
     internal val screenPreferences191: com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_screenPreferences191()
     internal val screenViews191: com.rabie.tv2.presentation.screen.MainViewBindings191 get() = provide_screenViews191()
-    internal val serverScreen191: com.rabie.tv2.ServerScreenResources191 get() = provide_serverScreen191()
+    internal val serverScreen191: com.rabie.tv2.features.sources.servers.ServerScreenResources191 get() = provide_serverScreen191()
     internal val smartPlayback191: com.rabie.tv2.domain.playback.SmartPlaybackState191 get() = provide_smartPlayback191()
-    internal val sourceRequests191: com.rabie.tv2.SourceRequests191 get() = provide_sourceRequests191()
+    internal val sourceRequests191: com.rabie.tv2.features.sources.servers.SourceRequests191 get() = provide_sourceRequests191()
     internal val sourceRuntime191: com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_sourceRuntime191()
     internal fun addDebug(msg: kotlin.String): kotlin.Unit = actions.addDebug(msg = msg)
     internal fun applyBackground(bgName: kotlin.String): kotlin.Unit = actions.applyBackground(bgName = bgName)

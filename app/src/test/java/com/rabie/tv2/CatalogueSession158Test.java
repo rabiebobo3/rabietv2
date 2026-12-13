@@ -1,4 +1,5 @@
 package com.rabie.tv2;
+import com.rabie.tv2.features.catalogue.store.CatalogueSession158;
 import org.junit.Test;
 import static org.junit.Assert.*;
 public class CatalogueSession158Test {

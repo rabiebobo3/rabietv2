@@ -1,4 +1,4 @@
-package com.rabie.tv2;
+package com.rabie.tv2.compat.catalogue;
 import java.util.List;
 import com.rabie.tv2.domain.catalogue.OrderPolicy;
 /** Compatibility facade only. Ordering implementation belongs to domain. */

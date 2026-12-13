@@ -2,9 +2,9 @@ package com.rabie.tv2.features.playback.binding
 import com.rabie.tv2.core.ui.tasks.MainUiTasks191
 import com.rabie.tv2.features.playback.session.MainRecoverySession191
 
-import com.rabie.tv2.AndroidBindingContext191
-import com.rabie.tv2.AndroidScreenHost191
-import com.rabie.tv2.CastSessionOwner191
+import com.rabie.tv2.core.ui.AndroidBindingContext191
+import com.rabie.tv2.core.ui.AndroidScreenHost191
+import com.rabie.tv2.features.cast.ui.CastSessionOwner191
 import com.rabie.tv2.features.playback.session.MainPlaybackResources191
 
 /** Only actions required by MainLiveRecovery.kt. */
@@ -23,7 +23,7 @@ internal interface MainLiveRecoveryScope191Actions {
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal class MainLiveRecoveryScope191(
     host: AndroidScreenHost191,
-    private val provide_castOwner191: () -> com.rabie.tv2.CastSessionOwner191,
+    private val provide_castOwner191: () -> com.rabie.tv2.features.cast.ui.CastSessionOwner191,
     private val provide_freezeGuard191: () -> com.rabie.tv2.domain.playback.FreezeGuard191<androidx.media3.exoplayer.ExoPlayer>,
     private val provide_heartbeatCoordinator191: () -> com.rabie.tv2.domain.playback.Heartbeat191<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_heartbeatTaskOwner191: () -> com.rabie.tv2.domain.playback.HeartbeatTaskOwner191,
@@ -37,7 +37,7 @@ internal class MainLiveRecoveryScope191(
     private val provide_uiTasks191: () -> com.rabie.tv2.core.ui.tasks.MainUiTasks191,
     private val actions: MainLiveRecoveryScope191Actions
 ) : AndroidBindingContext191(host) {
-    internal val castOwner191: com.rabie.tv2.CastSessionOwner191 get() = provide_castOwner191()
+    internal val castOwner191: com.rabie.tv2.features.cast.ui.CastSessionOwner191 get() = provide_castOwner191()
     internal val freezeGuard191: com.rabie.tv2.domain.playback.FreezeGuard191<androidx.media3.exoplayer.ExoPlayer> get() = provide_freezeGuard191()
     internal val heartbeatCoordinator191: com.rabie.tv2.domain.playback.Heartbeat191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_heartbeatCoordinator191()
     internal val heartbeatTaskOwner191: com.rabie.tv2.domain.playback.HeartbeatTaskOwner191 get() = provide_heartbeatTaskOwner191()

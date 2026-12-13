@@ -2,8 +2,8 @@ package com.rabie.tv2.features.playback.binding
 import com.rabie.tv2.features.playback.session.MainNovaSession191
 import com.rabie.tv2.features.playback.session.MainRecoverySession191
 
-import com.rabie.tv2.AndroidBindingContext191
-import com.rabie.tv2.AndroidScreenHost191
+import com.rabie.tv2.core.ui.AndroidBindingContext191
+import com.rabie.tv2.core.ui.AndroidScreenHost191
 import com.rabie.tv2.features.playback.session.MainPlaybackResources191
 
 /** Only actions required by MainHeartbeat191.kt. */

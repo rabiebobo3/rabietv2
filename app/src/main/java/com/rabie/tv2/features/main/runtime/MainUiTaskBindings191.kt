@@ -1,7 +1,7 @@
-package com.rabie.tv2
+package com.rabie.tv2.features.main.runtime
 import com.rabie.tv2.core.ui.tasks.MainUiTasks191
-
 import com.rabie.tv2.features.main.binding.MainUiTaskBindings191Scope191
+import com.rabie.tv2.features.main.ui.MainUi.showFloatingText
 
 internal fun MainUiTaskBindings191Scope191.createUiTasks191() = MainUiTasks191(
     hideFloating = {

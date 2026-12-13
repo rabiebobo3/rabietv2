@@ -1,5 +1,4 @@
-package com.rabie.tv2
-
+package com.rabie.tv2.features.cast.live
 import java.net.URI;
 
 /** Live-only URL planning; never changes the original URL or the player's state. */

@@ -1,5 +1,4 @@
-package com.rabie.tv2;
-
+package com.rabie.tv2.core.navigation;
 /** Back navigation never chooses Home, backgrounding or exit without confirmation. */
 public final class BackRoute154 {
     public enum Action { HIDE_SIDE_PANEL, HIDE_CONTROLS, LEAVE_FULLSCREEN, PARENT_FOLDER, CONFIRM_NAVIGATION }

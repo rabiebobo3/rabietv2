@@ -1,46 +1,116 @@
 package com.rabie.tv2.application.composition.main
 
 import com.rabie.tv2.*
-import com.rabie.tv2.features.catalogue.binding.MainOrderScope191Actions
-import com.rabie.tv2.features.catalogue.binding.MainSmartCacheScope191Actions
-import com.rabie.tv2.features.catalogue.binding.MainCatalogueSession158Scope191Actions
-import com.rabie.tv2.features.catalogue.binding.MainRefreshScope191Actions
-import com.rabie.tv2.features.sources.binding.MainUltimate187MoviePlaybackScope191Actions
-import com.rabie.tv2.features.sources.binding.SourceLoadAdapter191Scope191Actions
-import com.rabie.tv2.features.sources.binding.MainM3uScope191Actions
-import com.rabie.tv2.features.sources.binding.MainServersScope191Actions
-import com.rabie.tv2.features.sources.binding.MainStalkerScope191Actions
-import com.rabie.tv2.features.sources.binding.MainUltimate187CatalogueScope191Actions
-import com.rabie.tv2.features.sources.binding.MainPortalComposition191Scope191Actions
-import com.rabie.tv2.features.sources.binding.MainXtreamScope191Actions
-import com.rabie.tv2.application.composition.main.XtreamDataPortAdapter191
-import com.rabie.tv2.features.sources.binding.MainStalkerCatalogueScope191Actions
-import com.rabie.tv2.features.sources.binding.MainSourceComposition191Scope191Actions
-import com.rabie.tv2.features.sources.binding.MainStalkerLiveGroupsScope191Actions
-import com.rabie.tv2.features.sources.binding.MainFailoverScope191Actions
-import com.rabie.tv2.features.sources.binding.MainSourceCancellation191Scope191Actions
-import com.rabie.tv2.features.sources.binding.MainStalkerSeriesScope191Actions
-import com.rabie.tv2.features.sources.binding.MainStalkerSessionScope191Actions
-
+import com.rabie.tv2.features.cast.ui.playOnCast
 import com.rabie.tv2.features.catalogue.binding.MainCatalogueSession158Scope191
+import com.rabie.tv2.features.catalogue.binding.MainCatalogueSession158Scope191Actions
 import com.rabie.tv2.features.catalogue.binding.MainOrderScope191
+import com.rabie.tv2.features.catalogue.binding.MainOrderScope191Actions
 import com.rabie.tv2.features.catalogue.binding.MainRefreshScope191
+import com.rabie.tv2.features.catalogue.binding.MainRefreshScope191Actions
 import com.rabie.tv2.features.catalogue.binding.MainSmartCacheScope191
+import com.rabie.tv2.features.catalogue.binding.MainSmartCacheScope191Actions
+import com.rabie.tv2.features.catalogue.screen.clearLinkCache
+import com.rabie.tv2.features.catalogue.screen.finishRefresh151
+import com.rabie.tv2.features.catalogue.screen.getCachedLink
+import com.rabie.tv2.features.catalogue.screen.loadSmartCache
+import com.rabie.tv2.features.catalogue.screen.putCachedLink
+import com.rabie.tv2.features.catalogue.screen.saveSmartCache
+import com.rabie.tv2.features.catalogue.screen.setModeAfterLoad
+import com.rabie.tv2.features.catalogue.screen.traceRefresh156
+import com.rabie.tv2.features.dlna.live.dlnaSend
+import com.rabie.tv2.features.dlna.movie.dlnaMovie174
+import com.rabie.tv2.features.main.navigation.cleanAllNames
+import com.rabie.tv2.features.main.navigation.findChById
+import com.rabie.tv2.features.main.navigation.renderGallery
+import com.rabie.tv2.features.main.navigation.setMode
+import com.rabie.tv2.features.main.runtime.cancelSourceRequests
+import com.rabie.tv2.features.main.runtime.createUltimate187Host191
+import com.rabie.tv2.features.main.runtime.failoverActivationStarted
+import com.rabie.tv2.features.main.runtime.invalidateSourceActivation
+import com.rabie.tv2.features.main.runtime.sourceActivationLease
+import com.rabie.tv2.features.main.runtime.ultimate187Snapshot191
+import com.rabie.tv2.features.main.ui.animateDialogShow
+import com.rabie.tv2.features.main.ui.bindPlayerSurface191
+import com.rabie.tv2.features.main.ui.createServerAdapter191
+import com.rabie.tv2.features.main.ui.isAdultContent
+import com.rabie.tv2.features.main.ui.MainUi.bumpCatLoading
+import com.rabie.tv2.features.main.ui.MainUi.showLoading
+import com.rabie.tv2.features.main.ui.MainUi.startCatLoading
+import com.rabie.tv2.features.main.util.addDebug
+import com.rabie.tv2.features.main.util.catalogueSnapshot136
+import com.rabie.tv2.features.main.util.databaseSnapshot136
+import com.rabie.tv2.features.main.util.isNetworkAvailable
+import com.rabie.tv2.features.playback.player.MainPlayer.actuallyPlayChannel
+import com.rabie.tv2.features.playback.player.MainPlayer.playChannel
+import com.rabie.tv2.features.playback.player.MainPlayer.posKey
+import com.rabie.tv2.features.playback.player.MainPlayer.prepareSmart
+import com.rabie.tv2.features.playback.player.MainPlayer.reprepareCurrent
+import com.rabie.tv2.features.playback.player.MainPlayer.saveCurrentPlaybackTime
+import com.rabie.tv2.features.playback.player.novaStopGuard9
+import com.rabie.tv2.features.playback.player.playNovaPlay
+import com.rabie.tv2.features.playback.recovery.liveKey136
+import com.rabie.tv2.features.playback.recovery.primaryLive151
+import com.rabie.tv2.features.playback.recovery.signalLive151
+import com.rabie.tv2.features.playback.recovery.startLiveVerify
 import com.rabie.tv2.features.sources.binding.MainFailoverScope191
+import com.rabie.tv2.features.sources.binding.MainFailoverScope191Actions
 import com.rabie.tv2.features.sources.binding.MainM3uScope191
+import com.rabie.tv2.features.sources.binding.MainM3uScope191Actions
 import com.rabie.tv2.features.sources.binding.MainPortalComposition191Scope191
+import com.rabie.tv2.features.sources.binding.MainPortalComposition191Scope191Actions
 import com.rabie.tv2.features.sources.binding.MainServersScope191
+import com.rabie.tv2.features.sources.binding.MainServersScope191Actions
 import com.rabie.tv2.features.sources.binding.MainSourceCancellation191Scope191
+import com.rabie.tv2.features.sources.binding.MainSourceCancellation191Scope191Actions
 import com.rabie.tv2.features.sources.binding.MainSourceComposition191Scope191
+import com.rabie.tv2.features.sources.binding.MainSourceComposition191Scope191Actions
 import com.rabie.tv2.features.sources.binding.MainStalkerCatalogueScope191
+import com.rabie.tv2.features.sources.binding.MainStalkerCatalogueScope191Actions
 import com.rabie.tv2.features.sources.binding.MainStalkerLiveGroupsScope191
+import com.rabie.tv2.features.sources.binding.MainStalkerLiveGroupsScope191Actions
 import com.rabie.tv2.features.sources.binding.MainStalkerScope191
+import com.rabie.tv2.features.sources.binding.MainStalkerScope191Actions
 import com.rabie.tv2.features.sources.binding.MainStalkerSeriesScope191
+import com.rabie.tv2.features.sources.binding.MainStalkerSeriesScope191Actions
 import com.rabie.tv2.features.sources.binding.MainStalkerSessionScope191
+import com.rabie.tv2.features.sources.binding.MainStalkerSessionScope191Actions
 import com.rabie.tv2.features.sources.binding.MainUltimate187CatalogueScope191
+import com.rabie.tv2.features.sources.binding.MainUltimate187CatalogueScope191Actions
 import com.rabie.tv2.features.sources.binding.MainUltimate187MoviePlaybackScope191
+import com.rabie.tv2.features.sources.binding.MainUltimate187MoviePlaybackScope191Actions
 import com.rabie.tv2.features.sources.binding.MainXtreamScope191
+import com.rabie.tv2.features.sources.binding.MainXtreamScope191Actions
 import com.rabie.tv2.features.sources.binding.SourceLoadAdapter191Scope191
+import com.rabie.tv2.features.sources.binding.SourceLoadAdapter191Scope191Actions
+import com.rabie.tv2.features.sources.m3u.fetchM3U
+import com.rabie.tv2.features.sources.m3u.loadData
+import com.rabie.tv2.features.sources.m3u.readLocalM3U
+import com.rabie.tv2.features.sources.servers.activateServerForFailover
+import com.rabie.tv2.features.sources.servers.createSourceLoader191
+import com.rabie.tv2.features.sources.servers.exportHomeSummary
+import com.rabie.tv2.features.sources.servers.getActiveServer
+import com.rabie.tv2.features.sources.servers.getServersList
+import com.rabie.tv2.features.sources.servers.MainFailover.failoverNext
+import com.rabie.tv2.features.sources.servers.saveServersList
+import com.rabie.tv2.features.sources.stalker.deferPortalPlayback
+import com.rabie.tv2.features.sources.stalker.extractStalkerUrl
+import com.rabie.tv2.features.sources.stalker.fetchStalkerGenres
+import com.rabie.tv2.features.sources.stalker.fetchStalkerLive
+import com.rabie.tv2.features.sources.stalker.fetchStalkerMacPortal
+import com.rabie.tv2.features.sources.stalker.isStalkerServer
+import com.rabie.tv2.features.sources.stalker.legacyStalkerText191
+import com.rabie.tv2.features.sources.stalker.loadStalkerMovieCategories
+import com.rabie.tv2.features.sources.stalker.loadStalkerMoviesInCategory
+import com.rabie.tv2.features.sources.stalker.loadStalkerSeriesCategories
+import com.rabie.tv2.features.sources.stalker.loadStalkerSeriesInCategory
+import com.rabie.tv2.features.sources.stalker.openStalkerLiveGroup186
+import com.rabie.tv2.features.sources.stalker.playUltimateMovie187
+import com.rabie.tv2.features.sources.stalker.reconnectStalkerIfNeeded
+import com.rabie.tv2.features.sources.stalker.renewStalkerLive186
+import com.rabie.tv2.features.sources.stalker.stalkerApi9
+import com.rabie.tv2.features.sources.stalker.ultimate187Key
+import com.rabie.tv2.features.sources.xtream.fetchXtreamData
 
 /**
  * Main screen sources: servers, failover, stalker/xtream/portal and catalogue loading.
@@ -410,13 +480,13 @@ internal fun MainScreenComposition191.provideBinding_MainUltimate187MoviePlaybac
         { sourceRequestsProvider },
         { sourceRuntime191 },
         object : MainUltimate187MoviePlaybackScope191Actions {
-            override fun createUltimate187Host191(): com.rabie.tv2.Ultimate187Host = binding_MainPortalComposition191.createUltimate187Host191()
+            override fun createUltimate187Host191(): com.rabie.tv2.features.sources.stalker.Ultimate187Host = binding_MainPortalComposition191.createUltimate187Host191()
             override fun deferPortalPlayback(resume: () -> kotlin.Unit): kotlin.Boolean = binding_MainStalkerSession.deferPortalPlayback(resume = resume)
             override fun playChannel(c: com.rabie.tv2.domain.model.ChannelRecord, pos: kotlin.Int, doubleClick: kotlin.Boolean): kotlin.Unit = binding_MainPlayer.playChannel(c = c, pos = pos, doubleClick = doubleClick)
             override fun showLoading(show: kotlin.Boolean): kotlin.Unit = binding_MainUi.showLoading(show = show)
             override fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = binding_MainSourceComposition191.sourceActivationLease(expectedServerId = expectedServerId)
             override fun ultimate187Key(): com.rabie.tv2.portal.SessionKey = binding_MainUltimate187Catalogue.ultimate187Key()
-            override fun ultimate187Snapshot191(): com.rabie.tv2.PortalScreenSnapshot191 = binding_MainPortalComposition191.ultimate187Snapshot191()
+            override fun ultimate187Snapshot191(): com.rabie.tv2.core.contracts.PortalScreenSnapshot191 = binding_MainPortalComposition191.ultimate187Snapshot191()
         }
     )
     }

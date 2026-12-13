@@ -1,7 +1,5 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.sources.binding.MainFailoverScope191
-
+package com.rabie.tv2.features.sources.servers.MainFailover
+import com.rabie.tv2.RescueNames136
 import android.content.Context.MODE_PRIVATE;
 import android.os.*;
 import android.view.*;
@@ -14,8 +12,20 @@ import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.FirebaseDatabase;
+import com.rabie.tv2.core.ui.getT
+import com.rabie.tv2.core.ui.normN116
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import com.rabie.tv2.domain.model.ServerRecord as Server;
+import com.rabie.tv2.features.main.ui.bindPlayerSurface191
+import com.rabie.tv2.features.main.ui.MainUi.showLoading
+import com.rabie.tv2.features.main.util.addDebug
+import com.rabie.tv2.features.playback.player.MainPlayer.prepareSmart
+import com.rabie.tv2.features.playback.player.MainPlayer.reprepareCurrent
+import com.rabie.tv2.features.playback.player.novaStopGuard9
+import com.rabie.tv2.features.playback.recovery.liveKey136
+import com.rabie.tv2.features.playback.recovery.primaryLive151
+import com.rabie.tv2.features.playback.recovery.signalLive151
+import com.rabie.tv2.features.sources.binding.MainFailoverScope191
 import java.io.*;
 import java.net.URL;
 import java.util.*;

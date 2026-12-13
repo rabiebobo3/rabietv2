@@ -1,7 +1,4 @@
-package com.rabie.tv2
-
-import com.rabie.tv2.features.sources.binding.MainFailoverScope191
-
+package com.rabie.tv2.features.sources.servers.MainFailover
 import android.content.Context.MODE_PRIVATE;
 import android.os.*;
 import android.view.*;
@@ -16,6 +13,12 @@ import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.FirebaseDatabase;
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import com.rabie.tv2.domain.model.ServerRecord as Server;
+import com.rabie.tv2.features.main.util.addDebug
+import com.rabie.tv2.features.sources.binding.MainFailoverScope191
+import com.rabie.tv2.features.sources.m3u.loadData
+import com.rabie.tv2.features.sources.servers.getServersList
+import com.rabie.tv2.features.sources.servers.saveServersList
+import com.rabie.tv2.R
 import java.io.*;
 import java.net.URL;
 import java.util.*;

@@ -1,4 +1,5 @@
 package com.rabie.tv2;
+import com.rabie.tv2.core.diagnostics.BoundedDiagnostic169;
 import org.junit.Test;
 import static org.junit.Assert.*;
 public class BoundedDiagnostic169Test {

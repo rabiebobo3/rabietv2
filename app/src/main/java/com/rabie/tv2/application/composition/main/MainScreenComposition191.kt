@@ -1,8 +1,5 @@
 package com.rabie.tv2.application.composition.main
 
-import com.rabie.tv2.*
-import com.rabie.tv2.presentation.screen.MainViewBindings191
-
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.ConnectivityManager;
@@ -21,8 +18,35 @@ import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
+import com.rabie.tv2.core.ui.AndroidBindingContext191
+import com.rabie.tv2.core.ui.AndroidScreenHost191
+import com.rabie.tv2.core.ui.BindingCache191
 import com.rabie.tv2.domain.model.ChannelRecord;
 import com.rabie.tv2.domain.model.ServerRecord;
+import com.rabie.tv2.features.catalogue.screen.saveSmartCacheInternal
+import com.rabie.tv2.features.catalogue.screen.traceRefresh156
+import com.rabie.tv2.features.library.saveFavs
+import com.rabie.tv2.features.library.saveWatchHistory
+import com.rabie.tv2.features.main.navigation.createChannelNameCleaner191
+import com.rabie.tv2.features.main.navigation.returnToHome
+import com.rabie.tv2.features.main.runtime.AndroidInputExtras191
+import com.rabie.tv2.features.main.runtime.cancelSourceRequests
+import com.rabie.tv2.features.main.runtime.createBootstrap191
+import com.rabie.tv2.features.main.runtime.createInputResults191
+import com.rabie.tv2.features.main.runtime.createInputRouter191
+import com.rabie.tv2.features.main.runtime.createLifecycle191
+import com.rabie.tv2.features.main.runtime.createLiveWatch191
+import com.rabie.tv2.features.main.runtime.createRemote191
+import com.rabie.tv2.features.main.runtime.createSourceCancellation191
+import com.rabie.tv2.features.main.runtime.createUiTasks191
+import com.rabie.tv2.features.main.runtime.voiceResult191
+import com.rabie.tv2.features.main.ui.createSurface191
+import com.rabie.tv2.features.playback.smart.AndroidHeartbeatTaskScheduler191
+import com.rabie.tv2.features.playback.smart.createFreezeGuard191
+import com.rabie.tv2.features.playback.smart.createHeartbeat191
+import com.rabie.tv2.features.sources.servers.ServerScreenResources191
+import com.rabie.tv2.features.sources.servers.SourceRequests191
+import com.rabie.tv2.presentation.screen.MainViewBindings191
 import java.io.*;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
