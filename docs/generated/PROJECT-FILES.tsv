@@ -227,8 +227,15 @@ app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187Catalogu
 app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt	app feature / sources / binding
 app/src/main/java/com/rabie/tv2/features/sources/binding/MainXtreamScope191.kt	app feature / sources / binding
 app/src/main/java/com/rabie/tv2/features/sources/binding/SourceLoadAdapter191Scope191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerCatalogueDataPort191.kt	app feature / sources / binding
 app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerDataPort191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerSeriesDataPort191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerSessionDataPort191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerTransportPort191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamCataloguePort191.kt	app feature / sources / binding
 app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamDataPort191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamEpisodePort191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamRequestPort191.kt	app feature / sources / binding
 app/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt	app feature / sources / m3u
 app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverBackup191.kt	app feature / sources / servers/MainFailover
 app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt	app feature / sources / servers/MainFailover

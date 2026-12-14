@@ -41,7 +41,7 @@ internal fun MainXtreamScope191.configureXtream(host: String, username: String, 
 
 internal fun MainXtreamScope191.fetchXtreamApi(action: String?, params: MutableMap<String, String>?, callback: XtreamCallback191) {
     val isCurrent = sourceActivationLease(sourceRuntime191.activeServerId)
-    xtreamDataPort191().fetch(
+    xtreamRequestPort191().fetch(
         session = xtreamSessionState191, requests = sourceRequests191,
         ttlMillis = XTREAM_CACHE_TTL, online = { isNetworkAvailable() },
         nowMillis = { System.currentTimeMillis() }, valid = isCurrent,
@@ -66,13 +66,13 @@ internal fun MainXtreamScope191.loadAllXtreamContent() {
             })
         }
         override fun categories(kind: String, response: String?) {
-            xtreamDataPort191().categoryResponse(
+            xtreamCataloguePort191().categoryResponse(
                 kind, response, xtreamSessionState191, catalogueStore191,
                 catalogueReplySource191, { !navigationState191.isKidsMode || !isAdultContent(it) }
             )
         }
         override fun entries(kind: String, response: String?) {
-            xtreamDataPort191().entryResponse(
+            xtreamCataloguePort191().entryResponse(
                 kind, response, xtreamSessionState191, catalogueStore191,
                 catalogueReplySource191, { !navigationState191.isKidsMode || !isAdultContent(it) }
             )
@@ -109,7 +109,7 @@ internal fun MainXtreamScope191.loadAllXtreamContent() {
 }
 
 // Reads one channel/movie object at a time; closes and deletes the spool even on failure.
-internal fun MainXtreamScope191.fetchXtreamSeriesInfo(apiBase: String, username: String, password: String, seriesId: String, parentId: String, genreName: String, coverImage: String) { val current = sourceActivationLease(sourceRuntime191.activeServerId); if (seriesId == null || seriesId.isEmpty()) return; startCatLoading(      "📺 جاري تحميل الحلقات..."      ); var params: MutableMap<String, String> = HashMap(); params.put(      "series_id"      , seriesId); fetchXtreamApi(      "get_series_info"      , params, object : XtreamCallback191 {override fun onSuccess(response: String?) { xtreamDataPort191().readEpisodes(
+internal fun MainXtreamScope191.fetchXtreamSeriesInfo(apiBase: String, username: String, password: String, seriesId: String, parentId: String, genreName: String, coverImage: String) { val current = sourceActivationLease(sourceRuntime191.activeServerId); if (seriesId == null || seriesId.isEmpty()) return; startCatLoading(      "📺 جاري تحميل الحلقات..."      ); var params: MutableMap<String, String> = HashMap(); params.put(      "series_id"      , seriesId); fetchXtreamApi(      "get_series_info"      , params, object : XtreamCallback191 {override fun onSuccess(response: String?) { xtreamEpisodePort191().readEpisodes(
     response, xtreamSessionState191, seriesId, genreName, coverImage, { Uri.encode(it) },
     seasonFolderId = { key -> findOrCreateXtreamSeasonFolder(
         seriesId, parentId, genreName, coverImage, key, "الموسم " + key).id },

@@ -148,7 +148,7 @@ internal fun MainCastScope191.playOnCast(streamUrl: String, title: String, logo:
         val metadata = MediaMetadata(if (isLive) MediaMetadata.MEDIA_TYPE_TV_SHOW else MediaMetadata.MEDIA_TYPE_MOVIE)
         metadata.putString(MediaMetadata.KEY_TITLE, title)
         try { if (logo.isNotEmpty()) metadata.addImage(WebImage(Uri.parse(logo))) } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
-        val type = if (isLive) "application/x-mpegURL" else if (source143.substringBefore('?').endsWith(".m3u8", true)) "application/x-mpegURL" else if (source143.substringBefore('?').endsWith(".mkv", true)) "video/x-matroska" else "video/mp4"
+        val type = if (isLive) "application/x-mpegURL" else com.rabie.tv2.castproxy.CastRelay143.fileMime(source143)
         val info = MediaInfo.Builder(local).setContentType(type).setStreamType(if (isLive) MediaInfo.STREAM_TYPE_LIVE else MediaInfo.STREAM_TYPE_BUFFERED).setMetadata(metadata).build()
         val options = MediaLoadOptions.Builder().setAutoplay(true).setPlayPosition(if (isLive) 0L else resume).build()
         client.load(info, options).setResultCallback { result ->

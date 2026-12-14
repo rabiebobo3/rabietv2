@@ -3,3 +3,4 @@
 - `xtream/` — مصادر Xtream Codes
 - `m3u/` — قوائم M3U
 - `servers/` — إدارة السيرفرات والتبديل التلقائي عند الفشل (`MainServers`, `MainFailover`)
+- عقود Xtream مفصولة حسب سير العمل في `binding/`: الطلبات، الكتالوج، والحلقات؛ يبقى العقد التجميعي للتوصيل في Composition Root.
