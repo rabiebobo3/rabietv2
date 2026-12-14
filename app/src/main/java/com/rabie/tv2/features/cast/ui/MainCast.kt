@@ -55,7 +55,7 @@ internal fun MainCastScope191.observeCastSwitch167(request: Int, session: CastSe
     val gate = CastSwitch167(request, expected, android.os.SystemClock.elapsedRealtime())
     val poll = object : Runnable {
         override fun run() {
-            if (!sourceRequests191.generations.isProxyCastCurrent(request) || isFinishing || isDestroyed) return
+            if (!castGenerations191.isProxyCastCurrent(request) || isFinishing || isDestroyed) return
             val current = activeCast167() ?: return
             if (current !== session) return
             val client = current.remoteMediaClient ?: return
@@ -91,7 +91,7 @@ internal fun MainCastScope191.initCast() {
         castOwner191.initialize(this,
             connected = { onCastConnected() },
             ended = {
-                sourceRequests191.generations.invalidateCast()
+                castGenerations191.invalidateCast()
                 CastProxyService143.stop(applicationContext)
                 playbackResources191.exoPlayer?.play()
             })
@@ -113,8 +113,8 @@ internal fun MainCastScope191.playOnCast(streamUrl: String, title: String, logo:
     if (session == null || !session.isConnected || client == null) {
         Toast.makeText(this, "Chromecast غير متصل", Toast.LENGTH_SHORT).show(); return
     }
-    if (!prepared187 && sourceRequests191.ultimate187Host?.handoffKnown(streamUrl, com.rabie.tv2.portal.PlaybackDestination.CAST) == true) return
-    val request = sourceRequests191.generations.issueProxyCast()
+    if (!prepared187 && handoffKnownCast(streamUrl)) return
+    val request = castGenerations191.issueProxyCast()
     val playingUri143 = try { playbackResources191.exoPlayer?.currentMediaItem?.localConfiguration?.uri?.toString() ?: "" } catch (e: Exception) { "" }
     val legacySource143 = if (recoverySession191.rescuePlaybackKey135.isNotEmpty() && playingUri143 == recoverySession191.rescuePlaybackUrl135) playingUri143 else streamUrl
     val source143 = LiveCastSource159.select(isLive, legacySource143, if (isLive && LiveCastHandoff160.canHandoff(true, true, true, resolvedLive160)) resolvedLive160 else playingUri143)
@@ -139,7 +139,7 @@ internal fun MainCastScope191.playOnCast(streamUrl: String, title: String, logo:
     try { playbackResources191.exoPlayer?.stop() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
     Toast.makeText(this, "جاري تجهيز بروكسي Chromecast...", Toast.LENGTH_SHORT).show()
     CastProxyService143.start(this, source143, isLive, title, headers) { local, error ->
-        if (!sourceRequests191.generations.isProxyCastCurrent(request)) return@start
+        if (!castGenerations191.isProxyCastCurrent(request)) return@start
         if (local == null || !session.isConnected) {
             CastProxyService143.stop(applicationContext)
             if (!isFinishing && !isDestroyed) Toast.makeText(this, error ?: "انقطع اتصال Cast", Toast.LENGTH_LONG).show()
@@ -152,7 +152,7 @@ internal fun MainCastScope191.playOnCast(streamUrl: String, title: String, logo:
         val info = MediaInfo.Builder(local).setContentType(type).setStreamType(if (isLive) MediaInfo.STREAM_TYPE_LIVE else MediaInfo.STREAM_TYPE_BUFFERED).setMetadata(metadata).build()
         val options = MediaLoadOptions.Builder().setAutoplay(true).setPlayPosition(if (isLive) 0L else resume).build()
         client.load(info, options).setResultCallback { result ->
-            if (!sourceRequests191.generations.isProxyCastCurrent(request)) return@setResultCallback
+            if (!castGenerations191.isProxyCastCurrent(request)) return@setResultCallback
             if (result.status.isSuccess) {
                 observeCastSwitch167(request, session, local)
             } else {
@@ -173,9 +173,9 @@ internal fun MainCastScope191.playLiveCast142(original: String, title: String, l
     val actual = if (LiveCast142.sources(resolved).isNotEmpty()) resolved else original
     val sources = LiveCast142.sources(actual)
     if (sources.isEmpty()) { Toast.makeText(this, "شغّل القناة داخل التطبيق أولاً للحصول على رابط صالح", Toast.LENGTH_LONG).show(); return }
-    val request = sourceRequests191.generations.issueLiveCast()
+    val request = castGenerations191.issueLiveCast()
     fun send(index: Int) {
-        if (!sourceRequests191.generations.isLiveCastCurrent(request) || !session.isConnected) return
+        if (!castGenerations191.isLiveCastCurrent(request) || !session.isConnected) return
         val source = sources[index]
         val metadata = MediaMetadata(MediaMetadata.MEDIA_TYPE_TV_SHOW)
         metadata.putString(MediaMetadata.KEY_TITLE, title)
@@ -185,7 +185,7 @@ internal fun MainCastScope191.playLiveCast142(original: String, title: String, l
         val options = MediaLoadOptions.Builder().setAutoplay(true).build()
         try {
             client.load(info, options).setResultCallback { result ->
-                if (!sourceRequests191.generations.isLiveCastCurrent(request) || !session.isConnected) return@setResultCallback
+                if (!castGenerations191.isLiveCastCurrent(request) || !session.isConnected) return@setResultCallback
                 if (result.status.isSuccess) {
                     try { playbackResources191.exoPlayer?.pause() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
                     Toast.makeText(this, "تم قبول طلب البث المباشر من جهاز Cast", Toast.LENGTH_SHORT).show()

@@ -465,11 +465,10 @@ internal fun MainScreenComposition191.provideBinding_MainXtream(): MainXtreamSco
         { navigationState191 },
         { playbackResources191 },
         { serverVerification191 },
-        { sourceRequestsProvider },
         { sourceRuntime191 },
         { xtreamSessionState191 },
         object : MainXtreamScope191Actions {
-            override fun xtreamDataPort191(): com.rabie.tv2.features.sources.binding.XtreamDataPort191 = XtreamDataPortAdapter191()
+            override fun xtreamDataPort191(): com.rabie.tv2.features.sources.binding.XtreamDataPort191 = XtreamDataPortAdapter191 { sourceRequestsProvider }
             override fun catalogueSnapshot136(map: kotlin.collections.Map<kotlin.String, kotlin.collections.MutableList<com.rabie.tv2.domain.model.ChannelRecord>>): kotlin.collections.Map<kotlin.String, kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord>> = binding_MainUtils.catalogueSnapshot136(map = map)
             override fun failoverNext(reason: kotlin.String): kotlin.Unit = binding_MainFailover.failoverNext(reason = reason)
             override fun findChById(id: kotlin.String): com.rabie.tv2.domain.model.ChannelRecord? = binding_MainNavigation.findChById(id = id)

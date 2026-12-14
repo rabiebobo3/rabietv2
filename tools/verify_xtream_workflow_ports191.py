@@ -7,6 +7,8 @@ binding = base / 'features/sources/binding'
 feature = base / 'features/sources/xtream/MainXtream.kt'
 adapter = base / 'application/composition/main/XtreamDataPortAdapter191.kt'
 checks = {
+    'request port hides request owner and Volley': (all(x not in (binding/'XtreamRequestPort191.kt').read_text() for x in ('SourceRequests191', 'Volley', 'RequestQueue'))),
+    'Xtream scope no longer owns request manager': ('sourceRequests191' not in (binding/'MainXtreamScope191.kt').read_text() and 'sourceRequests191' not in feature.read_text()),
     'request contract owns fetch': ('fun fetch(' in (binding/'XtreamRequestPort191.kt').read_text()),
     'catalogue contract owns category and entry parsing': all(x in (binding/'XtreamCataloguePort191.kt').read_text() for x in ('fun categoryResponse(', 'fun entryResponse(')),
     'episode contract owns episode mapping': ('fun readEpisodes(' in (binding/'XtreamEpisodePort191.kt').read_text()),

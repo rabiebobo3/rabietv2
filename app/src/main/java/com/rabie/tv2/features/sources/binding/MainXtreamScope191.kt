@@ -52,7 +52,6 @@ internal class MainXtreamScope191(
     private val provide_navigationState191: () -> com.rabie.tv2.presentation.catalogue.ScreenNavigationState191,
     private val provide_playbackResources191: () -> com.rabie.tv2.core.playback.PlaybackResourcesAccess191,
     private val provide_serverVerification191: () -> com.rabie.tv2.domain.sources.ServerVerification191,
-    private val provide_sourceRequests191: () -> com.rabie.tv2.features.sources.servers.SourceRequests191,
     private val provide_sourceRuntime191: () -> com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord>,
     private val provide_xtreamSessionState191: () -> com.rabie.tv2.domain.sources.XtreamSessionState191,
     private val actions: MainXtreamScope191Actions
@@ -64,7 +63,6 @@ internal class MainXtreamScope191(
     internal val navigationState191: com.rabie.tv2.presentation.catalogue.ScreenNavigationState191 get() = provide_navigationState191()
     internal val playbackResources191: com.rabie.tv2.core.playback.PlaybackResourcesAccess191 get() = provide_playbackResources191()
     internal val serverVerification191: com.rabie.tv2.domain.sources.ServerVerification191 get() = provide_serverVerification191()
-    internal val sourceRequests191: com.rabie.tv2.features.sources.servers.SourceRequests191 get() = provide_sourceRequests191()
     internal val sourceRuntime191: com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_sourceRuntime191()
     internal val xtreamSessionState191: com.rabie.tv2.domain.sources.XtreamSessionState191 get() = provide_xtreamSessionState191()
     internal fun xtreamRequestPort191(): XtreamRequestPort191 = actions.xtreamDataPort191()

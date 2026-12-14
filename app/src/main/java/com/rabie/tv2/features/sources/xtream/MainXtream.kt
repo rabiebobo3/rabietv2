@@ -42,7 +42,7 @@ internal fun MainXtreamScope191.configureXtream(host: String, username: String, 
 internal fun MainXtreamScope191.fetchXtreamApi(action: String?, params: MutableMap<String, String>?, callback: XtreamCallback191) {
     val isCurrent = sourceActivationLease(sourceRuntime191.activeServerId)
     xtreamRequestPort191().fetch(
-        session = xtreamSessionState191, requests = sourceRequests191,
+        session = xtreamSessionState191,
         ttlMillis = XTREAM_CACHE_TTL, online = { isNetworkAvailable() },
         nowMillis = { System.currentTimeMillis() }, valid = isCurrent,
         encode = { Uri.encode(it) }, action = action, params = params,

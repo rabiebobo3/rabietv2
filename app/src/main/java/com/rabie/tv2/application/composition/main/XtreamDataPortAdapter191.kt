@@ -11,13 +11,16 @@ import com.rabie.tv2.features.sources.xtream.CatalogueJson135
 import com.rabie.tv2.data.sources.*
 
 /** Data-layer wiring kept at the application composition boundary, never in the Xtream feature. */
-internal class XtreamDataPortAdapter191 : XtreamDataPort191 {
+internal class XtreamDataPortAdapter191(
+    private val requestsProvider: () -> SourceRequests191
+) : XtreamDataPort191 {
     override fun fetch(
-        session: XtreamSessionState191, requests: SourceRequests191, ttlMillis: Long,
+        session: XtreamSessionState191, ttlMillis: Long,
         online: () -> Boolean, nowMillis: () -> Long, valid: () -> Boolean,
         encode: (String) -> String, action: String?, params: MutableMap<String, String>?,
         onSuccess: (String) -> Unit, onError: (String?) -> Unit
     ) {
+        val requests = requestsProvider()
         XtreamSource191(
             session = session,
             transport = VolleyCatalogueTransport(requests.requestQueue, requests.requestTag),

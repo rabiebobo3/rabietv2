@@ -85,10 +85,11 @@ internal fun MainScreenComposition191.provideBinding_MainCast(): MainCastScope19
         { novaSession191 },
         { playbackResources191 },
         { recoverySession191 },
-        { sourceRequestsProvider },
+        { sourceRequestsProvider.generations },
         { stalkerSessionState },
         { uiTasks191 },
         object : MainCastScope191Actions {
+            override fun handoffKnownCast(url: kotlin.String): kotlin.Boolean = sourceRequestsProvider.ultimate187Host?.handoffKnown(url, com.rabie.tv2.portal.PlaybackDestination.CAST) == true
             override fun addDebug(msg: kotlin.String): kotlin.Unit = binding_MainUtils.addDebug(msg = msg)
             override fun freezeStop9(): kotlin.Unit = binding_MainLiveRecovery.freezeStop9()
             override fun isStalkerServer(): kotlin.Boolean = binding_MainStalkerSession.isStalkerServer()
