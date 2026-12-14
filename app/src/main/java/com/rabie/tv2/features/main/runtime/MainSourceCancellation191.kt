@@ -4,9 +4,6 @@ import com.rabie.tv2.features.sources.binding.MainSourceCancellation191Scope191
 
 import com.rabie.tv2.core.diagnostics.Diag
 import com.rabie.tv2.domain.sources.SourceCancellation191
-import com.rabie.tv2.features.dlna.movie.MovieRelay172
-import com.rabie.tv2.features.dlna.movie.MovieRelay174
-import com.rabie.tv2.features.main.MainActivity
 
 /**
  * Production wiring of the source-switch cancellation coordinator.
@@ -18,8 +15,8 @@ import com.rabie.tv2.features.main.MainActivity
 internal fun MainSourceCancellation191Scope191.createSourceCancellation191() = SourceCancellation191(
     Runnable { invalidateSourceActivation() },
     Runnable { searchSession191.invalidate() },
-    Runnable { dlnaControl191.cancelCommand() },
-    Runnable { MovieRelay172.cancelCommands(); MovieRelay174.cancelCommands() },
+    Runnable { cancelDlnaCommand() },
+    Runnable { cancelMovieRelayCommands() },
     sourceRequests191.generations,
     Runnable { sourceRequests191.cancelTagged() },
     Runnable { sourceRequests191.playlist.cancelCurrent() },

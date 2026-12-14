@@ -21,7 +21,6 @@ import com.rabie.tv2.domain.model.ServerRecord as Server;
 import java.io.*;
 import java.net.URL;
 import java.util.*;
-import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.sources.servers.*
 import com.rabie.tv2.core.diagnostics.Diag

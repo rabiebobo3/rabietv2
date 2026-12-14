@@ -23,7 +23,6 @@ import java.util.*;
 import org.json.JSONObject;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.memory.*
-import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.sources.servers.*
 import com.rabie.tv2.features.sources.stalker.*
@@ -39,7 +38,7 @@ import com.rabie.tv2.core.ui.rvOf
 
 // ═══════════════════════════════════════════════════════════════════
 // MainRefresh.kt — تحديث بيانات السيرفر وحفظ/استعادة سياق التصفح (إصلاح v156/v151)
-// (دوال امتداد على MainActivity: نُقلت حرفياً من MainActivity.kt بلا تغيير في المنطق)
+// (دوال امتداد على نطاقات ربط الكتالوج؛ لا تعتمد على Activity مباشرة)
 // ═══════════════════════════════════════════════════════════════════
 
 internal fun MainRefreshScope191.setModeAfterLoad() { if (catalogueRefreshState191.active) return; try { cleanAllNames() } catch (eC0: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eC0) }; 

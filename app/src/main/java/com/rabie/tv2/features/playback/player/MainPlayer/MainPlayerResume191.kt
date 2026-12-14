@@ -24,7 +24,6 @@ import java.util.*;
 import org.json.JSONArray;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.ui.PremiumDialogBuilder152
-import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
 // ═══════════════════════════════════════════════════════════════════
 // MainPlayer.kt — المشغل: ExoPlayer، التحضير، التحكم، نسبة العرض، السجل

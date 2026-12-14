@@ -363,10 +363,12 @@ internal fun MainScreenComposition191.provideBinding_MainLiveRecovery(): MainLiv
         { recoverySession191 },
         { recoveryWatch191 },
         { serverVerification191 },
+        { serverReachabilityProbe191 },
         { smartPlayback191 },
         { sourceRuntime191 },
         { uiTasks191 },
         object : MainLiveRecoveryScope191Actions {
+            override fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = binding_MainSourceComposition191.sourceActivationLease(expectedServerId = expectedServerId)
             override fun addDebug(msg: kotlin.String): kotlin.Unit = binding_MainUtils.addDebug(msg = msg)
             override fun failoverTo(idx: kotlin.Int, label: kotlin.String): kotlin.Unit = binding_MainFailover.failoverTo(idx = idx, label = label)
             override fun loadData(): kotlin.Unit = binding_MainM3u.loadData()

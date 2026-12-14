@@ -18,7 +18,6 @@ import java.util.*;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import com.rabie.tv2.application.*
-import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.domain.sources.*
@@ -152,7 +151,7 @@ internal fun MainStalkerSeriesScope191.extractStalkerUrl(cmd: String, base: Stri
 
 /** Preserve episode-specific191 headers; do not reuse the lighter category header policy. */
 private fun MainStalkerSeriesScope191.legacyEpisodeText191(): com.rabie.tv2.domain.sources.TextRequestTransport =
-    com.rabie.tv2.domain.sources.ScopedTextTransport191(stalkerDataPort191().transport(
-        sourceRequests191.requestQueue, sourceRequests191.requestTag, 300000,
+    com.rabie.tv2.domain.sources.ScopedTextTransport191(stalkerTransportPort191().transport(
+        sourceRequests191.requestTag, 300000,
         headers = { stalkerDataPort191().episodeHeaders(stalkerSessionState.headers, stalkerSessionState.token, stalkerSessionState.cookie, stalkerSessionState.basePath) }
     ), sourceActivationLease(sourceRuntime191.activeServerId))

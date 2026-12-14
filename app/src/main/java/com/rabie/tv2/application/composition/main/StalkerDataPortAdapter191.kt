@@ -1,21 +1,23 @@
 package com.rabie.tv2.application.composition.main
 
-import com.android.volley.RequestQueue
 import com.rabie.tv2.data.sources.*
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.sources.TextRequestTransport
 import com.rabie.tv2.features.sources.binding.StalkerDataPort191
+import com.rabie.tv2.features.sources.servers.SourceRequests191
 import org.json.JSONArray
 import org.json.JSONObject
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.sources.stalker.*
 
 /** All concrete Stalker Data implementations are bound here, at the application composition edge. */
-internal class StalkerDataPortAdapter191 : StalkerDataPort191 {
-    override fun transport(queue: RequestQueue, tag: Any, timeoutMillis: Int, headers: () -> Map<String, String>): TextRequestTransport =
-        VolleyStalkerTransport(queue, tag, timeoutMillis, headers)
-    override fun catalogueTransport(queue: RequestQueue, tag: Any, timeoutMillis: Int, retries: Int, headers: () -> Map<String, String>): TextRequestTransport =
-        VolleyCatalogueTransport(queue, tag, timeoutMillis, retries, headers)
+internal class StalkerDataPortAdapter191(private val requests: SourceRequests191) : StalkerDataPort191 {
+    override fun transport(tag: Any, timeoutMillis: Int, headers: () -> Map<String, String>): TextRequestTransport =
+        VolleyStalkerTransport(requests.requestQueue, tag, timeoutMillis, headers)
+    override fun catalogueTransport(tag: Any, timeoutMillis: Int, retries: Int, headers: () -> Map<String, String>): TextRequestTransport =
+        VolleyCatalogueTransport(requests.requestQueue, tag, timeoutMillis, retries, headers)
+    override fun portalTransport(tag: Any, timeoutMillis: Int, headers: () -> Map<String, String>): TextRequestTransport =
+        VolleyStalkerTransport(requests.portalRequestQueue, tag, timeoutMillis, headers)
     override fun token(response: String): String? = StalkerTokenDecoder.read(response)
     override fun decodeCategories(response: String, kind: String, valid: () -> Boolean, target: () -> MutableMap<String, String>) {
         val type = when (kind) { "live" -> StalkerCategoryRepository.Kind.LIVE; "movie" -> StalkerCategoryRepository.Kind.MOVIE; else -> StalkerCategoryRepository.Kind.SERIES }

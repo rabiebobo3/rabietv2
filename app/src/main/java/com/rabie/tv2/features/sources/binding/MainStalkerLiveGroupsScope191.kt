@@ -8,12 +8,11 @@ import com.rabie.tv2.application.*
 import com.rabie.tv2.features.catalogue.screen.*
 import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.domain.sources.StalkerSessionState191
-import com.rabie.tv2.features.main.navigation.*
-import com.rabie.tv2.features.main.ui.MainUi.*
 
 /** Only actions required by MainStalkerLiveGroups.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainStalkerLiveGroupsScope191Actions {
+    fun stalkerTransportPort191(): StalkerTransportPort191
     fun stalkerDataPort191(): StalkerSessionDataPort191
     fun clearLinkCache(): kotlin.Unit
     fun renderGallery(pid: kotlin.String): kotlin.Unit
@@ -34,6 +33,7 @@ internal class MainStalkerLiveGroupsScope191(
     internal val sourceRequests191: com.rabie.tv2.features.sources.servers.SourceRequests191 get() = provide_sourceRequests191()
     internal val stalkerSessionState: com.rabie.tv2.domain.sources.StalkerSessionState191 get() = provide_stalkerSessionState()
     internal val uiTasks191: com.rabie.tv2.core.ui.tasks.MainUiTasks191 get() = provide_uiTasks191()
+    internal fun stalkerTransportPort191(): StalkerTransportPort191 = actions.stalkerTransportPort191()
     internal fun stalkerDataPort191(): StalkerSessionDataPort191 = actions.stalkerDataPort191()
     internal fun clearLinkCache(): kotlin.Unit = actions.clearLinkCache()
     internal fun renderGallery(pid: kotlin.String): kotlin.Unit = actions.renderGallery(pid = pid)

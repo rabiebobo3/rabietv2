@@ -13,22 +13,16 @@ import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
 import com.rabie.tv2.domain.model.ServerRecord as Server;
 import java.io.*;
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.util.*;
 import com.rabie.tv2.core.memory.*
 import com.rabie.tv2.features.cast.service.CastProxyService143
 import com.rabie.tv2.features.login.*
-import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
-import com.rabie.tv2.features.sources.servers.*
 import com.rabie.tv2.core.diagnostics.Diag
 import com.rabie.tv2.domain.account.*
 import com.rabie.tv2.features.main.ui.MainUi.*
 import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.playback.player.MainPlayer.*
-import com.rabie.tv2.features.sources.m3u.*
-import com.rabie.tv2.features.sources.servers.MainFailover.*
 import com.rabie.tv2.core.ui.getT
 
 // ═══════════════════════════════════════════════════════════════════
@@ -128,46 +122,43 @@ internal fun MainLiveRecoveryScope191.freezeStop9() { try { recoverySession191.f
 internal fun MainLiveRecoveryScope191.freezeCheck9() = freezeGuard191.check()
 
 internal fun MainLiveRecoveryScope191.startMirrorRace() {
-try {
-if (sourceRuntime191.failover.servers.isEmpty()) return
-smartPlayback191.smartMirrorIdx = (smartPlayback191.smartMirrorIdx + 1) % sourceRuntime191.failover.servers.size
-var cand: Server = sourceRuntime191.failover.servers.get(smartPlayback191.smartMirrorIdx)
-if (cand.id.equals(sourceRuntime191.activeServerId)) return
-var u3: String = (if (cand.url != null) cand.url.trim() else "") ?: ""
-if (u3.isEmpty()) return
-if (u3.contains("?")) u3 += "&" else u3 += "?"
-u3 += "smart_race_" + System.currentTimeMillis()
-Thread(object : Runnable { public override fun run() {
-try {
-var c3: java.net.HttpURLConnection = (java.net.URL(u3).openConnection() as java.net.HttpURLConnection)
-c3.setRequestMethod("HEAD"); c3.setConnectTimeout(5000); c3.setReadTimeout(5000)
-var code3: Int = c3.getResponseCode(); try { c3.disconnect() } catch (e3: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e3) }
-addDebug("سباق المرايا: " + cand.name + " → " + code3)
-} catch (e3: Exception) { addDebug("سباق المرايا: " + cand.name + " → فشل") }
-} }).start()
-} catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
+    try {
+        if (sourceRuntime191.failover.servers.isEmpty()) return
+        smartPlayback191.smartMirrorIdx = (smartPlayback191.smartMirrorIdx + 1) % sourceRuntime191.failover.servers.size
+        val candidate = sourceRuntime191.failover.servers[smartPlayback191.smartMirrorIdx]
+        if (candidate.id == sourceRuntime191.activeServerId) return
+        var url = candidate.url?.trim().orEmpty()
+        if (url.isEmpty()) return
+        url += if (url.contains("?")) "&" else "?"
+        url += "smart_race_" + System.currentTimeMillis()
+        val isCurrent = sourceActivationLease(sourceRuntime191.activeServerId)
+        serverReachabilityProbe191.probe(url, "HEAD", 5000, 5000) { code ->
+            uiTasks191.handler.post {
+                if (!isCurrent()) return@post
+                addDebug("سباق المرايا: " + candidate.name + " → " + (code?.toString() ?: "فشل"))
+            }
+        }
+    } catch (error: Exception) { Diag.swallowed(error) }
 }
 
 internal fun MainLiveRecoveryScope191.tryReturnToPrimary() {
-try {
-if (sourceRuntime191.failover.index <= 0 || sourceRuntime191.failover.busy || sourceRuntime191.failover.servers.isEmpty()) return;
-var p: Server = sourceRuntime191.failover.servers.get(0)
-if (p.id.equals(sourceRuntime191.activeServerId)) return;
-var host: String = (if (p.url != null && !p.url!!.isEmpty()) p.url else (if (p.mac != null && !p.mac!!.isEmpty()) p.mac else ""))
-if (host == null || host.isEmpty()) return;
-if (!host.startsWith("http")) host = "http://" + host;
-Thread(object : Runnable {
- public override fun run() {
-try {
-var c: java.net.HttpURLConnection = java.net.URL(host).openConnection() as java.net.HttpURLConnection
-c.setConnectTimeout(4000); c.setReadTimeout(4000); c.setRequestMethod("GET");
-var code: Int = c.getResponseCode();
-try { c.disconnect(); } catch (e2: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e2) }
-if (code > 0) uiTasks191.handler.post({ -> failoverTo(0, "رجوع تلقائي للسيرفر الأساسي") });
-} catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
-}
-}).start();
-} catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
+    try {
+        val failover = sourceRuntime191.failover
+        if (failover.index <= 0 || failover.busy || failover.servers.isEmpty()) return
+        val primary = failover.servers[0]
+        if (primary.id == sourceRuntime191.activeServerId) return
+        var url = primary.url?.takeIf { it.isNotEmpty() } ?: primary.mac?.takeIf { it.isNotEmpty() } ?: return
+        if (!url.startsWith("http", ignoreCase = true)) url = "http://" + url
+        val isCurrent = sourceActivationLease(sourceRuntime191.activeServerId)
+        serverReachabilityProbe191.probe(url, "GET", 4000, 4000) { code ->
+            if (code == null || code <= 0) return@probe
+            uiTasks191.handler.post {
+                if (isCurrent() && !isFinishing && !isDestroyed) {
+                    failoverTo(0, "رجوع تلقائي للسيرفر الأساسي")
+                }
+            }
+        }
+    } catch (error: Exception) { Diag.swallowed(error) }
 }
 // ═══════ نهاية محرك التبديل ═══════
 

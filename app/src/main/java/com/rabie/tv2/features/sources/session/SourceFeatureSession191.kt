@@ -6,7 +6,6 @@ import com.rabie.tv2.domain.sources.ServerVerification191
 import com.rabie.tv2.domain.sources.SourceRuntime191
 import com.rabie.tv2.domain.sources.StalkerSessionState191
 import com.rabie.tv2.domain.sources.XtreamSessionState191
-import com.rabie.tv2.features.main.runtime.*
 
 /**
  * Owns source activation, request resources and protocol session state for one Main screen.

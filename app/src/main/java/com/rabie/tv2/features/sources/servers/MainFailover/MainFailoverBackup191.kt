@@ -21,7 +21,6 @@ import java.net.URL;
 import java.util.*;
 import com.rabie.tv2.core.ui.*
 import com.rabie.tv2.domain.compat.RescueNames136
-import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.core.diagnostics.Diag

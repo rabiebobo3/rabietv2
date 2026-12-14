@@ -15,7 +15,6 @@ import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import java.io.*;
 import java.util.*;
 import com.rabie.tv2.core.memory.*
-import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.features.sources.stalker.*
@@ -27,7 +26,7 @@ import com.rabie.tv2.core.ui.getT
 
 // ═══════════════════════════════════════════════════════════════════
 // MainSmartCache.kt — كاش الكتالوج وكاش الروابط
-// (دوال امتداد على MainActivity: نُقلت حرفياً من MainActivity.kt بلا تغيير في المنطق)
+// (دوال امتداد على نطاقات ربط الكتالوج؛ لا تعتمد على Activity مباشرة)
 // ═══════════════════════════════════════════════════════════════════
 
 internal fun MainSmartCacheScope191.getCachedLink(key: String): String? { if (key == null) return null; var u: String = playbackLinkCache191.linkCacheUrl.get(key) ?: ""; var t: Long = playbackLinkCache191.linkCacheTime.get(key) ?: 0L; if (u == null || t == null || u.isEmpty()) return null; if (System.currentTimeMillis() - t > (if (key.startsWith("lv:")) 5 * 60 * 1000L else LINK_CACHE_TTL_MS)) { playbackLinkCache191.linkCacheUrl.remove(key); playbackLinkCache191.linkCacheTime.remove(key); return null; }; return u; }

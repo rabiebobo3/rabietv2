@@ -17,14 +17,13 @@ import java.io.*;
 import java.util.*;
 import org.json.JSONArray;
 import com.rabie.tv2.compat.catalogue.OrderPolicy156
-import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.domain.account.*
 import com.rabie.tv2.domain.catalogue.OrderRepository
 
 // ═══════════════════════════════════════════════════════════════════
 // MainOrder.kt — حفظ وقراءة ترتيب الأقسام والقنوات (إصلاح v156)
-// (دوال امتداد على MainActivity: نُقلت حرفياً من MainActivity.kt بلا تغيير في المنطق)
+// (دوال امتداد على نطاقات ربط الكتالوج؛ لا تعتمد على Activity مباشرة)
 // ═══════════════════════════════════════════════════════════════════
 
 // Server-scoped JSON, with non-destructive migration of existing literal ||| records.

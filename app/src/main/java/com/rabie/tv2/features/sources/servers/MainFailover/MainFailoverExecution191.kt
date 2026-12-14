@@ -22,7 +22,6 @@ import java.util.*;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.memory.*
 import com.rabie.tv2.features.catalogue.screen.*
-import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.sources.servers.*
 import com.rabie.tv2.core.diagnostics.Diag

@@ -4,8 +4,6 @@ import com.rabie.tv2.features.sources.binding.MainStalkerLiveGroupsScope191
 
 import com.rabie.tv2.domain.sources.*;
 import com.rabie.tv2.features.catalogue.screen.*
-import com.rabie.tv2.features.main.navigation.*
-import com.rabie.tv2.features.main.ui.MainUi.*
 
 /** Same group list and gallery, independent portal per-genre route. */
 internal fun MainStalkerLiveGroupsScope191.openStalkerLiveGroup186(name: String) {
@@ -18,7 +16,7 @@ internal fun MainStalkerLiveGroupsScope191.openStalkerLiveGroup186(name: String)
 internal fun MainStalkerLiveGroupsScope191.renewStalkerLive186(valid: () -> Boolean, done: (Boolean) -> Unit) {
     if (!valid()) return
     val api = stalkerApi9()
-    val transport = stalkerDataPort191().transport(sourceRequests191.portalRequestQueue, sourceRequests191.requestTag, 15000) {
+    val transport = stalkerTransportPort191().portalTransport(sourceRequests191.requestTag, 15000) {
         HashMap(stalkerSessionState.headers).also { it["Cookie"] = stalkerSessionState.cookie }
     }
     val port = object : StalkerSessionPort {

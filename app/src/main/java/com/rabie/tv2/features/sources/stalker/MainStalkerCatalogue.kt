@@ -16,7 +16,6 @@ import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import java.io.*;
 import java.util.*;
 import com.rabie.tv2.application.*
-import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.core.diagnostics.Diag
@@ -37,8 +36,8 @@ internal fun MainStalkerCatalogueScope191.fetchStalkerGenres(basePath: String, o
 internal fun MainStalkerCatalogueScope191.fetchStalkerLive(basePath: String, onComplete: Runnable) {
     val current = sourceActivationLease(sourceRuntime191.activeServerId)
     val url = basePath + "/server/load.php?type=itv&action=get_all_channels&JsHttpRequest=1-xml"
-    stalkerDataPort191().catalogueTransport(
-        sourceRequests191.requestQueue, sourceRequests191.requestTag, 12000, 2
+    stalkerTransportPort191().catalogueTransport(
+        sourceRequests191.requestTag, 12000, 2
     ) { HashMap(stalkerSessionState.headers).also { it["Cookie"] = stalkerSessionState.cookie } }.get(
         url,
         { response ->

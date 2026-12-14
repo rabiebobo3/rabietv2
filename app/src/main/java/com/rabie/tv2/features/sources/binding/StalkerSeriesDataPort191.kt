@@ -5,7 +5,7 @@ import com.rabie.tv2.domain.sources.TextRequestTransport
 import org.json.JSONArray
 import org.json.JSONObject
 
-internal interface StalkerSeriesDataPort191 : StalkerTransportPort191 {
+internal interface StalkerSeriesDataPort191 {
     fun loadSeriesTree(transport: TextRequestTransport, urls: List<String>?, index: Int, process: (JSONArray, () -> Unit) -> Int, onLoaded: () -> Unit, onExhausted: () -> Unit)
     fun processSeries(items: JSONArray, resolveFolder: (String, String, String, String, Int) -> ChannelRecord, addNested: (JSONArray, ChannelRecord) -> Int, addEpisode: (JSONObject, String, Int) -> Boolean, fetchSeason: (ChannelRecord, () -> Unit) -> Unit, onDone: () -> Unit): Int
     fun addEpisodes(items: JSONArray?, addEpisode: (JSONObject, Int) -> Boolean): Int

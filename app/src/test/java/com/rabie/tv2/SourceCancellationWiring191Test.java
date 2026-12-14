@@ -52,8 +52,8 @@ public class SourceCancellationWiring191Test {
 
     @Test public void wiringBindsStepsInTheDocumentedOrder() throws Exception {
         String s = wiring();
-        String[] order = {"invalidateSourceActivation()", "searchSession191.invalidate()", "dlnaControl191.cancelCommand()",
-                "MovieRelay172.cancelCommands()", "MovieRelay174.cancelCommands()", "sourceRequests191.generations,",
+        String[] order = {"invalidateSourceActivation()", "searchSession191.invalidate()", "cancelDlnaCommand()",
+                "cancelMovieRelayCommands()", "sourceRequests191.generations,",
                 "sourceRequests191.cancelTagged()", "sourceRequests191.playlist.cancelCurrent()"};
         int at = -1;
         for (String step : order) {
@@ -62,6 +62,9 @@ public class SourceCancellationWiring191Test {
             assertTrue("step out of order: " + step, i > at);
             at = i;
         }
+        String graph = read(new File(appJava(), "com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt"));
+        assertTrue(graph.contains("override fun cancelDlnaCommand(): kotlin.Unit = dlnaControl191.cancelCommand()"));
+        assertTrue(graph.contains("override fun cancelMovieRelayCommands(): kotlin.Unit { MovieRelay172.cancelCommands(); MovieRelay174.cancelCommands() }"));
     }
 
     @Test public void coordinatorIsConstructedWithoutPassingTheWholeActivity() throws Exception {
