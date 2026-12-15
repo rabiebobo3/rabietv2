@@ -36,6 +36,7 @@ import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.features.sources.servers.*
 import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.core.storage.SettingsFeatureAccess191
 import com.rabie.tv2.features.main.navigation.*
 import com.rabie.tv2.features.main.ui.MainUi.*
 import com.rabie.tv2.features.main.util.*
@@ -91,9 +92,9 @@ override fun preferences() { with(screen) { screenPreferences191.settingsPref = 
 traceNavigation158("create")
 screenPreferences191.cachePref = getSharedPreferences(      "smart_cache"      , MODE_PRIVATE);
 screenPreferences191.serverPref = getSharedPreferences(      "servers"      , MODE_PRIVATE);
-sourceRuntime191.activeServerId = screenPreferences191.serverPref.getString(      "active_server"      ,       ""      ) ?:     ""    ;
+sourceRuntime191.activeServerId = SettingsFeatureAccess191.readString(screenPreferences191.serverPref, "active_server", "")    ;
 applyPendingFirebaseServer();
-navigationState191.isKidsMode = screenPreferences191.settingsPref.getBoolean(      "kids_mode"      , false) ?: false;
+navigationState191.isKidsMode = com.rabie.tv2.core.storage.SettingsFeatureAccess191.from(screenPreferences191.settingsPref).refresh().kidsModeEnabled;
  } }
 override fun cast() { with(screen) { var mrb: MediaRouteButton = findViewById<MediaRouteButton>(R.id.media_route_button)
 if (mrb != null) CastButtonFactory.setUpMediaRouteButton(getApplicationContext(), mrb);
@@ -172,7 +173,7 @@ override fun heartbeat() { with(screen) { startHeartbeat();
  } }
 override fun nameMap() { with(screen) { try { var nmT: Thread = Thread { try { var jn: String = java.net.URL("https://rabiepro-bb7e9-default-rtdb.firebaseio.com/updates/rabie_tv2/assets/namemap.json").readText(); if (jn != null && jn.length > 4 && !jn.equals("null")) screenPreferences191.settingsPref.edit().putString("namemap", jn).apply() } catch (eN: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eN) } }; nmT.start() } catch (eN2: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eN2) }
  } }
-override fun cacheMigration() { with(screen) { try { if (!screenPreferences191.settingsPref.getBoolean("nc_v1", false)) { var fl: Array<java.io.File>? = filesDir.listFiles(); if (fl != null) for (fx in fl) if (fx.getName().startsWith("smart_cache_")) fx.delete(); screenPreferences191.settingsPref.edit().putBoolean("nc_v1", true).apply() } } catch (eN3: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eN3) }
+override fun cacheMigration() { with(screen) { try { if (!com.rabie.tv2.core.storage.SettingsFeatureAccess191.readBoolean(screenPreferences191.settingsPref, "nc_v1", false)) { var fl: Array<java.io.File>? = filesDir.listFiles(); if (fl != null) for (fx in fl) if (fx.getName().startsWith("smart_cache_")) fx.delete(); com.rabie.tv2.core.storage.SettingsFeatureAccess191.write(screenPreferences191.settingsPref, "nc_v1", com.rabie.tv2.domain.settings.SettingValue191.Flag(true)) } } catch (eN3: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eN3) }
  } }
 override fun failover() { with(screen) { loadFailoverServers();
  } }

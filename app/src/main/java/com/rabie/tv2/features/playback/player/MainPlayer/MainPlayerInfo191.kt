@@ -24,6 +24,7 @@ import java.util.*;
 import org.json.JSONArray;
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.core.storage.SettingsFeatureAccess191
 import com.rabie.tv2.domain.search.TmdbQuery191
 import com.rabie.tv2.core.ui.getT
 
@@ -42,7 +43,7 @@ internal fun MainPlayerScope191.posKey(c: Ch): String { if (c == null) return   
 
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
-internal fun MainPlayerScope191.saveCurrentPlaybackTime() { try { if (playbackResources191.channelReady && !getT(playbackResources191.currentCh).equals(      "live"      )) { var pos: Long = 0; if (playbackResources191.exoPlayer != null) pos = playbackResources191.exoPlayer!!.getCurrentPosition(); var dur: Long = (if (playbackResources191.exoPlayer != null) playbackResources191.exoPlayer!!.getDuration() else 0); if (pos > 5000 && dur > 0 && pos < dur - 15000) { screenPreferences191.settingsPref.edit().putLong(      "pos_"       + posKey(playbackResources191.currentCh), pos).apply(); } else if (pos > 5000 && dur <= 0) { screenPreferences191.settingsPref.edit().putLong(      "pos_"       + posKey(playbackResources191.currentCh), pos).apply(); } } } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) } }
+internal fun MainPlayerScope191.saveCurrentPlaybackTime() { try { if (playbackResources191.channelReady && !getT(playbackResources191.currentCh).equals(      "live"      )) { var pos: Long = 0; if (playbackResources191.exoPlayer != null) pos = playbackResources191.exoPlayer!!.getCurrentPosition(); var dur: Long = (if (playbackResources191.exoPlayer != null) playbackResources191.exoPlayer!!.getDuration() else 0); if (pos > 5000 && dur > 0 && pos < dur - 15000) { SettingsFeatureAccess191.write(screenPreferences191.settingsPref, "pos_" + posKey(playbackResources191.currentCh), com.rabie.tv2.domain.settings.SettingValue191.Counter(pos)); } else if (pos > 5000 && dur <= 0) { SettingsFeatureAccess191.write(screenPreferences191.settingsPref, "pos_" + posKey(playbackResources191.currentCh), com.rabie.tv2.domain.settings.SettingValue191.Counter(pos)); } } } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) } }
 
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])

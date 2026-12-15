@@ -2,6 +2,7 @@ package com.rabie.tv2.features.offline.core
 
 import java.net.HttpURLConnection
 import java.net.URL
+import com.rabie.tv2.domain.offline.OfflinePolicy148
 
 /** Performs bounded HTTP validation before a request is handed to Android DownloadManager. */
 internal object OfflineDownloadPreflight148 {

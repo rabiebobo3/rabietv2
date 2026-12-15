@@ -23,6 +23,8 @@ import com.rabie.tv2.domain.catalogue.SmartCacheRepository
 import com.rabie.tv2.domain.catalogue.SmartCacheSnapshot
 import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.core.ui.getT
+import com.rabie.tv2.core.storage.SettingsFeatureAccess191
+import com.rabie.tv2.domain.settings.SettingValue191
 
 // ═══════════════════════════════════════════════════════════════════
 // MainSmartCache.kt — كاش الكتالوج وكاش الروابط
@@ -77,7 +79,7 @@ internal fun MainSmartCacheScope191.deleteSmartCacheFile() {
     com.rabie.tv2.domain.catalogue.SmartCacheRepository.delete191(
         repository = { smartCacheRepository() }, serverId = { sourceRuntime191.activeServerId },
         preferencesReady = { screenPreferences191.cacheReady },
-        removeTimestamp = { cacheId -> screenPreferences191.cachePref.edit().remove("cache_time_" + cacheId).apply() }
+        removeTimestamp = { cacheId -> SettingsFeatureAccess191.remove(screenPreferences191.cachePref, "cache_time_" + cacheId) }
     )
 }
 
@@ -111,7 +113,7 @@ internal fun MainSmartCacheScope191.saveSmartCacheInternal() {
             }
             override val preferencesReady: Boolean get() = screenPreferences191.cacheReady
             override fun markSaved(cacheId: String) {
-                screenPreferences191.cachePref.edit().putLong(      "cache_time_"       + cacheId, System.currentTimeMillis()).apply()
+                SettingsFeatureAccess191.write(screenPreferences191.cachePref, "cache_time_" + cacheId, SettingValue191.Counter(System.currentTimeMillis()))
             }
             override fun saved() { addDebug(      "SmartCache saved: "       + catalogueStore191.database.size +       " items"      ) }
             override fun failed(error: Throwable) { addDebug(      "SmartCache save error: "       + error.message) }
@@ -128,6 +130,6 @@ internal fun MainSmartCacheScope191.isSmartCacheValid(): Boolean =
 private fun MainSmartCacheScope191.stalkerIndexFresh9(): Boolean =
     com.rabie.tv2.domain.catalogue.SmartCacheRepository.indexFresh191(
         isStalker = { isStalkerServer() },
-        readTimestamp = { screenPreferences191.settingsPref.getLong("stalker_index_time_" + sourceRuntime191.activeServerId, 0L) },
+        readTimestamp = { SettingsFeatureAccess191.readLong(screenPreferences191.settingsPref, "stalker_index_time_" + sourceRuntime191.activeServerId, 0L) },
         nowMillis = { System.currentTimeMillis() }, ttlMillis = { SMART_CACHE_TTL }
     )

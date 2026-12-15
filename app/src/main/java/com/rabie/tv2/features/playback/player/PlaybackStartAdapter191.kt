@@ -44,7 +44,7 @@ internal fun PlaybackStartAdapter191Scope191.createPlaybackStart191(): PlaybackS
         override fun metadata(channel: ChannelRecord) = screen.fetchTMDBInfo(channel)
         override fun epgAvailable() = screen.xtreamSessionState191.xtreamHost.isNotEmpty()
         override fun epg(channel: ChannelRecord) = screen.fetchShortEpg(channel)
-        override fun savedPosition(channel: ChannelRecord) = screen.screenPreferences191.settingsPref.getLong("pos_" + screen.posKey(channel), 0)
+        override fun savedPosition(channel: ChannelRecord) = SettingsFeatureAccess191.readLong(screen.screenPreferences191.settingsPref, "pos_" + screen.posKey(channel), 0L)
         override fun resumeBadges(position: Long, live: Boolean) { with(screen) {
             if (screenViews191.ready_tResumeInfo) screenViews191.tResumeInfo.text = if (position > 10000 && !live) "▶ متابعة: " + formatTime(position) else ""
             if (screenViews191.ready_tFullResume) screenViews191.tFullResume.text = if (position > 10000 && !live) "▶ متابعة من " + formatTime(position) else ""

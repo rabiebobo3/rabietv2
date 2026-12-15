@@ -24,7 +24,7 @@ import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.features.offline.core.OfflineDownloads148
-import com.rabie.tv2.features.offline.core.OfflinePolicy148
+import com.rabie.tv2.domain.offline.OfflinePolicy148
 import com.rabie.tv2.features.sources.stalker.*
 
 // ═══════════════════════════════════════════════════════════════════

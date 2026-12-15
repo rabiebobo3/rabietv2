@@ -4,30 +4,58 @@ import android.app.DownloadManager
 import android.content.Context
 import android.net.Uri
 import android.os.Environment
+import com.rabie.tv2.domain.offline.OfflineDownloadFailure191
+import com.rabie.tv2.domain.offline.OfflineDownloadPlatform191
+import com.rabie.tv2.domain.offline.OfflineDownloadSnapshot191
+import com.rabie.tv2.domain.offline.OfflineDownloadStatus191
 
-/** Android DownloadManager boundary for the offline feature. */
-internal class OfflineDownloadManagerGateway148(private val context: Context) {
+/** Maps Android integer constants at the adapter boundary; exposed internally for contract tests. */
+internal object OfflineDownloadManagerStateMapper148 {
+    fun map(id: Long, rawStatus: Int, rawReason: Int, downloaded: Long, total: Long): OfflineDownloadSnapshot191 {
+        val status = when (rawStatus) {
+            DownloadManager.STATUS_PENDING -> OfflineDownloadStatus191.PENDING
+            DownloadManager.STATUS_RUNNING -> OfflineDownloadStatus191.RUNNING
+            DownloadManager.STATUS_PAUSED -> OfflineDownloadStatus191.PAUSED
+            DownloadManager.STATUS_SUCCESSFUL -> OfflineDownloadStatus191.SUCCEEDED
+            DownloadManager.STATUS_FAILED -> OfflineDownloadStatus191.FAILED
+            else -> OfflineDownloadStatus191.UNKNOWN
+        }
+        val failure = when (rawReason) {
+            DownloadManager.ERROR_INSUFFICIENT_SPACE -> OfflineDownloadFailure191.INSUFFICIENT_SPACE
+            DownloadManager.ERROR_CANNOT_RESUME -> OfflineDownloadFailure191.CANNOT_RESUME
+            DownloadManager.ERROR_HTTP_DATA_ERROR, DownloadManager.ERROR_UNHANDLED_HTTP_CODE -> OfflineDownloadFailure191.NETWORK
+            DownloadManager.ERROR_FILE_ERROR, DownloadManager.ERROR_DEVICE_NOT_FOUND -> OfflineDownloadFailure191.STORAGE
+            else -> if (status == OfflineDownloadStatus191.FAILED) OfflineDownloadFailure191.UNKNOWN else OfflineDownloadFailure191.NONE
+        }
+        return OfflineDownloadSnapshot191(id, status, downloaded, total, failure)
+    }
+}
+
+/** Data adapter: translates Android DownloadManager rows into domain lifecycle snapshots. */
+internal class OfflineDownloadManagerGateway148(private val context: Context) : OfflineDownloadPlatform191 {
     private fun manager() = context.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
 
-    fun states(records: List<OfflineDownloads148.Record>): Map<Long, OfflineDownloads148.State> {
-        val result = HashMap<Long, OfflineDownloads148.State>()
-        if (records.isEmpty()) return result
-        manager().query(DownloadManager.Query().setFilterById(*records.map { it.id }.toLongArray()))?.use { cursor ->
+    override fun snapshots(ids: List<Long>): Map<Long, OfflineDownloadSnapshot191> {
+        if (ids.isEmpty()) return emptyMap()
+        val result = HashMap<Long, OfflineDownloadSnapshot191>()
+        manager().query(DownloadManager.Query().setFilterById(*ids.toLongArray()))?.use { cursor ->
             while (cursor.moveToNext()) {
                 val id = cursor.getLong(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_ID))
-                result[id] = OfflineDownloads148.State(
-                    cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)),
+                val rawStatus = cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
+                val rawReason = cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON))
+                result[id] = OfflineDownloadManagerStateMapper148.map(
+                    id,
+                    rawStatus,
+                    rawReason,
                     cursor.getLong(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR)),
-                    cursor.getLong(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES)),
-                    cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON))
+                    cursor.getLong(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES))
                 )
             }
         }
         return result
     }
 
-
-    fun enqueue(url: String, title: String, filename: String, headers: Map<String, String>): Long {
+    override fun enqueue(url: String, title: String, filename: String, headers: Map<String, String>): Long {
         val request = DownloadManager.Request(Uri.parse(url))
             .setTitle(title.take(160))
             .setDescription("Rabie TV — مشاهدة دون إنترنت")
@@ -39,10 +67,5 @@ internal class OfflineDownloadManagerGateway148(private val context: Context) {
         return manager().enqueue(request)
     }
 
-    fun isFailed(state: OfflineDownloads148.State): Boolean =
-        state.code == DownloadManager.STATUS_FAILED
-
-    fun remove(downloadId: Long) {
-        manager().remove(downloadId)
-    }
+    override fun remove(id: Long) { manager().remove(id) }
 }

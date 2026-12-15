@@ -1,9 +1,8 @@
-package com.rabie.tv2
+package com.rabie.tv2.domain.offline
 
 import org.junit.Assert.*;
 import org.junit.Test;
-import com.rabie.tv2.features.login.*
-import com.rabie.tv2.features.offline.core.OfflinePolicy148
+
 
 class OfflinePolicy148Test {
     private fun mp4():ByteArray = byteArrayOf(0,0,0,24)+"ftypisom".toByteArray()+ByteArray(20)

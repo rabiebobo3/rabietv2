@@ -1,7 +1,7 @@
 package com.rabie.tv2.features.offline.ui
 import com.rabie.tv2.R
 
-import android.app.DownloadManager;
+import com.rabie.tv2.domain.offline.OfflineDownloadStatus191;
 import android.content.Context;
 import android.net.Uri;
 import android.os.Bundle;
@@ -14,7 +14,7 @@ import com.rabie.tv2.core.ui.AndroidBindingContext191
 import com.rabie.tv2.core.ui.AndroidScreenHost191
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.offline.core.OfflineDownloads148
-import com.rabie.tv2.features.offline.core.OfflinePolicy148
+import com.rabie.tv2.domain.offline.OfflinePolicy148
 import com.rabie.tv2.core.storage.*
 import com.rabie.tv2.features.playback.player.*
 import com.rabie.tv2.features.playback.player.MainPlayer.seek
@@ -88,10 +88,10 @@ internal class OfflinePlayerPresentation191(host: AndroidScreenHost191) : Androi
         };return fallback()
     }
     fun onStart(callSuper: () -> Unit) {callSuper();try{
-        if(getSharedPreferences("app_settings",Context.MODE_PRIVATE).getBoolean("kids_mode",false))throw java.io.IOException("ألغِ وضع الأطفال بالرقم السري قبل فتح تنزيلاتي")
+        if(SettingsFeatureAccess191.from(this).refresh().kidsModeEnabled)throw java.io.IOException("ألغِ وضع الأطفال بالرقم السري قبل فتح تنزيلاتي")
         val record=OfflineDownloads148.records(this).firstOrNull{it.id==downloadId}?:throw java.io.IOException("التنزيل غير موجود")
         val status=OfflineDownloads148.states(this,listOf(record))[record.id]
-        if(status?.code!=DownloadManager.STATUS_SUCCESSFUL)throw java.io.IOException("التنزيل لم يكتمل بعد")
+        if(status?.status!=OfflineDownloadStatus191.SUCCEEDED)throw java.io.IOException("التنزيل لم يكتمل بعد")
         val file=OfflineDownloads148.file(this,record)
         if(!file.isFile || file.length()<16)throw java.io.IOException("الملف المحلي مفقود")
         val bytes=file.inputStream().use{val b=ByteArray(512);val n=it.read(b);if(n>0)b.copyOf(n)else byteArrayOf()}

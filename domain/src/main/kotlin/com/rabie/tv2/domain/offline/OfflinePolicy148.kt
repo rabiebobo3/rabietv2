@@ -1,4 +1,4 @@
-package com.rabie.tv2.features.offline.core
+package com.rabie.tv2.domain.offline
 
 /** Pure rules shared by preflight, library and tests. No player/Cast/rescue dependency. */
 object OfflinePolicy148 {
