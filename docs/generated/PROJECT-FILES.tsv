@@ -167,8 +167,11 @@ app/src/main/java/com/rabie/tv2/features/main/util/MainStatics.kt	app feature / 
 app/src/main/java/com/rabie/tv2/features/main/util/MainUtils.kt	app feature / main / util
 app/src/main/java/com/rabie/tv2/features/offline/README.md	app resources/configuration
 app/src/main/java/com/rabie/tv2/features/offline/binding/MainDownloadsScope191.kt	app feature / offline / binding
+app/src/main/java/com/rabie/tv2/features/offline/core/OfflineDownloadManagerGateway148.kt	app feature / offline / core
+app/src/main/java/com/rabie/tv2/features/offline/core/OfflineDownloadPreflight148.kt	app feature / offline / core
 app/src/main/java/com/rabie/tv2/features/offline/core/OfflineDownloads148.kt	app feature / offline / core
 app/src/main/java/com/rabie/tv2/features/offline/core/OfflinePolicy148.kt	app feature / offline / core
+app/src/main/java/com/rabie/tv2/features/offline/core/OfflineRecordStore148.kt	app feature / offline / core
 app/src/main/java/com/rabie/tv2/features/offline/ui/MainDownloads.kt	app feature / offline / ui
 app/src/main/java/com/rabie/tv2/features/offline/ui/OfflineLibraryActivity148.kt	app feature / offline / ui
 app/src/main/java/com/rabie/tv2/features/offline/ui/OfflineLibraryPresentation191.kt	app feature / offline / ui
