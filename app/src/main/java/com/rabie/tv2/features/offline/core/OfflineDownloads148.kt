@@ -12,6 +12,7 @@ import com.rabie.tv2.domain.offline.OfflineDownloadLifecycle191
 import com.rabie.tv2.domain.offline.OfflineDownloadOperationOwner191
 import com.rabie.tv2.domain.offline.OfflineDownloadSnapshot191
 import com.rabie.tv2.domain.offline.OfflinePolicy148
+import com.rabie.tv2.domain.offline.OfflineEnqueueAdmission191
 
 object OfflineDownloads148 {
     data class Record(val id: Long, val key: String, val title: String, val filename: String, val kind: String)
@@ -52,10 +53,11 @@ object OfflineDownloads148 {
             var queuedId:Long?=null
             try {
                 val existing=records(app).firstOrNull{it.key==key}
-                if(existing!=null){
-                    val state=states(app,listOf(existing))[existing.id]
-                    if(state!=null && state.status != com.rabie.tv2.domain.offline.OfflineDownloadStatus191.FAILED) throw java.io.IOException("العنصر موجود في تنزيلاتي بالفعل")
-                    throw java.io.IOException("يوجد تنزيل فاشل سابق؛ احذفه من تنزيلاتي ثم أعد المحاولة برابط جديد")
+                val existingStatus=existing?.let{states(app,listOf(it))[it.id]?.status}
+                when(OfflineEnqueueAdmission191.decide(existing!=null,existingStatus)){
+                    OfflineEnqueueAdmission191.Decision.PROCEED->Unit
+                    OfflineEnqueueAdmission191.Decision.ALREADY_PRESENT->throw java.io.IOException("العنصر موجود في تنزيلاتي بالفعل")
+                    OfflineEnqueueAdmission191.Decision.PREVIOUS_FAILED->throw java.io.IOException("يوجد تنزيل فاشل سابق؛ احذفه من تنزيلاتي ثم أعد المحاولة برابط جديد")
                 }
                 val safeHeaders = OfflineDownloadPreflight148.safeHeaders(headers)
                 val preflight = OfflineDownloadPreflight148.inspect(url, safeHeaders)
@@ -67,14 +69,14 @@ object OfflineDownloads148 {
                 val id = lifecycle(app).enqueue(token, url, title, filename, safeHeaders)
                 queuedId = id
                 val committed = operationOwner.whileOwned(token) {
-                    save(app, records(app) + Record(id,key,title.take(240),filename,kind))
+                    save(app, records(app) + Record(id,key,OfflineEnqueueAdmission191.storedTitle(title),filename,kind))
                 }
                 if (committed == null) throw java.io.IOException("تم إلغاء عملية التنزيل")
                 queuedId=null
                 Handler(Looper.getMainLooper()).post{Toast.makeText(app,"بدأ التنزيل؛ تابع التقدم من تنزيلاتي أو إشعار النظام",Toast.LENGTH_LONG).show()}
             }catch(e:Exception){
                 queuedId?.let { gateway(app).remove(it) }
-                val msg=e.message?.takeIf{!it.contains("http",true) && !it.contains("password",true)}?:"تعذر بدء التنزيل؛ تحقق من الاتصال أو صلاحية الرابط"
+                val msg=OfflineEnqueueAdmission191.userMessage(e.message)
                 Handler(Looper.getMainLooper()).post{Toast.makeText(app,msg,Toast.LENGTH_LONG).show()}
             }finally{operationOwner.finish(token)}
         }
