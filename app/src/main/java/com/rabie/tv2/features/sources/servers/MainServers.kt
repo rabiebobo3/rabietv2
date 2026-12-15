@@ -184,42 +184,62 @@ var e2: TextView = TextView(this); e2.setText(      "⚠️ تعذر الاتص�
 internal fun MainServersScope191.fbStr(c: DataSnapshot): String { try { var v: Any? = c.getValue(); return(if (v == null)     ""     else java.util.Objects.toString(v).trim()); } catch (e: Exception) { return       ""      ; } }
 
 internal fun MainServersScope191.parseCsvAndDisplayCloud(csvData: String, container: LinearLayout) {
-container.removeAllViews(); var servers: MutableList<ServerItem> = ArrayList(); var records: MutableList<String> = ArrayList(); var currentRecord: StringBuilder = StringBuilder(); var inQuotes: Boolean = false;
-for (i in 0 until csvData.length) { var c: Char = csvData[i]; if (c ==       '"'      ) { inQuotes = !inQuotes; currentRecord.append(c); } else if ((c ==       '\n'       || c ==       '\r'      ) && !inQuotes) { if (currentRecord.length > 0) { records.add(currentRecord.toString()); currentRecord.setLength(0); } } else currentRecord.append(c); }
-if (currentRecord.length > 0) records.add(currentRecord.toString());
-for (i in 1 until records.size) {
-var record: String = records.get(i).trim(); if (record.isEmpty()) continue
-var columns: MutableList<String>? = parseCsvLine(record); if (columns!!.size < 3) continue
-var name: String = cleanCsvValue(columns!!.get(0)); var type: String = (if (columns!!.size > 1) cleanCsvValue(columns!!.get(1)) else     ""    ); var host: String = (if (columns!!.size > 2) cleanCsvValue(columns!!.get(2)) else     ""    ); var mac: String = (if (columns!!.size > 3) cleanCsvValue(columns!!.get(3)) else     ""    )
-var appType: String = getString(R.string.server_m3u)
-if (type!!.equals(      "stalker"      , ignoreCase = true) || type!!.equals(      "mac"      , ignoreCase = true) || type!!.equals(      "portal"      , ignoreCase = true)) appType = getString(R.string.server_mac);
-else if (type!!.equals(      "xtream"      , ignoreCase = true)) appType = getString(R.string.server_xtream);
-else if (type!!.equals(      "github"      , ignoreCase = true)) appType = getString(R.string.server_github);
-else if (type!!.equals(      "m3u"      , ignoreCase = true)) appType = getString(R.string.server_m3u); else continue;
-if (name!!.isEmpty() || host!!.isEmpty()) continue;
-if (appType.equals(getString(R.string.server_mac)) && mac.isEmpty()) continue;
-host = host!!.trim()!!.replace(Regex(      "/+$"      ),     ""      ); mac = mac.trim().toUpperCase();
-servers!!.add(ServerItem(name, type, host, mac, appType));
-}
-if (servers!!.isEmpty()) { var empty: TextView = TextView(this); empty.setText(      "لا توجد سيرفرات"      ); empty.setTextColor(android.graphics.Color.GRAY); empty.setGravity(android.view.Gravity.CENTER); container.addView(empty); }
-else {
-for (server in servers!!) {
-var serverBtn: Button = Button(this); serverBtn.setText(server.name); serverBtn.setTextSize(16f); serverBtn.setAllCaps(false); serverBtn.setTextColor(android.graphics.Color.WHITE); serverBtn.setBackgroundResource(R.drawable.tab_button_style); serverBtn.setFocusable(true); serverBtn.setSingleLine(true); serverBtn.setGravity(android.view.Gravity.CENTER)
-var params: LinearLayout.LayoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT); params.setMargins(0, 8, 0, 8); serverBtn.setLayoutParams(params)
-serverBtn.setOnClickListener({ v ->
-var newServer: Server = Server(); newServer.id = UUID.randomUUID().toString(); newServer.name = server.name; newServer.type = server.appType; newServer.url = server.host; newServer.mac = server.mac; newServer.isActive =       "0"  
-var existingServers: MutableList<Server>? = getServersList(); existingServers!!.add(newServer); saveServersList(existingServers); activateServer(newServer, null)
-if (!sourceRuntime191.failover.silent) Toast.makeText(this,       "✅ تم تفعيل: "       + server.name, Toast.LENGTH_SHORT).show();
-if (serverScreen191.cloudReady && serverScreen191.cloudDialog.isShowing()) serverScreen191.cloudDialog.dismiss();
-});
-container.addView(serverBtn);
-}
-}
-}
+    container.removeAllViews()
+    val parsedServers = CloudServerCsvParser191.parse(csvData)
+    val servers = ArrayList<ServerItem>()
+    for (row in parsedServers) {
+        val appType = when (row.type.trim().lowercase(Locale.ROOT)) {
+            "stalker", "mac", "portal" -> getString(R.string.server_mac)
+            "xtream" -> getString(R.string.server_xtream)
+            "github" -> getString(R.string.server_github)
+            "m3u" -> getString(R.string.server_m3u)
+            else -> continue
+        }
+        if (row.name.isBlank() || row.host.isBlank()) continue
+        if (appType == getString(R.string.server_mac) && row.mac.isBlank()) continue
+        servers.add(ServerItem(row.name, row.type, row.host.trim().trimEnd('/'), row.mac.trim().uppercase(Locale.ROOT), appType))
+    }
 
-internal fun MainServersScope191.cleanCsvValue(value: String): String { if (value == null) return       ""      ; return value.trim().replace(Regex(      "^\"|\"$"      ),     ""      ).trim(); }
+    if (servers.isEmpty()) {
+        val empty = TextView(this)
+        empty.text = "لا توجد سيرفرات"
+        empty.setTextColor(android.graphics.Color.GRAY)
+        empty.gravity = android.view.Gravity.CENTER
+        container.addView(empty)
+        return
+    }
 
-internal fun MainServersScope191.parseCsvLine(line: String): MutableList<String> { var tokens: MutableList<String> = ArrayList(); var inQuotes: Boolean = false; var sb: StringBuilder = StringBuilder(); var i: Int = 0; while (i < line.length) { var c: Char = line[i]; if (c ==       '"'      ) { if (inQuotes && i + 1 < line.length && line[i + 1] ==       '"'      ) { sb.append(      '"'      ); i++; } else inQuotes = !inQuotes; } else if (c ==       ','       && !inQuotes) { tokens.add(sb.toString().trim()); sb.setLength(0); } else sb.append(c); i++; }; tokens.add(sb.toString().trim()); return tokens; }
+    for (server in servers) {
+        val serverBtn = Button(this)
+        serverBtn.text = server.name
+        serverBtn.textSize = 16f
+        serverBtn.isAllCaps = false
+        serverBtn.setTextColor(android.graphics.Color.WHITE)
+        serverBtn.setBackgroundResource(R.drawable.tab_button_style)
+        serverBtn.isFocusable = true
+        serverBtn.isSingleLine = true
+        serverBtn.gravity = android.view.Gravity.CENTER
+        val params = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        params.setMargins(0, 8, 0, 8)
+        serverBtn.layoutParams = params
+        serverBtn.setOnClickListener {
+            val newServer = Server()
+            newServer.id = UUID.randomUUID().toString()
+            newServer.name = server.name
+            newServer.type = server.appType
+            newServer.url = server.host
+            newServer.mac = server.mac
+            newServer.isActive = "0"
+            val existingServers = getServersList()
+            existingServers.add(newServer)
+            saveServersList(existingServers)
+            activateServer(newServer, null)
+            if (!sourceRuntime191.failover.silent) Toast.makeText(this, "✅ تم تفعيل: " + server.name, Toast.LENGTH_SHORT).show()
+            if (serverScreen191.cloudReady && serverScreen191.cloudDialog.isShowing) serverScreen191.cloudDialog.dismiss()
+        }
+        container.addView(serverBtn)
+    }
+}
 
 // === SMART CACHE SYSTEM ===
 internal fun MainServersScope191.exportHomeSummary() {

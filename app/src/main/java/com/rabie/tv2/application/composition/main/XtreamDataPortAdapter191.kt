@@ -6,69 +6,71 @@ import com.rabie.tv2.domain.catalogue.CatalogueStore191
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.sources.CatalogueReplySource191
 import com.rabie.tv2.domain.sources.XtreamSessionState191
-import com.rabie.tv2.features.sources.binding.XtreamDataPort191
+import com.rabie.tv2.features.sources.binding.*
 import com.rabie.tv2.features.sources.xtream.CatalogueJson135
 import com.rabie.tv2.data.sources.*
 
-/** Data-layer wiring kept at the application composition boundary, never in the Xtream feature. */
-internal class XtreamDataPortAdapter191(
-    private val requestsProvider: () -> SourceRequests191
-) : XtreamDataPort191 {
-    override fun fetch(
-        session: XtreamSessionState191, ttlMillis: Long,
-        online: () -> Boolean, nowMillis: () -> Long, valid: () -> Boolean,
-        encode: (String) -> String, action: String?, params: MutableMap<String, String>?,
-        onSuccess: (String) -> Unit, onError: (String?) -> Unit
-    ) {
+/** Compatibility facade; protocol workflows are implemented by independent collaborators. */
+internal class XtreamDataPortAdapter191(private val requestsProvider: () -> SourceRequests191) : XtreamDataPort191 {
+    private val requestsPort: XtreamRequestPort191 = XtreamHttpRequestAdapter191(requestsProvider)
+    private val cataloguePort: XtreamCataloguePort191 = XtreamCatalogueDataAdapter191()
+    private val episodePort: XtreamEpisodePort191 = XtreamEpisodeDataAdapter191()
+
+    override fun fetch(session: XtreamSessionState191, ttlMillis: Long,
+        online: () -> Boolean, nowMillis: () -> Long, valid: () -> Boolean, encode: (String) -> String,
+        action: String?, params: MutableMap<String, String>?, onSuccess: (String) -> Unit, onError: (String?) -> Unit) =
+        requestsPort.fetch(session, ttlMillis, online, nowMillis, valid, encode, action, params, onSuccess, onError)
+
+    override fun categoryResponse(kind: String, response: String?, session: XtreamSessionState191,
+        catalogue: CatalogueStore191<ChannelRecord>, replySource: CatalogueReplySource191, allow: (ChannelRecord) -> Boolean) =
+        cataloguePort.categoryResponse(kind, response, session, catalogue, replySource, allow)
+
+    override fun entryResponse(kind: String, response: String?, session: XtreamSessionState191,
+        catalogue: CatalogueStore191<ChannelRecord>, replySource: CatalogueReplySource191, allow: (ChannelRecord) -> Boolean) =
+        cataloguePort.entryResponse(kind, response, session, catalogue, replySource, allow)
+
+    override fun readEpisodes(response: String?, session: XtreamSessionState191, seriesId: String,
+        genreName: String, coverImage: String, encode: (String) -> String, seasonFolderId: (String) -> String,
+        exists: (String) -> Boolean, nextOrder: () -> Int, allow: (ChannelRecord) -> Boolean, emit: (ChannelRecord) -> Unit) =
+        episodePort.readEpisodes(response, session, seriesId, genreName, coverImage, encode, seasonFolderId, exists, nextOrder, allow, emit)
+}
+
+/** HTTP request workflow only. */
+internal class XtreamHttpRequestAdapter191(private val requestsProvider: () -> SourceRequests191) : XtreamRequestPort191 {
+    override fun fetch(session: XtreamSessionState191, ttlMillis: Long,
+        online: () -> Boolean, nowMillis: () -> Long, valid: () -> Boolean, encode: (String) -> String,
+        action: String?, params: MutableMap<String, String>?, onSuccess: (String) -> Unit, onError: (String?) -> Unit) {
         val requests = requestsProvider()
-        XtreamSource191(
-            session = session,
+        XtreamSource191(session = session,
             transport = VolleyCatalogueTransport(requests.requestQueue, requests.requestTag),
-            ttlMillis = ttlMillis, online = online, nowMillis = nowMillis,
-            valid = valid, encode = encode
+            ttlMillis = ttlMillis, online = online, nowMillis = nowMillis, valid = valid, encode = encode
         ).fetch(action, params, onSuccess, onError)
     }
+}
 
-    override fun categoryResponse(
-        kind: String, response: String?, session: XtreamSessionState191,
-        catalogue: CatalogueStore191<ChannelRecord>, replySource: CatalogueReplySource191,
-        allow: (ChannelRecord) -> Boolean
-    ) {
+/** Category and entry decoding; deliberately independent of HTTP execution. */
+internal class XtreamCatalogueDataAdapter191 : XtreamCataloguePort191 {
+    override fun categoryResponse(kind: String, response: String?, session: XtreamSessionState191,
+        catalogue: CatalogueStore191<ChannelRecord>, replySource: CatalogueReplySource191, allow: (ChannelRecord) -> Boolean) {
         content(session, catalogue, replySource, allow).categoryResponse(kind, response)
     }
-
-    override fun entryResponse(
-        kind: String, response: String?, session: XtreamSessionState191,
-        catalogue: CatalogueStore191<ChannelRecord>, replySource: CatalogueReplySource191,
-        allow: (ChannelRecord) -> Boolean
-    ) {
+    override fun entryResponse(kind: String, response: String?, session: XtreamSessionState191,
+        catalogue: CatalogueStore191<ChannelRecord>, replySource: CatalogueReplySource191, allow: (ChannelRecord) -> Boolean) {
         content(session, catalogue, replySource, allow).entryResponse(kind, response)
     }
-
-    private fun content(
-        session: XtreamSessionState191, catalogue: CatalogueStore191<ChannelRecord>,
-        replySource: CatalogueReplySource191, allow: (ChannelRecord) -> Boolean
-    ) = XtreamCatalogueContent191(
+    private fun content(session: XtreamSessionState191, catalogue: CatalogueStore191<ChannelRecord>,
+        replySource: CatalogueReplySource191, allow: (ChannelRecord) -> Boolean) = XtreamCatalogueContent191(
         session = session, catalogue = catalogue,
-        parser = {
-            XtreamCatalogueParser(
-                createEntry = { ChannelRecord() },
-                elements = { json -> CatalogueJson135.elements(json, replySource) },
-                encode = { Uri.encode(it) }
-            )
-        }, allow = allow
-    )
+        parser = { XtreamCatalogueParser(createEntry = { ChannelRecord() },
+            elements = { json -> CatalogueJson135.elements(json, replySource) }, encode = { Uri.encode(it) }) }, allow = allow)
+}
 
-    override fun readEpisodes(
-        response: String?, session: XtreamSessionState191, seriesId: String,
-        genreName: String, coverImage: String, encode: (String) -> String,
-        seasonFolderId: (String) -> String, exists: (String) -> Boolean,
-        nextOrder: () -> Int, allow: (ChannelRecord) -> Boolean,
-        emit: (ChannelRecord) -> Unit
-    ) {
-        XtreamEpisodeParser({ ChannelRecord() }, encode).read(
-            response, session.xtreamHost, session.xtreamUsername, session.xtreamPassword,
-            seriesId, genreName, coverImage, seasonFolderId, exists, nextOrder, allow, emit
-        )
+/** Series episode and season mapping only. */
+internal class XtreamEpisodeDataAdapter191 : XtreamEpisodePort191 {
+    override fun readEpisodes(response: String?, session: XtreamSessionState191, seriesId: String,
+        genreName: String, coverImage: String, encode: (String) -> String, seasonFolderId: (String) -> String,
+        exists: (String) -> Boolean, nextOrder: () -> Int, allow: (ChannelRecord) -> Boolean, emit: (ChannelRecord) -> Unit) {
+        XtreamEpisodeParser({ ChannelRecord() }, encode).read(response, session.xtreamHost, session.xtreamUsername,
+            session.xtreamPassword, seriesId, genreName, coverImage, seasonFolderId, exists, nextOrder, allow, emit)
     }
 }

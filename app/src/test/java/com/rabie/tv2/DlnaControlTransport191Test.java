@@ -113,6 +113,20 @@ public class DlnaControlTransport191Test {
         assertFalse(worker.isAlive()); assertEquals(-1, result[0]); assertTrue(c.disconnected);
     }
 
+    @Test public void closedTransportRejectsNewCommandsWithoutOpeningNetwork() {
+        int[] opens = {0};
+        DlnaControlTransport191 t = new DlnaControlTransport191(url -> { opens[0]++; return new Connection(); }, error -> {});
+        long beforeClose = t.beginCommand();
+        t.close();
+        assertFalse(t.isCurrentCommand(beforeClose));
+        assertTrue(t.isClosed());
+        long staleReferenceTicket = t.beginCommand();
+        assertEquals(-1, t.post(staleReferenceTicket, "url", "Play", ""));
+        assertEquals(0, opens[0]);
+        t.close();
+        assertTrue(t.isClosed());
+    }
+
     @Test public void newCommandRetiresPreviousConnection() throws Exception {
         // Register a connection by blocking the response phase.
         final java.util.concurrent.CountDownLatch entered = new java.util.concurrent.CountDownLatch(1);

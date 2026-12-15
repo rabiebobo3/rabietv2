@@ -7,7 +7,7 @@ owner = read('app/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureS
 composition = read('app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt')
 checks = {
  'feature session owns control and discovery': 'val control = DlnaControlTransport191' in owner and 'val discovery = DlnaDiscovery191' in owner,
- 'feature close cancels SOAP and closes SSDP': 'control.cancelCommand()' in owner and 'discovery.close()' in owner,
+ 'feature close permanently retires SOAP and closes SSDP': 'control.close()' in owner and 'discovery.close()' in owner,
  'composition delegates both accessors to one screen-scoped session': 'private val dlnaFeatureSession191 =' in composition and 'get() = dlnaFeatureSession191.control' in composition and 'get() = dlnaFeatureSession191.discovery' in composition,
  'screen destruction closes the feature session': 'dlnaFeatureSession191.close()' in composition,
 }

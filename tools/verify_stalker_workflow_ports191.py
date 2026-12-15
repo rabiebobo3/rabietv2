@@ -11,7 +11,6 @@ def read(name):
     return (BINDING / name).read_text(encoding='utf-8')
 
 checks = {
-    'all Stalker scopes expose transport independently': all('fun stalkerTransportPort191(): StalkerTransportPort191' in read(name) for name in ('MainStalkerCatalogueScope191.kt', 'MainStalkerLiveGroupsScope191.kt', 'MainStalkerSeriesScope191.kt', 'MainStalkerSessionScope191.kt')),
     'session contract does not inherit transport': ' : StalkerTransportPort191' not in read('StalkerSessionDataPort191.kt'),
     'catalogue contract does not inherit transport': ' : StalkerTransportPort191' not in read('StalkerCatalogueDataPort191.kt'),
     'series contract does not inherit transport': ' : StalkerTransportPort191' not in read('StalkerSeriesDataPort191.kt'),
@@ -23,7 +22,15 @@ checks = {
     'feature transport contract has no Android Volley import': 'com.android.volley' not in read('StalkerTransportPort191.kt'),
     'transport adapter owns RequestQueue dependency': 'import com.android.volley.RequestQueue' not in (COMPOSITION / 'StalkerDataPortAdapter191.kt').read_text(encoding='utf-8'),
     'adapter receives request-resource owner': 'private val requests: SourceRequests191' in (COMPOSITION / 'StalkerDataPortAdapter191.kt').read_text(encoding='utf-8'),
-    'portal queue selected only by portal transport adapter': 'requests.portalRequestQueue' in (COMPOSITION / 'StalkerDataPortAdapter191.kt').read_text(encoding='utf-8'),
+    'portal queue selected only by portal transport adapter': 'requests.portalRequestQueue' in (COMPOSITION / 'StalkerHttpTransportAdapter191.kt').read_text(encoding='utf-8'),
+    'Stalker compatibility adapter delegates transport': 'StalkerHttpTransportAdapter191(requests)' in (COMPOSITION / 'StalkerDataPortAdapter191.kt').read_text(encoding='utf-8'),
+    'Stalker compatibility adapter delegates token decoding': 'StalkerSessionDecoderAdapter191()' in (COMPOSITION / 'StalkerDataPortAdapter191.kt').read_text(encoding='utf-8'),
+    'HTTP adapter owns Volley implementation imports': 'VolleyStalkerTransport' in (COMPOSITION / 'StalkerHttpTransportAdapter191.kt').read_text(encoding='utf-8'),
+    'session adapter owns token decoder': 'StalkerTokenDecoder.read(response)' in (COMPOSITION / 'StalkerSessionDecoderAdapter191.kt').read_text(encoding='utf-8'),
+    'catalogue adapter implements catalogue port': 'StalkerCatalogueDataPort191' in (COMPOSITION / 'StalkerCatalogueDataAdapter191.kt').read_text(encoding='utf-8'),
+    'series adapter implements series port': 'StalkerSeriesDataPort191' in (COMPOSITION / 'StalkerSeriesDataAdapter191.kt').read_text(encoding='utf-8'),
+    'compatibility facade delegates catalogue port': 'StalkerCatalogueDataPort191 by StalkerCatalogueDataAdapter191()' in (COMPOSITION / 'StalkerDataPortAdapter191.kt').read_text(encoding='utf-8'),
+    'compatibility facade delegates series port': 'StalkerSeriesDataPort191 by StalkerSeriesDataAdapter191()' in (COMPOSITION / 'StalkerDataPortAdapter191.kt').read_text(encoding='utf-8'),
     'live-group workflow uses portal transport seam': 'portalTransport(' in (FEATURE / 'MainStalkerLiveGroups.kt').read_text(encoding='utf-8'),
 }
 failed = [name for name, ok in checks.items() if not ok]

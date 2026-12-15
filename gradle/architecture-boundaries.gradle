@@ -121,8 +121,12 @@ tasks.register('verifyMainScreenArchitecture') {
         def adapter = new File(base, 'application/composition/main/XtreamDataPortAdapter191.kt').getText('UTF-8')
         if (!adapter.contains('CatalogueJson135.elements(') || !adapter.contains('XtreamCatalogueContent191('))
             throw new GradleException('Audited Xtream helper delegation is missing')
-        if (methods != 352) throw new GradleException('Screen method coverage changed: ' + methods + '; update audited contract inventory deliberately')
-        logger.lifecycle('Main screen capability boundary: 54 contracts / 352 methods plus 2 helper delegations PASS')
+        // CSV line/value helpers moved out of the screen scope into the pure parser.
+        def csvScreen = new File(base, 'features/sources/servers/MainServers.kt').getText('UTF-8')
+        if (!csvScreen.contains('CloudServerCsvParser191.parse(csvData)') || csvScreen.contains('parseCsvLine(') || csvScreen.contains('cleanCsvValue('))
+            throw new GradleException('Cloud CSV parser delegation is missing')
+        if (methods != 350) throw new GradleException('Screen method coverage changed: ' + methods + '; update audited contract inventory deliberately')
+        logger.lifecycle('Main screen capability boundary: 54 contracts / 350 methods plus Xtream and CSV helper delegations PASS')
     }
 }
 tasks.named('preBuild') { dependsOn 'verifyMainScreenArchitecture' }
@@ -249,7 +253,7 @@ tasks.register('verifyFeatureSessionOwnership') {
         ])
         if (playerOwner =~ /(?m)^\s*import\s+(android|androidx)\./) throw new GradleException('Domain player owner must remain platform independent')
         requireAll('app/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt', ['val sdk = CastSessionOwner191()', 'fun close()'])
-        requireAll('app/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt', ['val control = DlnaControlTransport191', 'val discovery = DlnaDiscovery191', 'control.cancelCommand()', 'discovery.close()'])
+        requireAll('app/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt', ['val control = DlnaControlTransport191', 'val discovery = DlnaDiscovery191', 'control.close()', 'discovery.close()'])
         ['playbackFeatureSession191', 'catalogueFeatureSession191', 'sourceFeatureSession191', 'castFeatureSession191', 'dlnaFeatureSession191'].each { owner ->
             if (!composition.contains('private val ' + owner + ' =')) throw new GradleException('Main screen must construct its own ' + owner)
         }

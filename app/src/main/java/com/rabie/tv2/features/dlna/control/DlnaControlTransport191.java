@@ -5,9 +5,6 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.Charset;
-import com.rabie.tv2.core.memory.*;
-import com.rabie.tv2.core.storage.*;
-import com.rabie.tv2.presentation.adapters.*;
 
 /** Owns SOAP control transport and its diagnostic state; has no Android/UI dependency. */
 public final class DlnaControlTransport191 {
@@ -18,6 +15,7 @@ public final class DlnaControlTransport191 {
     private final java.util.concurrent.atomic.AtomicLong commandRevision = new java.util.concurrent.atomic.AtomicLong();
     private final Object commandLock = new Object();
     private HttpURLConnection activeConnection;
+    private boolean closed;
     public long beginCommand() {
         synchronized (commandLock) {
             long ticket = commandRevision.incrementAndGet();
@@ -25,10 +23,23 @@ public final class DlnaControlTransport191 {
             return ticket;
         }
     }
-    public boolean isCurrentCommand(long ticket) { return commandRevision.get() == ticket; }
+    public boolean isCurrentCommand(long ticket) {
+        synchronized (commandLock) { return !closed && commandRevision.get() == ticket; }
+    }
+    /** Cancels the current command but leaves this screen-scoped transport reusable. */
     public void cancelCommand() {
         synchronized (commandLock) { commandRevision.incrementAndGet(); disconnectActiveLocked(); }
     }
+    /** Permanently retires this owner; stale references can no longer start network work. */
+    public void close() {
+        synchronized (commandLock) {
+            if (closed) return;
+            closed = true;
+            commandRevision.incrementAndGet();
+            disconnectActiveLocked();
+        }
+    }
+    public boolean isClosed() { synchronized (commandLock) { return closed; } }
     private void disconnectActiveLocked() {
         HttpURLConnection connection = activeConnection;
         activeConnection = null;
@@ -63,13 +74,13 @@ public final class DlnaControlTransport191 {
         final String commandService;
         try {
             synchronized (commandLock) {
-                if (commandRevision.get() != ticket) return -1;
+                if (closed || commandRevision.get() != ticket) return -1;
                 lastAction = action;
                 commandService = serviceType;
             }
             connection = connections.open(controlUrl);
             synchronized (commandLock) {
-                if (commandRevision.get() != ticket) { connection.disconnect(); return -1; }
+                if (closed || commandRevision.get() != ticket) { connection.disconnect(); return -1; }
                 activeConnection = connection;
             }
             connection.setRequestMethod("POST");

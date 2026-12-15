@@ -11,7 +11,7 @@ internal class DlnaFeatureSession191(
     val discovery = DlnaDiscovery191(diagnostics = diagnostics)
 
     fun close() {
-        control.cancelCommand()
+        control.close()
         discovery.close()
     }
 }
