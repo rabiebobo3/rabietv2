@@ -14,6 +14,7 @@ import com.rabie.tv2.features.home.HomeActivity
 import com.rabie.tv2.features.offline.ui.*
 import com.rabie.tv2.features.offline.ui.OfflineLibraryActivity148
 import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.core.storage.SettingsFeatureAccess191
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.sources.m3u.*
 
@@ -37,7 +38,7 @@ else if (which == 8) { if(playbackResources191.channelReady) askDownload148(play
         } }
         override fun setKidsMode(enable: Boolean) {
             screen.navigationState191.isKidsMode = enable
-            screen.screenPreferences191.settingsPref.edit().putBoolean("kids_mode", screen.navigationState191.isKidsMode).apply()
+            com.rabie.tv2.core.storage.SettingsFeatureAccess191.from(screen.screenPreferences191.settingsPref).setKidsModeEnabled(enable)
         }
         override fun reloadData() { screen.loadData() }
         override fun beforeShow(dialog: AlertDialog) { screen.animateDialogShow(dialog) }

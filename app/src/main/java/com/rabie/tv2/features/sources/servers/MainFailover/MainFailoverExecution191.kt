@@ -138,13 +138,10 @@ readiness.start(playback.name, playback.type, playback.position);
 
 internal fun MainFailoverScope191.replayOnFailover(name: String, type: String, pos: Long) {
 try {
-var normS: String = name.toLowerCase().replace(" ", "").replace("|", "")
-var best: Ch? = null
-synchronized(catalogueStore191.database) {
-for (c in databaseSnapshot136()) { if (c.isDeleted || !getT(c).equals(type)) continue; var n: String = c.n.toLowerCase().replace(" ", "").replace("|", ""); if (n.equals(normS)) { best = c; break } }
-if (best == null) { for (c in databaseSnapshot136()) { if (c.isDeleted || !getT(c).equals(type)) continue; var n: String = c.n.toLowerCase().replace(" ", "").replace("|", ""); if ((!n.isEmpty() && (n.contains(normS) || normS.contains(n)))) { best = c; break } } }
+val best: Ch? = synchronized(catalogueStore191.database) {
+    com.rabie.tv2.domain.sources.FailoverChannelMatcher191.find(databaseSnapshot136(), name, type)
 }
-if (best != null) {  actuallyPlayChannel(best!!, -1, false, pos); }
+if (best != null) { actuallyPlayChannel(best!!, -1, false, pos); }
 else { failoverNext("القناة غير موجودة على البديل"); }
 } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
 }

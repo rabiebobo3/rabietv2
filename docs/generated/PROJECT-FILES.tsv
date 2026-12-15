@@ -35,6 +35,7 @@ app/src/main/java/com/rabie/tv2/core/storage/FirebaseValues191.kt	app core / sto
 app/src/main/java/com/rabie/tv2/core/storage/HomePicksPreferences191.kt	app core / storage
 app/src/main/java/com/rabie/tv2/core/storage/PersonalLibraryPreferences191.kt	app core / storage
 app/src/main/java/com/rabie/tv2/core/storage/ScreenPreferences191.kt	app core / storage
+app/src/main/java/com/rabie/tv2/core/storage/SettingsFeatureAccess191.kt	app core / storage
 app/src/main/java/com/rabie/tv2/core/ui/AndroidActivityHost191.kt	app core / ui
 app/src/main/java/com/rabie/tv2/core/ui/AndroidScreenHost191.kt	app core / ui
 app/src/main/java/com/rabie/tv2/core/ui/BindingCache191.kt	app core / ui
@@ -417,6 +418,7 @@ data/src/main/java/com/rabie/tv2/data/catalogue/FileSmartCacheRepository.kt	data
 data/src/main/java/com/rabie/tv2/data/catalogue/GsonSmartCacheCodec.kt	data / catalogue
 data/src/main/java/com/rabie/tv2/data/catalogue/StoredOrderRepository.kt	data / catalogue
 data/src/main/java/com/rabie/tv2/data/home/HomeBackgroundRepository191.kt	data / home
+data/src/main/java/com/rabie/tv2/data/settings/SharedPreferencesSettingsRepository191.kt	data / settings
 data/src/main/java/com/rabie/tv2/data/sources/CatalogueReplySource.kt	data / sources
 data/src/main/java/com/rabie/tv2/data/sources/CatalogueStringRequest.java	data / sources
 data/src/main/java/com/rabie/tv2/data/sources/CrossSourceSearch191.kt	data / sources
@@ -476,6 +478,7 @@ domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CataloguePageCoordinator.k
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueSessionCoordinator.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueStore191.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uEpisodeClassifier191.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uPlaylistParser.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uRecord.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/OrderRepository.kt	domain / catalogue
@@ -513,9 +516,11 @@ domain/src/main/kotlin/com/rabie/tv2/domain/screen/SessionLifecycle191.kt	domain
 domain/src/main/kotlin/com/rabie/tv2/domain/search/CatalogueSearch191.kt	domain / search
 domain/src/main/kotlin/com/rabie/tv2/domain/search/SearchSession191.kt	domain / search
 domain/src/main/kotlin/com/rabie/tv2/domain/search/TmdbQuery191.kt	domain / search
+domain/src/main/kotlin/com/rabie/tv2/domain/settings/SettingsFeatureSession191.kt	domain / settings
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/CancellablePlaylistDownloader191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/CatalogueReplySource191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/FailoverActivationCoordinator.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/FailoverChannelMatcher191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/FailoverReadinessPoller.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/FailoverRetryGate.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/FailoverState.kt	domain / sources
@@ -525,6 +530,7 @@ domain/src/main/kotlin/com/rabie/tv2/domain/sources/LiveLinkFlight.kt	domain / s
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/PlaylistDownloader.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/PlaylistLoadIdentity191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/PlaylistRequestOwner191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/RescueChannelMatcher191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/ScopedTextTransport191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/ServerRepository.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/ServerVerification191.kt	domain / sources

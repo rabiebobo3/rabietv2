@@ -36,6 +36,7 @@ import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.sources.m3u.*
 import com.rabie.tv2.core.ui.rvOf
 
+import com.rabie.tv2.core.storage.SettingsFeatureAccess191
 // ═══════════════════════════════════════════════════════════════════
 // MainRefresh.kt — تحديث بيانات السيرفر وحفظ/استعادة سياق التصفح (إصلاح v156/v151)
 // (دوال امتداد على نطاقات ربط الكتالوج؛ لا تعتمد على Activity مباشرة)
@@ -140,7 +141,7 @@ internal fun MainRefreshScope191.finishRefresh151(success:Boolean) {
 }
 
 internal fun MainRefreshScope191.refreshPanelThenLoad151(server:Server,generation:Int){
-    val assigned=(screenPreferences191.settingsPref.getString("assigned_ids","")?:"").split(",").map{it.trim()}
+    val assigned=(SettingsFeatureAccess191.readString(screenPreferences191.settingsPref, "assigned_ids", "")).split(",").map{it.trim()}
     val synthetic=server.id.startsWith("fb_")
     fun valid()=catalogueRefreshState191.valid191(generation, { sourceRuntime191.activeServerId }, { isFinishing })
     fun load(s:Server){

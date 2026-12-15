@@ -28,6 +28,7 @@ import com.rabie.tv2.features.offline.ui.*
 import com.rabie.tv2.features.sources.servers.*
 import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.core.storage.SettingsFeatureAccess191
 import com.rabie.tv2.features.library.*
 import com.rabie.tv2.features.main.navigation.*
 import com.rabie.tv2.features.main.ui.MainUi.*
@@ -42,7 +43,7 @@ val screen = this
 return object : ItemRowEvents191<Ch> {
     override val mode get() = screen.catalogueScreenState.mode
     override val dragPosition get() = screen.navigationState191.itemDragPos
-    override fun resume(c: Ch): Long = screen.screenPreferences191.settingsPref.getLong("pos_" + screen.posKey(c), 0) ?: 0L
+    override fun resume(c: Ch): Long = SettingsFeatureAccess191.readLong(screen.screenPreferences191.settingsPref, "pos_" + screen.posKey(c), 0L)
     override fun type(c: Ch): String = com.rabie.tv2.core.ui.getT(c)
     override fun formatTime(value: Long): String = screen.formatTime(value)
 override fun focus(adapter: CatalogueItemAdapter191<Ch>, h: RecyclerView.ViewHolder, name: TextView?, c: Ch, resumePos: Long, v: View, hasFocus: Boolean) { with(screen) { with(adapter) { if (hasFocus) { if (catalogueScreenState.mode.equals("live")) { try { name!!.setTextColor(0xFFFFE29A.toInt()) } catch (eN: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eN) } }; v.animate().scaleX(1.05f).scaleY(1.05f).setDuration(120).start(); if (android.os.Build.VERSION.SDK_INT >= 23) { try { var gl: android.graphics.drawable.GradientDrawable = android.graphics.drawable.GradientDrawable(); gl.setColor(android.graphics.Color.parseColor(      "#2BF5C542"      )); gl.setStroke(4, android.graphics.Color.parseColor(      "#F5C542"      )); gl.setCornerRadius(20f); v.setForeground(gl); } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) } }; if (screenViews191.ready_tTitle) screenViews191.tTitle.setText(c.n); if (screenViews191.ready_tDesc) { var epgN: String = (navigationState191.epgNowCache[c.id] ?: "") ?: ""; screenViews191.tDesc.setText(c.g + ((if (epgN == null)     ""     else     " • "       + epgN))); }; if (screenViews191.ready_tResumeInfo) { if (resumePos > 10000 && !getT(c).equals(      "live"      )) screenViews191.tResumeInfo.setText(      "▶ متابعة: "       + formatTime(resumePos)); else screenViews191.tResumeInfo.setText(      ""      ); } }
@@ -126,7 +127,7 @@ if (which == 0) {
 internal fun MainAdapterEvents191Scope191.sideRowEvents191(): SideRowEvents191<Ch> {
 val screen = this
 return object : SideRowEvents191<Ch> {
-    override fun resume(c: Ch): Long = screen.screenPreferences191.settingsPref.getLong("pos_" + screen.posKey(c), 0) ?: 0L
+    override fun resume(c: Ch): Long = SettingsFeatureAccess191.readLong(screen.screenPreferences191.settingsPref, "pos_" + screen.posKey(c), 0L)
     override fun type(c: Ch): String = com.rabie.tv2.core.ui.getT(c)
     override fun formatTime(value: Long): String = screen.formatTime(value)
     override fun click(c: Ch, v: View) { with(screen) {   hideSidePanelFull();

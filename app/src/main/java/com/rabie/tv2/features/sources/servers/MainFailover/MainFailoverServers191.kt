@@ -27,6 +27,7 @@ import com.rabie.tv2.core.diagnostics.Diag
 import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.sources.m3u.*
 
+import com.rabie.tv2.core.storage.SettingsFeatureAccess191
 // ═══════════════════════════════════════════════════════════════════
 // MainFailover.kt — السيرفرات الاحتياطية والتحويل عند الفشل
 // (دوال امتداد على MainActivity: نُقلت حرفياً من MainActivity.kt بلا تغيير في المنطق)
@@ -59,7 +60,7 @@ var ref = com.google.firebase.database.FirebaseDatabase.getInstance().getReferen
 ref.get().addOnSuccessListener({ snap ->
 try {
 var v: String = (if (snap.getValue() != null) snap.getValue().toString() else "")
-if (v.isEmpty()) screenPreferences191.settingsPref.edit().putString("assigned_ids", "").apply()
+if (v.isEmpty()) SettingsFeatureAccess191.write(screenPreferences191.settingsPref, "assigned_ids", com.rabie.tv2.domain.settings.SettingValue191.Text(""))
 if (!v.isEmpty()) {
 var ids: MutableList<String> = ArrayList()
 for (x in v.split(",")) ids.add(x.trim());
@@ -94,10 +95,10 @@ for (x in ids) { for (s4 in latest) if (s4.id.equals(x) && !ord2.contains(s4)) o
 // صارم: قائمة المشترك فقط — لا سرفرات أخرى أبداً
 if (!latest.isEmpty()) { var keep: MutableList<Server> = ArrayList(); for (s5 in ord2) keep.add(s5); ord2 = keep }
 sourceRuntime191.failover.servers = ord2;
-var csvA: String = ""; for (iA in 0 until ids.size) { if (iA > 0) csvA += ","; csvA += ids.get(iA) }; screenPreferences191.settingsPref.edit().putString("assigned_ids", csvA).apply()
+var csvA: String = ""; for (iA in 0 until ids.size) { if (iA > 0) csvA += ","; csvA += ids.get(iA) }; SettingsFeatureAccess191.write(screenPreferences191.settingsPref, "assigned_ids", com.rabie.tv2.domain.settings.SettingValue191.Text(csvA))
 for (i2 in 0 until ord2.size) if (ord2.get(i2).id.equals(sourceRuntime191.activeServerId)) sourceRuntime191.failover.index = i2;
 var inA: Boolean = false; for (s6 in ord2) if (s6.id.equals(sourceRuntime191.activeServerId)) { inA = true; break }
-if (!ord2.isEmpty() && !inA) { var first: Server = ord2.get(0); sourceRuntime191.activeServerId = first.id; screenPreferences191.serverPref.edit().putString("active_server", sourceRuntime191.activeServerId).apply(); var allS: MutableList<Server> = getServersList(); for (x in allS) x.isActive = (if (x.id.equals(sourceRuntime191.activeServerId)) "1" else "0"); saveServersList(allS); sourceRuntime191.failover.index = 0; navigationState191.forceReload = true; addDebug("🔒 الالتزام بسرفر الحساب: " + first.name); try { loadData() } catch (eL9: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eL9) } }
+if (!ord2.isEmpty() && !inA) { var first: Server = ord2.get(0); sourceRuntime191.activeServerId = first.id; SettingsFeatureAccess191.write(screenPreferences191.serverPref, "active_server", com.rabie.tv2.domain.settings.SettingValue191.Text(sourceRuntime191.activeServerId)); var allS: MutableList<Server> = getServersList(); for (x in allS) x.isActive = (if (x.id.equals(sourceRuntime191.activeServerId)) "1" else "0"); saveServersList(allS); sourceRuntime191.failover.index = 0; navigationState191.forceReload = true; addDebug("🔒 الالتزام بسرفر الحساب: " + first.name); try { loadData() } catch (eL9: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eL9) } }
 addDebug("Failover list: " + ord2.size + " servers")
 } else {
     inlinePanelServer(id)

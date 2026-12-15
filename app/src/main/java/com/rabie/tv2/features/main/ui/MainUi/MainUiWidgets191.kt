@@ -53,7 +53,7 @@ if (screenViews191.ready_floatingPermanent) { screenViews191.floatingPermanent.s
 internal fun MainUiScope191.applyBackground(bgName: String) {
 if (!screenViews191.ready_rootLayout) screenViews191.rootLayout = findViewById(R.id.root_layout);
 var resId: Int = navigationState191.backgroundMap.get(bgName) ?: 0
-if (resId != null) { screenViews191.rootLayout.setBackgroundResource(resId); screenPreferences191.settingsPref.edit().putString(      "background"      , bgName).apply(); }
+if (resId != null) { screenViews191.rootLayout.setBackgroundResource(resId); com.rabie.tv2.core.storage.SettingsFeatureAccess191.write(screenPreferences191.settingsPref, "background", com.rabie.tv2.domain.settings.SettingValue191.Text(bgName)); }
 }
 
 
