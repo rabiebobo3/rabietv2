@@ -36,8 +36,6 @@ import com.rabie.tv2.features.main.runtime.AndroidInputExtras191
 import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.features.playback.smart.*
 import com.rabie.tv2.features.playback.smart.AndroidHeartbeatTaskScheduler191
-import com.rabie.tv2.features.sources.servers.ServerScreenResources191
-import com.rabie.tv2.features.sources.servers.HttpServerReachabilityProbe191
 import com.rabie.tv2.features.sources.servers.SourceRequests191
 import com.rabie.tv2.core.concurrency.CoalescingTask
 import com.rabie.tv2.core.diagnostics.Diag
@@ -136,8 +134,8 @@ internal val catalogueRefreshState191 get() = catalogueFeatureSession191.refresh
 internal val stalkerScreen191 get() = catalogueFeatureSession191.stalkerScreen
 internal val searchSession191 get() = catalogueFeatureSession191.search
 internal val personalLibrary191 get() = catalogueFeatureSession191.personalLibrary
-internal val serverScreen191 = ServerScreenResources191()
-internal val serverReachabilityProbe191 by lazy { HttpServerReachabilityProbe191() }
+internal val serverScreen191 get() = sourceFeatureSession191.screenResources
+internal val serverReachabilityProbe191 get() = sourceFeatureSession191.reachabilityProbe
 private val playbackFeatureSession191 = com.rabie.tv2.features.playback.session.PlaybackFeatureSession191()
 internal val playbackPlayerOwner191 get() = playbackFeatureSession191.playerOwner
 internal val novaSession191 get() = playbackFeatureSession191.nova
@@ -225,7 +223,7 @@ internal val cacheSaveCoordinator by lazy {
     fun start(superCall: () -> Unit) = screenLifecycle191.start(superCall)
     fun resume(superCall: () -> Unit) = screenLifecycle191.resume(superCall)
     fun destroy(superCall: () -> Unit) {
-        serverReachabilityProbe191.close(); serverScreen191.close(); dlnaFeatureSession191.close(); castFeatureSession191.close()
+        sourceFeatureSession191.close(); dlnaFeatureSession191.close(); castFeatureSession191.close()
         catalogueFeatureSession191.closeSearch(); screenViews191.closeLists(); screenLifecycle191.destroy(superCall)
     }
 }

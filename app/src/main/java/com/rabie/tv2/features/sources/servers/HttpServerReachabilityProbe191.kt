@@ -7,7 +7,7 @@ import java.util.Collections
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
-/** Android/JVM transport adapter. One instance is owned by a screen composition. */
+/** Android/JVM transport adapter. One instance is owned by the per-screen source session. */
 internal class HttpServerReachabilityProbe191 : ServerReachabilityProbe191 {
     private val closed = AtomicBoolean(false)
     private val executor = Executors.newFixedThreadPool(2) { task ->
