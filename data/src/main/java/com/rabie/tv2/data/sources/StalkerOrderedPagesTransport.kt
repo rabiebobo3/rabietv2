@@ -9,7 +9,12 @@ import org.json.JSONObject;
  * Source ownership/cancellation remains in the upstream activation lease.
  */
 class StalkerOrderedPagesTransport(private val upstream: TextRequestTransport) : TextRequestTransport {
-    override fun get(url: String, onSuccess: (String) -> Unit, onError: (String?) -> Unit) {
+    override fun get(url: String, onSuccess: (String) -> Unit, onError: (String?) -> Unit) =
+        getProgressively(url, {}, onSuccess, onError)
+
+    /** Page callbacks are provisional; only onSuccess certifies a complete candidate. */
+    fun getProgressively(url: String, onPage: (String) -> Unit,
+                         onSuccess: (String) -> Unit, onError: (String?) -> Unit) {
         if (!url.contains("action=get_ordered_list") || !Regex("[?&]p=1(?:&|$)").containsMatchIn(url)) {
             upstream.get(url, onSuccess, onError); return
         }
@@ -56,6 +61,12 @@ class StalkerOrderedPagesTransport(private val upstream: TextRequestTransport) :
                     } else if (expectedTotal != null && (total != expectedTotal || pages != expectedPages)) {
                         fail("ordered-list metadata changed"); return@response
                     }
+                    // Do not publish a final page whose count contradicts the portal metadata.
+                    if (expectedTotal != null && all.length().toLong() > expectedTotal!!) { fail("ordered-list exceeds total"); return@response }
+                    if (pages != null && number >= pages && expectedTotal != null && all.length().toLong() != expectedTotal) { fail("incomplete ordered-list total"); return@response }
+                    if (pages != null && number < pages && items.length() == 0) { fail("ordered-list ended before metadata total"); return@response }
+                    onPage(response)
+                    if (terminal) return@response
                     if (pages != null && number < pages && items.length() > 0) page(number + 1)
                     else if (pages != null && number < pages) fail("ordered-list ended before metadata total")
                     else deliver()

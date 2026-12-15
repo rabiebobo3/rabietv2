@@ -10,9 +10,10 @@ class PlaybackCommandOwner191 {
     enum class State { IDLE, ACTIVE, PAUSED, STOPPED, DESTROYED }
     enum class Command { PLAY, PAUSE, STOP, SWITCH }
 
-    data class Ticket internal constructor(val generation: Long, val command: Command, val target: String?)
+    class Ticket internal constructor(val generation: Long, val command: Command, val target: String?, internal val issuer: Any)
 
     private val monitor = Any()
+    private val issuer = Any()
     private var generation = 0L
     private var state = State.IDLE
     private var currentTarget: String? = null
@@ -33,12 +34,12 @@ class PlaybackCommandOwner191 {
         val callbacks: List<() -> Unit>
         val next: Ticket
         synchronized(monitor) {
-            if (state == State.DESTROYED || ticket.generation != generation) return null
+            if (state == State.DESTROYED || ticket.issuer !== issuer || ticket.generation != generation) return null
             generation++
             callbacks = cancellations.values.flatMap { it }
             cancellations.clear()
             state = State.ACTIVE
-            next = Ticket(generation, Command.PLAY, currentTarget)
+            next = Ticket(generation, Command.PLAY, currentTarget, issuer)
         }
         callbacks.forEach { cancel -> try { cancel() } catch (_: Exception) { } }
         return next
@@ -55,7 +56,7 @@ class PlaybackCommandOwner191 {
             callbacks = cancellations.values.flatMap { it }
             cancellations.clear()
             state = next
-            ticket = Ticket(generation, command, currentTarget)
+            ticket = Ticket(generation, command, currentTarget, issuer)
         }
         callbacks.forEach { cancel -> try { cancel() } catch (_: Exception) { } }
         return ticket
@@ -71,7 +72,7 @@ class PlaybackCommandOwner191 {
             cancellations.clear()
             if (command == Command.SWITCH) currentTarget = target
             state = next
-            ticket = Ticket(generation, command, target)
+            ticket = Ticket(generation, command, target, issuer)
         }
         callbacks.forEach { cancel -> try { cancel() } catch (_: Exception) { } }
         return ticket
@@ -79,18 +80,18 @@ class PlaybackCommandOwner191 {
 
     /** Registers transport cancellation only while the ticket still owns the current generation. */
     fun registerCancellation(ticket: Ticket, cancel: () -> Unit): Boolean = synchronized(monitor) {
-        if (state == State.DESTROYED || ticket.generation != generation) return@synchronized false
+        if (state == State.DESTROYED || ticket.issuer !== issuer || ticket.generation != generation) return@synchronized false
         cancellations.getOrPut(ticket.generation) { mutableListOf() }.add(cancel)
         true
     }
 
     fun isCurrent(ticket: Ticket): Boolean = synchronized(monitor) {
-        state != State.DESTROYED && ticket.generation == generation
+        state != State.DESTROYED && ticket.issuer === issuer && ticket.generation == generation
     }
 
     /** A callback must pass this gate before it mutates playback/session state. */
     fun deliverIfCurrent(ticket: Ticket, action: () -> Unit): Boolean = synchronized(monitor) {
-        if (state == State.DESTROYED || ticket.generation != generation) return@synchronized false
+        if (state == State.DESTROYED || ticket.issuer !== issuer || ticket.generation != generation) return@synchronized false
         action()
         true
     }
@@ -112,7 +113,7 @@ class PlaybackCommandOwner191 {
             callbacks = cancellations.values.flatMap { it }
             cancellations.clear()
             if (state == State.ACTIVE) state = State.PAUSED
-            ticket = Ticket(generation, Command.PAUSE, currentTarget)
+            ticket = Ticket(generation, Command.PAUSE, currentTarget, issuer)
         }
         callbacks.forEach { cancel -> try { cancel() } catch (_: Exception) { } }
         return ticket

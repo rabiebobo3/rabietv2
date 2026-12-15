@@ -8,6 +8,19 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 
 class PlaybackCommandOwner191Test {
+    @Test fun ticketsCannotCrossSessionOwnersEvenWithMatchingGenerations() {
+        val a = PlaybackCommandOwner191()
+        val b = PlaybackCommandOwner191()
+        val ticketA = a.beginSwitch("a")
+        val ticketB = b.beginSwitch("b")
+        assertEquals(ticketA.generation, ticketB.generation)
+        assertFalse(b.isCurrent(ticketA))
+        assertFalse(b.registerCancellation(ticketA) { fail("foreign cancellation") })
+        assertFalse(b.deliverIfCurrent(ticketA) { fail("foreign mutation") })
+        assertNull(b.beginPlayIfCurrent(ticketA))
+        assertTrue(b.isCurrent(ticketB))
+    }
+
     @Test fun switchInvalidatesOldTicketAndRunsCancellationOutsideOwner() {
         val owner = PlaybackCommandOwner191()
         val cancelled = AtomicInteger()
