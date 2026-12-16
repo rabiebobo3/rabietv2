@@ -40,11 +40,17 @@ import com.rabie.tv2.core.ui.getT
 internal fun MainPlayerScope191.togglePlay() {
     try {
         val player = playbackResources191.exoPlayer ?: return
-        // isPlaying is false during buffering even when the user intends playback.
-        val pause = player.playWhenReady
+        // While create_link is pending the player has no item and playWhenReady is
+        // not a reliable record of intent; the first press must still mean pause.
+        val waitingLocalLink = novaSession191.novaOn9 && !castConnected191 &&
+            novaLinkFlight9.pending(novaSession191.novaSeq9)
+        val pause = if (waitingLocalLink) !novaSession191.localUserPaused191 else player.playWhenReady
         if (primaryLive151()) recoverySession191.liveUserPaused151 = pause
         if (novaSession191.novaOn9) novaSession191.localUserPaused191 = pause
-        if (pause) player.pause() else player.play()
+        if (pause) player.pause() else {
+            player.play()
+            if (waitingLocalLink) novaLinkFlight9.resumeDeferred()
+        }
     } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
 }
 

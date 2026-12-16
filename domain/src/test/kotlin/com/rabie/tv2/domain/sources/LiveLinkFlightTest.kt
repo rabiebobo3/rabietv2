@@ -89,4 +89,25 @@ class LiveLinkFlightTest {
         assertEquals(0, calls); assertTrue(flight.pending(2))
     }
 
+    @Test fun pausedLocalLinkIsRetainedUntilUserResumes() {
+        val owner = com.rabie.tv2.domain.playback.PlaybackCommandOwner191()
+        owner.beginSwitch("channel")
+        val lease = owner.localIntentLease()
+        val flight = LiveLinkFlight(); flight.begin(1)
+        var foreground = true; var paused = true; var called = 0
+        flight.completeWhenForeground(1, { owner.isLocalIntentCurrent(lease) }, { foreground && !paused }) { called++ }
+        assertTrue(flight.pending(1)); assertEquals(0, called)
+        flight.resumeDeferred(); assertEquals(0, called)
+        paused = false; foreground = false; flight.resumeDeferred(); assertEquals(0, called)
+        foreground = true; flight.resumeDeferred(); assertEquals(1, called); assertFalse(flight.pending(1))
+    }
+    @Test fun pausedResultCannotResumeAfterNewChannelSelected() {
+        val owner = com.rabie.tv2.domain.playback.PlaybackCommandOwner191()
+        owner.beginSwitch("old"); val lease = owner.localIntentLease()
+        val flight = LiveLinkFlight(); flight.begin(1); var paused = true; var called = 0
+        flight.completeWhenForeground(1, { owner.isLocalIntentCurrent(lease) }, { !paused }) { called++ }
+        owner.beginSwitch("new"); paused = false; flight.resumeDeferred()
+        assertEquals(0, called); assertFalse(flight.pending(1))
+    }
+
 }

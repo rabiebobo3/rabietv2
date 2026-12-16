@@ -83,7 +83,7 @@ internal fun NovaSourceAdapter191Scope191.novaFetchLink9(c: Ch, quiet: Boolean) 
         // Only local decoder work is suspended; prepared media retains its separate
         // portal-generation lease and can still be used by Cast or DLNA.
         fun localResult(action: () -> Unit) = novaLinkFlight9.completeWhenForeground(
-            selection, valid, { recoverySession191.liveForeground151 }, action)
+            selection, valid, { recoverySession191.liveForeground151 && (castConnected191 || !novaSession191.localUserPaused191) }, action)
         novaSession191.novaRefillBusy9 = false
         novaSession191.novaPhase9 = "طلب رابط جديد للقناة المختارة…"
         val host = sourceRequests191.ultimate187Host ?: createUltimate187Host191().also { sourceRequests191.ultimate187Host = it }

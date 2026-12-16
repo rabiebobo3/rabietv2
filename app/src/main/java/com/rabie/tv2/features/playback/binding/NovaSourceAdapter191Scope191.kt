@@ -41,6 +41,7 @@ internal interface NovaSourceAdapter191Scope191Actions {
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal class NovaSourceAdapter191Scope191(
     host: AndroidScreenHost191,
+    private val provide_castConnected191: () -> Boolean,
     private val provide_catalogueStore191: () -> com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_playbackCommands191: () -> com.rabie.tv2.domain.playback.PlaybackCommandOwner191,
     private val provide_recoverySession191: () -> com.rabie.tv2.features.playback.session.MainRecoverySession191,
@@ -53,6 +54,7 @@ internal class NovaSourceAdapter191Scope191(
     private val provide_stalkerSessionState: () -> com.rabie.tv2.domain.sources.StalkerSessionState191,
     private val actions: NovaSourceAdapter191Scope191Actions
 ) : AndroidBindingContext191(host) {
+    internal val castConnected191 get() = provide_castConnected191()
     internal val catalogueStore191: com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueStore191()
     internal val playbackCommands191 get() = provide_playbackCommands191()
     internal val recoverySession191 get() = provide_recoverySession191()

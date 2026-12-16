@@ -163,6 +163,7 @@ internal fun MainScreenComposition191.provideBinding_MainNova(): MainNovaScope19
     }
 
 internal fun MainScreenComposition191.provideBinding_MainPlayer(): MainPlayerScope191 = bindings.get("MainPlayer") { MainPlayerScope191(host,
+        { binding_MainCast.activeCast167() != null },
         { playbackCommands191 },
         { catalogueScreenState },
         { freezeGuard191 },
@@ -299,6 +300,7 @@ internal fun MainScreenComposition191.provideBinding_NovaRecoveryAdapter191(): N
     }
 
 internal fun MainScreenComposition191.provideBinding_NovaSourceAdapter191(): NovaSourceAdapter191Scope191 = bindings.get("NovaSourceAdapter191") { NovaSourceAdapter191Scope191(host,
+        { binding_MainCast.activeCast167() != null },
         { catalogueStore191 },
         { playbackCommands191 },
         { recoverySession191 },
