@@ -52,16 +52,25 @@ if (novaSession191.novaQuick9 < 2) {
 var secs: Int = if (novaSession191.novaQuick9 == 0) 3 else 5
 novaSession191.novaQuick9++
 
-var my: Int = novaSession191.novaSeq9
-uiTasks191.handler.postDelayed({ ->
-try {
-if (my == novaSession191.novaSeq9 && novaSession191.novaCh9 != null && novaSession191.novaQ9.size > 0) {
-novaSession191.novaPend9 = -1
-var uu: String = novaSession191.novaQ9.get(Math.min(novaSession191.novaCand9, novaSession191.novaQ9.size - 1))
-novaStart9(uu)
+val my = novaSession191.novaSeq9
+val selected = novaSession191.novaCh9
+val retry = object : Runnable {
+    override fun run() {
+        try {
+            if (my != novaSession191.novaSeq9 || selected == null || novaSession191.novaCh9 !== selected || !novaSession191.novaOn9 || isFinishing || isDestroyed) return
+            if (!com.rabie.tv2.domain.playback.NovaRetryAdmission191.mayRun(castConnected191, recoverySession191.liveForeground151, novaSession191.localUserPaused191)) {
+                uiTasks191.handler.postDelayed(this, 1000L); return
+            }
+            if (!castConnected191 && playbackResources191.exoPlayer?.isPlaying == true) return
+            if (novaSession191.novaQ9.isNotEmpty()) {
+                novaSession191.novaPend9 = -1
+                val uu = novaSession191.novaQ9[Math.min(novaSession191.novaCand9, novaSession191.novaQ9.size - 1)]
+                novaStart9(uu)
+            }
+        } catch (eQ1: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eQ1) }
+    }
 }
-} catch (eQ1: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eQ1) }
-}, secs * 1000L)
+uiTasks191.handler.postDelayed(retry, secs * 1000L)
 return
 }
 novaSession191.novaQuick9 = 0
@@ -112,14 +121,21 @@ try { reconnectStalkerIfNeeded() } catch (eR4: Exception) { com.rabie.tv2.core.d
 novaFetchLink9(novaSession191.novaCh9!!, true)
 } else {
 
-var my: Int = novaSession191.novaSeq9
-var c3: Ch? = novaSession191.novaCh9
-uiTasks191.handler.postDelayed({ ->
-try {
-novaSession191.novaRecoverBusy9 = false
-if (my == novaSession191.novaSeq9 && c3 != null) novaFetchLink9(c3, false)
-} catch (eR5: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eR5) }
-}, 3000L)
+val my = novaSession191.novaSeq9
+val c3 = novaSession191.novaCh9
+val retry = object : Runnable {
+    override fun run() {
+        try {
+            if (my != novaSession191.novaSeq9 || c3 == null || novaSession191.novaCh9 !== c3 || !novaSession191.novaOn9 || isFinishing || isDestroyed) return
+            if (!com.rabie.tv2.domain.playback.NovaRetryAdmission191.mayRun(castConnected191, recoverySession191.liveForeground151, novaSession191.localUserPaused191)) {
+                uiTasks191.handler.postDelayed(this, 1000L); return
+            }
+            novaSession191.novaRecoverBusy9 = false
+            novaFetchLink9(c3, false)
+        } catch (eR5: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eR5) }
+    }
+}
+uiTasks191.handler.postDelayed(retry, 3000L)
 }
 } catch (eNC: Exception) { novaSession191.novaRecoverBusy9 = false }
 }

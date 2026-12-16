@@ -43,6 +43,7 @@ internal fun MainPlayerScope191.togglePlay() {
         // isPlaying is false during buffering even when the user intends playback.
         val pause = player.playWhenReady
         if (primaryLive151()) recoverySession191.liveUserPaused151 = pause
+        if (novaSession191.novaOn9) novaSession191.localUserPaused191 = pause
         if (pause) player.pause() else player.play()
     } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
 }

@@ -46,6 +46,7 @@ internal interface NovaRecoveryAdapter191Scope191Actions {
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal class NovaRecoveryAdapter191Scope191(
     host: AndroidScreenHost191,
+    private val provide_castConnected191: () -> Boolean,
     private val provide_recoverySession191: () -> com.rabie.tv2.features.playback.session.MainRecoverySession191,
     private val provide_novaSession191: () -> com.rabie.tv2.features.playback.session.MainNovaSession191,
     private val provide_playbackResources191: () -> com.rabie.tv2.features.playback.session.MainPlaybackResources191,
@@ -55,6 +56,7 @@ internal class NovaRecoveryAdapter191Scope191(
     private val provide_uiTasks191: () -> com.rabie.tv2.core.ui.tasks.MainUiTasks191,
     private val actions: NovaRecoveryAdapter191Scope191Actions
 ) : AndroidBindingContext191(host) {
+    internal val castConnected191 get() = provide_castConnected191()
     internal val recoverySession191 get() = provide_recoverySession191()
     internal val novaSession191: com.rabie.tv2.features.playback.session.MainNovaSession191 get() = provide_novaSession191()
     internal val playbackResources191: com.rabie.tv2.features.playback.session.MainPlaybackResources191 get() = provide_playbackResources191()

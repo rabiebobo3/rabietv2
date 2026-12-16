@@ -8,6 +8,7 @@ import com.rabie.tv2.core.playback.NovaSessionAccess191
 /** One Activity-owned Nova session. Existing execution and retry policies remain unchanged. */
 internal class MainNovaSession191(internal val playerOwner191: PlaybackPlayerOwner191<ExoPlayer> = PlaybackPlayerOwner191()) : NovaSessionAccess191 {
     override var novaOn9: Boolean = false
+    var localUserPaused191: Boolean = false
     override var novaSeq9: Int = 0
     var novaQ9: MutableList<String> = java.util.ArrayList<String>()
     var novaCand9: Int = 0

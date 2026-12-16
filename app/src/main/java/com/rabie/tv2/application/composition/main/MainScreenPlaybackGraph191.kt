@@ -206,6 +206,7 @@ internal fun MainScreenComposition191.provideBinding_MainPlayer(): MainPlayerSco
     }
 
 internal fun MainScreenComposition191.provideBinding_MainQualityTools(): MainQualityToolsScope191 = bindings.get("MainQualityTools") { MainQualityToolsScope191(host,
+        { novaSession191 },
         { catalogueScreenState },
         { catalogueStore191 },
         { playbackResources191 },
@@ -267,6 +268,7 @@ internal fun MainScreenComposition191.provideBinding_NovaMedia3Adapter191(): Nov
     }
 
 internal fun MainScreenComposition191.provideBinding_NovaRecoveryAdapter191(): NovaRecoveryAdapter191Scope191 = bindings.get("NovaRecoveryAdapter191") { NovaRecoveryAdapter191Scope191(host,
+        { binding_MainCast.activeCast167() != null },
         { recoverySession191 },
         { novaSession191 },
         { playbackResources191 },

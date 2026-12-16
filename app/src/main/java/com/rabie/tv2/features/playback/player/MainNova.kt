@@ -84,6 +84,7 @@ var cmdRaw: String = (if (c.cmd != null && !c.cmd!!.isEmpty()) c.cmd else c.u) ?
 if (cmdRaw.isEmpty()) { playChannel(c, pos, false); return }
 
 novaSession191.novaOn9 = true
+novaSession191.localUserPaused191 = false
 novaSession191.novaSeq9++
 try { novaSession191.novaXQ9.clear(); novaSession191.novaXI9 = 0; novaSession191.novaXBuilt9 = false; novaSession191.novaXbusy9 = false } catch (eXR0: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eXR0) }
 novaSession191.novaStarted9 = false

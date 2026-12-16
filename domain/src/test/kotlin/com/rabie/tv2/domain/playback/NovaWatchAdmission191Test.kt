@@ -32,3 +32,13 @@ class NovaActiveTimeout191Test {
         assertEquals(true, timeout.elapsed(101, true))
     }
 }
+
+class NovaRetryAdmission191Test {
+    @Test fun receiverRetainsLegacyPathAndLocalWaitsUntilForegroundResume() {
+        for (receiver in listOf(false, true))
+            for (foreground in listOf(false, true))
+                for (paused in listOf(false, true))
+                    assertEquals(receiver || (foreground && !paused),
+                        NovaRetryAdmission191.mayRun(receiver, foreground, paused))
+    }
+}

@@ -16,3 +16,9 @@ class NovaActiveTimeout191(private val timeoutMillis: Long) {
         return now - start >= timeoutMillis
     }
 }
+
+/** Receiver retries retain their legacy path; local retries wait for explicit resume and foreground. */
+object NovaRetryAdmission191 {
+    fun mayRun(receiverConnected: Boolean, foreground: Boolean, userPaused: Boolean): Boolean =
+        receiverConnected || (foreground && !userPaused)
+}
