@@ -42,6 +42,8 @@ internal interface NovaSourceAdapter191Scope191Actions {
 internal class NovaSourceAdapter191Scope191(
     host: AndroidScreenHost191,
     private val provide_catalogueStore191: () -> com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord>,
+    private val provide_playbackCommands191: () -> com.rabie.tv2.domain.playback.PlaybackCommandOwner191,
+    private val provide_recoverySession191: () -> com.rabie.tv2.features.playback.session.MainRecoverySession191,
     private val provide_novaLinkFlight9: () -> com.rabie.tv2.domain.sources.LiveLinkFlight,
     private val provide_novaSession191: () -> com.rabie.tv2.features.playback.session.MainNovaSession191,
     private val provide_screenPreferences191: () -> com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord>,
@@ -52,6 +54,8 @@ internal class NovaSourceAdapter191Scope191(
     private val actions: NovaSourceAdapter191Scope191Actions
 ) : AndroidBindingContext191(host) {
     internal val catalogueStore191: com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueStore191()
+    internal val playbackCommands191 get() = provide_playbackCommands191()
+    internal val recoverySession191 get() = provide_recoverySession191()
     internal val novaLinkFlight9: com.rabie.tv2.domain.sources.LiveLinkFlight get() = provide_novaLinkFlight9()
     internal val novaSession191: com.rabie.tv2.features.playback.session.MainNovaSession191 get() = provide_novaSession191()
     internal val screenPreferences191: com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_screenPreferences191()

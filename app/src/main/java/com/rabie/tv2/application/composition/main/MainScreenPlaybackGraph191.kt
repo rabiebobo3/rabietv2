@@ -295,6 +295,8 @@ internal fun MainScreenComposition191.provideBinding_NovaRecoveryAdapter191(): N
 
 internal fun MainScreenComposition191.provideBinding_NovaSourceAdapter191(): NovaSourceAdapter191Scope191 = bindings.get("NovaSourceAdapter191") { NovaSourceAdapter191Scope191(host,
         { catalogueStore191 },
+        { playbackCommands191 },
+        { recoverySession191 },
         { novaLinkFlight9 },
         { novaSession191 },
         { screenPreferences191 },

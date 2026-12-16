@@ -222,8 +222,12 @@ internal val cacheSaveCoordinator by lazy {
     fun userLeaveHint(superCall: () -> Unit) = screenLifecycle191.userLeaveHint(superCall)
     fun stop(superCall: () -> Unit) { playbackCommands191.onBackground(); screenLifecycle191.stop(superCall) }
     fun start(superCall: () -> Unit) { playbackCommands191.onForeground(); screenLifecycle191.start(superCall) }
-    fun resume(superCall: () -> Unit) { playbackCommands191.onForeground(); screenLifecycle191.resume(superCall) }
+    fun resume(superCall: () -> Unit) {
+        playbackCommands191.onForeground(); screenLifecycle191.resume(superCall)
+        novaLinkFlight9.resumeDeferred()
+    }
     fun destroy(superCall: () -> Unit) {
+        novaLinkFlight9.clear()
         sourceFeatureSession191.close(); dlnaFeatureSession191.close(); castFeatureSession191.close()
         playbackCommands191.close(); catalogueFeatureSession191.closeSearch(); screenViews191.closeLists(); screenLifecycle191.destroy(superCall)
     }

@@ -21,6 +21,22 @@ class PlaybackCommandOwner191Test {
         assertTrue(b.isCurrent(ticketB))
     }
 
+    @Test fun localIntentSurvivesBackgroundButNotNewCommandsOrDestroy() {
+        val owner = PlaybackCommandOwner191(); owner.beginSwitch("live")
+        val lease = owner.localIntentLease(); val other = PlaybackCommandOwner191()
+        assertFalse(other.isLocalIntentCurrent(lease))
+        owner.onBackground(); owner.onBackground(); assertTrue(owner.isLocalIntentCurrent(lease))
+        owner.onForeground(); assertTrue(owner.isLocalIntentCurrent(lease))
+        owner.beginPause(); assertFalse(owner.isLocalIntentCurrent(lease))
+        val next = owner.localIntentLease(); owner.beginStop(); assertFalse(owner.isLocalIntentCurrent(next))
+        val last = owner.localIntentLease(); owner.close(); assertFalse(owner.isLocalIntentCurrent(last))
+    }
+    @Test fun localIntentIsRevokedBySwitchEvenToSameTarget() {
+        val owner = PlaybackCommandOwner191(); owner.beginSwitch("live")
+        val lease = owner.localIntentLease(); owner.beginSwitch("live")
+        assertFalse(owner.isLocalIntentCurrent(lease))
+    }
+
     @Test fun switchInvalidatesOldTicketAndRunsCancellationOutsideOwner() {
         val owner = PlaybackCommandOwner191()
         val cancelled = AtomicInteger()

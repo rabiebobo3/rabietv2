@@ -21,4 +21,41 @@ class LiveLinkFlightTest {
         val flight = LiveLinkFlight(); flight.begin(3); flight.begin(4); flight.finish(3)
         assertTrue(flight.pending(4)); flight.finish(4); assertFalse(flight.pending(4))
     }
+    @Test fun backgroundResultWaitsForForegroundAndRunsOnce() {
+        val flight = LiveLinkFlight(); var foreground = false; var calls = 0
+        flight.begin(1); flight.completeWhenForeground(1, { true }, { foreground }) { calls++ }
+        assertTrue(flight.pending(1)); assertEquals(0, calls)
+        foreground = true; flight.resumeDeferred(); flight.resumeDeferred()
+        assertEquals(1, calls); assertFalse(flight.pending(1))
+    }
+    @Test fun revokedIntentCannotResumeOldLocalResult() {
+        val commands = com.rabie.tv2.domain.playback.PlaybackCommandOwner191()
+        commands.beginSwitch("a"); val lease = commands.localIntentLease()
+        val flight = LiveLinkFlight(); var foreground = false; var calls = 0
+        flight.begin(1); commands.onBackground()
+        flight.completeWhenForeground(1, { commands.isLocalIntentCurrent(lease) }, { foreground }) { calls++ }
+        commands.beginSwitch("b"); foreground = true; flight.resumeDeferred()
+        assertEquals(0, calls); assertFalse(flight.pending(1))
+    }
+    @Test fun latestSelectionOwnsDeferredSlotAndOldCompletionCannotClearIt() {
+        val flight = LiveLinkFlight(); var calls = 0; var foreground = false
+        flight.begin(1); flight.completeWhenForeground(1, { true }, { foreground }) { fail() }
+        flight.begin(2); flight.completeWhenForeground(2, { true }, { foreground }) { calls++ }
+        foreground = true; flight.finish(1); flight.resumeDeferred(); assertEquals(1, calls)
+    }
+    @Test fun destroyingFlightDropsDeferredClosure() {
+        val flight = LiveLinkFlight(); flight.begin(1)
+        flight.completeWhenForeground(1, { true }, { false }) { fail() }
+        flight.clear(); flight.resumeDeferred(); assertFalse(flight.pending(1))
+    }
+    @Test fun receiverMediaLeaseOutlivesLocalBackgroundAndEpochChange() {
+        val commands = com.rabie.tv2.domain.playback.PlaybackCommandOwner191()
+        val generations = RequestGenerations191(); commands.beginSwitch("live")
+        val local = commands.localIntentLease(); val media = generations.issuePortalPlayback()
+        commands.onBackground(); assertTrue(commands.isLocalIntentCurrent(local))
+        commands.beginStop(); assertFalse(commands.isLocalIntentCurrent(local))
+        assertTrue(generations.isPortalPlaybackCurrent(media))
+        generations.issuePortalPlayback(); assertFalse(generations.isPortalPlaybackCurrent(media))
+    }
+
 }

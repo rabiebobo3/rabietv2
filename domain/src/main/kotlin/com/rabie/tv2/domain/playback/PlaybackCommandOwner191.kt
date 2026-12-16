@@ -11,10 +11,13 @@ class PlaybackCommandOwner191 {
     enum class Command { PLAY, PAUSE, STOP, SWITCH }
 
     class Ticket internal constructor(val generation: Long, val command: Command, val target: String?, internal val issuer: Any)
+    /** User-intent lease survives lifecycle backgrounding, not a new command or destroy. */
+    class LocalIntentLease internal constructor(internal val epoch: Long, internal val issuer: Any)
 
     private val monitor = Any()
     private val issuer = Any()
     private var generation = 0L
+    private var localIntentEpoch = 0L
     private var state = State.IDLE
     private var currentTarget: String? = null
     private val cancellations = LinkedHashMap<Long, MutableList<() -> Unit>>()
@@ -22,6 +25,10 @@ class PlaybackCommandOwner191 {
     fun state(): State = synchronized(monitor) { state }
     fun currentTarget(): String? = synchronized(monitor) { currentTarget }
     fun generation(): Long = synchronized(monitor) { generation }
+    fun localIntentLease(): LocalIntentLease = synchronized(monitor) { LocalIntentLease(localIntentEpoch, issuer) }
+    fun isLocalIntentCurrent(lease: LocalIntentLease): Boolean = synchronized(monitor) {
+        state != State.DESTROYED && lease.issuer === issuer && lease.epoch == localIntentEpoch
+    }
 
     /** Begins a new target selection and invalidates/cancels all work for the prior selection. */
     fun beginSwitch(target: String): Ticket = begin(Command.SWITCH, target, State.ACTIVE)
@@ -53,6 +60,7 @@ class PlaybackCommandOwner191 {
         synchronized(monitor) {
             check(state != State.DESTROYED) { "Playback session is destroyed" }
             generation++
+            localIntentEpoch++
             callbacks = cancellations.values.flatMap { it }
             cancellations.clear()
             state = next
@@ -68,6 +76,7 @@ class PlaybackCommandOwner191 {
         synchronized(monitor) {
             check(state != State.DESTROYED) { "Playback session is destroyed" }
             generation++
+            localIntentEpoch++
             callbacks = cancellations.values.flatMap { it }
             cancellations.clear()
             if (command == Command.SWITCH) currentTarget = target
@@ -132,6 +141,7 @@ class PlaybackCommandOwner191 {
         synchronized(monitor) {
             if (state == State.DESTROYED) return
             generation++
+            localIntentEpoch++
             state = State.DESTROYED
             currentTarget = null
             callbacks = cancellations.values.flatMap { it }

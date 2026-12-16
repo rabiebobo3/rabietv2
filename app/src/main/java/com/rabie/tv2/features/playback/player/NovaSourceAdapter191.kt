@@ -77,7 +77,13 @@ internal fun NovaSourceAdapter191Scope191.novaFetchLink9(c: Ch, quiet: Boolean) 
         val selection = ++novaSession191.novaSeq9
         novaLinkFlight9.begin(selection)
         val activation = sourceActivationLease(sourceRuntime191.activeServerId)
-        val valid = { activation() && selection == novaSession191.novaSeq9 && novaSession191.novaOn9 && novaSession191.novaCh9 === c }
+        val intent = playbackCommands191.localIntentLease()
+        val valid = { activation() && selection == novaSession191.novaSeq9 && novaSession191.novaOn9 && novaSession191.novaCh9 === c &&
+            playbackCommands191.isLocalIntentCurrent(intent) && !isFinishing && !isDestroyed }
+        // Only local decoder work is suspended; prepared media retains its separate
+        // portal-generation lease and can still be used by Cast or DLNA.
+        fun localResult(action: () -> Unit) = novaLinkFlight9.completeWhenForeground(
+            selection, valid, { recoverySession191.liveForeground151 }, action)
         novaSession191.novaRefillBusy9 = false
         novaSession191.novaPhase9 = "طلب رابط جديد للقناة المختارة…"
         val host = sourceRequests191.ultimate187Host ?: createUltimate187Host191().also { sourceRequests191.ultimate187Host = it }
@@ -89,21 +95,17 @@ internal fun NovaSourceAdapter191Scope191.novaFetchLink9(c: Ch, quiet: Boolean) 
         val mediaValid = { activation() && sourceRequests191.generations.isPortalPlaybackCurrent(mediaSelection) && novaSession191.novaCh9 === c && !isFinishing && !isDestroyed }
         host.prepareLive(com.rabie.tv2.portal.PortalItem(c.id, com.rabie.tv2.portal.PortalMediaKind.LIVE, command),
             c.n, c.l, mediaValid,
-            local = { media ->
-                novaLinkFlight9.finish(selection)
-                if (valid()) {
-                    // Keep the established player/rescue state machine. Only resolution
-                    // and accepted media credentials are owned by the shared187 host.
+            local = { media -> localResult {
+                // A signed portal link may have expired while the app was backgrounded.
+                if (System.currentTimeMillis() >= media.expiresAt) novaFetchLink9(c, true)
+                else {
                     novaBuildQueries9(media.url)
                     try { fetchNovaServerInfo9(media.url) } catch (_: Exception) {}
                     novaSession191.novaPhase9 = "تحضير البث (مصدر 1/" + novaSession191.novaQ9.size + ")"
                     novaSession191.novaCand9 = 0
                     novaResolve9()
                 }
-            }, failed = {
-                novaLinkFlight9.finish(selection)
-                if (valid()) novaFail9("فشل طلب رابط القناة")
-            })
+            } }, failed = { localResult { novaFail9("فشل طلب رابط القناة") } })
     } catch (_: Exception) {
         novaLinkFlight9.finish(novaSession191.novaSeq9)
         novaFail9("خطأ طلب رابط القناة")
