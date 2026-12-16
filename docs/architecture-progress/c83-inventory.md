@@ -158,7 +158,7 @@ Source: Rabie-c83-fixed.zip, MD5 d12ec6e76d4acf817b7e79377a130677. Path-based co
 - domain/src/main/java/com/rabie/tv2/domain/sources/StalkerCategoryKind191.java — present
 - domain/src/main/java/com/rabie/tv2/domain/sources/StalkerLiveCatalogueLoad191.java — present
 - domain/src/main/java/com/rabie/tv2/domain/sources/StalkerSessionAttemptOwner191.java — present
-- domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueNameCleaning191.kt — not copied
+- domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueNameCleaning191.kt — present
 - domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueAssembler191.kt — not copied
 - domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueImport191.kt — not copied
 - domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uLocalImportCoordinator191.kt — not copied
@@ -176,7 +176,7 @@ Source: Rabie-c83-fixed.zip, MD5 d12ec6e76d4acf817b7e79377a130677. Path-based co
 - domain/src/test/java/com/rabie/tv2/domain/sources/SourceRequestCoordinator191Test.java — not copied
 - domain/src/test/java/com/rabie/tv2/domain/sources/StalkerSessionAttemptOwner191Test.java — present
 - domain/src/test/kotlin/com/rabie/tv2/StalkerCatalogueRequestPolicy191Test.kt — not copied
-- domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/CatalogueNameCleaning191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/CatalogueNameCleaning191Test.kt — present
 - domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueAssembler191Test.kt — not copied
 - domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueImport191Test.kt — not copied
 - domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/M3uLocalImportCoordinator191Test.kt — not copied
