@@ -280,6 +280,7 @@ internal fun MainScreenComposition191.provideBinding_MainInput191(): MainInput19
     }
 
 internal fun MainScreenComposition191.provideBinding_MainLifecycle191(): MainLifecycle191Scope191 = bindings.get("MainLifecycle191") { MainLifecycle191Scope191(host,
+        { playbackCommands191 },
         { castOwner191 },
         { heartbeatTaskOwner191 },
         { novaSession191 },

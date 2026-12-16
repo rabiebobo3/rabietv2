@@ -36,6 +36,7 @@ internal interface MainLifecycle191Scope191Actions {
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal class MainLifecycle191Scope191(
     host: AndroidScreenHost191,
+    private val provide_playbackCommands191: () -> com.rabie.tv2.domain.playback.PlaybackCommandOwner191,
     private val provide_castOwner191: () -> com.rabie.tv2.features.cast.ui.CastSessionOwner191,
     private val provide_heartbeatTaskOwner191: () -> com.rabie.tv2.domain.playback.HeartbeatTaskOwner191,
     private val provide_novaSession191: () -> com.rabie.tv2.core.playback.NovaSessionAccess191,
@@ -45,6 +46,7 @@ internal class MainLifecycle191Scope191(
     private val provide_uiTasks191: () -> com.rabie.tv2.core.ui.tasks.MainUiTasks191,
     private val actions: MainLifecycle191Scope191Actions
 ) : AndroidBindingContext191(host) {
+    internal val playbackCommands191 get() = provide_playbackCommands191()
     internal val castOwner191: com.rabie.tv2.features.cast.ui.CastSessionOwner191 get() = provide_castOwner191()
     internal val heartbeatTaskOwner191: com.rabie.tv2.domain.playback.HeartbeatTaskOwner191 get() = provide_heartbeatTaskOwner191()
     internal val novaSession191: com.rabie.tv2.core.playback.NovaSessionAccess191 get() = provide_novaSession191()

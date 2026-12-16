@@ -77,6 +77,8 @@ val target = com.rabie.tv2.domain.sources.FailoverTargetSelector(
         override fun retry(index: Int, label: String) = failoverTo(index, label)
     }
 ).select(idx, label) ?: return
+val playbackFailover191 = com.rabie.tv2.domain.playback.FailoverPlaybackAdapter191(playbackCommands191)
+var playbackLease191: com.rabie.tv2.domain.playback.FailoverPlaybackAdapter191.Lease? = null
 com.rabie.tv2.domain.sources.FailoverActivationCoordinator(
     object : com.rabie.tv2.domain.sources.FailoverActivationCoordinator.Port<Server> {
         private var readinessScope: (() -> Boolean)? = null
@@ -91,7 +93,11 @@ com.rabie.tv2.domain.sources.FailoverActivationCoordinator(
                 if (playbackResources191.exoPlayer != null) playback.position = playbackResources191.exoPlayer!!.getCurrentPosition()
             }
         }
-        override fun stopPlayer() { if (playbackResources191.exoPlayer != null) playbackResources191.exoPlayer!!.stop() }
+        override fun stopPlayer() {
+            val player = playbackResources191.exoPlayer
+            if (playbackResources191.channelReady) playbackLease191 = playbackFailover191.begin(playbackResources191.currentCh.id) { player?.stop() }
+            else player?.stop()
+        }
         override fun clearLinks() { clearLinkCache() }
         override fun cancelRequests() { cancelSourceRequests() }
         override fun clearSession() {
@@ -113,7 +119,13 @@ com.rabie.tv2.domain.sources.FailoverActivationCoordinator(
         }
         override fun setIndex(index: Int) { sourceRuntime191.failover.index = index }
         override fun awaitReady(playback: com.rabie.tv2.domain.sources.FailoverActivationCoordinator.Playback) {
-val readinessIsCurrent = checkNotNull(readinessScope)
+val sourceReadinessIsCurrent = checkNotNull(readinessScope)
+val failoverLease = playbackLease191
+if (failoverLease != null) {
+    val cleanup = { if (sourceReadinessIsCurrent()) { sourceRuntime191.failover.busy = false; sourceRuntime191.failover.silent = false } }
+    if (!playbackCommands191.registerCancellation(failoverLease.ticket, cleanup)) cleanup()
+}
+val readinessIsCurrent = { sourceReadinessIsCurrent() && (failoverLease == null || playbackFailover191.isCurrent(failoverLease)) }
 val readiness = com.rabie.tv2.domain.sources.FailoverReadinessPoller(
     object : com.rabie.tv2.domain.sources.FailoverReadinessPoller.Port {
         override var busy: Boolean

@@ -63,6 +63,7 @@ internal interface MainPlayerScope191Actions {
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal class MainPlayerScope191(
     host: AndroidScreenHost191,
+    private val provide_playbackCommands191: () -> com.rabie.tv2.domain.playback.PlaybackCommandOwner191,
     private val provide_catalogueScreenState: () -> com.rabie.tv2.presentation.catalogue.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_freezeGuard191: () -> com.rabie.tv2.domain.playback.FreezeGuard191<androidx.media3.exoplayer.ExoPlayer>,
     private val provide_navigationState191: () -> com.rabie.tv2.presentation.catalogue.ScreenNavigationState191,
@@ -79,6 +80,7 @@ internal class MainPlayerScope191(
     private val provide_uiTasks191: () -> com.rabie.tv2.core.ui.tasks.MainUiTasks191,
     private val actions: MainPlayerScope191Actions
 ) : AndroidBindingContext191(host) {
+    internal val playbackCommands191 get() = provide_playbackCommands191()
     internal val catalogueScreenState: com.rabie.tv2.presentation.catalogue.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueScreenState()
     internal val freezeGuard191: com.rabie.tv2.domain.playback.FreezeGuard191<androidx.media3.exoplayer.ExoPlayer> get() = provide_freezeGuard191()
     internal val navigationState191: com.rabie.tv2.presentation.catalogue.ScreenNavigationState191 get() = provide_navigationState191()

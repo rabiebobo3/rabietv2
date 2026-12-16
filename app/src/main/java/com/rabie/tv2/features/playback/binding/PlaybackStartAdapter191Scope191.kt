@@ -54,6 +54,7 @@ internal interface PlaybackStartAdapter191Scope191Actions {
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal class PlaybackStartAdapter191Scope191(
     host: AndroidScreenHost191,
+    private val provide_playbackCommands191: () -> com.rabie.tv2.domain.playback.PlaybackCommandOwner191,
     private val provide_navigationState191: () -> com.rabie.tv2.presentation.catalogue.ScreenNavigationState191,
     private val provide_novaSession191: () -> com.rabie.tv2.features.playback.session.MainNovaSession191,
     private val provide_playbackResources191: () -> com.rabie.tv2.features.playback.session.MainPlaybackResources191,
@@ -65,6 +66,7 @@ internal class PlaybackStartAdapter191Scope191(
     private val provide_xtreamSessionState191: () -> com.rabie.tv2.domain.sources.XtreamSessionState191,
     private val actions: PlaybackStartAdapter191Scope191Actions
 ) : AndroidBindingContext191(host) {
+    internal val playbackCommands191 get() = provide_playbackCommands191()
     internal val navigationState191: com.rabie.tv2.presentation.catalogue.ScreenNavigationState191 get() = provide_navigationState191()
     internal val novaSession191: com.rabie.tv2.features.playback.session.MainNovaSession191 get() = provide_novaSession191()
     internal val playbackResources191: com.rabie.tv2.features.playback.session.MainPlaybackResources191 get() = provide_playbackResources191()

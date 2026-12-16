@@ -64,7 +64,10 @@ return ScreenLifecycle191(object : ScreenLifecyclePort191 {
     override fun resetLiveGate() { screen.recoverySession191.liveGate151.reset() }
     override fun savePlayback() { screen.saveCurrentPlaybackTime() }
     override fun releaseLocks() { screen.releaseSmartLocks() }
-    override fun postDelayed(delay: Long, action: () -> Unit) { screen.uiTasks191.handler.postDelayed({ action() }, delay) }
+    override fun postDelayed(delay: Long, action: () -> Unit) {
+        val generation = screen.playbackCommands191.generation()
+        screen.uiTasks191.handler.postDelayed({ screen.playbackCommands191.deliverIfGeneration(generation, action) }, delay)
+    }
     override fun reprepare() { screen.reprepareCurrent() }
     override fun hideSystemUi() { screen.hideSystemUI() }
     override fun postLiveWatch() { screen.uiTasks191.handler.post(screen.uiTasks191.liveWatch151) }

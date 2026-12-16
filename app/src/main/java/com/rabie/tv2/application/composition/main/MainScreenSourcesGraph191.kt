@@ -239,6 +239,7 @@ internal fun MainScreenComposition191.provideBinding_MainM3u(): MainM3uScope191 
     }
 
 internal fun MainScreenComposition191.provideBinding_MainFailover(): MainFailoverScope191 = bindings.get("MainFailover") { MainFailoverScope191(host,
+        { playbackCommands191 },
         { catalogueRefreshState191 },
         { catalogueStore191 },
         { navigationState191 },
@@ -318,6 +319,7 @@ internal fun MainScreenComposition191.provideBinding_SourceLoadAdapter191(): Sou
     }
 
 internal fun MainScreenComposition191.provideBinding_MainStalker(): MainStalkerScope191 = bindings.get("MainStalker") { MainStalkerScope191(host,
+        { playbackCommands191 },
         { playbackLinkCache191 },
         { screenPreferences191 },
         { sourceRequestsProvider },

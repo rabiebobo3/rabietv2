@@ -137,6 +137,7 @@ internal val personalLibrary191 get() = catalogueFeatureSession191.personalLibra
 internal val serverScreen191 get() = sourceFeatureSession191.screenResources
 internal val serverReachabilityProbe191 get() = sourceFeatureSession191.reachabilityProbe
 private val playbackFeatureSession191 = com.rabie.tv2.features.playback.session.PlaybackFeatureSession191()
+internal val playbackCommands191 get() = playbackFeatureSession191.commands
 internal val playbackPlayerOwner191 get() = playbackFeatureSession191.playerOwner
 internal val novaSession191 get() = playbackFeatureSession191.nova
 internal val recoverySession191 get() = playbackFeatureSession191.recovery
@@ -217,13 +218,13 @@ internal val cacheSaveCoordinator by lazy {
     fun newIntent(intent: Intent) { screenInputRouter191.reused(AndroidInputExtras191(intent)) }
     fun dispatch(event: KeyEvent, fallback: () -> Boolean) = screenRemote191.dispatch(event.action, { event.keyCode }, fallback)
     fun keyDown(code: Int, fallback: () -> Boolean) = screenRemote191.keyDown(code, fallback)
-    fun pause(superCall: () -> Unit) = screenLifecycle191.pause(superCall)
+    fun pause(superCall: () -> Unit) { playbackCommands191.onBackground(); screenLifecycle191.pause(superCall) }
     fun userLeaveHint(superCall: () -> Unit) = screenLifecycle191.userLeaveHint(superCall)
-    fun stop(superCall: () -> Unit) = screenLifecycle191.stop(superCall)
-    fun start(superCall: () -> Unit) = screenLifecycle191.start(superCall)
-    fun resume(superCall: () -> Unit) = screenLifecycle191.resume(superCall)
+    fun stop(superCall: () -> Unit) { playbackCommands191.onBackground(); screenLifecycle191.stop(superCall) }
+    fun start(superCall: () -> Unit) { playbackCommands191.onForeground(); screenLifecycle191.start(superCall) }
+    fun resume(superCall: () -> Unit) { playbackCommands191.onForeground(); screenLifecycle191.resume(superCall) }
     fun destroy(superCall: () -> Unit) {
         sourceFeatureSession191.close(); dlnaFeatureSession191.close(); castFeatureSession191.close()
-        catalogueFeatureSession191.closeSearch(); screenViews191.closeLists(); screenLifecycle191.destroy(superCall)
+        playbackCommands191.close(); catalogueFeatureSession191.closeSearch(); screenViews191.closeLists(); screenLifecycle191.destroy(superCall)
     }
 }

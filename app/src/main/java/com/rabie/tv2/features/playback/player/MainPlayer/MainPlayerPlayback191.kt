@@ -41,17 +41,18 @@ import com.rabie.tv2.core.ui.getT
 
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
-internal fun MainPlayerScope191.playSmart(ch: Ch, pos: Int, dbl: Boolean) { recoverySession191.liveErrors136.reset(); recoverySession191.rescuePlaybackUrl135 = ""; recoverySession191.rescuePlaybackKey135 = ""; try { if (isStalkerServer() && getT(ch).equals("live") && !"movie".equals(ch.streamType) && !"episode".equals(ch.streamType)) { playStalkerLive(ch, pos, dbl); return } } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) } ; playChannel(ch, pos, dbl) }
+internal fun MainPlayerScope191.playSmart(ch: Ch, pos: Int, dbl: Boolean) { playbackCommands191.beginSwitch(ch.id); recoverySession191.liveErrors136.reset(); recoverySession191.rescuePlaybackUrl135 = ""; recoverySession191.rescuePlaybackKey135 = ""; try { if (isStalkerServer() && getT(ch).equals("live") && !"movie".equals(ch.streamType) && !"episode".equals(ch.streamType)) { playStalkerLive(ch, pos, dbl); return } } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) } ; playChannel(ch, pos, dbl) }
 
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal fun MainPlayerScope191.playChannel(c: Ch, pos: Int, doubleClick: Boolean) {
 val selection191 = sourceRequests191.generations.issuePortalPlayback()
 val source191 = sourceActivationLease(sourceRuntime191.activeServerId)
-val current191 = { source191() && sourceRequests191.generations.isPortalPlaybackCurrent(selection191) }
 acquireSmartLocks();
 if (c == null || c.u == null || c.u.isEmpty()) { Toast.makeText(this,       "❌ لا يوجد رابط"      , Toast.LENGTH_SHORT).show(); return; }
 if (navigationState191.isKidsMode && isAdultContent(c)) { Toast.makeText(this,       "🔒 محجوب في وضع الأطفال"      , Toast.LENGTH_SHORT).show(); return; }
+val command191 = playbackCommands191.beginSwitch(c.id)
+val current191 = { source191() && sourceRequests191.generations.isPortalPlaybackCurrent(selection191) && playbackCommands191.isCurrent(command191) }
 val live = getT(c) == "live"
 val saved = SettingsFeatureAccess191.readLong(screenPreferences191.settingsPref, "pos_" + posKey(c), 0L)
 val duration = if (!live && saved > 10000 && playbackResources191.exoPlayer != null) playbackResources191.exoPlayer!!.duration else 0L

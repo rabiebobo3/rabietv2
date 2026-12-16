@@ -245,7 +245,8 @@ tasks.register('verifyFeatureSessionOwnership') {
         def catalogue = source('app/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt')
         if (catalogue.contains('StalkerSessionState191')) throw new GradleException('Stalker protocol session state belongs to Sources, not Catalogue')
         requireAll('app/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt', [
-            'val playerOwner = PlaybackPlayerOwner191', 'val nova = MainNovaSession191(playerOwner)',
+            'PlaybackSession191<androidx.media3.exoplayer.ExoPlayer>()', 'val commands get() = session.commands',
+            'val playerOwner get() = session.players', 'val nova = MainNovaSession191(playerOwner)',
             'val recovery = MainRecoverySession191()', 'val smart = SmartPlaybackState191()',
             'val linkCache = PlaybackLinkCache191', 'val resources = MainPlaybackResources191(playerOwner)'
         ])

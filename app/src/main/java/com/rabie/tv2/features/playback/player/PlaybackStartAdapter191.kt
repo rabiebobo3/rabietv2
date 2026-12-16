@@ -23,6 +23,11 @@ import com.rabie.tv2.core.ui.getT
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal fun PlaybackStartAdapter191Scope191.createPlaybackStart191(): PlaybackStartCoordinator191<ChannelRecord> {
     val screen = this
+    val engine = com.rabie.tv2.domain.playback.PlaybackEngine191<ChannelRecord>(screen.playbackCommands191,
+        object : com.rabie.tv2.domain.playback.PlaybackEngine191.Port<ChannelRecord> {
+            override fun play() { screen.playbackResources191.exoPlayer!!.play() }
+        })
+    var selection: com.rabie.tv2.domain.playback.PlaybackCommandOwner191.Ticket? = null
     return PlaybackStartCoordinator191(object : PlaybackStartCoordinator191.Port<ChannelRecord> {
         override fun resetNova() { with(screen) { novaSession191.novaOn9 = false; novaStopGuard9(); novaSession191.oldFailN9 = 0; novaSession191.oldReportShown9 = false; novaSession191.oldLastErr9 = "" } }
         override fun inspectOrigin(channel: ChannelRecord) {
@@ -33,7 +38,7 @@ internal fun PlaybackStartAdapter191Scope191.createPlaybackStart191(): PlaybackS
         override fun freeze() = screen.freezeStart9()
         override fun deferFailover() { screen.sourceRuntime191.failover.earliestAt = System.currentTimeMillis() + 60000L }
         override fun savePrevious() = screen.saveCurrentPlaybackTime()
-        override fun assign(channel: ChannelRecord) { screen.playbackResources191.currentCh = channel; screen.navigationState191.sideExpandId = null; screen.playbackResources191.lastPlayedChannelId = channel.id }
+        override fun assign(channel: ChannelRecord) { selection = engine.select(channel.id); screen.playbackResources191.currentCh = channel; screen.navigationState191.sideExpandId = null; screen.playbackResources191.lastPlayedChannelId = channel.id }
         override fun history(channel: ChannelRecord) = screen.addToWatchHistory(channel)
         override fun floating() = screen.updateFloatingPermanent()
         override fun info(channel: ChannelRecord) = screen.updateInfoPanel(channel)
@@ -56,7 +61,7 @@ internal fun PlaybackStartAdapter191Scope191.createPlaybackStart191(): PlaybackS
         override fun bindSurface(doubleClick: Boolean) = screen.bindPlaybackStartSurface191(doubleClick, screen.playbackResources191.exoPlayer)
         override fun hasCast() = screen.activeCast167() != null
         override fun cast() = screen.castCurrent()
-        override fun play() { screen.playbackResources191.exoPlayer!!.play() }
+        override fun play() { selection?.let { engine.executePlay(it) } }
         override fun heartbeat() = screen.startHeartbeat()
         override fun hud() { if (screen.smartPlayback191.smartRadar) screen.showSmartHud() }
         override fun stayFull() = screen.playbackResources191.stayFull

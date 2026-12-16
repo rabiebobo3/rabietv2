@@ -14,7 +14,9 @@ import com.rabie.tv2.domain.playback.PlaybackPlayerOwner191
  * root around this state owner.
  */
 internal class PlaybackFeatureSession191 {
-    val playerOwner = PlaybackPlayerOwner191<androidx.media3.exoplayer.ExoPlayer>()
+    val session = com.rabie.tv2.domain.playback.PlaybackSession191<androidx.media3.exoplayer.ExoPlayer>()
+    val commands get() = session.commands
+    val playerOwner get() = session.players
     val nova = MainNovaSession191(playerOwner)
     val recovery = MainRecoverySession191()
     val smart = SmartPlaybackState191()
