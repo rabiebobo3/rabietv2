@@ -1,0 +1,424 @@
+# Rabie-c83-fixed inventory against 951d1d3
+
+Source: Rabie-c83-fixed.zip, MD5 d12ec6e76d4acf817b7e79377a130677. Path-based comparison, not a semantic completeness or runtime guarantee. Files with matching paths can still have different code. “Present” below means a path exists in the integration working tree, not that its behavior is integrated.
+
+## Paths exclusive to C83 relative to 951d1d3
+
+- REENGINEERING-CONTINUATION-191-CHANGELOG.md — not copied
+- REENGINEERING-DELIVERY-NOTES-191.md — not copied
+- REENGINEERING-DELIVERY-REPORT-191.md — not copied
+- REENGINEERING-PROGRESS-191.md — not copied
+- REENGINEERING-STATUS-191.md — not copied
+- app/google-services.json — present
+- app/src/main/java/com/rabie/tv2/application/composition/main/MainFeatureSessions191.kt — not copied
+- app/src/main/java/com/rabie/tv2/application/composition/main/MainPlaybackEngineBindings191.kt — not copied
+- app/src/main/java/com/rabie/tv2/application/composition/main/MainPlaybackRecoveryBindings191.kt — not copied
+- app/src/main/java/com/rabie/tv2/application/composition/main/MainPlaybackUiBindings191.kt — not copied
+- app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenCatalogueGraph191.kt — not copied
+- app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourceLifecycleGraph191.kt — not copied
+- app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourceRuntimeGraph191.kt — not copied
+- app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenStalkerGraph191.kt — not copied
+- app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenUiLifecycleGraph191.kt — not copied
+- app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenUiMediaGraph191.kt — not copied
+- app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenUiNavigationGraph191.kt — not copied
+- app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenUiPresentationGraph191.kt — not copied
+- app/src/main/java/com/rabie/tv2/features/sources/servers/MainServerAccountAndCloud191.kt — not copied
+- app/src/main/java/com/rabie/tv2/features/sources/servers/MainServerManagementUi191.kt — not copied
+- app/src/test/java/com/rabie/tv2/DlnaSoap163Test.java — not copied
+- app/src/test/java/com/rabie/tv2/MovieRelayOwnership191Test.java — not copied
+- docs/CATALOGUE-IDENTITY-DEDUP-CONTINUATION-46.md — not copied
+- docs/CONTINUATION-44-VERIFICATION.md — not copied
+- docs/CONTINUATION-75-DELIVERY-NOTES.md — not copied
+- docs/FAILOVER-ATOMIC-READINESS-DELIVERY-CONTINUATION-58.md — not copied
+- docs/FAILOVER-PLAYBACK-LEASE-CONTINUATION-15.md — not copied
+- docs/FAILOVER-RELEASE-OWNERSHIP-CONTINUATION-52.md — not copied
+- docs/M3U-CATALOGUE-ASSEMBLER-CONTINUATION-24.md — not copied
+- docs/M3U-REMOTE-DOWNLOAD-RUNNER-CONTINUATION-26.md — not copied
+- docs/M3U-REMOTE-DOWNLOAD-RUNNER-CONTINUATION-72.md — not copied
+- docs/NOVA-RECOVERY-ATOMIC-RETRY-DISPATCH-CONTINUATION-64.md — not copied
+- docs/NOVA-RECOVERY-SELECTION-INVALIDATION-CONTINUATION-62.md — not copied
+- docs/NOVA-RECOVERY-STOP-INVALIDATION-CONTINUATION-63.md — not copied
+- docs/PLAYBACK-COMMAND-PROMOTION-GUARD-CONTINUATION-50.md — not copied
+- docs/PLAYBACK-ENGINE-LIFECYCLE-RECOVERY-CONTINUATION-14.md — not copied
+- docs/PLAYBACK-RECOVERY-ATOMIC-DELIVERY-CONTINUATION-61.md — not copied
+- docs/PLAYBACK-RECOVERY-ATTEMPT-OWNERSHIP-CONTINUATION-56.md — not copied
+- docs/PLAYBACK-RECOVERY-GENERATION-WIRING-CONTINUATION-16.md — not copied
+- docs/PLAYBACK-RECOVERY-RECONNECT-OWNERSHIP-CONTINUATION-54.md — not copied
+- docs/PLAYBACK-RESUME-GENERATION-GUARD-CONTINUATION-51.md — not copied
+- docs/PLAYBACK-START-COMMAND-AUTOPLAY-CONTINUATION-53.md — not copied
+- docs/PLAYBACK-TRANSPORT-CANCELLATION-REGISTRATION-CONTINUATION-49.md — not copied
+- docs/PLAYBACK-WATCHDOG-GENERATION-OWNERSHIP-CONTINUATION-55.md — not copied
+- docs/PROTOCOL-ATOMIC-RESPONSE-DELIVERY-CONTINUATION-60.md — not copied
+- docs/PROTOCOL-REQUEST-CANCELLATION-CONTINUATION-23.md — not copied
+- docs/PROTOCOL-REQUEST-COMPLETION-RACE-CONTINUATION-59.md — not copied
+- docs/PROTOCOL-REQUEST-LEASES-CONTINUATION-21.md — not copied
+- docs/PROTOCOL-REQUEST-ONE-SHOT-DELIVERY-CONTINUATION-70.md — not copied
+- docs/REENGINEERING-BATCH-CHECKPOINT-38.md — not copied
+- docs/REENGINEERING-CONTINUATION-03-2026-12-15.md — not copied
+- docs/REENGINEERING-CONTINUATION-191-CHANGELOG.md — not copied
+- docs/REENGINEERING-CONTINUATION-191.md — not copied
+- docs/REENGINEERING-CONTINUATION-2026-12-15-02.md — not copied
+- docs/REENGINEERING-CONTINUATION-39-PLAYBACK-WINDOW.md — not copied
+- docs/REENGINEERING-CONTINUATION-45.md — not copied
+- docs/REENGINEERING-DELIVERY-REPORT-191-CONTINUATION-51.md — not copied
+- docs/REENGINEERING-DELIVERY-REPORT-191-CONTINUATION-52.md — not copied
+- docs/REENGINEERING-DELIVERY-REPORT-191-CONTINUATION-53.md — not copied
+- docs/REENGINEERING-DELIVERY-REPORT-191-CONTINUATION-58.md — not copied
+- docs/REENGINEERING-EXECUTION-2026-12-14.md — not copied
+- docs/REENGINEERING-EXECUTION-2026-12-15-FINAL-CONTINUATION.md — not copied
+- docs/REENGINEERING-EXECUTION-2026-12-15.md — not copied
+- docs/REENGINEERING-PLAYBACK-CONTINUATION-12.md — not copied
+- docs/REENGINEERING-PLAYBACK-CONTINUATION-13.md — not copied
+- docs/REENGINEERING-SETTINGS-BATCH-WRITES-CONTINUATION-35.md — not copied
+- docs/REENGINEERING-SETTINGS-CONSUMERS-CONTINUATION-34.md — not copied
+- docs/REENGINEERING-SETTINGS-CONTINUATION-06.md — not copied
+- docs/REENGINEERING-SETTINGS-CONTINUATION-07.md — not copied
+- docs/REENGINEERING-SETTINGS-CONTINUATION-08.md — not copied
+- docs/REENGINEERING-SETTINGS-PLAYBACK-CONTINUATION-11.md — not copied
+- docs/REENGINEERING-SETTINGS-PRAYER-OFFLINE-CONTINUATION-36.md — not copied
+- docs/REENGINEERING-SETTINGS-SERVER-CONTINUATION-09.md — not copied
+- docs/REENGINEERING-STALKER-CANDIDATE-TRAVERSAL-CONTINUATION-42.md — not copied
+- docs/REENGINEERING-STALKER-CATALOGUE-CONTINUATION-32.md — not copied
+- docs/REENGINEERING-STALKER-CONTENT-GENERATION-CONTINUATION-41.md — not copied
+- docs/REENGINEERING-STALKER-PAGING-CONTINUATION-33.md — not copied
+- docs/REENGINEERING-STALKER-SESSION-OWNERSHIP-CONTINUATION-40.md — not copied
+- docs/REENGINEERING-STALKER-TRANSPORT-FAILURE-CONTINUATION-43.md — not copied
+- docs/REENGINEERING-STATUS-191.md — not copied
+- docs/SEARCH-MULTI-SOURCE-OWNERSHIP-CONTINUATION-48.md — not copied
+- docs/SEARCH-VOICE-REQUEST-OWNERSHIP-CONTINUATION-47.md — not copied
+- docs/SOURCE-CATALOGUE-GENERATION-INVALIDATION-CONTINUATION-17.md — not copied
+- docs/SOURCE-PROTOCOL-GENERATION-DELIVERY-CONTINUATION-18.md — not copied
+- docs/SOURCE-PROTOCOL-M3U-CENTRAL-GENERATION-CONTINUATION-19.md — not copied
+- docs/SOURCE-REQUEST-COORDINATOR-CONTINUATION-20.md — not copied
+- docs/STALKER-BOOTSTRAP-ONE-SHOT-DELIVERY-CONTINUATION-69.md — not copied
+- docs/STALKER-CATEGORY-CALLBACK-OWNERSHIP-CONTINUATION-78.md — not copied
+- docs/STALKER-CONTENT-GENERATION-DELIVERY-CONTINUATION-66.md — not copied
+- docs/STALKER-CONTENT-STAGE-OWNERSHIP-CONTINUATION-77.md — not copied
+- docs/STALKER-LEGACY-PAGE-OWNERSHIP-CONTINUATION-77.md — not copied
+- docs/STALKER-LIVE-CATALOGUE-TERMINAL-OWNERSHIP-CONTINUATION-81.md — not copied
+- docs/STALKER-LIVE-GROUP-REFRESH-GENERATION-CONTINUATION-80.md — not copied
+- docs/STALKER-LIVE-GROUP-REFRESH-OWNERSHIP-CONTINUATION-79.md — not copied
+- docs/STALKER-PAGE-CALLBACK-OWNERSHIP-CONTINUATION-76.md — not copied
+- docs/STALKER-RECONNECT-TOPUP-OWNERSHIP-CONTINUATION-67.md — not copied
+- docs/STALKER-SESSION-ATTEMPT-OWNERSHIP-CONTINUATION-65.md — not copied
+- docs/UNIFIED-PROTOCOL-LEASE-BOUNDARY-CONTINUATION-22.md — not copied
+- docs/XTREAM-CATALOGUE-LOADER-OWNERSHIP-CONTINUATION-73.md — not copied
+- docs/XTREAM-EPISODE-IMPORT-FAILURE-CONTINUATION-75.md — not copied
+- docs/XTREAM-LOGIN-COORDINATOR-CONTINUATION-27.md — not copied
+- docs/XTREAM-REQUEST-RETIREMENT-CONTINUATION-71.md — not copied
+- docs/XTREAM-SERIES-INFO-OWNERSHIP-CONTINUATION-74.md — not copied
+- docs/evidence/BUILD-ATTEMPT-191.txt — not copied
+- docs/evidence/CATALOGUE-IDENTITY-JVM-46.txt — not copied
+- docs/evidence/MAIN-GRAPH-STATIC-VERIFICATION-191.txt — not copied
+- docs/evidence/SETTINGS-CONTINUATION-06-STATIC-SWEEP.log — not copied
+- docs/evidence/SETTINGS-CONTINUATION-06-VERIFICATION.txt — not copied
+- docs/evidence/SETTINGS-CONTINUATION-07-STATIC-SWEEP.log — not copied
+- docs/evidence/SETTINGS-CONTINUATION-07-VERIFICATION.txt — not copied
+- docs/evidence/VERIFY-BATCH-CHECKPOINT-46.log — not copied
+- docs/evidence/continuation-39/LiveRecoveryWindowHarness.kt — not copied
+- docs/evidence/continuation-39/PlaybackRecoveryIntegrationHarness.kt — not copied
+- docs/evidence/continuation-41/JVM-HARNESS-RESULT.txt — not copied
+- docs/evidence/continuation-41/STATIC-VERIFIERS-FIRST-BATCH.log — not copied
+- docs/evidence/continuation-41/STATIC-VERIFIERS-REMAINING.log — not copied
+- docs/evidence/continuation-41/StalkerContentGenerationHarness.java — not copied
+- docs/evidence/continuation-41/VERIFICATION-SUMMARY.txt — not copied
+- docs/evidence/continuation-49-playback-cancellation/PlaybackCancellation49Harness.kt — not copied
+- docs/evidence/continuation-49-playback-cancellation/PlaybackCommandTestRunner49.kt — not copied
+- docs/evidence/continuation-49-playback-cancellation/domain-test-harness.log — not copied
+- docs/evidence/continuation-49-playback-cancellation/harness.log — not copied
+- docs/evidence/continuation-50-playback-command-promotion/PlaybackPromotion50Harness.kt — not copied
+- docs/evidence/continuation-51-playback-resume-lease/PlaybackResumeLease51Harness.kt — not copied
+- docs/evidence/continuation-51-playback-resume-lease/README.md — not copied
+- docs/evidence/continuation-51-playback-resume-lease/harness.log — not copied
+- docs/evidence/continuation-52-failover-release-ownership/FailoverReleaseOwnership52Harness.kt — not copied
+- docs/evidence/continuation-52-failover-release-ownership/README.md — not copied
+- docs/evidence/continuation-52-failover-release-ownership/checkpoint.log — not copied
+- docs/evidence/continuation-52-failover-release-ownership/gradle-domain-test.log — not copied
+- docs/evidence/continuation-52-failover-release-ownership/harness.log — not copied
+- docs/evidence/continuation-53-playback-command-autoplay/PlaybackEngine53Harness.kt — not copied
+- docs/evidence/continuation-53-playback-command-autoplay/harness.log — not copied
+- docs/evidence/continuation-56-recovery-attempt-ownership/RecoveryAttempt56Harness.kt — not copied
+- docs/evidence/continuation-56-recovery-attempt-ownership/checkpoint.log — not copied
+- docs/evidence/continuation-56-recovery-attempt-ownership/failover-ownership.log — not copied
+- docs/evidence/continuation-56-recovery-attempt-ownership/gradle-test.log — not copied
+- docs/evidence/continuation-56-recovery-attempt-ownership/harness.log — not copied
+- docs/evidence/continuation-56-recovery-attempt-ownership/recovery-wiring.log — not copied
+- docs/evidence/continuation-56-recovery-attempt-ownership/source-and-identity.log — not copied
+- docs/evidence/continuation-58-failover-atomic-delivery/FailoverAtomicDelivery58Harness.kt — not copied
+- docs/evidence/continuation-58-failover-atomic-delivery/README.md — not copied
+- docs/evidence/continuation-58-failover-atomic-delivery/domain-compile.log — not copied
+- docs/evidence/continuation-58-failover-atomic-delivery/readiness-tests.log — not copied
+- docs/evidence/failover-channel-matcher-191/FailoverMatcherHarness.kt — not copied
+- docs/evidence/failover-channel-matcher-191/VERIFICATION.txt — not copied
+- docs/evidence/failover-channel-matcher-191/kotlinc-targeted.log — not copied
+- docs/generated/REENGINEERING-STATIC-VERIFICATION-191.txt — not copied
+- docs/history/REENGINEERING-CONTINUATION-MAIN-GRAPHS-2026-12-15.md — not copied
+- docs/r6/COMPREHENSIVE-REENGINEERING-BASELINE-191-AR.md — not copied
+- domain/src/main/java/com/rabie/tv2/domain/sources/SourceRequestCoordinator191.java — not copied
+- domain/src/main/java/com/rabie/tv2/domain/sources/StalkerCategoryKind191.java — present
+- domain/src/main/java/com/rabie/tv2/domain/sources/StalkerLiveCatalogueLoad191.java — present
+- domain/src/main/java/com/rabie/tv2/domain/sources/StalkerSessionAttemptOwner191.java — present
+- domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueNameCleaning191.kt — not copied
+- domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueAssembler191.kt — not copied
+- domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueImport191.kt — not copied
+- domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uLocalImportCoordinator191.kt — not copied
+- domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/XtreamSeriesInfoCoordinator191.kt — not copied
+- domain/src/main/kotlin/com/rabie/tv2/domain/playback/LiveRecoveryWindow191.kt — not copied
+- domain/src/main/kotlin/com/rabie/tv2/domain/playback/RecoveryAttemptOwner191.kt — not copied
+- domain/src/main/kotlin/com/rabie/tv2/domain/sources/CancellableTextRequestTransport.kt — not copied
+- domain/src/main/kotlin/com/rabie/tv2/domain/sources/M3uRemoteDownloadRunner191.kt — not copied
+- domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerBootstrapCoordinator191.kt — not copied
+- domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerCandidateTraversal191.kt — not copied
+- domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerLiveGroupRefreshOwnership191.kt — present
+- domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectCoordinator191.kt — not copied
+- domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCallbackOwner191.kt — present
+- domain/src/main/kotlin/com/rabie/tv2/domain/sources/XtreamLoginCoordinator191.kt — not copied
+- domain/src/test/java/com/rabie/tv2/domain/sources/SourceRequestCoordinator191Test.java — not copied
+- domain/src/test/java/com/rabie/tv2/domain/sources/StalkerSessionAttemptOwner191Test.java — present
+- domain/src/test/kotlin/com/rabie/tv2/StalkerCatalogueRequestPolicy191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/CatalogueNameCleaning191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueAssembler191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueImport191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/M3uLocalImportCoordinator191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/XtreamSeriesInfoCoordinator191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/playback/LiveRecoveryWindow191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/playback/RecoveryAttemptOwner191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/sources/M3uRemoteDownloadRunner191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/sources/SourceProtocolGeneration191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerBootstrapCoordinator191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerCandidateTraversal191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerCategoryKind191Test.kt — present
+- domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerLiveCatalogueLoad191Test.kt — present
+- domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerLiveGroupRefreshOwnership191Test.kt — present
+- domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerPageBoundary191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectCoordinator191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectTopUpOwnership191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCallbackOwner191Test.kt — present
+- domain/src/test/kotlin/com/rabie/tv2/domain/sources/XtreamLoginCoordinator191Test.kt — not copied
+- tools/verify_batch_checkpoint191.sh — not copied
+- tools/verify_failover_channel_matcher191.py — not copied
+- tools/verify_failover_playback_adapter191.py — not copied
+- tools/verify_failover_readiness_cancellation191.py — not copied
+- tools/verify_m3u_catalogue_assembler191.py — not copied
+- tools/verify_m3u_catalogue_import191.py — not copied
+- tools/verify_m3u_episode_classifier191.py — not copied
+- tools/verify_m3u_local_import_coordinator191.py — not copied
+- tools/verify_m3u_remote_runner191.py — not copied
+- tools/verify_main_feature_sessions191.py — not copied
+- tools/verify_nova_recovery_command_ownership191.py — not copied
+- tools/verify_playback_command_owner191.py — not copied
+- tools/verify_playback_failover_ownership191.py — not copied
+- tools/verify_playback_recovery_delivery191.py — not copied
+- tools/verify_playback_recovery_wiring191.py — not copied
+- tools/verify_playback_start_command_ownership191.py — not copied
+- tools/verify_protocol_generation_delivery191.py — not copied
+- tools/verify_protocol_request_cancellation191.py — not copied
+- tools/verify_protocol_request_completion191.py — not copied
+- tools/verify_protocol_request_leases191.py — not copied
+- tools/verify_rescue_channel_matcher191.py — not copied
+- tools/verify_screen_graph_split191.py — not copied
+- tools/verify_search_multi_source_ownership191.py — not copied
+- tools/verify_server_workflow_split191.py — not copied
+- tools/verify_settings_feature_boundary191.py — not copied
+- tools/verify_source_request_coordinator191.py — not copied
+- tools/verify_stalker_bootstrap_coordinator191.py — not copied
+- tools/verify_stalker_candidate_traversal191.py — not copied
+- tools/verify_stalker_catalogue_request_policy191.py — not copied
+- tools/verify_stalker_category_callback_ownership191.py — not copied
+- tools/verify_stalker_category_page_unification191.py — not copied
+- tools/verify_stalker_content_delivery_ownership191.py — not copied
+- tools/verify_stalker_content_generation191.py — not copied
+- tools/verify_stalker_content_stage_delivery191.py — not copied
+- tools/verify_stalker_legacy_page_ownership191.py — not copied
+- tools/verify_stalker_live_catalogue_terminal191.py — not copied
+- tools/verify_stalker_live_group_refresh_generation191.py — not copied
+- tools/verify_stalker_live_group_refresh_ownership191.py — not copied
+- tools/verify_stalker_page_boundary_wiring191.py — not copied
+- tools/verify_stalker_page_callback_ownership191.py — not copied
+- tools/verify_stalker_reconnect_coordinator191.py — not copied
+- tools/verify_stalker_series_candidates_wiring191.py — not copied
+- tools/verify_stalker_session_attempt_owner191.py — not copied
+- tools/verify_stalker_session_replacement191.py — not copied
+- tools/verify_xtream_catalogue_loader_ownership191.py — not copied
+- tools/verify_xtream_episode_import_failure191.py — not copied
+- tools/verify_xtream_login_coordinator191.py — not copied
+- tools/verify_xtream_request_retirement191.py — not copied
+- tools/verify_xtream_series_info_coordinator191.py — not copied
+
+## Same-path files with different bytes (175)
+
+- .github/workflows/android.yml
+- README.md
+- app/src/main/java/com/rabie/tv2/application/MyFirebaseMessagingService.kt
+- app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt
+- app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenHelpers191.kt
+- app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt
+- app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenUiGraph191.kt
+- app/src/main/java/com/rabie/tv2/application/composition/main/StalkerHttpTransportAdapter191.kt
+- app/src/main/java/com/rabie/tv2/application/composition/main/StalkerSeriesDataAdapter191.kt
+- app/src/main/java/com/rabie/tv2/application/composition/main/XtreamDataPortAdapter191.kt
+- app/src/main/java/com/rabie/tv2/castproxy/CastRelay143.java
+- app/src/main/java/com/rabie/tv2/core/navigation/ExitConfirm154.kt
+- app/src/main/java/com/rabie/tv2/core/storage/SettingsFeatureAccess191.kt
+- app/src/main/java/com/rabie/tv2/core/ui/PremiumDialogBuilder152.kt
+- app/src/main/java/com/rabie/tv2/features/cast/binding/MainCastScope191.kt
+- app/src/main/java/com/rabie/tv2/features/cast/ui/MainCast.kt
+- app/src/main/java/com/rabie/tv2/features/catalogue/screen/MainRefresh.kt
+- app/src/main/java/com/rabie/tv2/features/catalogue/screen/MainSmartCache.kt
+- app/src/main/java/com/rabie/tv2/features/dlna/live/MainDlna.kt
+- app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt
+- app/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt
+- app/src/main/java/com/rabie/tv2/features/home/HomeChrome191.kt
+- app/src/main/java/com/rabie/tv2/features/home/HomePrayer191.kt
+- app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt
+- app/src/main/java/com/rabie/tv2/features/home/HomeRows191.kt
+- app/src/main/java/com/rabie/tv2/features/library/MainPersonalLibrary191.kt
+- app/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt
+- app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt
+- app/src/main/java/com/rabie/tv2/features/main/binding/MainLifecycle191Scope191.kt
+- app/src/main/java/com/rabie/tv2/features/main/navigation/MainNavigation.kt
+- app/src/main/java/com/rabie/tv2/features/main/navigation/MainSearch.kt
+- app/src/main/java/com/rabie/tv2/features/main/runtime/MainBootstrap191.kt
+- app/src/main/java/com/rabie/tv2/features/main/runtime/MainLifecycle191.kt
+- app/src/main/java/com/rabie/tv2/features/main/runtime/MainRemote191.kt
+- app/src/main/java/com/rabie/tv2/features/main/runtime/MainSourceCancellation191.kt
+- app/src/main/java/com/rabie/tv2/features/main/ui/MainAdapterEvents191.kt
+- app/src/main/java/com/rabie/tv2/features/main/ui/MainDialogs.kt
+- app/src/main/java/com/rabie/tv2/features/main/ui/MainSettingsDialogEvents191.kt
+- app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiEvents191.kt
+- app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiInit191.kt
+- app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiSidePanel191.kt
+- app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiWidgets191.kt
+- app/src/main/java/com/rabie/tv2/features/offline/README.md
+- app/src/main/java/com/rabie/tv2/features/offline/core/OfflineDownloads148.kt
+- app/src/main/java/com/rabie/tv2/features/offline/ui/OfflinePlayerPresentation191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/binding/MainLiveRecoveryScope191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/binding/MainNovaScope191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/binding/MainPlayerScope191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/binding/MainQualityToolsScope191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/binding/NovaRecoveryAdapter191Scope191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/binding/NovaSourceAdapter191Scope191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/binding/PlaybackStartAdapter191Scope191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/player/MainNova.kt
+- app/src/main/java/com/rabie/tv2/features/playback/player/MainPlayer/MainPlayerAspect191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/player/MainPlayer/MainPlayerControls191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/player/MainPlayer/MainPlayerHud191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/player/MainPlayer/MainPlayerInfo191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/player/MainPlayer/MainPlayerPlayback191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/player/MainPlayer/MainPlayerSmart191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/player/MainQualityTools.kt
+- app/src/main/java/com/rabie/tv2/features/playback/player/Media3Preparation191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/player/NovaRecoveryAdapter191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/player/NovaSourceAdapter191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/player/PlaybackStartAdapter191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/recovery/MainLiveRecovery.kt
+- app/src/main/java/com/rabie/tv2/features/playback/session/MainNovaSession191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/session/MainRecoverySession191.kt
+- app/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt
+- app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt
+- app/src/main/java/com/rabie/tv2/features/sources/binding/MainSourceCancellation191Scope191.kt
+- app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerCatalogueScope191.kt
+- app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerLiveGroupsScope191.kt
+- app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerScope191.kt
+- app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerSeriesScope191.kt
+- app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerSessionScope191.kt
+- app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt
+- app/src/main/java/com/rabie/tv2/features/sources/binding/MainXtreamScope191.kt
+- app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerTransportPort191.kt
+- app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamRequestPort191.kt
+- app/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt
+- app/src/main/java/com/rabie/tv2/features/sources/servers/HttpServerReachabilityProbe191.kt
+- app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt
+- app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverServers191.kt
+- app/src/main/java/com/rabie/tv2/features/sources/servers/MainServers.kt
+- app/src/main/java/com/rabie/tv2/features/sources/servers/SourceLoadAdapter191.kt
+- app/src/main/java/com/rabie/tv2/features/sources/servers/SourceRequests191.kt
+- app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt
+- app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalker.kt
+- app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt
+- app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerLiveGroups.kt
+- app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt
+- app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSession.kt
+- app/src/main/java/com/rabie/tv2/features/sources/stalker/MainUltimate187Catalogue.kt
+- app/src/main/java/com/rabie/tv2/features/sources/stalker/MainUltimate187MoviePlayback.kt
+- app/src/main/java/com/rabie/tv2/features/sources/xtream/MainXtream.kt
+- app/src/main/java/com/rabie/tv2/features/updates/LoginActivityUpdates.kt
+- app/src/test/java/com/rabie/tv2/CatalogueAdapters191Test.kt
+- app/src/test/java/com/rabie/tv2/CataloguePageCoordinatorTest.kt
+- app/src/test/java/com/rabie/tv2/CrossSourceSearch191Test.kt
+- app/src/test/java/com/rabie/tv2/DlnaRelay163Test.java
+- app/src/test/java/com/rabie/tv2/FeatureBoundaries191Test.java
+- app/src/test/java/com/rabie/tv2/Live186IntegrationTest.kt
+- app/src/test/java/com/rabie/tv2/PlaybackFeatureSession191Test.kt
+- app/src/test/java/com/rabie/tv2/PlaylistRequestOwner191IntegrationTest.kt
+- app/src/test/java/com/rabie/tv2/ScreenOwnershipCompletion191Test.java
+- app/src/test/java/com/rabie/tv2/SourceCancellationWiring191Test.java
+- app/src/test/java/com/rabie/tv2/SourceFeatureSession191Test.kt
+- app/src/test/java/com/rabie/tv2/SourceOwnershipArchitecture191Test.java
+- app/src/test/java/com/rabie/tv2/StalkerPageRepositoryTest.kt
+- app/src/test/java/com/rabie/tv2/StalkerTreeRequestsTest.kt
+- app/src/test/java/com/rabie/tv2/XtreamEpisodeParserTest.kt
+- app/src/test/java/com/rabie/tv2/data/settings/SharedPreferencesSettingsRepository191Test.kt
+- data/src/main/java/com/rabie/tv2/data/settings/SharedPreferencesSettingsRepository191.kt
+- data/src/main/java/com/rabie/tv2/data/sources/CrossSourceSearch191.kt
+- data/src/main/java/com/rabie/tv2/data/sources/StalkerEpisodesRepository.kt
+- data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveGroupRepository.kt
+- data/src/main/java/com/rabie/tv2/data/sources/StalkerOrderedPagesTransport.kt
+- data/src/main/java/com/rabie/tv2/data/sources/StalkerPageRepository.kt
+- data/src/main/java/com/rabie/tv2/data/sources/StalkerRenewOnceTransport.kt
+- data/src/main/java/com/rabie/tv2/data/sources/StalkerSeriesTreeRepository.kt
+- data/src/main/java/com/rabie/tv2/data/sources/VolleyCatalogueTransport.kt
+- data/src/main/java/com/rabie/tv2/data/sources/VolleyStalkerTransport.kt
+- data/src/main/java/com/rabie/tv2/data/sources/XtreamEpisodeParser.kt
+- docs/README.md
+- docs/STALKER-PORT-SEGREGATION-191.md
+- docs/architecture/ARCHITECTURE-ACCEPTANCE.md
+- docs/generated/PROJECT-FILES.tsv
+- docs/generated/R5-FEATURE-DEPENDENCY-GRAPH.csv
+- docs/generated/R5-FEATURE-DEPENDENCY-GRAPH.md
+- domain/src/main/java/com/rabie/tv2/domain/sources/RequestGenerations191.java
+- domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/XtreamCatalogueLoader.kt
+- domain/src/main/kotlin/com/rabie/tv2/domain/playback/FailoverPlaybackAdapter191.kt
+- domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackCommandOwner191.kt
+- domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackPlayerOwner191.kt
+- domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackSession191.kt
+- domain/src/main/kotlin/com/rabie/tv2/domain/screen/ScreenLifecycle191.kt
+- domain/src/main/kotlin/com/rabie/tv2/domain/search/CatalogueSearch191.kt
+- domain/src/main/kotlin/com/rabie/tv2/domain/search/SearchSession191.kt
+- domain/src/main/kotlin/com/rabie/tv2/domain/settings/SettingsFeatureSession191.kt
+- domain/src/main/kotlin/com/rabie/tv2/domain/sources/FailoverReadinessPoller.kt
+- domain/src/main/kotlin/com/rabie/tv2/domain/sources/LiveLinkFlight.kt
+- domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerContentCoordinator.kt
+- domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerIndexFirstCoordinator.kt
+- domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectTopUp.kt
+- domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCandidates.kt
+- domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSessionCoordinator.kt
+- domain/src/test/java/com/rabie/tv2/domain/sources/SourceCancellation191Test.java
+- domain/src/test/kotlin/com/rabie/tv2/FailoverReadinessPollerTest.kt
+- domain/src/test/kotlin/com/rabie/tv2/StalkerContentCoordinatorTest.kt
+- domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/XtreamCatalogueValidityTest.kt
+- domain/src/test/kotlin/com/rabie/tv2/domain/playback/FailoverPlaybackAdapter191Test.kt
+- domain/src/test/kotlin/com/rabie/tv2/domain/playback/PlaybackCommandOwner191Test.kt
+- domain/src/test/kotlin/com/rabie/tv2/domain/playback/PlaybackSession191Test.kt
+- domain/src/test/kotlin/com/rabie/tv2/domain/search/CatalogueSearch191Test.kt
+- domain/src/test/kotlin/com/rabie/tv2/domain/search/SearchSession191Test.kt
+- domain/src/test/kotlin/com/rabie/tv2/domain/settings/SettingsFeatureSession191Test.kt
+- domain/src/test/kotlin/com/rabie/tv2/domain/sources/LiveLinkFlightTest.kt
+- domain/src/test/kotlin/com/rabie/tv2/domain/sources/ScopedTextTransport191Test.kt
+- domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerIndexFirstCoordinatorTest.kt
+- gradle/architecture-boundaries.gradle
+- tools/README.md
+- tools/verify_cast_feature_session191.py
+- tools/verify_catalogue_feature_session191.py
+- tools/verify_cloud_server_csv_boundary191.py
+- tools/verify_dlna_feature_session191.py
+- tools/verify_failover_probe_boundary191.py
+- tools/verify_offline_feature_boundaries191.py
+- tools/verify_playback_feature_session191.py
+- tools/verify_playback_player_owner191.py
+- tools/verify_playback_surface_owner191.py
+- tools/verify_r5_integrated_source.sh
+- tools/verify_source_cancellation_boundary191.py
+- tools/verify_source_feature_session191.py
+- tools/verify_sources_data_ports191.py
+- tools/verify_xtream_workflow_ports191.py
