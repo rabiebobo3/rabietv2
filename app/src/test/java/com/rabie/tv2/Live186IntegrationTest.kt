@@ -69,6 +69,24 @@ class Live186IntegrationTest {
  @Test fun transportFailureRenewsOnceAndRetriesExactSamePage(){var calls=0;var renews=0;var successes=0;val t=Transport{_,ok,err->calls++;if(calls==1)err("network")else ok(good)};StalkerRenewOnceTransport(t,{true},{done->renews++;done(true);done(true)}).get("page2",{successes++},{fail()});assertEquals(listOf("page2","page2"),t.urls);assertEquals(1,renews);assertEquals(1,successes)}
  @Test fun failedRenewedRequestNeverLoops(){var renews=0;var errors=0;val t=Transport{_,_,err->err("network")};StalkerRenewOnceTransport(t,{true},{done->renews++;done(true)}).get("url",{fail()},{errors++});assertEquals(2,t.urls.size);assertEquals(1,renews);assertEquals(1,errors)}
  @Test fun arbitraryJsonDenialDoesNotTriggerTransportRenewal(){var renews=0;val t=Transport{_,ok,_->ok("""{"js":{"error":"denied"}}""")};StalkerRenewOnceTransport(t,{true},{renews++}).get("url",{},{fail()});assertEquals(0,renews)}
+ @Test fun explicitExpiredTokenOnSecondPageRenewsAndRetriesThatPage(){
+  var renewed=false;var renews=0;var complete=0;val delivered=ArrayList<Int>()
+  val t=Transport{u,ok,_->val n=Regex("[?&]p=(\\d+)").find(u)!!.groupValues[1].toInt();if(n==2&&!renewed)ok("""{"js":{"error":"token expired"}}""") else ok(page(n,2))}
+  val retry=StalkerRenewOnceTransport(t,{true},{done->renews++;renewed=true;done(true)})
+  StalkerLiveGroupRepository(retry,{it},{ChannelRecord()},{true}).loadProgressively("h/portal.php","7","G",{true},{delivered.addAll(it.map{x->x.id.toInt()})},{verified->assertTrue(verified);complete++},{fail()})
+  assertEquals(listOf(1,2),delivered);assertEquals(1,complete);assertEquals(1,renews);assertEquals(3,t.urls.size);assertEquals(t.urls[1],t.urls[2])
+ }
+ @Test fun repeatedExplicitDenialFailsOnceWithoutPublishing(){
+  var renews=0;var errors=0;val t=Transport{_,ok,_->ok("""{"js":{"error":"invalid_token"}}""")}
+  StalkerRenewOnceTransport(t,{true},{done->renews++;done(true);done(true)}).get("p=2",{fail()},{errors++})
+  assertEquals(2,t.urls.size);assertEquals(1,renews);assertEquals(1,errors)
+ }
+ @Test fun expiredTokenCannotRetryAfterGroupRevoked(){
+  var valid=true;var callback:((Boolean)->Unit)?=null
+  val t=Transport{_,ok,_->ok("""{"js":{"error":"token expired"}}""")}
+  StalkerRenewOnceTransport(t,{valid},{callback=it}).get("p=2",{fail()},{fail()})
+  valid=false;callback!!(true);assertEquals(1,t.urls.size)
+ }
  @Test fun revokedSourceCannotRetryAfterRenewal(){var valid=true;var callback:((Boolean)->Unit)?=null;val t=Transport{_,_,err->err("network")};StalkerRenewOnceTransport(t,{valid},{callback=it}).get("url",{fail()},{fail()});valid=false;callback!!(true);assertEquals(1,t.urls.size)}
  @Test fun pageCacheSurvivesNewGroupRepositoryAndSourceIsSeparated()=withDirectory { d ->
   val raw=Transport{_,ok,_->ok(page(1,1))}
