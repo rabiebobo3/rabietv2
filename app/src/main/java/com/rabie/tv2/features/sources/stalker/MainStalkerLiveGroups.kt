@@ -95,21 +95,32 @@ internal fun MainStalkerLiveGroupsScope191.openStalkerLiveGroup186(name: String)
 /** Refresh only credentials at the accepted API, not the catalogue or UI. */
 internal fun MainStalkerLiveGroupsScope191.renewStalkerLive186(valid: () -> Boolean, done: (Boolean) -> Unit) {
     if (!valid()) return
+    val refreshLease = liveGroupRefreshOwnership191.begin()
+    val current = { valid() && liveGroupRefreshOwnership191.isCurrent(refreshLease) }
+    if (!current()) return
     val api = stalkerApi9()
     val transport = stalkerTransportPort191().portalTransport(sourceRequests191.requestTag, 15000) {
         HashMap(stalkerSessionState.headers).also { it["Cookie"] = stalkerSessionState.cookie }
     }
+    val refreshTerminal = StalkerRequestCallbackOwner191()
     val port = object : StalkerSessionPort {
         override val maxRetries = 1
         override fun request(url: String, timeoutMillis: Int, success: (String) -> Unit, error: () -> Unit) {
-            transport.get(url, { if (valid()) success(it) }, { if (valid()) error() })
+            val requestTerminal = StalkerRequestCallbackOwner191()
+            try {
+                transport.get(url,
+                    { response -> if (current() && requestTerminal.claim()) success(response) },
+                    { if (current() && requestTerminal.claim()) error() })
+            } catch (failure: RuntimeException) {
+                if (current() && requestTerminal.claim()) error() else throw failure
+            }
         }
-        override fun later(delayMillis: Long, action: () -> Unit) { uiTasks191.handler.postDelayed({ if (valid()) action() }, delayMillis) }
+        override fun later(delayMillis: Long, action: () -> Unit) { uiTasks191.handler.postDelayed({ if (current()) action() }, delayMillis) }
         override fun acceptToken(token: String) {
-            if (valid()) { stalkerSessionState.token = token; stalkerSessionState.headers["Authorization"] = "Bearer $token"; clearLinkCache() }
+            if (current()) { stalkerSessionState.token = token; stalkerSessionState.headers["Authorization"] = "Bearer $token"; clearLinkCache() }
         }
-        override fun complete(base: String, mac: String) { if (valid()) done(true) }
-        override fun failed() { if (valid()) done(false) }
+        override fun complete(base: String, mac: String) { if (current() && refreshTerminal.claim()) done(true) }
+        override fun failed() { if (current() && refreshTerminal.claim()) done(false) }
     }
-    StalkerSessionCoordinator(port, { stalkerDataPort191().token(it) }, valid).handshake(api, stalkerSessionState.mac, 0)
+    StalkerSessionCoordinator(port, { stalkerDataPort191().token(it) }, current).handshake(api, stalkerSessionState.mac, 0)
 }

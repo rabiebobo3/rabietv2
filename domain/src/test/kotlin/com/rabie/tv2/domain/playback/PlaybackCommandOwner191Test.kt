@@ -21,6 +21,16 @@ class PlaybackCommandOwner191Test {
         assertTrue(b.isCurrent(ticketB))
     }
 
+    @Test fun onlySwitchTicketsMayPromoteToPlayback() {
+        val owner = PlaybackCommandOwner191()
+        owner.beginSwitch("live")
+        assertNull(owner.beginPlayIfCurrent(owner.beginPause()))
+        assertNull(owner.beginPlayIfCurrent(owner.beginStop()))
+        assertNull(owner.beginPlayIfCurrent(owner.beginPlay()))
+        val selected = owner.beginSwitch("new")
+        assertNotNull(owner.beginPlayIfCurrent(selected))
+    }
+
     @Test fun localIntentSurvivesBackgroundButNotNewCommandsOrDestroy() {
         val owner = PlaybackCommandOwner191(); owner.beginSwitch("live")
         val lease = owner.localIntentLease(); val other = PlaybackCommandOwner191()

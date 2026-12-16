@@ -556,11 +556,13 @@ domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerContentCoordinator.kt
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerEpisodeLink191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerIndexFirstCoordinator.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerLiveFirstCoordinator.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerLiveGroupRefreshOwnership191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPageBoundary.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPlaybackCommand.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPortalEndpoint.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectEndpoint.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectTopUp.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCallbackOwner191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCandidates.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSeasonIdentity.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSessionCoordinator.kt	domain / sources

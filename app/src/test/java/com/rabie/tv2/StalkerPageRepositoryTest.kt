@@ -153,6 +153,52 @@ class StalkerPageRepositoryTest {
             { fail(); 0 }, { fail(); true }, { fail(); false }, { fail() }, { fail() }, { results.add(it) })
         t.failure("error"); assertEquals(listOf(true), results)
     }
+    @Test fun legacyLoadIgnoresDuplicateSuccessAndLateFailureCallbacks() {
+        val transport = Transport()
+        var emitted = 0
+        var progress = 0
+        var failures = 0
+        val finishes = mutableListOf<Boolean>()
+        StalkerPageRepository(transport, { ChannelRecord() }, { true }, onFailure = { failures++ }).load(
+            "h", "c", "g", 1, Kind.MOVIE, { emitted }, { true }, { false },
+            { emitted++ }, { progress++ }, { finishes.add(it) })
+        transport.success("""{"js":[{"id":"1"}]}""")
+        transport.success("""{"js":[{"id":"2"}]}""")
+        transport.failure("late")
+        assertEquals(1, emitted)
+        assertEquals(1, progress)
+        assertEquals(0, failures)
+        assertEquals(1, finishes.size)
+    }
+
+    @Test fun legacyLoadCompletionConsumerExceptionIsNotRetried() {
+        val transport = Transport()
+        var finishes = 0
+        val repository = StalkerPageRepository(transport, { ChannelRecord() })
+        repository.load("h", "c", "g", 1, Kind.MOVIE, { 0 }, { true }, { false }, {}, {}, {
+            finishes++
+            throw IllegalStateException("consumer")
+        })
+        val outcome = runCatching { transport.success("""{"js":[]}""") }
+        assertTrue(outcome.exceptionOrNull() is IllegalStateException)
+        transport.failure("late")
+        assertEquals(1, finishes)
+    }
+
+    @Test fun legacyLoadSynchronousDispatchFailureCompletesOnlyOnce() {
+        var failures = 0
+        var finishes = 0
+        val transport = object : TextRequestTransport {
+            override fun get(url: String, onSuccess: (String) -> Unit, onError: (String?) -> Unit) {
+                throw IllegalStateException("dispatch")
+            }
+        }
+        StalkerPageRepository(transport, { ChannelRecord() }, { true }, onFailure = { failures++ }).load(
+            "h", "c", "g", 1, Kind.MOVIE, { 0 }, { true }, { false }, {}, {}, { finishes++ })
+        assertEquals(1, failures)
+        assertEquals(1, finishes)
+    }
+
     @Test fun actual191PageAdaptersRetainRowsCountersAndQueuedUi() {
         val rows=listOf("{\"id\":\"1\",\"name\":\"normal\",\"cmd\":\"raw\",\"cover\":\"fallback\",\"is_series\":1}",
             "{\"id\":\"1\",\"name\":\"duplicate\"}",
@@ -204,9 +250,9 @@ class StalkerPageRepositoryTest {
 
     @Test fun actualPageResponseKeepsExceptionBoundaryAndLateSharedCounters() {
         for(movie in listOf(false,true)) for(throwProgress in listOf(false,true))
-            for(throwQueue in listOf(false,true)) for(empty in listOf(false,true)) {
-                val before=PageEntryScreen191().apply {this.throwProgress=throwProgress;throwQueueOnce=throwQueue}
-                val after=PageEntryScreen191().apply {this.throwProgress=throwProgress;throwQueueOnce=throwQueue}
+            for(empty in listOf(false,true)) {
+                val before=PageEntryScreen191().apply {this.throwProgress=throwProgress}
+                val after=PageEntryScreen191().apply {this.throwProgress=throwProgress}
                 if(movie) {before.frozenloadStalkerMoviesPage("cat","Group",1);after.loadStalkerMoviesPage("cat","Group",1)}
                 else {before.frozenloadStalkerSeriesPage("cat","Group",1);after.loadStalkerSeriesPage("cat","Group",1)}
                 // A refresh may change fields while response is pending: do not capture a counter snapshot.
@@ -220,15 +266,63 @@ class StalkerPageRepositoryTest {
                 assertEquals(Gson().toJson(before.database),Gson().toJson(after.database))
             }
     }
-    @Test fun shared191PageHandlerPreservesRepeatedFinishOnThrownSuccessButNotNetworkError() {
+    @Test fun shared191PageHandlerDeliversOneCompletionForSuccessAndNetworkError() {
         val screen=PageEntryScreen191();val transport=screen.legacyStalkerText191()
         var finishes=0
         StalkerPageRepository.loadPage191("exact",transport,{true},{},{finishes++;throw IllegalStateException("finish")})
         val response=runCatching {screen.success("{\"js\":[]}")}
-        assertTrue(response.exceptionOrNull() is IllegalStateException);assertEquals(2,finishes)
+        assertTrue(response.exceptionOrNull() is IllegalStateException);assertEquals(1,finishes)
         finishes=0
+        StalkerPageRepository.loadPage191("exact",transport,{true},{},{finishes++;throw IllegalStateException("finish")})
         val error=runCatching {screen.failure("network")}
         assertTrue(error.exceptionOrNull() is IllegalStateException);assertEquals(1,finishes)
+    }
+
+    @Test fun shared191PageHandlerConsumesOnlyFirstTerminalTransportCallback() {
+        val screen = PageEntryScreen191()
+        val transport = screen.legacyStalkerText191()
+        var accepted = 0
+        var progress = 0
+        var finishes = 0
+        StalkerPageRepository.loadPage191("exact", transport,
+            { accepted++; true }, { progress++ }, { finishes++ })
+        val response = "{\"js\":[{\"id\":\"1\"}]}"
+        screen.success(response)
+        screen.success(response)
+        screen.failure("late-error")
+        assertEquals(1, accepted)
+        assertEquals(1, progress)
+        assertEquals(1, finishes)
+    }
+
+    @Test fun shared191PageHandlerCompletesSynchronousDispatchFailureOnce() {
+        var finishes = 0
+        val transport = object : TextRequestTransport {
+            override fun get(url: String, onSuccess: (String) -> Unit, onError: (String?) -> Unit) {
+                throw IllegalStateException("dispatch")
+            }
+        }
+        StalkerPageRepository.loadPage191("exact", transport, { true }, {}, { stop ->
+            assertTrue(stop)
+            finishes++
+        })
+        assertEquals(1, finishes)
+    }
+
+    @Test fun shared191PageHandlerPreservesCompletionExceptionWithoutRetry() {
+        val screen = PageEntryScreen191()
+        val transport = screen.legacyStalkerText191()
+        var finishes = 0
+        StalkerPageRepository.loadPage191("exact", transport, { true }, {}, {
+            finishes++
+            throw IllegalStateException("finish")
+        })
+        val result = runCatching { screen.success("{\"js\":[]}") }
+        assertTrue(result.exceptionOrNull() is IllegalStateException)
+        assertEquals(1, finishes)
+        screen.success("{\"js\":[]}")
+        screen.failure("late")
+        assertEquals(1, finishes)
     }
 
 }

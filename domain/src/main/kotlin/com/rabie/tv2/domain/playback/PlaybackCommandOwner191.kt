@@ -41,7 +41,8 @@ class PlaybackCommandOwner191 {
         val callbacks: List<() -> Unit>
         val next: Ticket
         synchronized(monitor) {
-            if (state == State.DESTROYED || ticket.issuer !== issuer || ticket.generation != generation) return null
+            if (state == State.DESTROYED || ticket.issuer !== issuer || ticket.generation != generation ||
+                ticket.command != Command.SWITCH || ticket.target != currentTarget) return null
             generation++
             callbacks = cancellations.values.flatMap { it }
             cancellations.clear()

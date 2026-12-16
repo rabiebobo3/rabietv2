@@ -45,6 +45,7 @@ internal class MainStalkerLiveGroupsScope191(
     internal val personalLibrary191 get() = provide_personalLibrary191()
     internal val sourceRuntime191 get() = provide_sourceRuntime191()
     internal val liveGroupGeneration191 = java.util.concurrent.atomic.AtomicInteger()
+    internal val liveGroupRefreshOwnership191 = com.rabie.tv2.domain.sources.StalkerLiveGroupRefreshOwnership191()
     internal fun liveGroupsDataPort191() = actions.liveGroupsDataPort191()
     internal fun sourceActivationLease(expectedServerId: String) = actions.sourceActivationLease(expectedServerId)
     internal fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord) = actions.isAdultContent(c)

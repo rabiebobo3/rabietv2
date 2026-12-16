@@ -24,48 +24,78 @@ class StalkerPageRepository<T : ChannelRecord>(
              nextOrder: () -> Int, allow: (T) -> Boolean, exists: (T) -> Boolean,
              emit: (T) -> Unit, progress: () -> Unit, finish: (Boolean) -> Unit) {
         if (!valid()) return
-        val deliverFinish: (Boolean) -> Unit = { if (valid()) finish(it) }
+        // One request owns exactly one transport callback. The separate finish gate
+        // protects terminal delivery if parsing/dispatch fails after success was claimed.
+        val callbackClaimed = java.util.concurrent.atomic.AtomicBoolean(false)
+        val finishClaimed = java.util.concurrent.atomic.AtomicBoolean(false)
+        val deliverFinish: (Boolean) -> Unit = { stopped ->
+            if (finishClaimed.compareAndSet(false, true) && valid()) finish(stopped)
+        }
         val url = com.rabie.tv2.domain.sources.StalkerApiUrl.endpoint(basePath) + "?type=" + kind.type +
             "&action=get_ordered_list&category=" + java.net.URLEncoder.encode(categoryId, "UTF-8") +
             "&genre=" + java.net.URLEncoder.encode(categoryId, "UTF-8") + "&p=" + page + "&JsHttpRequest=1-xml"
-        transport.get(url, { response ->
-          parse(response@{
-            if (!valid()) return@response
-            try {
-                val metadata = JSONObject(response).optJSONObject("js")
-                val pageCount = metadata?.let {
-                    com.rabie.tv2.domain.sources.StalkerPageBoundary.pages(it.optLong("total_items", -1), it.optLong("max_page_items", -1))
+        try {
+            transport.get(url, response@{ response ->
+                if (!callbackClaimed.compareAndSet(false, true)) return@response
+                var stopped = true
+                try {
+                    parse {
+                        try {
+                            if (!valid()) return@parse
+                            val metadata = JSONObject(response).optJSONObject("js")
+                            val pageCount = metadata?.let {
+                                com.rabie.tv2.domain.sources.StalkerPageBoundary.pages(it.optLong("total_items", -1), it.optLong("max_page_items", -1))
+                            }
+                            if (pageCount != null && valid()) onPageCount(pageCount)
+                            val pageItems = items(response)
+                            if (pageItems == null && valid()) onFailure()
+                            if (pageItems == null || pageItems.length() == 0) {
+                                stopped = true
+                            } else {
+                                var added = 0
+                                for (index in 0 until pageItems.length()) {
+                                    if (!valid()) return@parse
+                                    val entry = map(pageItems.getJSONObject(index), categoryId, categoryName, kind)
+                                    if (!valid()) return@parse
+                                    entry.order = nextOrder()
+                                    if (!valid()) return@parse
+                                    if (!allow(entry)) continue
+                                    if (!valid()) return@parse
+                                    val duplicate = exists(entry)
+                                    if (!valid()) return@parse
+                                    if (!duplicate) { emit(entry); added++ }
+                                }
+                                if (!valid()) return@parse
+                                progress()
+                                stopped = com.rabie.tv2.domain.sources.StalkerPageBoundary.done(page, pageItems.length(), added, pageCount, stopOnNoNewItems)
+                            }
+                        } catch (_: Exception) {
+                            // Retain accepted rows and the legacy stop-on-error policy.
+                            if (valid()) onFailure()
+                            stopped = true
+                        }
+                        // Outside the processing catch: consumer failures are never retried.
+                        deliverFinish(stopped)
+                    }
+                } catch (error: Exception) {
+                    // Includes a rejected/failed parse dispatch; do not retry if its body
+                    // already delivered a terminal callback before the exception escaped.
+                    if (finishClaimed.compareAndSet(false, true)) {
+                        if (valid()) onFailure()
+                        if (valid()) finish(true)
+                    } else throw error
                 }
-                if (pageCount != null && valid()) onPageCount(pageCount)
-                val items = items(response)
-                if (items == null && valid()) onFailure()
-                if (items == null || items.length() == 0) {
-                    deliverFinish(true)
-                    return@response
-                }
-                var added = 0
-                for (index in 0 until items.length()) {
-                    if (!valid()) return@response
-                    val entry = map(items.getJSONObject(index), categoryId, categoryName, kind)
-                    if (!valid()) return@response
-                    entry.order = nextOrder()
-                    if (!valid()) return@response
-                    if (!allow(entry)) continue
-                    if (!valid()) return@response
-                    val duplicate = exists(entry)
-                    if (!valid()) return@response
-                    if (!duplicate) { emit(entry); added++ }
-                }
-                if (!valid()) return@response
-                progress()
-                deliverFinish(com.rabie.tv2.domain.sources.StalkerPageBoundary.done(page, items.length(), added, pageCount, stopOnNoNewItems))
-            } catch (_: Exception) {
-                // Retain prior emitted results and legacy error completion behavior.
+            }, { message ->
+                if (!callbackClaimed.compareAndSet(false, true)) return@get
                 if (valid()) onFailure()
                 deliverFinish(true)
-            }
-          })
-        }, { if (valid()) onFailure(); deliverFinish(true) })
+            })
+        } catch (error: Exception) {
+            if (callbackClaimed.compareAndSet(false, true)) {
+                if (valid()) onFailure()
+                deliverFinish(true)
+            } else throw error
+        }
     }
 
     private fun items(response: String): JSONArray? {
@@ -123,21 +153,41 @@ class StalkerPageRepository<T : ChannelRecord>(
         fun loadPage191(url: String, transport: TextRequestTransport,
                         accept: (JSONObject) -> Boolean, progress: () -> Unit,
                         finish: (Boolean) -> Unit) {
-            transport.get(url, response@{ response ->
-                try {
-                    var items: JSONArray? = null
-                    val js = JSONObject(response).get("js")
-                    if (js is JSONArray) items = js
-                    else if (js is JSONObject && js.has("data")) items = js.getJSONArray("data")
-                    if (items == null || items.length() == 0) { finish(true); return@response }
-                    var added = 0
-                    for (index in 0 until items.length()) {
-                        if (accept(items.getJSONObject(index))) added++
+            // A transport may misbehave and invoke success/error more than once. The page
+            // owns one terminal delivery, including synchronous dispatch failures.
+            val terminal = java.util.concurrent.atomic.AtomicBoolean(false)
+            fun complete(stop: Boolean) {
+                if (terminal.compareAndSet(false, true)) finish(stop)
+            }
+            try {
+                transport.get(url, response@{ response ->
+                    if (!terminal.compareAndSet(false, true)) return@response
+                    var stop = true
+                    try {
+                        var items: JSONArray? = null
+                        val js = JSONObject(response).get("js")
+                        if (js is JSONArray) items = js
+                        else if (js is JSONObject && js.has("data")) items = js.getJSONArray("data")
+                        if (items != null && items.length() > 0) {
+                            var added = 0
+                            for (index in 0 until items.length()) {
+                                if (accept(items.getJSONObject(index))) added++
+                            }
+                            progress()
+                            stop = StalkerPageBoundary.done(1, items.length(), added, null, true)
+                        }
+                    } catch (_: Exception) {
+                        // Keep already accepted rows; malformed pages terminate this lane.
+                        stop = true
                     }
-                    progress()
-                    finish(added == 0 || items.length() < 14)
-                } catch (_: Exception) { finish(true) }
-            }, { finish(true) })
+                    // Deliberately outside the parsing catch: consumer exceptions must not
+                    // be reclassified as parse failures or trigger a second terminal callback.
+                    finish(stop)
+                }, { complete(true) })
+            } catch (error: Exception) {
+                // If the callback already won, preserve its exception boundary.
+                if (terminal.compareAndSet(false, true)) finish(true) else throw error
+            }
         }
 
         /** Actual191 entry fields only; caller retains order/filters/locks/paging. */
