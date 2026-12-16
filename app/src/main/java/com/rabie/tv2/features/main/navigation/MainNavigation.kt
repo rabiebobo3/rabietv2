@@ -189,6 +189,16 @@ else { var catId: String? = findCategoryId(catalogueStore191.stalkerSeriesCatego
 }
 }
 
+/** Transient Stalker page preview: no catalogue or persistent cache mutation. */
+internal fun MainNavigationScope191.renderStalkerLivePreview191(items: List<Ch>) {
+    if (catalogueScreenState.mode != "live" || catalogueScreenState.searchActive) return
+    screenViews191.lists.transaction {
+        catalogueScreenState.parentId = "root"
+        catalogueScreenState.items = ArrayList(items)
+        if (screenViews191.ready_rvI) screenViews191.lists.bind(screenViews191.rvI, createItemAdapter191(catalogueScreenState.items))
+    }
+}
+
 internal fun MainNavigationScope191.renderGallery(pid: String) { screenViews191.lists.transaction { renderGalleryUi191(pid) } }
 
 private fun MainNavigationScope191.renderGalleryUi191(pid: String) {

@@ -125,8 +125,9 @@ tasks.register('verifyMainScreenArchitecture') {
         def csvScreen = new File(base, 'features/sources/servers/MainServers.kt').getText('UTF-8')
         if (!csvScreen.contains('CloudServerCsvParser191.parse(csvData)') || csvScreen.contains('parseCsvLine(') || csvScreen.contains('cleanCsvValue('))
             throw new GradleException('Cloud CSV parser delegation is missing')
-        if (methods != 350) throw new GradleException('Screen method coverage changed: ' + methods + '; update audited contract inventory deliberately')
-        logger.lifecycle('Main screen capability boundary: 54 contracts / 350 methods plus Xtream and CSV helper delegations PASS')
+        // One additional screen method renders an ephemeral Stalker live-page preview.
+        if (methods != 351) throw new GradleException('Screen method coverage changed: ' + methods + '; update audited contract inventory deliberately')
+        logger.lifecycle('Main screen capability boundary: 54 contracts / 351 methods plus Xtream and CSV helper delegations PASS')
     }
 }
 tasks.named('preBuild') { dependsOn 'verifyMainScreenArchitecture' }

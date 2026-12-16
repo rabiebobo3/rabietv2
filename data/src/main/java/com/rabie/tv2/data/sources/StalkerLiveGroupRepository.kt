@@ -46,4 +46,46 @@ class StalkerLiveGroupRepository<T : ChannelRecord>(
             if (valid()) success(result)
         }, { if (valid()) failure(it) })
     }
+    /** Provisional pages are presentation-only. Completion is separate, and only it may be
+     * committed to a durable catalogue. A revoked source suppresses all subsequent delivery. */
+    fun loadProgressively(api: String, genre: String, name: String, allow: (T) -> Boolean,
+                          page: (List<T>) -> Unit, complete: () -> Unit, failure: (String?) -> Unit) {
+        if (!valid()) return
+        val url = StalkerApiUrl.endpoint(api) +
+            "?action=get_ordered_list&type=itv&genre=" + encode(genre) + "&p=1&JsHttpRequest=1-xml"
+        val ids = HashSet<String>()
+        var receivedPage = false
+        fun decode(body: String): List<T> {
+            val root = JSONObject(body)
+            val js = root.optJSONObject("js")
+            if (js != null && StalkerResponseStatus.hasError(js)) throw IllegalArgumentException("denied")
+            val items = StalkerResponseDecoder.extractStalkerArray(body)
+                ?: throw IllegalArgumentException("missing live array")
+            val result = ArrayList<T>()
+            for (i in 0 until items.length()) {
+                val item = items.getJSONObject(i)
+                val id = item.optString("id", "")
+                if (id.isEmpty()) throw IllegalArgumentException("missing live id")
+                if (!ids.add(id)) continue
+                val c = create()
+                c.id = id; c.n = item.optString("name", "Unknown")
+                c.cmd = StalkerLiveCommand.read(item)
+                c.u = StalkerResponseDecoder.extractStalkerUrl(c.cmd, api, id)
+                c.g = name; c.categoryId = genre; c.pid = "root"; c.isF = "0"
+                c.streamType = "live"; c.l = item.optString("logo", item.optString("logo_url", ""))
+                if (allow(c)) result.add(c)
+            }
+            return result
+        }
+        pages.getProgressively(url, { body ->
+            if (valid()) { val entries = decode(body); receivedPage = true; if (valid()) page(entries) }
+        }, { body ->
+            if (valid()) {
+                // Decode an unpaged legacy envelope when no page callback was emitted.
+                try { if (!receivedPage) page(decode(body)); if (valid()) complete() }
+                catch (_: Exception) { if (valid()) failure("invalid live group") }
+            }
+        }, { if (valid()) failure(it) })
+    }
+
 }

@@ -16,6 +16,7 @@ import com.rabie.tv2.features.sources.binding.MainXtreamScope191Actions
 import com.rabie.tv2.application.composition.main.XtreamDataPortAdapter191
 import com.rabie.tv2.features.sources.binding.MainStalkerCatalogueScope191Actions
 import com.rabie.tv2.features.sources.binding.MainSourceComposition191Scope191Actions
+import com.rabie.tv2.features.sources.binding.StalkerLiveGroupsDataPort191
 import com.rabie.tv2.features.sources.binding.MainStalkerLiveGroupsScope191Actions
 import com.rabie.tv2.features.sources.binding.MainFailoverScope191Actions
 import com.rabie.tv2.features.sources.binding.MainSourceCancellation191Scope191Actions
@@ -363,10 +364,19 @@ internal fun MainScreenComposition191.provideBinding_MainStalkerCatalogue(): Mai
     }
 
 internal fun MainScreenComposition191.provideBinding_MainStalkerLiveGroups(): MainStalkerLiveGroupsScope191 = bindings.get("MainStalkerLiveGroups") { MainStalkerLiveGroupsScope191(host,
+        { catalogueScreenState },
+        { catalogueStore191 },
+        { navigationState191 },
+        { personalLibrary191 },
+        { sourceRuntime191 },
         { sourceRequestsProvider },
         { stalkerSessionState },
         { uiTasks191 },
         object : MainStalkerLiveGroupsScope191Actions {
+            override fun liveGroupsDataPort191(): StalkerLiveGroupsDataPort191 = StalkerLiveGroupsDataAdapter191()
+            override fun sourceActivationLease(expectedServerId: String): () -> Boolean = binding_MainSourceComposition191.sourceActivationLease(expectedServerId)
+            override fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): Boolean = binding_MainDialogs.isAdultContent(c)
+            override fun renderLivePreview191(items: List<com.rabie.tv2.domain.model.ChannelRecord>) = binding_MainNavigation.renderStalkerLivePreview191(items)
             override fun stalkerTransportPort191(): com.rabie.tv2.features.sources.binding.StalkerTransportPort191 = StalkerDataPortAdapter191(sourceRequestsProvider)
             override fun stalkerDataPort191(): com.rabie.tv2.features.sources.binding.StalkerSessionDataPort191 = StalkerDataPortAdapter191(sourceRequestsProvider)
             override fun clearLinkCache(): kotlin.Unit = binding_MainSmartCache.clearLinkCache()
