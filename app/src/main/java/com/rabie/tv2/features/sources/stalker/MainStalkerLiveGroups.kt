@@ -14,7 +14,8 @@ internal fun MainStalkerLiveGroupsScope191.openStalkerLiveGroup186(name: String)
     showLoading(false)
     renderGallery("root")
     if (genre.isNullOrEmpty() || stalkerSessionState.basePath.isEmpty() || stalkerSessionState.token.isEmpty()) return
-    fun valid() = source() && liveGroupGeneration191.get() == ticket && !isFinishing && !isDestroyed &&
+    val kidsAtStart = navigationState191.isKidsMode
+    fun valid() = navigationState191.isKidsMode == kidsAtStart && source() && liveGroupGeneration191.get() == ticket && !isFinishing && !isDestroyed &&
         catalogueScreenState.mode == "live" && catalogueScreenState.category == name &&
         !personalLibrary191.deletedGroups.contains(name)
     val old = synchronized(catalogueStore191.database) {
@@ -36,7 +37,11 @@ internal fun MainStalkerLiveGroupsScope191.openStalkerLiveGroup186(name: String)
     val transport = stalkerTransportPort191().portalTransport(sourceRequests191.requestTag, 15000) {
         HashMap(stalkerSessionState.headers).also { it["Cookie"] = stalkerSessionState.cookie }
     }
-    liveGroupsDataPort191().load(stalkerApi9(), genre, name, transport, ::valid,
+    val api = stalkerApi9()
+    // Scoped only in memory and hashed by the cache adapter; no account values in filenames.
+    val cacheIdentity = listOf(sourceRuntime191.activeServerId, api, stalkerSessionState.mac, kidsAtStart.toString())
+        .joinToString("") { "${it.length}:$it" }
+    liveGroupsDataPort191().load(api, genre, name, cacheIdentity, transport, ::valid,
         { done -> renewStalkerLive186(::valid, done) },
         { ch -> !navigationState191.isKidsMode || !isAdultContent(ch) },
         { entries -> runOnUiThread {
@@ -54,9 +59,14 @@ internal fun MainStalkerLiveGroupsScope191.openStalkerLiveGroup186(name: String)
                 }, 250)
             }
         } },
-        { runOnUiThread {
+        { verified -> runOnUiThread {
             if (!valid() || finished) return@runOnUiThread
             finished = true
+            if (!verified) {
+                renderLivePreview191((old + pending).filter { !it.isDeleted && (!navigationState191.isKidsMode || !isAdultContent(it)) })
+                android.widget.Toast.makeText(this, "تعذر التحقق من اكتمال الصفحات؛ القائمة المعروضة مؤقتة", android.widget.Toast.LENGTH_LONG).show()
+                return@runOnUiThread
+            }
             // Only a completely validated response is eligible for the shared catalogue.
             synchronized(catalogueStore191.database) {
                 val existing = catalogueStore191.database.asSequence().filter { it.g == name && it.pid == "root" }

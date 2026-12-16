@@ -75,4 +75,20 @@ class StalkerProgressivePages191Test {
         assertEquals(1, pages); assertEquals(0, complete); assertEquals(1, failures)
     }
 
+    @Test fun missingPaginationMetadataIsOnlyProvisionalNotProvenComplete() {
+        val t = Deferred(); var verified: Boolean? = null; var pages = 0
+        com.rabie.tv2.data.sources.StalkerLiveGroupRepository(t, { it }, { com.rabie.tv2.domain.model.ChannelRecord() }, { true })
+            .loadProgressively("h/portal.php", "7", "G", { true }, { pages++ }, { verified = it }, { fail(it) })
+        t.pending[0].second("""{"js":{"data":[{"id":"1"}]}}""")
+        assertEquals(1, pages); assertEquals(false, verified)
+    }
+
+    @Test fun validatedMetadataMarksGroupComplete() {
+        val t = Deferred(); var verified: Boolean? = null
+        com.rabie.tv2.data.sources.StalkerLiveGroupRepository(t, { it }, { com.rabie.tv2.domain.model.ChannelRecord() }, { true })
+            .loadProgressively("h/portal.php", "7", "G", { true }, {}, { verified = it }, { fail(it) })
+        t.pending[0].second(page(1)); assertNull(verified)
+        t.pending[1].second(page(2)); assertEquals(true, verified)
+    }
+
 }

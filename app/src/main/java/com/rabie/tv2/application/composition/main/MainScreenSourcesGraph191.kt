@@ -373,7 +373,7 @@ internal fun MainScreenComposition191.provideBinding_MainStalkerLiveGroups(): Ma
         { stalkerSessionState },
         { uiTasks191 },
         object : MainStalkerLiveGroupsScope191Actions {
-            override fun liveGroupsDataPort191(): StalkerLiveGroupsDataPort191 = StalkerLiveGroupsDataAdapter191()
+            override fun liveGroupsDataPort191(): StalkerLiveGroupsDataPort191 = StalkerLiveGroupsDataAdapter191(host.context.cacheDir)
             override fun sourceActivationLease(expectedServerId: String): () -> Boolean = binding_MainSourceComposition191.sourceActivationLease(expectedServerId)
             override fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): Boolean = binding_MainDialogs.isAdultContent(c)
             override fun renderLivePreview191(items: List<com.rabie.tv2.domain.model.ChannelRecord>) = binding_MainNavigation.renderStalkerLivePreview191(items)

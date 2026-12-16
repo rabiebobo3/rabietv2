@@ -11,6 +11,7 @@ app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGr
 app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenUiGraph191.kt	app application / composition/main
 app/src/main/java/com/rabie/tv2/application/composition/main/StalkerCatalogueDataAdapter191.kt	app application / composition/main
 app/src/main/java/com/rabie/tv2/application/composition/main/StalkerDataPortAdapter191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/StalkerGroupKey191.kt	app application / composition/main
 app/src/main/java/com/rabie/tv2/application/composition/main/StalkerHttpTransportAdapter191.kt	app application / composition/main
 app/src/main/java/com/rabie/tv2/application/composition/main/StalkerLiveGroupsDataAdapter191.kt	app application / composition/main
 app/src/main/java/com/rabie/tv2/application/composition/main/StalkerSeriesDataAdapter191.kt	app application / composition/main
@@ -430,6 +431,7 @@ data/src/main/java/com/rabie/tv2/data/sources/StalkerCategoryRepository.kt	data 
 data/src/main/java/com/rabie/tv2/data/sources/StalkerEpisodeMapper.kt	data / sources
 data/src/main/java/com/rabie/tv2/data/sources/StalkerEpisodesRepository.kt	data / sources
 data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveCommand.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveGroupCache191.kt	data / sources
 data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveGroupRepository.kt	data / sources
 data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveLinkRepository.kt	data / sources
 data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveRepository.kt	data / sources

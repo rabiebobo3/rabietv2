@@ -49,12 +49,13 @@ class StalkerLiveGroupRepository<T : ChannelRecord>(
     /** Provisional pages are presentation-only. Completion is separate, and only it may be
      * committed to a durable catalogue. A revoked source suppresses all subsequent delivery. */
     fun loadProgressively(api: String, genre: String, name: String, allow: (T) -> Boolean,
-                          page: (List<T>) -> Unit, complete: () -> Unit, failure: (String?) -> Unit) {
+                          page: (List<T>) -> Unit, complete: (Boolean) -> Unit, failure: (String?) -> Unit) {
         if (!valid()) return
         val url = StalkerApiUrl.endpoint(api) +
             "?action=get_ordered_list&type=itv&genre=" + encode(genre) + "&p=1&JsHttpRequest=1-xml"
         val ids = HashSet<String>()
         var receivedPage = false
+        var verifiedMetadata = false
         fun decode(body: String): List<T> {
             val root = JSONObject(body)
             val js = root.optJSONObject("js")
@@ -78,11 +79,18 @@ class StalkerLiveGroupRepository<T : ChannelRecord>(
             return result
         }
         pages.getProgressively(url, { body ->
-            if (valid()) { val entries = decode(body); receivedPage = true; if (valid()) page(entries) }
+            if (valid()) {
+                if (!receivedPage) {
+                    val js = JSONObject(body).optJSONObject("js")
+                    verifiedMetadata = js != null && com.rabie.tv2.domain.sources.StalkerPageBoundary.pages(
+                        js.optLong("total_items", -1), js.optLong("max_page_items", -1)) != null
+                }
+                val entries = decode(body); receivedPage = true; if (valid()) page(entries)
+            }
         }, { body ->
             if (valid()) {
                 // Decode an unpaged legacy envelope when no page callback was emitted.
-                try { if (!receivedPage) page(decode(body)); if (valid()) complete() }
+                try { if (!receivedPage) page(decode(body)); if (valid()) complete(verifiedMetadata) }
                 catch (_: Exception) { if (valid()) failure("invalid live group") }
             }
         }, { if (valid()) failure(it) })
