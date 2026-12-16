@@ -12,7 +12,7 @@ import org.json.JSONObject
 /** Series tree, season identity, and episode mapping for the Stalker protocol. */
 internal class StalkerSeriesDataAdapter191 : StalkerSeriesDataPort191 {
     override fun loadSeriesTree(transport: TextRequestTransport, urls: List<String>?, index: Int, process: (JSONArray, () -> Unit) -> Int, onLoaded: () -> Unit, onExhausted: () -> Unit) =
-        StalkerSeriesTreeRepository(transport).load(urls, index, process, onLoaded, onExhausted)
+        StalkerSeriesTreeRepository(StalkerOrderedPagesTransport(transport)).load(urls, index, process, onLoaded, onExhausted)
 
     override fun processSeries(items: JSONArray, resolveFolder: (String, String, String, String, Int) -> ChannelRecord, addNested: (JSONArray, ChannelRecord) -> Int, addEpisode: (JSONObject, String, Int) -> Boolean, fetchSeason: (ChannelRecord, () -> Unit) -> Unit, onDone: () -> Unit): Int =
         StalkerSeriesProcessor(resolveFolder, addNested, addEpisode, fetchSeason).process(items, onDone)
@@ -26,7 +26,7 @@ internal class StalkerSeriesDataAdapter191 : StalkerSeriesDataPort191 {
         StalkerEpisodeMapper(createEntry).add(item, seriesId, parentFolderId, genre, cover, seasonId, index, exists, nextOrder, allow, emit)
 
     override fun loadEpisodeCandidates(urls: List<String>?, index: Int, transport: TextRequestTransport, process: (String) -> Boolean, onLoaded: () -> Unit, onExhausted: () -> Unit) =
-        StalkerEpisodesRepository.loadCandidates191(urls, index, transport, process, onLoaded, onExhausted)
+        StalkerEpisodesRepository.loadCandidates191(urls, index, StalkerOrderedPagesTransport(transport), process, onLoaded, onExhausted)
 
     override fun decodeSeasonRows(response: String): JSONArray? = StalkerEpisodesRepository.decodeSeasonRows191(response)
 

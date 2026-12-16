@@ -70,7 +70,12 @@ class StalkerOrderedPagesTransport(private val upstream: TextRequestTransport) :
                     if (pages != null && number < pages && items.length() > 0) page(number + 1)
                     else if (pages != null && number < pages) fail("ordered-list ended before metadata total")
                     else deliver()
-                } catch (_: Exception) { fail("invalid ordered-list page") }
+                } catch (error: Exception) {
+                    // A completed delivery belongs to the caller. Do not swallow exceptions
+                    // thrown by its processor or misreport them as malformed portal JSON.
+                    if (terminal) throw error
+                    fail("invalid ordered-list page")
+                }
             }, { fail(it) })
         }
         page(1)
