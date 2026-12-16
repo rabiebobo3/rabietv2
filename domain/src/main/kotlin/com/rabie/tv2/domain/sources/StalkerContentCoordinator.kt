@@ -26,6 +26,8 @@ class StalkerContentCoordinator(
         fun cleanNames()
         fun totalGroups(): Int
         fun liveItems(): Int
+        /** True only when the full snapshot completed successfully, if used for caching. */
+        fun liveSnapshotComplete(): Boolean = true
         fun stage(index: Int)
         fun emptyNotice()
         fun failover()

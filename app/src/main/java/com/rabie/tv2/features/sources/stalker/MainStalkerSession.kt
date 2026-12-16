@@ -75,6 +75,7 @@ internal fun MainStalkerSessionScope191.performHandshake(base: String, mac: Stri
 internal fun MainStalkerSessionScope191.fetchStalkerContent(basePath: String, mac: String) {
     val current = sourceActivationLease(sourceRuntime191.activeServerId)
     val names = arrayOf("جاري تحميل القنوات...", "جاري تحميل الأفلام...", "جاري تحميل المسلسلات...")
+    var liveSnapshotComplete = false
     val port = object : com.rabie.tv2.domain.sources.StalkerContentCoordinator.Port {
         override val silent: Boolean get() = sourceRuntime191.failover.silent
         override var loaded: Boolean
@@ -83,7 +84,8 @@ internal fun MainStalkerSessionScope191.fetchStalkerContent(basePath: String, ma
         override fun setPending(count: Int) { stalkerSessionState.pendingContent.set(count) }
         override fun decrementPending(): Int = stalkerSessionState.pendingContent.decrementAndGet()
         override fun genres(base: String, done: () -> Unit) { fetchStalkerGenres(base, Runnable { done() }) }
-        override fun live(base: String, done: () -> Unit) { fetchStalkerLive(base, Runnable { done() }) }
+        override fun live(base: String, done: () -> Unit) { fetchStalkerLive(base) { complete -> liveSnapshotComplete = complete; done() } }
+        override fun liveSnapshotComplete() = liveSnapshotComplete
         override fun movies(base: String, done: () -> Unit) { loadStalkerMovieCategories(base, Runnable { done() }) }
         override fun series(base: String, done: () -> Unit) { loadStalkerSeriesCategories(base, Runnable { done() }) }
         override fun ui(action: () -> Unit) { runOnUiThread { action() } }
@@ -93,7 +95,7 @@ internal fun MainStalkerSessionScope191.fetchStalkerContent(basePath: String, ma
         override fun save() { saveSmartCache() }
         override fun setMode() { setModeAfterLoad() }
         override fun cleanNames() { cleanAllNames() }
-        override fun totalGroups(): Int = catalogueStore191.live.size + catalogueStore191.stalkerMovieCategories.size + catalogueStore191.stalkerSeriesCategories.size
+        override fun totalGroups(): Int = catalogueStore191.live.size + catalogueStore191.stalkerGenres.size + catalogueStore191.stalkerMovieCategories.size + catalogueStore191.stalkerSeriesCategories.size
         override fun liveItems(): Int {
             var count = 0
             synchronized(catalogueStore191.live) { for (items in catalogueSnapshot136(catalogueStore191.live).values) count += items.size }
@@ -105,8 +107,11 @@ internal fun MainStalkerSessionScope191.fetchStalkerContent(basePath: String, ma
         }
         override fun failover() { failoverNext("السيرفر لا يعطي محتوى") }
     }
-    // Preserve lane order while retiring delayed work from an old source.
-    com.rabie.tv2.domain.sources.StalkerContentCoordinator(port, current).load(basePath)
+    // Keep failover's existing silent sequencing. Interactive load publishes the small
+    // category index before the full live snapshot, so group browsing is not blocked by it.
+    if (sourceRuntime191.failover.silent)
+        com.rabie.tv2.domain.sources.StalkerContentCoordinator(port, current).load(basePath)
+    else com.rabie.tv2.domain.sources.StalkerIndexFirstCoordinator(port, current).load(basePath)
 }
 
 internal fun MainStalkerSessionScope191.reconnectStalkerIfNeeded(force: Boolean = false) {

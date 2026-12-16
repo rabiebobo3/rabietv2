@@ -11,6 +11,7 @@ class StalkerIndexFirstCoordinatorTest {
         var pendingCount=0
         var modes=0
         var failures=0
+        var snapshotComplete=true
         val calls=mutableListOf<String>()
         val callbacks=mutableMapOf<String,()->Unit>()
         val uiWork=mutableListOf<()->Unit>()
@@ -29,6 +30,7 @@ class StalkerIndexFirstCoordinatorTest {
         override fun cleanNames(){calls.add("clean")}
         override fun totalGroups()=groups
         override fun liveItems()=0
+        override fun liveSnapshotComplete()=snapshotComplete
         override fun stage(index:Int){}
         override fun emptyNotice(){calls.add("empty")}
         override fun failover(){failures++}
@@ -51,8 +53,19 @@ class StalkerIndexFirstCoordinatorTest {
     }
     @Test fun fullLiveStillFinishesAndIsSavedForGlobalSearchCompatibility() {
         val p=Port();p.start();p.index();p.done("live");p.ui()
-        assertEquals(0,p.pendingCount);assertEquals(2,p.modes);assertTrue(p.calls.contains("clean"))
-        assertEquals(2,p.calls.count{it=="save"})
+        assertEquals(0,p.pendingCount);assertEquals(1,p.modes);assertFalse(p.calls.contains("clean"))
+        assertEquals(1,p.calls.count{it=="save"})
+    }
+    @Test fun failedSnapshotNeverOverwritesOlderCompleteCache() {
+        val p=Port();p.snapshotComplete=false;p.start();p.index()
+        assertFalse(p.calls.contains("save"))
+        p.done("live");p.ui();assertFalse(p.calls.contains("save"));assertEquals(1,p.modes)
+    }
+    @Test fun lateSnapshotDoesNotResetNavigationOrHideAnotherLoadingOperation() {
+        val p=Port();p.start();p.index()
+        val oldHideCount = p.calls.count { it == "hide" }
+        p.done("live");p.ui()
+        assertEquals(1,p.modes);assertEquals(oldHideCount,p.calls.count { it == "hide" })
     }
     @Test fun sourceChangeBeforeIndexReplySuppressesNextRequest() {
         val p=Port();p.start();p.valid=false;p.done("genres")

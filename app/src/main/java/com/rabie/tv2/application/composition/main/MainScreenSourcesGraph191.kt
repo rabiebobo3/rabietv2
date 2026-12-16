@@ -343,6 +343,7 @@ internal fun MainScreenComposition191.provideBinding_MainStalker(): MainStalkerS
 
 internal fun MainScreenComposition191.provideBinding_MainStalkerCatalogue(): MainStalkerCatalogueScope191 = bindings.get("MainStalkerCatalogue") { MainStalkerCatalogueScope191(host,
         { catalogueStore191 },
+        { personalLibrary191 },
         { navigationState191 },
         { sourceRequestsProvider },
         { sourceRuntime191 },
@@ -432,7 +433,7 @@ internal fun MainScreenComposition191.provideBinding_MainStalkerSession(): MainS
             override fun clearLinkCache(): kotlin.Unit = binding_MainSmartCache.clearLinkCache()
             override fun failoverNext(reason: kotlin.String): kotlin.Unit = binding_MainFailover.failoverNext(reason = reason)
             override fun fetchStalkerGenres(basePath: kotlin.String, onComplete: java.lang.Runnable): kotlin.Unit = binding_MainStalkerCatalogue.fetchStalkerGenres(basePath = basePath, onComplete = onComplete)
-            override fun fetchStalkerLive(basePath: kotlin.String, onComplete: java.lang.Runnable): kotlin.Unit = binding_MainStalkerCatalogue.fetchStalkerLive(basePath = basePath, onComplete = onComplete)
+            override fun fetchStalkerLive(basePath: kotlin.String, onComplete: (Boolean) -> Unit): kotlin.Unit = binding_MainStalkerCatalogue.fetchStalkerLive(basePath = basePath, onComplete = onComplete)
             override fun getActiveServer(): com.rabie.tv2.domain.model.ServerRecord? = binding_MainServers.getActiveServer()
             override fun getServersList(): kotlin.collections.MutableList<com.rabie.tv2.domain.model.ServerRecord> = binding_MainServers.getServersList()
             override fun isNetworkAvailable(): kotlin.Boolean = binding_MainUtils.isNetworkAvailable()

@@ -33,7 +33,7 @@ import com.rabie.tv2.features.sources.m3u.*
 
 internal fun MainStalkerCatalogueScope191.fetchStalkerGenres(basePath: String, onComplete: Runnable) { var url: String = basePath +       "/server/load.php?type=itv&action=get_genres&JsHttpRequest=1-xml"      ; legacyStalkerText191().get(url, success@{ response ->  stalkerDataPort191().decodeCategories(response, "live", { true }) { catalogueStore191.stalkerGenres }; onComplete.run(); }, { error ->  onComplete.run() }) }
 
-internal fun MainStalkerCatalogueScope191.fetchStalkerLive(basePath: String, onComplete: Runnable) {
+internal fun MainStalkerCatalogueScope191.fetchStalkerLive(basePath: String, onComplete: (Boolean) -> Unit) {
     val current = sourceActivationLease(sourceRuntime191.activeServerId)
     val url = basePath + "/server/load.php?type=itv&action=get_all_channels&JsHttpRequest=1-xml"
     stalkerTransportPort191().catalogueTransport(
@@ -42,24 +42,28 @@ internal fun MainStalkerCatalogueScope191.fetchStalkerLive(basePath: String, onC
         url,
         { response ->
             if (!current()) return@get
+            var complete = false
+            var observed = 0
             try {
+                val merge = com.rabie.tv2.domain.catalogue.StalkerLiveMerge191(catalogueStore191, current) { ch ->
+                    personalLibrary191.deletedGroups.contains(ch.g) ||
+                        personalLibrary191.deletedItems.any { it.g == ch.g && it.id == ch.id && ch.id.isNotEmpty() }
+                }
                 stalkerDataPort191().decodeLive(
                     response, basePath, genres = { catalogueStore191.stalkerGenres },
                     resolveUrl = { cmd, base, id -> extractStalkerUrl(cmd, base, id) },
                     nextOrder = { catalogueStore191.database.size },
-                    allow = { ch -> !(navigationState191.isKidsMode && isAdultContent(ch)) },
-                    emit = { ch ->
-                        synchronized(catalogueStore191.database) { catalogueStore191.database.add(ch) }
-                        synchronized(catalogueStore191.live) {
-                            catalogueStore191.live.getOrPut(ch.g) { java.util.Collections.synchronizedList(ArrayList<Ch>()) }.add(ch)
-                        }
-                    }
+                    allow = { ch -> observed++; current() && !(navigationState191.isKidsMode && isAdultContent(ch)) },
+                    emit = { ch -> merge.accept(ch) }
                 )
+                // An empty portal snapshot may be a transient provider failure. Preserve an
+                // older durable cache instead of replacing it with an empty live catalogue.
+                complete = observed > 0
             } catch (e: Exception) {
                 com.rabie.tv2.core.diagnostics.Diag.swallowed(e)
-            } finally { onComplete.run() }
+            } finally { if (current()) onComplete(complete) }
         },
-        { if (current()) onComplete.run() }
+        { if (current()) onComplete(false) }
     )
 }
 

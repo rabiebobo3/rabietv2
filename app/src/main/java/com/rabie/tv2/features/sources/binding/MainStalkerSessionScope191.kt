@@ -33,7 +33,7 @@ internal interface MainStalkerSessionScope191Actions {
     fun clearLinkCache(): kotlin.Unit
     fun failoverNext(reason: kotlin.String): kotlin.Unit
     fun fetchStalkerGenres(basePath: kotlin.String, onComplete: java.lang.Runnable): kotlin.Unit
-    fun fetchStalkerLive(basePath: kotlin.String, onComplete: java.lang.Runnable): kotlin.Unit
+    fun fetchStalkerLive(basePath: kotlin.String, onComplete: (Boolean) -> Unit): kotlin.Unit
     fun getActiveServer(): com.rabie.tv2.domain.model.ServerRecord?
     fun getServersList(): kotlin.collections.MutableList<com.rabie.tv2.domain.model.ServerRecord>
     fun isNetworkAvailable(): kotlin.Boolean
@@ -77,7 +77,7 @@ internal class MainStalkerSessionScope191(
     internal fun clearLinkCache(): kotlin.Unit = actions.clearLinkCache()
     internal fun failoverNext(reason: kotlin.String): kotlin.Unit = actions.failoverNext(reason = reason)
     internal fun fetchStalkerGenres(basePath: kotlin.String, onComplete: java.lang.Runnable): kotlin.Unit = actions.fetchStalkerGenres(basePath = basePath, onComplete = onComplete)
-    internal fun fetchStalkerLive(basePath: kotlin.String, onComplete: java.lang.Runnable): kotlin.Unit = actions.fetchStalkerLive(basePath = basePath, onComplete = onComplete)
+    internal fun fetchStalkerLive(basePath: kotlin.String, onComplete: (Boolean) -> Unit): kotlin.Unit = actions.fetchStalkerLive(basePath = basePath, onComplete = onComplete)
     internal fun getActiveServer(): com.rabie.tv2.domain.model.ServerRecord? = actions.getActiveServer()
     internal fun getServersList(): kotlin.collections.MutableList<com.rabie.tv2.domain.model.ServerRecord> = actions.getServersList()
     internal fun isNetworkAvailable(): kotlin.Boolean = actions.isNetworkAvailable()
