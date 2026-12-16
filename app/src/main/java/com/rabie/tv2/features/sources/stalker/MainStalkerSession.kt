@@ -56,19 +56,36 @@ internal fun MainStalkerSessionScope191.isStalkerServer(): Boolean { if (sourceR
      }
 
 internal fun MainStalkerSessionScope191.performHandshake(base: String, mac: String, attempt: Int) {
-    val current = sourceActivationLease(sourceRuntime191.activeServerId)
+    val source = sourceActivationLease(sourceRuntime191.activeServerId)
+    val owner = sourceRequests191.stalkerSessionAttempts191
+    val ticket = owner.begin()
+    val current = { source() && owner.isCurrent(ticket) }
+    // Retain the existing handshake/profile/settings sequence and endpoint behavior,
+    // but give each wire request one terminal callback owned by this attempt.
+    fun requestOwned(timeout: Int, url: String, success: (String) -> Unit, error: () -> Unit) {
+        if (!current()) return
+        val terminal = com.rabie.tv2.domain.sources.StalkerRequestCallbackOwner191()
+        legacyStalkerText191(timeout).get(url,
+            { response -> owner.deliverIfCurrent(ticket) { if (source() && terminal.claim()) success(response) } },
+            { owner.deliverIfCurrent(ticket) { if (source() && terminal.claim()) error() } })
+    }
     stalkerSessionState.handshake191(
         base, attempt,
-        request = { url, success, error -> legacyStalkerText191(5000).get(url, success) { error() } },
+        request = { url, success, error -> requestOwned(5000, url, success, error) },
         readToken = { response -> stalkerDataPort191().token(response) },
-        requestSession = { url, success, error -> legacyStalkerText191().get(url, success) { error() } },
-        finishReconnect = { finishStalkerReconnect() },
-        content = { fetchStalkerContent(base, mac) },
-        later = { delay, action -> uiTasks191.handler.postDelayed({ if (current()) action() }, delay) },
-        failed = { runOnUiThread({ ->  if (!current()) return@runOnUiThread; showLoading(false);
-     if (!sourceRuntime191.failover.silent) Toast.makeText(this,       "❌ فشل الاتصال"      , Toast.LENGTH_LONG).show();
-     failoverNext("فشل الاتصال بالسيرفر");
-     }) }
+        requestSession = { url, success, error -> requestOwned(300000, url, success, error) },
+        finishReconnect = { if (current()) finishStalkerReconnect() },
+        content = { if (current()) fetchStalkerContent(base, mac) },
+        later = { delay, action -> uiTasks191.handler.postDelayed({ owner.deliverIfCurrent(ticket) { if (source()) action() } }, delay) },
+        failed = { runOnUiThread {
+            owner.deliverIfCurrent(ticket) {
+                if (source()) {
+                    showLoading(false)
+                    if (!sourceRuntime191.failover.silent) Toast.makeText(this@performHandshake, "❌ فشل الاتصال", Toast.LENGTH_LONG).show()
+                    failoverNext("فشل الاتصال بالسيرفر")
+                }
+            }
+        } }
     )
 }
 

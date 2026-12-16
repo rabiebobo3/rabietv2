@@ -12,6 +12,7 @@ internal class SourceRequests191 {
     lateinit var portalRequestQueue: RequestQueue
     lateinit var stalkerPageRequestQueue: RequestQueue
     var requestTag: Any = Any()
+    val stalkerSessionAttempts191 = com.rabie.tv2.domain.sources.StalkerSessionAttemptOwner191()
     val generations = RequestGenerations191()
     val playlist = PlaylistRequestOwner191()
     val m3uGeneration = AtomicInteger()
@@ -20,6 +21,7 @@ internal class SourceRequests191 {
     val pageReady get() = this::stalkerPageRequestQueue.isInitialized
 
     fun cancelTagged() {
+        stalkerSessionAttempts191.invalidate()
         if (catalogueReady) requestQueue.cancelAll(requestTag)
         if (portalReady) portalRequestQueue.cancelAll(requestTag)
         if (pageReady) stalkerPageRequestQueue.cancelAll(requestTag)

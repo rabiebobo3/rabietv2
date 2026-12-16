@@ -474,6 +474,7 @@ domain/src/main/java/com/rabie/tv2/domain/search/ChannelNameCleaner191.kt	domain
 domain/src/main/java/com/rabie/tv2/domain/sources/RequestGenerations191.java	domain / sources
 domain/src/main/java/com/rabie/tv2/domain/sources/ServerReachabilityProbe191.kt	domain / sources
 domain/src/main/java/com/rabie/tv2/domain/sources/SourceCancellation191.java	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerSessionAttemptOwner191.java	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/account/AccountAdmission191.kt	domain / account
 domain/src/main/kotlin/com/rabie/tv2/domain/account/SubscriptionExpiry191.kt	domain / account
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueBrowseProjection191.kt	domain / catalogue
