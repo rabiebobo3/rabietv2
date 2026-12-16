@@ -459,13 +459,14 @@ internal fun MainScreenComposition191.provideBinding_MainUltimate187Catalogue():
     }
 
 internal fun MainScreenComposition191.provideBinding_MainUltimate187MoviePlayback(): MainUltimate187MoviePlaybackScope191 = bindings.get("MainUltimate187MoviePlayback") { MainUltimate187MoviePlaybackScope191(host,
+        { playbackCommands191 },
         { playbackLinkCache191 },
         { sourceRequestsProvider },
         { sourceRuntime191 },
         object : MainUltimate187MoviePlaybackScope191Actions {
             override fun createUltimate187Host191(): com.rabie.tv2.features.sources.stalker.Ultimate187Host = binding_MainPortalComposition191.createUltimate187Host191()
             override fun deferPortalPlayback(resume: () -> kotlin.Unit): kotlin.Boolean = binding_MainStalkerSession.deferPortalPlayback(resume = resume)
-            override fun playChannel(c: com.rabie.tv2.domain.model.ChannelRecord, pos: kotlin.Int, doubleClick: kotlin.Boolean): kotlin.Unit = binding_MainPlayer.playChannel(c = c, pos = pos, doubleClick = doubleClick)
+            override fun playResolvedChannel(c: com.rabie.tv2.domain.model.ChannelRecord, pos: kotlin.Int, doubleClick: kotlin.Boolean, selection: Int): kotlin.Unit = binding_MainPlayer.playChannel(c, pos, doubleClick, selection)
             override fun showLoading(show: kotlin.Boolean): kotlin.Unit = binding_MainUi.showLoading(show = show)
             override fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = binding_MainSourceComposition191.sourceActivationLease(expectedServerId = expectedServerId)
             override fun ultimate187Key(): com.rabie.tv2.portal.SessionKey = binding_MainUltimate187Catalogue.ultimate187Key()

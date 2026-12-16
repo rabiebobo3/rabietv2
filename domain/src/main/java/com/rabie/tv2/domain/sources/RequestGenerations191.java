@@ -27,6 +27,13 @@ public final class RequestGenerations191 {
     public int getCatalogueRequest() { return catalogueRequest.get(); }
 
     public int issuePortalPlayback() { return portalPlayback.incrementAndGet(); }
+    /** Reuse a resolved portal selection only while it is still current. Starting a new
+     * selection invalidates old portal media; handing the same selection to a local player
+     * must not invalidate its receiver handoff or authenticated headers. */
+    public Integer portalSelectionForStart(Integer resolvedSelection) {
+        if (resolvedSelection == null) return issuePortalPlayback();
+        return isPortalPlaybackCurrent(resolvedSelection) ? resolvedSelection : null;
+    }
     public int issueProxyCast() { return proxyCast.incrementAndGet(); }
     public int issueLiveCast() { return liveCast.incrementAndGet(); }
     public int issueCatalogueRequest() { return catalogueRequest.incrementAndGet(); }

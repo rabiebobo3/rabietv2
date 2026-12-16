@@ -17,7 +17,8 @@ internal fun portalPlaybackCopy187(source: Ch, url: String): Ch {
 }
 
 internal fun MainUltimate187MoviePlaybackScope191.playUltimateMovie187(channel: Ch, position: Int, doubleClick: Boolean) {
-    if (deferPortalPlayback { playUltimateMovie187(channel, position, doubleClick) }) return
+    val playbackTicket = playbackCommands191.beginSwitch(channel.id)
+    if (deferPortalPlayback { if (playbackCommands191.isCurrent(playbackTicket)) playUltimateMovie187(channel, position, doubleClick) }) return
     val selected = sourceRequests191.generations.issuePortalPlayback()
     val source = sourceActivationLease(sourceRuntime191.activeServerId)
     val host = sourceRequests191.ultimate187Host ?: createUltimate187Host191().also { sourceRequests191.ultimate187Host = it }
@@ -30,12 +31,13 @@ internal fun MainUltimate187MoviePlaybackScope191.playUltimateMovie187(channel: 
     host.prepareMovie(PortalItem(channel.id, PortalMediaKind.MOVIE, command, movieId = channel.movieId.ifBlank { channel.id }),
         channel.n, channel.l, valid,
         local = { media ->
-            if (valid()) {
+            if (valid() && playbackCommands191.isCurrent(playbackTicket)) {
                 showLoading(false)
-                playChannel(portalPlaybackCopy187(channel, media.url), position, doubleClick)
+                // Keep the accepted portal selection current for receiver handoff and headers.
+                playResolvedChannel(portalPlaybackCopy187(channel, media.url), position, doubleClick, selected)
             }
         }, failed = {
-            if (valid()) {
+            if (valid() && playbackCommands191.isCurrent(playbackTicket)) {
                 showLoading(false)
                 android.widget.Toast.makeText(this, "تعذر حل رابط الفيلم", android.widget.Toast.LENGTH_SHORT).show()
             }

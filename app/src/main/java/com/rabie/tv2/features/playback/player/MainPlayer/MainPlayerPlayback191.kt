@@ -45,8 +45,8 @@ internal fun MainPlayerScope191.playSmart(ch: Ch, pos: Int, dbl: Boolean) { play
 
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
-internal fun MainPlayerScope191.playChannel(c: Ch, pos: Int, doubleClick: Boolean) {
-val selection191 = sourceRequests191.generations.issuePortalPlayback()
+internal fun MainPlayerScope191.playChannel(c: Ch, pos: Int, doubleClick: Boolean, resolvedSelection191: Int? = null) {
+val selection191 = sourceRequests191.generations.portalSelectionForStart(resolvedSelection191) ?: return
 val source191 = sourceActivationLease(sourceRuntime191.activeServerId)
 acquireSmartLocks();
 if (c == null || c.u == null || c.u.isEmpty()) { Toast.makeText(this,       "❌ لا يوجد رابط"      , Toast.LENGTH_SHORT).show(); return; }
