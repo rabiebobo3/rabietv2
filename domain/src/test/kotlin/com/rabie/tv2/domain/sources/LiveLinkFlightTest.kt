@@ -58,4 +58,35 @@ class LiveLinkFlightTest {
         generations.issuePortalPlayback(); assertFalse(generations.isPortalPlaybackCurrent(media))
     }
 
+    @Test fun duplicateForegroundCompletionsStartOnlyOnce() {
+        val flight = LiveLinkFlight(); var calls = 0
+        flight.begin(1)
+        flight.completeWhenForeground(1, { true }, { true }) { calls++ }
+        flight.completeWhenForeground(1, { true }, { true }) { calls++ }
+        assertEquals(1, calls)
+    }
+    @Test fun duplicateCannotReplaceDeferredFirstCompletion() {
+        val flight = LiveLinkFlight(); var foreground = false; var result = 0
+        flight.begin(1)
+        flight.completeWhenForeground(1, { true }, { foreground }) { result = 1 }
+        flight.completeWhenForeground(1, { true }, { foreground }) { result = 2 }
+        foreground = true; flight.resumeDeferred()
+        assertEquals(1, result); assertFalse(flight.pending(1))
+    }
+    @Test fun prematureResumeKeepsDeferredResult() {
+        val flight = LiveLinkFlight(); var foreground = false; var calls = 0
+        flight.begin(1)
+        flight.completeWhenForeground(1, { true }, { foreground }) { calls++ }
+        flight.resumeDeferred()
+        assertTrue(flight.pending(1)); assertEquals(0, calls)
+        foreground = true; flight.resumeDeferred()
+        assertFalse(flight.pending(1)); assertEquals(1, calls)
+    }
+    @Test fun oldCompletionCannotStartAfterNewFlightEvenWhenValidityIsTooBroad() {
+        val flight = LiveLinkFlight(); var calls = 0
+        flight.begin(1); flight.begin(2)
+        flight.completeWhenForeground(1, { true }, { true }) { calls++ }
+        assertEquals(0, calls); assertTrue(flight.pending(2))
+    }
+
 }
