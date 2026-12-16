@@ -41,11 +41,10 @@ internal fun MainStalkerSeriesScope191.fetchStalkerSeriesTree(seriesId: String, 
 internal fun MainStalkerSeriesScope191.tryStalkerSeriesUrl(urls: MutableList<String>?, index: Int,
     seriesId: String, parentId: String, genreName: String, coverImage: String, seriesName: String) {
     val current = sourceActivationLease(sourceRuntime191.activeServerId)
-    // Resolve queue/tag configuration per candidate, as recursive191 calls did.
-    val transport = object : com.rabie.tv2.domain.sources.TextRequestTransport {
-        override fun get(url: String, onSuccess: (String) -> Unit, onError: (String?) -> Unit) {
-            legacyStalkerText191().get(url, onSuccess, onError)
-        }
+    // Bind the entire candidate sequence to its original source. A fallback must never
+    // recreate a lease for a newer source or use that source's credentials.
+    val transport = stalkerTransportPort191().renewOnce(legacyStalkerText191(), current) { done ->
+        renewStalkerLive186(current, done)
     }
     stalkerDataPort191().loadSeriesTree(transport, 
         urls, index,
@@ -111,10 +110,9 @@ internal fun MainStalkerSeriesScope191.createStalkerEpisode(item: JSONObject, se
 internal fun MainStalkerSeriesScope191.fetchStalkerEpisodes(seriesId: String, seasonId: String, parentFolderId: String, genre: String, cover: String, seasonName: String, onDone: Runnable) { if (seriesId == null || seriesId.trim().isEmpty()) { if (onDone != null) onDone.run(); return; }; var finalSeriesId: String = seriesId.trim(); var finalSeasonId: String = (if (seasonId == null)     ""     else seasonId.trim()); var finalParentFolderId: String = (if (parentFolderId == null)     ""     else parentFolderId.trim()); startCatLoading(      "📺 جاري تحميل الحلقات..."      ); var encodedMovie: String = Uri.encode(finalSeriesId); var encodedSeason: String = Uri.encode(finalSeasonId); var urls: MutableList<String> = ArrayList(); urls!!.add(stalkerSessionState.basePath +       "/server/load.php?type=series&action=get_ordered_list&movie_id="       + encodedMovie +       "&p=1&JsHttpRequest=1-xml"      ); if (!finalSeriesId.contains(      ":"      )) { var colonId: String = finalSeriesId +       ":"       + finalSeriesId; urls!!.add(stalkerSessionState.basePath +       "/server/load.php?type=series&action=get_ordered_list&movie_id="       + Uri.encode(colonId) +       "&p=1&JsHttpRequest=1-xml"      ); }; if (!finalSeasonId.isEmpty()) urls!!.add(stalkerSessionState.basePath +       "/server/load.php?type=series&action=get_ordered_list&movie_id="       + encodedMovie +       "&season_id="       + encodedSeason +       "&p=1&JsHttpRequest=1-xml"      ); fetchStalkerEpisodesRequest(urls, 0, finalSeriesId, finalSeasonId, finalParentFolderId, genre, cover, seasonName, onDone); }
 
 internal fun MainStalkerSeriesScope191.fetchStalkerEpisodesRequest(urls: MutableList<String>, index: Int, seriesId: String, seasonId: String, parentFolderId: String, genre: String, cover: String, seasonName: String, onDone: Runnable) {
-    val transport = object : com.rabie.tv2.domain.sources.TextRequestTransport {
-        override fun get(url: String, onSuccess: (String) -> Unit, onError: (String?) -> Unit) {
-            legacyEpisodeText191().get(url, onSuccess, onError)
-        }
+    val current = sourceActivationLease(sourceRuntime191.activeServerId)
+    val transport = stalkerTransportPort191().renewOnce(legacyEpisodeText191(), current) { done ->
+        renewStalkerLive186(current, done)
     }
     stalkerDataPort191().loadEpisodeCandidates(
         urls, index, transport,

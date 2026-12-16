@@ -405,6 +405,7 @@ internal fun MainScreenComposition191.provideBinding_MainStalkerSeries(): MainSt
             override fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean = binding_MainDialogs.isAdultContent(c = c)
             override fun legacyStalkerText191(): com.rabie.tv2.domain.sources.TextRequestTransport = binding_MainStalkerSession.legacyStalkerText191()
             override fun legacyStalkerText191(timeoutMillis: kotlin.Int): com.rabie.tv2.domain.sources.TextRequestTransport = binding_MainStalkerSession.legacyStalkerText191(timeoutMillis = timeoutMillis)
+            override fun renewStalkerLive186(valid: () -> Boolean, done: (Boolean) -> Unit) = binding_MainStalkerLiveGroups.renewStalkerLive186(valid, done)
             override fun renderGallery(pid: kotlin.String): kotlin.Unit = binding_MainNavigation.renderGallery(pid = pid)
             override fun showLoading(show: kotlin.Boolean): kotlin.Unit = binding_MainUi.showLoading(show = show)
             override fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = binding_MainSourceComposition191.sourceActivationLease(expectedServerId = expectedServerId)

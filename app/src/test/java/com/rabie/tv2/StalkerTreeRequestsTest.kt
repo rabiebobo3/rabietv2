@@ -102,6 +102,34 @@ class StalkerTreeRequestsTest {
         StalkerEpisodesRepository(t) { com.rabie.tv2.domain.model.ChannelRecord() }.load(emptyList(), 0, "42", "2", "p", "g", "l", { false }, { true }, {}, { false }, { done++ })
         assertEquals(1, done); assertTrue(t.urls.isEmpty())
     }
+    @Test fun seriesExpiredTokenRenewsThenRetriesOriginalCandidate() {
+        val t = Transport(); var renews = 0; var loaded = 0
+        val upstream = com.rabie.tv2.data.sources.StalkerRenewOnceTransport(t, { true }, { done -> renews++; done(true) })
+        StalkerSeriesTreeRepository(upstream).load(listOf("series-a", "series-b"), 0,
+            { _, done -> done(); 1 }, { loaded++ }, { fail() })
+        t.success("""{"js":{"error":"token expired"}}""")
+        assertEquals(listOf("series-a", "series-a"), t.urls); assertEquals(1, renews)
+        t.success("""{"js":[{"id":"season"}]}""")
+        assertEquals(1, loaded)
+    }
+    @Test fun seriesCandidateCannotRenewOrFallbackAfterSourceRevoked() {
+        val t = Transport(); var valid = true; var renews = 0
+        val scoped = ScopedTextTransport191(t) { valid }
+        val renewable = com.rabie.tv2.data.sources.StalkerRenewOnceTransport(scoped, { valid }, { renews++ })
+        StalkerSeriesTreeRepository(renewable).load(listOf("old-source-a", "old-source-b"), 0,
+            { _, _ -> fail(); 0 }, { fail() }, { fail() })
+        valid = false; t.failure("disconnected")
+        assertEquals(listOf("old-source-a"), t.urls); assertEquals(0, renews)
+    }
+    @Test fun episodeCandidateRenewalKeepsOriginalRequest() {
+        val t = Transport(); var loaded = 0; var renews = 0
+        val transport = com.rabie.tv2.data.sources.StalkerRenewOnceTransport(t, { true }, { done -> renews++; done(true) })
+        StalkerEpisodesRepository.loadCandidates191(listOf("episode-a", "episode-b"), 0, transport,
+            { it.contains("season") }, { loaded++ }, { fail() })
+        t.success("""{"js":{"error":"invalid_token"}}""")
+        assertEquals(listOf("episode-a", "episode-a"), t.urls); assertEquals(1, renews)
+        t.success("season"); assertEquals(1, loaded)
+    }
     @Test fun treeMalformedReplyFallsBackThenProcesses() {
         val t = Transport(); var loaded = 0; var exhausted = 0
         StalkerSeriesTreeRepository(t).load(listOf("a", "b"), 0,

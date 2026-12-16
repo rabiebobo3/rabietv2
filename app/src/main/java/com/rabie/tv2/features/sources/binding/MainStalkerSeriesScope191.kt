@@ -29,6 +29,7 @@ internal interface MainStalkerSeriesScope191Actions {
     fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean
     fun legacyStalkerText191(): com.rabie.tv2.domain.sources.TextRequestTransport
     fun legacyStalkerText191(timeoutMillis: kotlin.Int): com.rabie.tv2.domain.sources.TextRequestTransport
+    fun renewStalkerLive186(valid: () -> Boolean, done: (Boolean) -> Unit)
     fun renderGallery(pid: kotlin.String): kotlin.Unit
     fun showLoading(show: kotlin.Boolean): kotlin.Unit
     fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean
@@ -60,6 +61,7 @@ internal class MainStalkerSeriesScope191(
     internal fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean = actions.isAdultContent(c = c)
     internal fun legacyStalkerText191(): com.rabie.tv2.domain.sources.TextRequestTransport = actions.legacyStalkerText191()
     internal fun legacyStalkerText191(timeoutMillis: kotlin.Int): com.rabie.tv2.domain.sources.TextRequestTransport = actions.legacyStalkerText191(timeoutMillis = timeoutMillis)
+    internal fun renewStalkerLive186(valid: () -> Boolean, done: (Boolean) -> Unit) = actions.renewStalkerLive186(valid, done)
     internal fun renderGallery(pid: kotlin.String): kotlin.Unit = actions.renderGallery(pid = pid)
     internal fun showLoading(show: kotlin.Boolean): kotlin.Unit = actions.showLoading(show = show)
     internal fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = actions.sourceActivationLease(expectedServerId = expectedServerId)

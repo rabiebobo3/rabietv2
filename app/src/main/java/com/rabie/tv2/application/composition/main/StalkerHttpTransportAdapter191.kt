@@ -8,6 +8,9 @@ import com.rabie.tv2.data.sources.VolleyStalkerTransport
 
 /** Android/Volley boundary for Stalker HTTP traffic. No parsing or session policy lives here. */
 internal class StalkerHttpTransportAdapter191(private val requests: SourceRequests191) : StalkerTransportPort191 {
+    override fun renewOnce(upstream: TextRequestTransport, valid: () -> Boolean, renew: ((Boolean) -> Unit) -> Unit): TextRequestTransport =
+        com.rabie.tv2.data.sources.StalkerRenewOnceTransport(upstream, valid, renew)
+
     override fun transport(tag: Any, timeoutMillis: Int, headers: () -> Map<String, String>): TextRequestTransport =
         VolleyStalkerTransport(requests.requestQueue, tag, timeoutMillis, headers)
 
