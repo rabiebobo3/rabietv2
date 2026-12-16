@@ -265,6 +265,7 @@ internal fun MainScreenComposition191.provideBinding_NovaMedia3Adapter191(): Nov
     }
 
 internal fun MainScreenComposition191.provideBinding_NovaRecoveryAdapter191(): NovaRecoveryAdapter191Scope191 = bindings.get("NovaRecoveryAdapter191") { NovaRecoveryAdapter191Scope191(host,
+        { recoverySession191 },
         { novaSession191 },
         { playbackResources191 },
         { screenPreferences191 },

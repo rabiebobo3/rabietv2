@@ -509,6 +509,7 @@ domain/src/main/kotlin/com/rabie/tv2/domain/playback/HeartbeatTaskOwner191.kt	do
 domain/src/main/kotlin/com/rabie/tv2/domain/playback/LiveFailureBudget136.kt	domain / playback
 domain/src/main/kotlin/com/rabie/tv2/domain/playback/LiveRecovery151.kt	domain / playback
 domain/src/main/kotlin/com/rabie/tv2/domain/playback/MovieCastCoordinator191.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/playback/NovaWatchAdmission191.kt	domain / playback
 domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackCommandOwner191.kt	domain / playback
 domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackLinkCache191.kt	domain / playback
 domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackPlayerOwner191.kt	domain / playback

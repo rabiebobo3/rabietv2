@@ -37,7 +37,15 @@ import com.rabie.tv2.core.ui.getT
 
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
-internal fun MainPlayerScope191.togglePlay() { if(primaryLive151())recoverySession191.liveUserPaused151=playbackResources191.exoPlayer?.isPlaying==true;try { if (playbackResources191.exoPlayer != null) { if (playbackResources191.exoPlayer!!.isPlaying()) playbackResources191.exoPlayer!!.pause(); else playbackResources191.exoPlayer!!.play(); } } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) } }
+internal fun MainPlayerScope191.togglePlay() {
+    try {
+        val player = playbackResources191.exoPlayer ?: return
+        // isPlaying is false during buffering even when the user intends playback.
+        val pause = player.playWhenReady
+        if (primaryLive151()) recoverySession191.liveUserPaused151 = pause
+        if (pause) player.pause() else player.play()
+    } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
+}
 
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])

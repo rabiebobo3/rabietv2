@@ -169,6 +169,7 @@ public override fun run() {
 try {
 if (my != novaSession191.novaSeq9 || isFinishing || isDestroyed) return
 if (novaSession191.novaStarted9) return
+if (!com.rabie.tv2.domain.playback.NovaWatchAdmission191.mayInspect(recoverySession191.liveForeground151, playbackResources191.exoPlayer != null, playbackResources191.exoPlayer?.playWhenReady == true)) { uiTasks191.handler.postDelayed(this, 1000); return }
 var st: Int = try { playbackResources191.exoPlayer!!.getPlaybackState() } catch (eS2: Exception) { -1 }
 if (st != androidx.media3.common.Player.STATE_IDLE && st != androidx.media3.common.Player.STATE_ENDED) { uiTasks191.handler.postDelayed(this, 15000); return }
 if (novaSession191.novaCand9 + 1 < novaSession191.novaQ9.size) { novaSession191.novaCand9++; novaResolve9(); return }
@@ -190,6 +191,13 @@ var r: Runnable = object : Runnable {
 public override fun run() {
 try {
 if (!novaSession191.novaGuardOn9) return
+if (!com.rabie.tv2.domain.playback.NovaWatchAdmission191.mayInspect(recoverySession191.liveForeground151, playbackResources191.exoPlayer != null, playbackResources191.exoPlayer?.playWhenReady == true)) {
+    novaSession191.novaBufFrom9 = 0L
+    novaSession191.novaPosAt9 = 0L
+    novaSession191.novaPosVal9 = -1L
+    uiTasks191.handler.postDelayed(this, 1000)
+    return
+}
 if(primaryLive151()){uiTasks191.handler.postDelayed(this,1000);return}
 var p: androidx.media3.exoplayer.ExoPlayer? = playbackResources191.exoPlayer
 var c: Ch? = novaSession191.novaCh9
