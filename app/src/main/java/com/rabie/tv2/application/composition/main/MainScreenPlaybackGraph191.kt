@@ -135,6 +135,8 @@ internal fun MainScreenComposition191.provideBinding_MainSurfaceCoordinator191()
     }
 
 internal fun MainScreenComposition191.provideBinding_MainNova(): MainNovaScope191 = bindings.get("MainNova") { MainNovaScope191(host,
+        { binding_MainCast.activeCast167() != null },
+        { recoverySession191 },
         { navigationState191 },
         { novaSession191 },
         { playbackResources191 },

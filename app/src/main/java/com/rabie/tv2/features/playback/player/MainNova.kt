@@ -41,15 +41,36 @@ var idxNow: Int = novaSession191.novaCand9
 novaSession191.novaPend9 = idxNow
 try { novaSession191.novaPhase9 = "تحضير المصدر " + (idxNow + 1) + "/" + novaSession191.novaQ9.size + "…" } catch (eP4: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eP4) }
 
-uiTasks191.handler.postDelayed({ ->
-try {
-if (my == novaSession191.novaSeq9 && novaSession191.novaPend9 == idxNow && !novaSession191.novaStarted9) {
-novaSession191.novaPend9 = -1
-novaSession191.novaCand9 = idxNow + 1
-novaResolve9()
+// Preserve the existing receiver timeout path; local admission must not govern Cast.
+if (castConnected191) {
+    uiTasks191.handler.postDelayed({
+        try {
+            if (my == novaSession191.novaSeq9 && novaSession191.novaPend9 == idxNow && !novaSession191.novaStarted9) {
+                novaSession191.novaPend9 = -1
+                novaSession191.novaCand9 = idxNow + 1
+                novaResolve9()
+            }
+        } catch (eTO: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eTO) }
+    }, 12000L)
+} else {
+val timeout191 = com.rabie.tv2.domain.playback.NovaActiveTimeout191(12000L)
+val timeoutRun191 = object : Runnable {
+    override fun run() {
+        try {
+            if (my != novaSession191.novaSeq9 || novaSession191.novaPend9 != idxNow || novaSession191.novaStarted9 || isFinishing || isDestroyed) return
+            val player = playbackResources191.exoPlayer
+            val eligible = com.rabie.tv2.domain.playback.NovaWatchAdmission191.mayInspect(
+                recoverySession191.liveForeground151, player != null, player?.playWhenReady == true)
+            if (timeout191.elapsed(android.os.SystemClock.elapsedRealtime(), eligible)) {
+                novaSession191.novaPend9 = -1
+                novaSession191.novaCand9 = idxNow + 1
+                novaResolve9()
+            } else uiTasks191.handler.postDelayed(this, 1000L)
+        } catch (eTO: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eTO) }
+    }
 }
-} catch (eTO: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eTO) }
-}, 12000)
+uiTasks191.handler.postDelayed(timeoutRun191, 1000L)
+}
 novaStart9(u)
 } catch (eNR: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eNR) }
 }
