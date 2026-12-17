@@ -83,4 +83,28 @@ class StalkerIndexFirstCoordinatorTest {
         val p=Port();p.silent=true;p.groups=0;p.start();p.index();p.done("live");p.ui()
         assertFalse(p.calls.contains("empty"));assertEquals(1,p.failures)
     }
+    @Test fun duplicateStageCallbacksDoNotLaunchOrPublishTwice() {
+        val p=Port();p.start()
+        p.done("genres");p.done("genres");assertEquals(1,p.calls.count { it == "movies" })
+        p.done("movies");p.done("movies");assertEquals(1,p.calls.count { it == "series" })
+        p.done("series");p.done("series");assertEquals(1,p.uiWork.size)
+        p.ui();assertEquals(1,p.calls.count { it == "live" })
+        p.done("live");p.done("live");assertEquals(1,p.uiWork.size)
+        p.ui();assertEquals(1,p.calls.count { it == "save" });assertEquals(1,p.modes)
+    }
+    @Test fun staleStageCannotAdvanceEvenWithDuplicateReplies() {
+        val p=Port();p.start();p.valid=false;p.done("genres");p.done("genres")
+        assertEquals(listOf("genres"),p.calls)
+    }
+    @Test fun simultaneousDuplicateGenreRepliesLaunchOneMovieRequest() {
+        val p=Port();p.start()
+        val callback = p.callbacks.getValue("genres")
+        val ready = java.util.concurrent.CountDownLatch(16)
+        val go = java.util.concurrent.CountDownLatch(1)
+        val workers = (1..16).map {
+            Thread { ready.countDown(); go.await(); callback() }.also { it.start() }
+        }
+        ready.await(); go.countDown(); workers.forEach { it.join() }
+        assertEquals(1,p.calls.count { it == "movies" })
+    }
 }

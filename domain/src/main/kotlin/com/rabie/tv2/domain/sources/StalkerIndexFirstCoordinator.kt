@@ -8,14 +8,19 @@ class StalkerIndexFirstCoordinator(
     private val port: StalkerContentCoordinator.Port,
     private val valid: () -> Boolean
 ) {
+    private fun once(action: () -> Unit): () -> Unit {
+        val delivered = java.util.concurrent.atomic.AtomicBoolean(false)
+        return { if (valid() && delivered.compareAndSet(false, true) && valid()) action() }
+    }
+
     fun load(base: String) {
         if (!valid()) return
         port.setPending(3)
-        port.genres(base) genres@{
+        port.genres(base, once genres@{
             if (!valid()) return@genres
-            port.movies(base) movies@{
+            port.movies(base, once movies@{
                 if (!valid()) return@movies
-                port.series(base) series@{
+                port.series(base, once series@{
                     if (!valid()) return@series
                     port.ui publish@{
                         if (!valid()) return@publish
@@ -28,7 +33,7 @@ class StalkerIndexFirstCoordinator(
                             port.setMode()
                         }
                         if (!valid()) return@publish
-                        port.live(base) live@{
+                        port.live(base, once live@{
                             if (!valid()) return@live
                             port.ui finish@{
                                 if (!valid()) return@finish
@@ -49,10 +54,10 @@ class StalkerIndexFirstCoordinator(
                                     port.failover()
                                 }
                             }
-                        }
+                        })
                     }
-                }
-            }
-        }
+                })
+            })
+        })
     }
 }

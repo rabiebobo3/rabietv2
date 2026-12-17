@@ -57,6 +57,49 @@ class StalkerContentCoordinatorTest {
         assertTrue(current.requests.isEmpty()); assertTrue(current.tasks.isEmpty())
         return current
     }
+    @Test fun foregroundStageCallbacksAreOneShotAcrossTheWholePipeline() {
+        val p = Fake(false, 2, 3, null, false)
+        StalkerContentCoordinator(p).load("base")
+        val genres = p.requests.remove("genres")!!
+        genres(); genres()
+        assertEquals(setOf("live"), p.requests.keys)
+        val live = p.requests.remove("live")!!
+        live(); live()
+        assertEquals(setOf("movies"), p.requests.keys)
+        assertEquals(2, p.pendingCount)
+        val movies = p.requests.remove("movies")!!
+        movies(); movies()
+        assertEquals(setOf("series"), p.requests.keys)
+        assertEquals(1, p.pendingCount)
+        val series = p.requests.remove("series")!!
+        series(); series()
+        assertEquals(0, p.pendingCount)
+        assertEquals(3, p.trace.count { it.startsWith("decrement:") })
+        assertEquals(listOf("stage:0", "stage:1", "stage:2"), p.trace.filter { it.startsWith("stage:") })
+        assertTrue(p.trace.lastIndexOf("hide") > p.trace.indexOf("stage:2"))
+    }
+
+    @Test fun silentStageCallbacksAreOneShotIncludingDelayedTopUp() {
+        val p = Fake(true, 2, 3, null, false)
+        StalkerContentCoordinator(p).load("base")
+        val genres = p.requests.remove("genres")!!
+        genres(); genres()
+        val live = p.requests.remove("live")!!
+        live(); live()
+        assertEquals(1, p.trace.count { it.startsWith("decrement:") })
+        assertEquals(1, p.tasks.count { true })
+        val delayed = p.tasks.removeAt(0)
+        delayed()
+        val movies = p.requests.remove("movies")!!
+        movies(); movies()
+        assertEquals(1, p.tasks.size)
+        p.tasks.removeAt(0).invoke()
+        val series = p.requests.remove("series")!!
+        series(); series()
+        assertTrue(p.requests.isEmpty())
+        assertEquals(4, p.trace.count { it == "save" })
+    }
+
     @Test fun foregroundShowsLiveEarlyAndFinishesAllStages() {
         val p=compare(); assertEquals(0,p.pendingCount); assertTrue(p.loaded)
         assertTrue(p.trace.indexOf("mode")<p.trace.indexOf("movies:base"))

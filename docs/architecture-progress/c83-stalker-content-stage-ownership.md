@@ -1,0 +1,7 @@
+# C83 Stalker content stage ownership
+
+Integrates C83's per-stage one-shot callback principle into `StalkerContentCoordinator` (including silent failover) and adapts it to the newer `StalkerIndexFirstCoordinator`. An atomic claim per stage prevents duplicate or simultaneous callbacks from starting the next request or completing the same stage twice. Existing source/content validity checks remain; queued UI work checks validity again.
+
+The newer index-first semantics remain: publish the small index early, avoid saving an incomplete snapshot, retain the live merge and only save the completed snapshot, and do not reset navigation when the full snapshot arrives late. The C83 coordinator was not substituted wholesale because it differs in these behaviors. The silent flow keeps its existing ordering and timing.
+
+Validation: Domain JVM suite 717 tests, application JVM suite 976 tests, Debug assembly, architecture guards and project audit passed. Tests cover duplicated callbacks in both flow types, stale deliveries and sixteen concurrent genre callbacks. These are not device or provider tests. One-shot admission is atomic; checking lifecycle validity and performing downstream operations are not a single atomic transaction, and no guarantee is made against an arbitrary scheduler executing the same queued task twice. The previously documented reconnect interruption of a full-live snapshot remains unresolved. C83 comparison is not complete.

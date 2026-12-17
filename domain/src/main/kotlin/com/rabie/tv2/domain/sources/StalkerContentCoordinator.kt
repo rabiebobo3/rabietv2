@@ -7,6 +7,10 @@ class StalkerContentCoordinator(
     private val valid: () -> Boolean = { true }
 ) {
     private fun guarded(action: () -> Unit): () -> Unit = { if (valid()) action() }
+    private fun once(action: () -> Unit): () -> Unit {
+        val delivered = java.util.concurrent.atomic.AtomicBoolean(false)
+        return { if (valid() && delivered.compareAndSet(false, true) && valid()) action() }
+    }
 
     interface Port {
         val silent: Boolean
@@ -36,7 +40,7 @@ class StalkerContentCoordinator(
         if (!valid()) return
         if (port.silent) {
             port.setPending(1)
-            if (valid()) port.genres(base, guarded { if (valid()) port.live(base, guarded {
+            if (valid()) port.genres(base, once { if (valid()) port.live(base, once {
                 if (valid()) port.ui(guarded {
                     try {
                         if (port.decrementPending() == 0) {
@@ -49,9 +53,9 @@ class StalkerContentCoordinator(
                 })
                 if (valid()) port.later(1500, guarded {
                     try { port.save() } catch (_: Exception) {}
-                    if (valid()) port.movies(base, guarded { if (valid()) port.post(guarded {
+                    if (valid()) port.movies(base, once { if (valid()) port.post(guarded {
                         try { port.save() } catch (_: Exception) {}
-                        if (valid()) port.series(base, guarded { try { port.save() } catch (_: Exception) {} })
+                        if (valid()) port.series(base, once { try { port.save() } catch (_: Exception) {} })
                     }) })
                 })
             }) })
@@ -82,7 +86,7 @@ class StalkerContentCoordinator(
                 } catch (_: Exception) {}
             })
         }
-        if (valid()) port.genres(base, guarded { if (valid()) port.live(base, guarded {
+        if (valid()) port.genres(base, once { if (valid()) port.live(base, once {
             try { port.save() } catch (_: Exception) {}
             try {
                 val count = port.liveItems()
@@ -93,10 +97,10 @@ class StalkerContentCoordinator(
                 }
             } catch (_: Exception) {}
             complete()
-            if (valid()) port.movies(base, guarded {
+            if (valid()) port.movies(base, once {
                 try { port.save() } catch (_: Exception) {}
                 complete()
-                if (valid()) port.series(base, guarded { complete() })
+                if (valid()) port.series(base, once { complete() })
             })
         }) })
     }
