@@ -31,10 +31,13 @@ import com.rabie.tv2.features.sources.m3u.*
 
 // Responsibility group: MainStalkerCatalogue.kt — declarations moved verbatim; compatibility package retained.
 
-internal fun MainStalkerCatalogueScope191.fetchStalkerGenres(basePath: String, onComplete: Runnable) { var url: String = basePath +       "/server/load.php?type=itv&action=get_genres&JsHttpRequest=1-xml"      ; legacyStalkerText191().get(url, success@{ response ->  stalkerDataPort191().decodeCategories(response, "live", { true }) { catalogueStore191.stalkerGenres }; onComplete.run(); }, { error ->  onComplete.run() }) }
+internal fun MainStalkerCatalogueScope191.fetchStalkerGenres(basePath: String, onComplete: Runnable, valid: () -> Boolean = { true }) {
+    loadStalkerCategories191(this, basePath + "/server/load.php?type=itv&action=get_genres&JsHttpRequest=1-xml", "live", valid, onComplete)
+}
 
-internal fun MainStalkerCatalogueScope191.fetchStalkerLive(basePath: String, onComplete: (Boolean) -> Unit) {
-    val current = sourceActivationLease(sourceRuntime191.activeServerId)
+internal fun MainStalkerCatalogueScope191.fetchStalkerLive(basePath: String, onComplete: (Boolean) -> Unit, valid: () -> Boolean = { true }) {
+    val source = sourceActivationLease(sourceRuntime191.activeServerId)
+    val current = { source() && valid() }
     val url = basePath + "/server/load.php?type=itv&action=get_all_channels&JsHttpRequest=1-xml"
     var complete = false
     com.rabie.tv2.domain.sources.StalkerLiveCatalogueLoad191.run(
@@ -65,9 +68,31 @@ internal fun MainStalkerCatalogueScope191.fetchStalkerLive(basePath: String, onC
     )
 }
 
-internal fun MainStalkerCatalogueScope191.loadStalkerMovieCategories(basePath: String?, onComplete: Runnable) { var url: String = basePath +       "/server/load.php?type=vod&action=get_categories&JsHttpRequest=1-xml"      ; legacyStalkerText191().get(url, success@{ response ->  stalkerDataPort191().decodeCategories(response, "movie", { true }) { catalogueStore191.stalkerMovieCategories }; onComplete.run(); }, { error ->  onComplete.run() }) }
+internal fun MainStalkerCatalogueScope191.loadStalkerMovieCategories(basePath: String?, onComplete: Runnable, valid: () -> Boolean = { true }) {
+    loadStalkerCategories191(this, basePath + "/server/load.php?type=vod&action=get_categories&JsHttpRequest=1-xml", "movie", valid, onComplete)
+}
 
-internal fun MainStalkerCatalogueScope191.loadStalkerSeriesCategories(basePath: String?, onComplete: Runnable) { var url: String = basePath +       "/server/load.php?type=series&action=get_categories&JsHttpRequest=1-xml"      ; legacyStalkerText191().get(url, success@{ response ->  stalkerDataPort191().decodeCategories(response, "series", { true }) { catalogueStore191.stalkerSeriesCategories }; onComplete.run(); }, { error ->  onComplete.run() }) }
+internal fun MainStalkerCatalogueScope191.loadStalkerSeriesCategories(basePath: String?, onComplete: Runnable, valid: () -> Boolean = { true }) {
+    loadStalkerCategories191(this, basePath + "/server/load.php?type=series&action=get_categories&JsHttpRequest=1-xml", "series", valid, onComplete)
+}
+
+private fun loadStalkerCategories191(scope: MainStalkerCatalogueScope191, url: String, kind: String, valid: () -> Boolean, onComplete: Runnable) = with(scope) {
+    val source = sourceActivationLease(sourceRuntime191.activeServerId)
+    val current = { source() && valid() }
+    com.rabie.tv2.domain.sources.StalkerCategoryRequest191.load(
+        legacyStalkerText191(), url, current,
+        decode = { response ->
+            stalkerDataPort191().decodeCategories(response, kind, current) {
+                when (kind) {
+                    "live" -> catalogueStore191.stalkerGenres
+                    "movie" -> catalogueStore191.stalkerMovieCategories
+                    else -> catalogueStore191.stalkerSeriesCategories
+                }
+            }
+        },
+        complete = { onComplete.run() }
+    )
+}
 
 internal fun MainStalkerCatalogueScope191.loadStalkerMoviesInCategory(categoryId: String, categoryName: String) { if (stalkerSessionState.token == null || stalkerSessionState.token.isEmpty()) { Toast.makeText(this,       "\ud83d\udd04 \u062c\u0627\u0631\u064a \u062a\u062c\u062f\u064a\u062f \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0628\u0627\u0644\u0633\u064a\u0631\u0641\u0631..."      , Toast.LENGTH_SHORT).show(); navigationState191.forceReload = true; loadData(); return; }; stalkerScreen191.movies.reset191(); startCatLoading(      "\ud83c\udfac \u062c\u0627\u0631\u064a \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0623\u0641\u0644\u0627\u0645..."      ); pumpStalkerMovies(categoryId, categoryName); }
 

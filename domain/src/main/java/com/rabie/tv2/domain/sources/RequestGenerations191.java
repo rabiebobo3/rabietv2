@@ -20,6 +20,7 @@ public final class RequestGenerations191 {
     private final AtomicInteger proxyCast = new AtomicInteger();
     private final AtomicInteger liveCast = new AtomicInteger();
     private final AtomicInteger catalogueRequest = new AtomicInteger();
+    private final AtomicInteger stalkerContent = new AtomicInteger();
 
     public int getPortalPlayback() { return portalPlayback.get(); }
     public int getProxyCast() { return proxyCast.get(); }
@@ -37,6 +38,9 @@ public final class RequestGenerations191 {
     public int issueProxyCast() { return proxyCast.incrementAndGet(); }
     public int issueLiveCast() { return liveCast.incrementAndGet(); }
     public int issueCatalogueRequest() { return catalogueRequest.incrementAndGet(); }
+    public int issueStalkerContent() { return stalkerContent.incrementAndGet(); }
+    public void invalidateStalkerContent() { stalkerContent.incrementAndGet(); }
+    public boolean isStalkerContentCurrent(int ticket) { return stalkerContent.get() == ticket; }
 
     public boolean isPortalPlaybackCurrent(int ticket) { return portalPlayback.get() == ticket; }
     public boolean isProxyCastCurrent(int ticket) { return proxyCast.get() == ticket; }

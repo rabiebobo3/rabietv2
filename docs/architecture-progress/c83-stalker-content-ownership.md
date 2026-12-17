@@ -1,0 +1,9 @@
+# C83 Stalker content and reconnect top-up ownership
+
+Integrates the C83 content-generation and owned reconnect-top-up approach while keeping the newer `StalkerLiveMerge191`, deletion rules, cache-save decision, index-first UI, live snapshot completeness reporting, and existing session-attempt owner. A new content ticket is issued at full content load and reconnect top-up; a new handshake or source request cancellation retires earlier content tickets. Source activation remains an additional check.
+
+The category requests now pass the same source/content validity down to category decoding; one terminal response is admitted per category request. The full-live fetch also receives that validity while keeping the newer merge logic. The reconnect top-up independently starts movie and series requests when current and checks ownership before publishing; unlike the old implementation, a synchronous exception starting movies does not prevent the series attempt. URLs and existing transport/header behavior are unchanged.
+
+Limitations: validity checks and catalogue mutations are not one atomic transaction. A request invalidated during decoding can have already inserted partial entries, and aborting a full-live fetch during reconnect does not automatically restart that snapshot; top-up reloads categories only. A transport that schedules a callback and then throws is outside the one-shot dispatch assumption. There was no physical device, portal provider or end-to-end network test; these tests do not establish those guarantees. C83 comparison and integration as a whole remain unfinished.
+
+Validation: 712 Domain JVM tests, 976 application JVM tests, Debug assembly, architecture guards, project audit, and diff whitespace check passed. Tests include retired generations, callback duplicates, dispatch failure, and owned top-up callbacks; they do not simulate all application lifecycle races.

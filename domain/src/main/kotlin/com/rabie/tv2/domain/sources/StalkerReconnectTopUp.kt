@@ -48,5 +48,16 @@ class StalkerReconnectTopUp(private val port: Port) {
                 topUp.run()
             } catch (_: Exception) {}
         }
+        /** Same 191 parallel top-up policy, but every launch and completion is leased to
+         * the reconnect generation so an obsolete portal cannot publish into its successor. */
+        fun topUpOwned191(valid: () -> Boolean, clear: () -> Unit,
+                          movies: (() -> Unit) -> Unit, series: (() -> Unit) -> Unit,
+                          publish: () -> Unit) {
+            if (!valid()) return
+            try { clear() } catch (_: Exception) { return }
+            val completion = { if (valid()) try { publish() } catch (_: Exception) {} }
+            if (valid()) try { movies { completion() } } catch (_: Exception) {}
+            if (valid()) try { series { completion() } } catch (_: Exception) {}
+        }
     }
 }

@@ -32,13 +32,13 @@ internal interface MainStalkerSessionScope191Actions {
     fun cleanAllNames(): kotlin.Unit
     fun clearLinkCache(): kotlin.Unit
     fun failoverNext(reason: kotlin.String): kotlin.Unit
-    fun fetchStalkerGenres(basePath: kotlin.String, onComplete: java.lang.Runnable): kotlin.Unit
-    fun fetchStalkerLive(basePath: kotlin.String, onComplete: (Boolean) -> Unit): kotlin.Unit
+    fun fetchStalkerGenres(basePath: kotlin.String, onComplete: java.lang.Runnable, valid: () -> Boolean): kotlin.Unit
+    fun fetchStalkerLive(basePath: kotlin.String, onComplete: (Boolean) -> Unit, valid: () -> Boolean): kotlin.Unit
     fun getActiveServer(): com.rabie.tv2.domain.model.ServerRecord?
     fun getServersList(): kotlin.collections.MutableList<com.rabie.tv2.domain.model.ServerRecord>
     fun isNetworkAvailable(): kotlin.Boolean
-    fun loadStalkerMovieCategories(basePath: kotlin.String?, onComplete: java.lang.Runnable): kotlin.Unit
-    fun loadStalkerSeriesCategories(basePath: kotlin.String?, onComplete: java.lang.Runnable): kotlin.Unit
+    fun loadStalkerMovieCategories(basePath: kotlin.String?, onComplete: java.lang.Runnable, valid: () -> Boolean): kotlin.Unit
+    fun loadStalkerSeriesCategories(basePath: kotlin.String?, onComplete: java.lang.Runnable, valid: () -> Boolean): kotlin.Unit
     fun saveSmartCache(): kotlin.Unit
     fun setMode(m: kotlin.String): kotlin.Unit
     fun setModeAfterLoad(): kotlin.Unit
@@ -76,13 +76,13 @@ internal class MainStalkerSessionScope191(
     internal fun cleanAllNames(): kotlin.Unit = actions.cleanAllNames()
     internal fun clearLinkCache(): kotlin.Unit = actions.clearLinkCache()
     internal fun failoverNext(reason: kotlin.String): kotlin.Unit = actions.failoverNext(reason = reason)
-    internal fun fetchStalkerGenres(basePath: kotlin.String, onComplete: java.lang.Runnable): kotlin.Unit = actions.fetchStalkerGenres(basePath = basePath, onComplete = onComplete)
-    internal fun fetchStalkerLive(basePath: kotlin.String, onComplete: (Boolean) -> Unit): kotlin.Unit = actions.fetchStalkerLive(basePath = basePath, onComplete = onComplete)
+    internal fun fetchStalkerGenres(basePath: kotlin.String, onComplete: java.lang.Runnable, valid: () -> Boolean): kotlin.Unit = actions.fetchStalkerGenres(basePath = basePath, onComplete = onComplete, valid = valid)
+    internal fun fetchStalkerLive(basePath: kotlin.String, onComplete: (Boolean) -> Unit, valid: () -> Boolean): kotlin.Unit = actions.fetchStalkerLive(basePath = basePath, onComplete = onComplete, valid = valid)
     internal fun getActiveServer(): com.rabie.tv2.domain.model.ServerRecord? = actions.getActiveServer()
     internal fun getServersList(): kotlin.collections.MutableList<com.rabie.tv2.domain.model.ServerRecord> = actions.getServersList()
     internal fun isNetworkAvailable(): kotlin.Boolean = actions.isNetworkAvailable()
-    internal fun loadStalkerMovieCategories(basePath: kotlin.String?, onComplete: java.lang.Runnable): kotlin.Unit = actions.loadStalkerMovieCategories(basePath = basePath, onComplete = onComplete)
-    internal fun loadStalkerSeriesCategories(basePath: kotlin.String?, onComplete: java.lang.Runnable): kotlin.Unit = actions.loadStalkerSeriesCategories(basePath = basePath, onComplete = onComplete)
+    internal fun loadStalkerMovieCategories(basePath: kotlin.String?, onComplete: java.lang.Runnable, valid: () -> Boolean): kotlin.Unit = actions.loadStalkerMovieCategories(basePath = basePath, onComplete = onComplete, valid = valid)
+    internal fun loadStalkerSeriesCategories(basePath: kotlin.String?, onComplete: java.lang.Runnable, valid: () -> Boolean): kotlin.Unit = actions.loadStalkerSeriesCategories(basePath = basePath, onComplete = onComplete, valid = valid)
     internal fun saveSmartCache(): kotlin.Unit = actions.saveSmartCache()
     internal fun setMode(m: kotlin.String): kotlin.Unit = actions.setMode(m = m)
     internal fun setModeAfterLoad(): kotlin.Unit = actions.setModeAfterLoad()

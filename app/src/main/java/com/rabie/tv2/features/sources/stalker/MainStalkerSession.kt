@@ -58,6 +58,7 @@ internal fun MainStalkerSessionScope191.isStalkerServer(): Boolean { if (sourceR
 internal fun MainStalkerSessionScope191.performHandshake(base: String, mac: String, attempt: Int) {
     val source = sourceActivationLease(sourceRuntime191.activeServerId)
     val owner = sourceRequests191.stalkerSessionAttempts191
+    sourceRequests191.generations.invalidateStalkerContent()
     val ticket = owner.begin()
     val current = { source() && owner.isCurrent(ticket) }
     // Retain the existing handshake/profile/settings sequence and endpoint behavior,
@@ -90,7 +91,9 @@ internal fun MainStalkerSessionScope191.performHandshake(base: String, mac: Stri
 }
 
 internal fun MainStalkerSessionScope191.fetchStalkerContent(basePath: String, mac: String) {
-    val current = sourceActivationLease(sourceRuntime191.activeServerId)
+    val source = sourceActivationLease(sourceRuntime191.activeServerId)
+    val contentTicket = sourceRequests191.generations.issueStalkerContent()
+    val current = { source() && sourceRequests191.generations.isStalkerContentCurrent(contentTicket) }
     val names = arrayOf("جاري تحميل القنوات...", "جاري تحميل الأفلام...", "جاري تحميل المسلسلات...")
     var liveSnapshotComplete = false
     val port = object : com.rabie.tv2.domain.sources.StalkerContentCoordinator.Port {
@@ -100,11 +103,11 @@ internal fun MainStalkerSessionScope191.fetchStalkerContent(basePath: String, ma
             set(value) { navigationState191.loadedThisSession = value }
         override fun setPending(count: Int) { stalkerSessionState.pendingContent.set(count) }
         override fun decrementPending(): Int = stalkerSessionState.pendingContent.decrementAndGet()
-        override fun genres(base: String, done: () -> Unit) { fetchStalkerGenres(base, Runnable { done() }) }
-        override fun live(base: String, done: () -> Unit) { fetchStalkerLive(base) { complete -> liveSnapshotComplete = complete; done() } }
+        override fun genres(base: String, done: () -> Unit) { fetchStalkerGenres(base, Runnable { done() }, current) }
+        override fun live(base: String, done: () -> Unit) { fetchStalkerLive(base, { complete -> liveSnapshotComplete = complete; done() }, current) }
         override fun liveSnapshotComplete() = liveSnapshotComplete
-        override fun movies(base: String, done: () -> Unit) { loadStalkerMovieCategories(base, Runnable { done() }) }
-        override fun series(base: String, done: () -> Unit) { loadStalkerSeriesCategories(base, Runnable { done() }) }
+        override fun movies(base: String, done: () -> Unit) { loadStalkerMovieCategories(base, Runnable { done() }, current) }
+        override fun series(base: String, done: () -> Unit) { loadStalkerSeriesCategories(base, Runnable { done() }, current) }
         override fun ui(action: () -> Unit) { runOnUiThread { action() } }
         override fun post(action: () -> Unit) { uiTasks191.handler.post { action() } }
         override fun later(delay: Long, action: () -> Unit) { uiTasks191.handler.postDelayed({ action() }, delay) }
@@ -149,11 +152,14 @@ internal fun MainStalkerSessionScope191.reconnectStalkerIfNeeded(force: Boolean 
 }
 
 internal fun MainStalkerSessionScope191.finishStalkerReconnect() {
-    val current = sourceActivationLease(sourceRuntime191.activeServerId)
-    com.rabie.tv2.domain.sources.StalkerReconnectTopUp.topUp191(
-        clear = { clearLinkCache() },
-        movies = { done -> loadStalkerMovieCategories(stalkerSessionState.basePath, Runnable { done() }) },
-        series = { done -> loadStalkerSeriesCategories(stalkerSessionState.basePath, Runnable { done() }) },
+    val source = sourceActivationLease(sourceRuntime191.activeServerId)
+    val contentTicket = sourceRequests191.generations.issueStalkerContent()
+    val current = { source() && sourceRequests191.generations.isStalkerContentCurrent(contentTicket) }
+    com.rabie.tv2.domain.sources.StalkerReconnectTopUp.topUpOwned191(
+        valid = current,
+        clear = { if (current()) clearLinkCache() },
+        movies = { done -> loadStalkerMovieCategories(stalkerSessionState.basePath, Runnable { done() }, current) },
+        series = { done -> loadStalkerSeriesCategories(stalkerSessionState.basePath, Runnable { done() }, current) },
         publish = { runOnUiThread { if (!current()) return@runOnUiThread; com.rabie.tv2.domain.sources.StalkerReconnectTopUp.publishTopUp191(
             mode = { catalogueScreenState.mode }, listReady = { screenViews191.ready_rvG }, adapterReady = { screenViews191.lists.groupReady },
             empty = { screenViews191.lists.groupAdapter.groups.isEmpty() }, markRebuild = { navigationState191.rebuildPending = true },

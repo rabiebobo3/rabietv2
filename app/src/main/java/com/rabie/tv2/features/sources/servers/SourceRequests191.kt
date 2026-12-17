@@ -22,6 +22,7 @@ internal class SourceRequests191 {
 
     fun cancelTagged() {
         stalkerSessionAttempts191.invalidate()
+        generations.invalidateStalkerContent()
         if (catalogueReady) requestQueue.cancelAll(requestTag)
         if (portalReady) portalRequestQueue.cancelAll(requestTag)
         if (pageReady) stalkerPageRequestQueue.cancelAll(requestTag)
