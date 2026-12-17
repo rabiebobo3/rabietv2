@@ -1,4 +1,4 @@
-package com.rabie.tv2;
+package com.rabie.tv2.features.dlna.control;
 import org.junit.*;
 import static org.junit.Assert.*;
 import java.net.*;import java.io.*;import java.util.*;import java.nio.charset.StandardCharsets;import java.util.concurrent.atomic.*;
