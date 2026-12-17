@@ -42,4 +42,25 @@ class StalkerLiveSnapshotRecovery191Test {
         val owner = StalkerLiveSnapshotRecovery191(); owner.interrupt()
         assertEquals(Action.NONE, owner.takeRetry())
     }
+    @Test fun publicationPromotesOnlyCurrentPipelineToBackgroundRecovery() {
+        val owner = StalkerLiveSnapshotRecovery191()
+        val old = owner.begin(false); owner.interrupt()
+        assertEquals(Action.RESTART_CONTENT, owner.takeRetry())
+        val current = owner.begin(false)
+        owner.allowBackground(old); owner.interrupt()
+        assertEquals(Action.RESTART_CONTENT, owner.takeRetry())
+        val published = owner.begin(false)
+        owner.allowBackground(published); owner.interrupt()
+        assertEquals(Action.BACKGROUND_LIVE, owner.takeRetry())
+        owner.complete(current)
+    }
+    @Test fun everyUnpublishedStageCanRestartAndStalePublicationCannotPromoteIt() {
+        val owner = StalkerLiveSnapshotRecovery191()
+        for (stage in listOf("genres", "movies", "series", "queued index UI")) {
+            val ticket = owner.begin(false)
+            owner.interrupt()
+            owner.allowBackground(ticket)
+            assertEquals(stage, Action.RESTART_CONTENT, owner.takeRetry())
+        }
+    }
 }

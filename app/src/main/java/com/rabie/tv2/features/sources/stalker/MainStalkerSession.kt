@@ -92,13 +92,16 @@ internal fun MainStalkerSessionScope191.performHandshake(base: String, mac: Stri
 }
 
 internal fun MainStalkerSessionScope191.fetchStalkerContent(basePath: String, mac: String) {
-    sourceRequests191.stalkerLiveSnapshotRecovery191.reset()
     val source = sourceActivationLease(sourceRuntime191.activeServerId)
+    if (!source()) return
+    val snapshot = sourceRequests191.stalkerLiveSnapshotRecovery191
+    snapshot.reset()
     val contentTicket = sourceRequests191.generations.issueStalkerContent()
     val current = { source() && sourceRequests191.generations.isStalkerContentCurrent(contentTicket) }
+    val snapshotTicket = snapshot.begin(false)
+    val liveDelivered = java.util.concurrent.atomic.AtomicBoolean(false)
     val names = arrayOf("جاري تحميل القنوات...", "جاري تحميل الأفلام...", "جاري تحميل المسلسلات...")
     var liveSnapshotComplete = false
-    var indexPublished = false
     val port = object : com.rabie.tv2.domain.sources.StalkerContentCoordinator.Port {
         override val silent: Boolean get() = sourceRuntime191.failover.silent
         override var loaded: Boolean
@@ -109,23 +112,29 @@ internal fun MainStalkerSessionScope191.fetchStalkerContent(basePath: String, ma
         override fun genres(base: String, done: () -> Unit) { fetchStalkerGenres(base, Runnable { done() }, current) }
         override fun live(base: String, done: () -> Unit) {
             if (!current()) return
-            val snapshot = sourceRequests191.stalkerLiveSnapshotRecovery191
-            val ticket = snapshot.begin(indexPublished && !sourceRuntime191.failover.silent)
             fetchStalkerLive(base, { complete ->
-                snapshot.complete(ticket)
                 liveSnapshotComplete = complete
+                liveDelivered.set(true)
                 done()
             }, current)
         }
         override fun liveSnapshotComplete() = liveSnapshotComplete
         override fun movies(base: String, done: () -> Unit) { loadStalkerMovieCategories(base, Runnable { done() }, current) }
         override fun series(base: String, done: () -> Unit) { loadStalkerSeriesCategories(base, Runnable { done() }, current) }
-        override fun ui(action: () -> Unit) { runOnUiThread { action() } }
+        override fun ui(action: () -> Unit) {
+            runOnUiThread {
+                action()
+                if (current() && liveDelivered.get()) snapshot.complete(snapshotTicket)
+            }
+        }
         override fun post(action: () -> Unit) { uiTasks191.handler.post { action() } }
         override fun later(delay: Long, action: () -> Unit) { uiTasks191.handler.postDelayed({ action() }, delay) }
         override fun hideLoading() { showLoading(false) }
         override fun save() { saveSmartCache() }
-        override fun setMode() { setModeAfterLoad(); indexPublished = true }
+        override fun setMode() {
+            setModeAfterLoad()
+            if (current() && !sourceRuntime191.failover.silent) snapshot.allowBackground(snapshotTicket)
+        }
         override fun cleanNames() { cleanAllNames() }
         override fun totalGroups(): Int = catalogueStore191.live.size + catalogueStore191.stalkerGenres.size + catalogueStore191.stalkerMovieCategories.size + catalogueStore191.stalkerSeriesCategories.size
         override fun liveItems(): Int {

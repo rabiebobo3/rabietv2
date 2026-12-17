@@ -1,0 +1,9 @@
+# Reconnect during early Stalker catalogue stages
+
+Follow-up to `c83-stalker-interrupted-live-recovery.md`: the content recovery ticket now starts before genres, movie and series category requests, rather than only at the full-live request. An interruption before the interactive index is published marks the pipeline for full restart after a successful reconnect. After the index has been published the ticket may be promoted to background full-live recovery; silent failover remains on the full-restart path. A completed/retired ticket cannot be promoted by a stale publisher. Full-live recovery remains guarded by the source/content lease and keeps the newer catalogue merge rules.
+
+The pipeline ticket is cleared after the live response's completion UI action runs, not immediately when the transport replies. This narrows the case where reconnect invalidates a queued completion and leaves loading unfinished. Normal top-up after reconnect still covers the category requests. Source cancellation clears the recovery state.
+
+Validation: Domain JVM suite 726 tests (including policy-level tests for unpublished stages, publication, stale tickets, and reset), application JVM suite 976 tests, `:app:assembleDebug`, architecture guards, project audit and diff whitespace check passed. These policy tests do not exercise real Android UI scheduling, network or the end-to-end reconnection flow.
+
+Limitations: source/content validity checks, ticket operations, UI effects and catalogue mutations are not one atomic transaction; lifecycle races and partial writes remain possible. This does not guarantee recovery if handshake fails, a recovery request is empty/fails, or a scheduled action is never run. Completeness remains based on the existing nonempty-response policy. No real device or provider verification has been performed. C83 comparison and integration remain unfinished.

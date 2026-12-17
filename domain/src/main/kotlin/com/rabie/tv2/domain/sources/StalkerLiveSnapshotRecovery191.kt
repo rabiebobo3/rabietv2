@@ -1,6 +1,6 @@
 package com.rabie.tv2.domain.sources
 
-/** Tracks an interrupted full-live request without letting old callbacks finish newer work. */
+/** Tracks an unfinished content pipeline through live completion without letting old callbacks finish newer work. */
 class StalkerLiveSnapshotRecovery191 {
     enum class Action { NONE, BACKGROUND_LIVE, RESTART_CONTENT }
     private data class Active(val ticket: Long, val backgroundSafe: Boolean)
@@ -12,6 +12,10 @@ class StalkerLiveSnapshotRecovery191 {
         val ticket = ++serial
         active = Active(ticket, backgroundSafe)
         return ticket
+    }
+    @Synchronized fun allowBackground(ticket: Long) {
+        val current = active
+        if (current != null && current.ticket == ticket) active = current.copy(backgroundSafe = true)
     }
     @Synchronized fun complete(ticket: Long) {
         if (active?.ticket == ticket) active = null
