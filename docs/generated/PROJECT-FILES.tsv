@@ -570,6 +570,7 @@ domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerLiveGroupRefreshOwner
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPageBoundary.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPlaybackCommand.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPortalEndpoint.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectCoordinator191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectEndpoint.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectTopUp.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCallbackOwner191.kt	domain / sources

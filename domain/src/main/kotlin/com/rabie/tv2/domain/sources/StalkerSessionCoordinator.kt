@@ -121,15 +121,20 @@ class StalkerSessionState191 {
     fun reconnect191(force: Boolean, isServer: () -> Boolean,
                      clearCache: () -> Unit, prepare: () -> StalkerPortalEndpoint.Endpoint?,
                      start: (String, String) -> Unit) {
-        try {
-            if (!isServer()) return
-            if (reconnectOnly) return
-            if (!force && basePath.isNotEmpty() && token.isNotEmpty()) return
-            if (force) { token = ""; clearCache() }
-            val endpoint = prepare() ?: return
-            prepareReconnect191(endpoint.base, endpoint.mac, endpoint.host)
-            start(endpoint.base, endpoint.mac)
-        } catch (_: Exception) { reconnectOnly = false }
+        StalkerReconnectCoordinator191().reconnect191(force, object : StalkerReconnectCoordinator191.Port {
+            override val reconnectOnly: Boolean get() = this@StalkerSessionState191.reconnectOnly
+            override val basePath: String get() = this@StalkerSessionState191.basePath
+            override val token: String get() = this@StalkerSessionState191.token
+            override fun isStalkerServer(): Boolean = isServer()
+            override fun clearToken() { this@StalkerSessionState191.token = "" }
+            override fun clearCache() = clearCache.invoke()
+            override fun prepareEndpoint(): StalkerPortalEndpoint.Endpoint? = prepare()
+            override fun prepareReconnect(endpoint: StalkerPortalEndpoint.Endpoint) {
+                prepareReconnect191(endpoint.base, endpoint.mac, endpoint.host)
+            }
+            override fun start(base: String, mac: String) = start.invoke(base, mac)
+            override fun clearReconnectOnly() { this@StalkerSessionState191.reconnectOnly = false }
+        })
     }
 
     /** Resolve current accepted identity, retaining short-circuit ordering and live server read. */
