@@ -1,0 +1,8 @@
+<resources>
+<string name="app_name">Rabietv2</string>
+<string name="server_local">📁 ملف M3U محلي</string>
+<string name="server_m3u">🔗 رابط M3U</string>
+<string name="server_github">🐙 GitHub Raw</string>
+<string name="server_xtream">⚡ Xtream Codes</string>
+<string name="server_mac">📺 ماك بورتال</string>
+</resources>

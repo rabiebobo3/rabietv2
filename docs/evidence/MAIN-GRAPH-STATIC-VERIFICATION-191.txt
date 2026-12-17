@@ -1,0 +1,240 @@
+
+== tools/audit_project.py ==
+PROJECT_ORGANIZATION_PASS: 563 production files/resources assigned; no unknown source owners
+
+== tools/r5_feature_dependency_graph.py ==
+R5_DEPENDENCY_GRAPH_PASS files=424 symbols=464 edges=91 ambiguous=0
+CSV: docs/generated/R5-FEATURE-DEPENDENCY-GRAPH.csv
+Summary: docs/generated/R5-FEATURE-DEPENDENCY-GRAPH.md
+feature:sources -> domain: 452
+feature:playback -> domain: 302
+application -> domain: 277
+feature:main -> core: 275
+feature:playback -> core: 267
+feature:catalogue -> domain: 254
+feature:main -> domain: 249
+application -> feature:sources: 241
+application -> feature:main: 172
+feature:sources -> core: 168
+data -> domain: 132
+application -> feature:playback: 108
+feature:main -> presentation: 105
+application -> feature:catalogue: 94
+feature:home -> core: 72
+application -> core: 71
+application -> presentation: 67
+feature:catalogue -> core: 67
+feature:sources -> presentation: 59
+feature:updates -> core: 59
+application -> data: 58
+feature:catalogue -> presentation: 57
+feature:home -> feature:guide: 57
+feature:dlna -> core: 54
+feature:cast -> core: 36
+application -> feature:dlna: 34
+feature:playback -> presentation: 33
+feature:main -> feature:catalogue: 28
+feature:library -> domain: 27
+feature:login -> core: 27
+
+== tools/verify_server_workflow_split191.py ==
+SERVER_WORKFLOW_SPLIT_191_PASS: account/cloud, management UI and persistence/activation separated; compatibility extensions retained
+
+== tools/verify_screen_graph_split191.py ==
+PASS: all screen binding providers are present exactly once
+PASS: large screen graph files have been split below 230 lines
+PASS: navigation/search, lifecycle, presentation, protocols and feature UI have dedicated graphs
+SCREEN_GRAPH_SPLIT_191_PASS: 38 providers across 10 graph files
+
+== tools/verify_cast_feature_session191.py ==
+PASS: Cast feature session owns its SDK adapter
+PASS: composition creates a screen-scoped Cast session
+PASS: screen destruction closes the Cast owner
+CAST_FEATURE_SESSION_191_PASS: 3 checks
+
+== tools/verify_cast_proxy_owner191.py ==
+CAST_PROXY_OWNER191_PASS: generation, callback and retiring-service ownership wired
+
+== tools/verify_catalogue_data_boundary191.py ==
+CATALOGUE_DATA_BOUNDARY_191_PASS: zero direct Data references; 2 domain repository contracts
+
+== tools/verify_catalogue_feature_session191.py ==
+PASS: owner contains catalogue store, presentation and refresh state
+PASS: owner contains Stalker paging, search and personal library state
+PASS: composition constructs one screen-scoped session owner
+PASS: compatibility accessors delegate to the same owner
+PASS: screen destroy closes the owned search session
+PASS: owner is not a process singleton
+CATALOGUE_FEATURE_SESSION_191_PASS: 6 checks
+
+== tools/verify_cloud_server_csv_boundary191.py ==
+CLOUD_SERVER_CSV_BOUNDARY_191_PASS: pure parser, quoted fields, UI delegation
+
+== tools/verify_dlna_feature_session191.py ==
+PASS: feature session owns control and discovery
+PASS: feature close permanently retires SOAP and closes SSDP
+PASS: composition delegates both accessors to one screen-scoped session
+PASS: screen destruction closes the feature session
+DLNA_FEATURE_SESSION_191_PASS: 4 checks
+
+== tools/verify_dlna_service_owner191.py ==
+DLNA_SERVICE_OWNER191_PASS: ownership + STOP/START/onDestroy ordering preserved
+
+== tools/verify_failover_probe_boundary191.py ==
+PASS: domain contract owns probe abstraction
+PASS: playback recovery contains no direct HTTP transport
+PASS: playback scope depends on domain probe contract
+PASS: source session owns screen resources and transport
+PASS: composition delegates source resources to source session
+PASS: composition closes the source session once
+PASS: both probe callbacks revalidate source before effects
+PASS: transport adapter disconnects active resources
+FAILOVER_PROBE_BOUNDARY_191_PASS: 8 checks
+
+== tools/verify_feature_session_boundaries191.py ==
+FEATURE_SESSION_BOUNDARIES_191_PASS: session owners import only their own feature implementation
+
+== tools/verify_m3u_data_boundary191.py ==
+M3U_DATA_BOUNDARY_191_PASS: cancellable Domain contract; Data adapter injected at composition root
+
+== tools/verify_main_feature_sessions191.py ==
+PASS: one screen owner constructs all five feature sessions
+PASS: composition injects persistence and source invalidation callbacks
+PASS: compatibility accessors delegate to the aggregate owner
+PASS: close retires all owned sessions
+PASS: screen destroy closes the aggregate exactly once
+PASS: owner is per-screen rather than singleton
+MAIN_FEATURE_SESSIONS_191_PASS: 6 checks
+
+== tools/verify_offline_feature_boundaries191.py ==
+PASS: orchestrator delegates persistence
+PASS: orchestrator does not encode JSON persistence
+PASS: record store owns legacy preference key
+PASS: DownloadManager isolated in gateway
+PASS: HTTP connection isolated in preflight
+PASS: header allowlist and CRLF rejection retained
+PASS: legacy public facade preserved
+OFFLINE_FEATURE_BOUNDARIES_PASS: 7 checks
+
+== tools/verify_package_refactor191.py ==
+PACKAGE_REFACTOR_191_PASS: 7 source roots; package paths, manifest names, identity and Xtream/Stalker boundaries verified
+
+== tools/verify_playback_feature_ports191.py ==
+PLAYBACK_FEATURE_PORTS_191_PASS: 3 implementations/contracts; zero cross-feature concrete imports
+
+== tools/verify_playback_feature_session191.py ==
+PASS: feature owner groups the playback session state
+PASS: composition creates one screen-scoped feature session
+PASS: composition exposes compatibility getters from the owner
+PASS: no process-wide singleton is introduced
+PLAYBACK_FEATURE_SESSION_191_PASS: 4 checks
+
+== tools/verify_playback_player_owner191.py ==
+PASS: one active and one pending player slot
+PASS: selection-checked promotion
+PASS: same instance cannot occupy both ownership slots
+PASS: promotion never returns the same instance for release
+PASS: screen composition shares one owner
+PASS: active compatibility view delegates to owner
+PASS: pending compatibility view delegates to owner
+PASS: Nova promotion uses the owner operation
+PASS: Nova failure detaches pending through owner
+PLAYBACK_PLAYER_OWNER_191_PASS: 9 checks
+
+== tools/verify_playback_surface_owner191.py ==
+PASS: surface owner detaches small then full
+PASS: surface owner binds according to fullscreen state
+PASS: Nova adapter requests detach through its port
+PASS: Nova adapter requests bind through its port
+PASS: composition routes both actions to MainSurface
+PASS: Nova and playback-start adapters no longer mutate PlayerView bindings directly
+PLAYBACK_SURFACE_OWNER_191_PASS: 6 checks
+
+== tools/verify_receiver_transport_isolation191.py ==
+PASS: DLNA discovery has no feature-to-feature imports
+PASS: DLNA discovery has no Android/UI imports
+PASS: Cast SDK owner has no Main screen imports
+PASS: Cast SDK owner uses domain lifecycle contract
+PASS: Cast SDK owner retains explicit SDK listener lifecycle
+PASS: DLNA SOAP transport has no presentation or storage imports
+PASS: DLNA SOAP transport has permanent close state
+PASS: DLNA feature session permanently closes its transport
+PASS: Cast proxy request owner has no Main or account dependency
+RECEIVER_TRANSPORT_ISOLATION_191_PASS: 9 checks
+
+== tools/verify_screen_graph_split191.py ==
+PASS: all screen binding providers are present exactly once
+PASS: large screen graph files have been split below 230 lines
+PASS: navigation/search, lifecycle, presentation, protocols and feature UI have dedicated graphs
+SCREEN_GRAPH_SPLIT_191_PASS: 38 providers across 10 graph files
+
+== tools/verify_server_workflow_split191.py ==
+SERVER_WORKFLOW_SPLIT_191_PASS: account/cloud, management UI and persistence/activation separated; compatibility extensions retained
+
+== tools/verify_source_cancellation_boundary191.py ==
+PASS: source cancellation binding has no DLNA imports or types
+PASS: source cancellation binding has no dependency on main feature
+PASS: source cancellation runtime has no concrete relay imports
+PASS: source cancellation runtime invokes injected DLNA action
+PASS: source cancellation runtime invokes injected relay action
+PASS: composition binds DLNA cancellation at the application edge
+PASS: composition binds both relay owners at the application edge
+PASS: domain cancellation coordinator order remains unchanged
+SOURCE_CANCELLATION_BOUNDARY_191_PASS: 8 checks
+
+== tools/verify_source_feature_session191.py ==
+PASS: source owner groups requests, activation and both provider sessions
+PASS: composition creates one screen-scoped source feature session
+PASS: composition compatibility getters delegate to the source owner
+PASS: source replacement invalidates dependent catalogue/search/DLNA work
+PASS: Stalker protocol session is not owned by Catalogue
+PASS: owner is screen scoped, not singleton
+SOURCE_FEATURE_SESSION_191_PASS: 6 checks
+
+== tools/verify_sources_data_ports191.py ==
+SOURCES_DATA_PORTS_191_PASS: Xtream and Stalker feature directories have zero direct Data imports/references; adapters are wired by composition
+
+== tools/verify_sources_playback_activity_isolation191.py ==
+SOURCES_PLAYBACK_ACTIVITY_ISOLATION_191_PASS: no direct MainActivity imports in either feature
+
+== tools/verify_stalker_live_groups_boundary191.py ==
+STALKER_LIVE_GROUPS_BOUNDARY_191_PASS: source workflow depends only on its scoped UI action contract
+
+== tools/verify_stalker_workflow_ports191.py ==
+PASS: session contract does not inherit transport
+PASS: catalogue contract does not inherit transport
+PASS: series contract does not inherit transport
+PASS: transport remains explicit in compatibility aggregate
+PASS: session remains explicit in aggregate
+PASS: catalogue remains explicit in aggregate
+PASS: series remains explicit in aggregate
+PASS: feature transport contract has no Volley RequestQueue
+PASS: feature transport contract has no Android Volley import
+PASS: transport adapter owns RequestQueue dependency
+PASS: adapter receives request-resource owner
+PASS: portal queue selected only by portal transport adapter
+PASS: Stalker compatibility adapter delegates transport
+PASS: Stalker compatibility adapter delegates token decoding
+PASS: HTTP adapter owns Volley implementation imports
+PASS: session adapter owns token decoder
+PASS: catalogue adapter implements catalogue port
+PASS: series adapter implements series port
+PASS: compatibility facade delegates catalogue port
+PASS: compatibility facade delegates series port
+PASS: live-group workflow uses portal transport seam
+STALKER_WORKFLOW_PORTS_191_PASS: 21 checks
+
+== tools/verify_xtream_workflow_ports191.py ==
+PASS: request contract owns fetch
+PASS: catalogue contract owns category and entry parsing
+PASS: episode contract owns episode mapping
+PASS: aggregate is compatibility-only composition contract
+PASS: feature uses request port
+PASS: feature uses catalogue port
+PASS: feature uses episode port
+PASS: adapter remains composition implementation
+XTREAM_WORKFLOW_PORTS_191_PASS: 8 checks
+DOMAIN_KOTLIN_COMPILE_SKIPPED: source-only verification requested
+
+R5_STATIC_VERIFICATION_PASS: 31 Python audit/guard tools; no build performed by default
+NOTE: static checks do not replace Gradle, Android compilation, Robolectric, Lint, Release/R8, or device tests.

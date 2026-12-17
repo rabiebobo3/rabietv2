@@ -1,0 +1,5 @@
+Focused JVM executable harness result:
+PASS: 5 executable JVM assertions (Stalker replacement, Xtream isolation, stale-ticket rejection, concurrent invalidation, source-wide invalidation)
+
+The harness was compiled and run against RequestGenerations191.java with javac/java.
+This is not a substitute for the Gradle/JUnit suite or Android app build.

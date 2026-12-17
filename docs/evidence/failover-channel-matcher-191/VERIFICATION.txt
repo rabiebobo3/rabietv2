@@ -1,0 +1,41 @@
+RabieTV2 191 — FailoverChannelMatcher191 evidence
+
+Input archive:
+  RabieTV2-191-main-graphs-refactor-continuation-01.zip
+  SHA-256: 2b0dd48bcf2247a575071d1b6d5eedaf9229e4ac68c86e15b4cbc3a6d52594eb
+
+Executed successfully:
+  python3 tools/verify_failover_channel_matcher191.py
+  Result: FAILOVER_CHANNEL_MATCHER_191_PASS: 6 checks
+
+  python3 tools/audit_project.py
+  Result: PROJECT_ORGANIZATION_PASS: 565 production files/resources assigned; no unknown source owners
+
+  python3 tools/verify_package_refactor191.py
+  Result: PACKAGE_REFACTOR_191_PASS: 7 source roots; package paths, manifest names, identity and Xtream/Stalker boundaries verified
+
+  python3 tools/verify_screen_graph_split191.py
+  Result: SCREEN_GRAPH_SPLIT_191_PASS: 38 providers across 10 graph files
+
+  python3 tools/verify_playback_player_owner191.py
+  Result: PLAYBACK_PLAYER_OWNER_191_PASS: 9 checks
+
+  python3 tools/verify_playback_surface_owner191.py
+  Result: PLAYBACK_SURFACE_OWNER_191_PASS: 6 checks
+
+  python3 tools/verify_sources_data_ports191.py
+  Result: SOURCES_DATA_PORTS_191_PASS
+
+  python3 tools/verify_source_cancellation_boundary191.py
+  Result: SOURCE_CANCELLATION_BOUNDARY_191_PASS: 8 checks
+
+  Targeted kotlinc compile of ChannelRecord.kt, ChannelKind191.kt,
+  FailoverChannelMatcher191.kt and the standalone harness: PASS.
+  Runtime harness: FAILOVER_MATCHER_RUNTIME_HARNESS_PASS: 5 scenarios.
+
+Not run / not claimed:
+  Gradle/JUnit discovery and execution, Android compilation, Robolectric,
+  Gradle Lint, Release/R8, APK signing, physical Android phone/TV tests,
+  Chromecast receiver tests, and DLNA receiver tests.
+
+A whole-Domain kotlinc compilation attempt exceeded the execution window.

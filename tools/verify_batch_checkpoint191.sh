@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+python tools/audit_project.py
+python tools/verify_package_refactor191.py
+python tools/verify_playback_command_owner191.py
+python tools/verify_playback_failover_ownership191.py
+python tools/verify_playback_player_owner191.py
+python tools/verify_playback_recovery_wiring191.py
+python tools/verify_playback_recovery_delivery191.py
+python tools/verify_nova_recovery_command_ownership191.py
+python tools/verify_failover_playback_adapter191.py
+python tools/verify_failover_readiness_cancellation191.py
+python tools/verify_catalogue_feature_session191.py
+python tools/verify_settings_feature_boundary191.py
+python tools/verify_offline_feature_boundaries191.py
+python tools/verify_stalker_catalogue_request_policy191.py
+python tools/verify_stalker_page_boundary_wiring191.py
+python tools/verify_stalker_page_callback_ownership191.py
+python tools/verify_stalker_legacy_page_ownership191.py
+python tools/verify_stalker_series_candidates_wiring191.py
+python tools/verify_stalker_candidate_traversal191.py
+python tools/verify_stalker_session_attempt_owner191.py
+python tools/verify_stalker_reconnect_coordinator191.py
+python tools/verify_stalker_bootstrap_coordinator191.py
+python tools/verify_stalker_content_delivery_ownership191.py
+python tools/verify_stalker_content_stage_delivery191.py
+python tools/verify_stalker_category_callback_ownership191.py
+python tools/verify_stalker_live_group_refresh_ownership191.py
+python tools/verify_stalker_live_group_refresh_generation191.py
+python tools/verify_stalker_live_catalogue_terminal191.py
+python tools/verify_stalker_category_page_unification191.py
+python tools/verify_protocol_generation_delivery191.py
+python tools/verify_dlna_feature_session191.py
+python tools/verify_cast_feature_session191.py
+python tools/verify_sources_playback_activity_isolation191.py
+
+python tools/verify_search_multi_source_ownership191.py
+python tools/verify_protocol_request_completion191.py
+python tools/verify_xtream_request_retirement191.py
+python tools/verify_xtream_catalogue_loader_ownership191.py
+python tools/verify_xtream_series_info_coordinator191.py
+python tools/verify_xtream_episode_import_failure191.py
