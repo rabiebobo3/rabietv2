@@ -52,4 +52,56 @@ class XtreamCatalogueValidityTest {
         p.successes.getValue("get_live_categories")("[]"); p.successes.getValue("get_live_streams")("[]")
         assertEquals(listOf("categories:live","get_live_streams","entries:live","ready:live"),p.events.takeLast(4))
     }
+    @Test fun repeatedStartOnSameLoaderDoesNotDuplicateRequests() {
+        val p = Fake(); val loader = XtreamCatalogueLoader(p) { p.valid }
+        loader.start(); val first = p.events.toList(); loader.start()
+        assertEquals(first, p.events)
+    }
+
+    @Test fun duplicateCategorySuccessStartsEntryRequestOnlyOnce() {
+        val p = Fake(); p.start(); val callback = p.successes.getValue("get_live_categories")
+        callback("first"); callback("second")
+        assertEquals(1, p.events.count { it == "get_live_streams" })
+        assertEquals(1, p.events.count { it == "categories:live" })
+    }
+
+    @Test fun successAndErrorRaceHasOnlyOneWinner() {
+        val p = Fake(); p.start()
+        val success = p.successes.getValue("get_live_categories")
+        val error = p.errors.getValue("get_live_categories")
+        val gate = java.util.concurrent.CountDownLatch(1)
+        val a = Thread { gate.await(); success("[]") }
+        val b = Thread { gate.await(); error("late error") }
+        a.start(); b.start(); gate.countDown(); a.join(); b.join()
+        val parsed = p.events.count { it == "categories:live" }
+        val failed = p.events.count { it == "failed" }
+        val followUp = p.events.count { it == "get_live_streams" }
+        assertEquals(1, parsed + failed)
+        assertEquals(parsed, followUp)
+    }
+
+    @Test fun duplicateEntrySuccessMarksReadyOnlyOnce() {
+        val p = Fake(); p.start(); p.successes.getValue("get_live_categories")("[]")
+        val callback = p.successes.getValue("get_live_streams")
+        callback("[]"); callback("[]")
+        assertEquals(1, p.events.count { it == "entries:live" })
+        assertEquals(1, p.events.count { it == "ready:live" })
+    }
+
+    @Test fun synchronousFetchDispatchFailureUsesFailurePathOnce() {
+        val events = mutableListOf<String>()
+        val port = object : XtreamCatalogueLoadPort {
+            override fun begin() { events.add("begin") }
+            override fun fetch(action: String, success: (String?) -> Unit, error: (String?) -> Unit) {
+                if (action == "get_live_categories") throw IllegalStateException("dispatch")
+            }
+            override fun categories(kind: String, response: String?) { events.add("categories") }
+            override fun entries(kind: String, response: String?) { events.add("entries") }
+            override fun ready(kind: String) { events.add("ready") }
+            override fun liveFailed() { events.add("failed") }
+        }
+        XtreamCatalogueLoader(port).start()
+        assertEquals(listOf("begin", "failed"), events)
+    }
+
 }

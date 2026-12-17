@@ -49,7 +49,47 @@ internal fun MainXtreamScope191.fetchXtreamApi(action: String?, params: MutableM
     )
 }
 
-internal fun MainXtreamScope191.fetchXtreamData(serverUrl: String, username: String, password: String) { val isCurrent = sourceActivationLease(sourceRuntime191.activeServerId); if (!isNetworkAvailable()) { runOnUiThread({ ->  showLoading(false); Toast.makeText(this,       "⚠️ لا يوجد إنترنت"      , Toast.LENGTH_SHORT).show(); }); return; }; showLoading(true); navigationState191.debugLog.setLength(0); configureXtream(serverUrl, username, password); if (xtreamSessionState191.xtreamHost.isEmpty() || xtreamSessionState191.xtreamUsername.isEmpty() || xtreamSessionState191.xtreamPassword.isEmpty()) { runOnUiThread({ ->  showLoading(false); Toast.makeText(this,       "❌ بيانات Xtream ناقصة"      , Toast.LENGTH_SHORT).show(); }); return; }; fetchXtreamApi(      "get_user_info"      , null, object : XtreamCallback191 {override fun onSuccess(response: String?) { if (isCurrent()) loadAllXtreamContent(); }; public override fun onError(error: String?){ runOnUiThread({ ->  if (!isCurrent()) return@runOnUiThread; showLoading(false); Toast.makeText(this@fetchXtreamData,       "❌ خطأ: "       + error, Toast.LENGTH_LONG).show(); failoverNext("خطأ اتصال Xtream"); }); } }); }
+internal fun MainXtreamScope191.fetchXtreamData(serverUrl: String, username: String, password: String) {
+    val sourceIsCurrent = sourceActivationLease(sourceRuntime191.activeServerId)
+    com.rabie.tv2.domain.sources.XtreamLoginCoordinator191(
+        object : com.rabie.tv2.domain.sources.XtreamLoginPort191 {
+            override fun online() = isNetworkAvailable()
+            override fun offline() {
+                runOnUiThread {
+                    showLoading(false)
+                    Toast.makeText(this@fetchXtreamData, "⚠️ لا يوجد إنترنت", Toast.LENGTH_SHORT).show()
+                }
+            }
+            override fun showLoading() = showLoading(true)
+            override fun clearDebug() { navigationState191.debugLog.setLength(0) }
+            override fun configure() = configureXtream(serverUrl, username, password)
+            override fun credentialsReady() = xtreamSessionState191.xtreamHost.isNotEmpty() &&
+                xtreamSessionState191.xtreamUsername.isNotEmpty() && xtreamSessionState191.xtreamPassword.isNotEmpty()
+            override fun missingCredentials() {
+                runOnUiThread {
+                    showLoading(false)
+                    Toast.makeText(this@fetchXtreamData, "❌ بيانات Xtream ناقصة", Toast.LENGTH_SHORT).show()
+                }
+            }
+            override fun requestUserInfo(success: () -> Unit, error: (String?) -> Unit) {
+                fetchXtreamApi("get_user_info", null, object : XtreamCallback191 {
+                    override fun onSuccess(response: String?) = success()
+                    override fun onError(message: String?) = error(message)
+                })
+            }
+            override fun isCurrent() = sourceIsCurrent()
+            override fun loadCatalogue() = loadAllXtreamContent()
+            override fun failed(error: String?) {
+                runOnUiThread {
+                    if (!sourceIsCurrent()) return@runOnUiThread
+                    showLoading(false)
+                    Toast.makeText(this@fetchXtreamData, "❌ خطأ: " + error, Toast.LENGTH_LONG).show()
+                    failoverNext("خطأ اتصال Xtream")
+                }
+            }
+        }
+    ).start()
+}
 
 internal fun MainXtreamScope191.loadAllXtreamContent() {
     val isCurrent = sourceActivationLease(sourceRuntime191.activeServerId)

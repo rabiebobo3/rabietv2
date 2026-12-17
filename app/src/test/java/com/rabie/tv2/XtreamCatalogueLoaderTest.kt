@@ -53,8 +53,12 @@ class XtreamCatalogueLoaderTest {
         val p = Port(); XtreamCatalogueLoader(p).start(); val before = p.events.toList()
         p.failure["get_vod_categories"]!!("error"); p.failure["get_series_categories"]!!("error")
         assertEquals(before, p.events)
-        p.success["get_series_categories"]!!("cats"); val after = p.events.toList()
-        p.failure["get_series"]!!("error"); assertEquals(after, p.events)
+        // Entry failure belongs to a separate request; success after terminal error is rejected.
+        p.success["get_series_categories"]!!("late")
+        assertFalse(p.success.containsKey("get_series"))
+        val entry = Port(); XtreamCatalogueLoader(entry).start()
+        entry.success["get_series_categories"]!!("cats"); val after = entry.events.toList()
+        entry.failure["get_series"]!!("error"); assertEquals(after, entry.events)
     }
     @Test fun liveFirstDoesNotStartVodUntilLiveHasBeenParsed() {
         val p=Port();XtreamCatalogueLoader(p).start(liveFirst=true)

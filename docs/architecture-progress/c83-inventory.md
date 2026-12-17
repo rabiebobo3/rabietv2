@@ -172,7 +172,7 @@ Source: Rabie-c83-fixed.zip, MD5 d12ec6e76d4acf817b7e79377a130677. Path-based co
 - domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerLiveGroupRefreshOwnership191.kt — present
 - domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectCoordinator191.kt — not copied
 - domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCallbackOwner191.kt — present
-- domain/src/main/kotlin/com/rabie/tv2/domain/sources/XtreamLoginCoordinator191.kt — not copied
+- domain/src/main/kotlin/com/rabie/tv2/domain/sources/XtreamLoginCoordinator191.kt — present
 - domain/src/test/java/com/rabie/tv2/domain/sources/SourceRequestCoordinator191Test.java — not copied
 - domain/src/test/java/com/rabie/tv2/domain/sources/StalkerSessionAttemptOwner191Test.java — present
 - domain/src/test/kotlin/com/rabie/tv2/StalkerCatalogueRequestPolicy191Test.kt — not copied
@@ -194,7 +194,7 @@ Source: Rabie-c83-fixed.zip, MD5 d12ec6e76d4acf817b7e79377a130677. Path-based co
 - domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectCoordinator191Test.kt — not copied
 - domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectTopUpOwnership191Test.kt — not copied
 - domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCallbackOwner191Test.kt — present
-- domain/src/test/kotlin/com/rabie/tv2/domain/sources/XtreamLoginCoordinator191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/sources/XtreamLoginCoordinator191Test.kt — present
 - tools/verify_batch_checkpoint191.sh — not copied
 - tools/verify_failover_channel_matcher191.py — not copied
 - tools/verify_failover_playback_adapter191.py — not copied
