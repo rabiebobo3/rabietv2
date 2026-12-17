@@ -24,9 +24,7 @@ import com.rabie.tv2.features.sources.servers.*
 import com.rabie.tv2.core.storage.*
 import com.rabie.tv2.domain.account.*
 import com.rabie.tv2.domain.catalogue.M3uPlaylistParser
-import com.rabie.tv2.domain.catalogue.M3uEpisodeClassifier191
 import com.rabie.tv2.features.main.ui.MainUi.*
-import com.rabie.tv2.core.ui.getT
 
 // ═══════════════════════════════════════════════════════════════════
 // MainM3u.kt — قوائم M3U والتحميل العام للبيانات
@@ -36,18 +34,43 @@ import com.rabie.tv2.core.ui.getT
 internal fun MainM3uScope191.getM3UAttr(line: String, key: String): String =
     com.rabie.tv2.domain.catalogue.M3uPlaylistParser().attribute(line, key)
 
-internal fun MainM3uScope191.getOrCreateM3uSeries(group: String, name: String, logo: String): Ch { var group: String = group; var name: String = name; var logo: String = logo; if (group == null || group.isEmpty()) group =       "عام"      ; if (name == null || name!!.isEmpty()) name = group; if (logo == null) logo =       ""      ; var key: String = group +       "|"       + name; var existing: Ch? = catalogueStore191.m3uSeriesFolders.get(key); if (existing != null) { if ((existing.l == null || existing.l.isEmpty()) && !logo.isEmpty()) existing.l = logo; return existing; }; var s: Ch = Ch(); s.n = name; s.u =       ""      ; s.g = group; s.l = logo; s.id =       "m3u_series_"       + Integer.toHexString(key.hashCode()); s.pid =       "root"      ; s.isF =       "1"      ; s.streamType =       "series"      ; s.streamId = s.id; s.order = catalogueStore191.database.size; synchronized (catalogueStore191.database) { catalogueStore191.database.add(s); }; catalogueStore191.series.getOrPut(group) { java.util.Collections.synchronizedList(ArrayList<Ch>()) } .add(s); catalogueStore191.m3uSeriesFolders.put(key, s); return s; }
+private fun MainM3uScope191.m3uCatalogueAssembler191() =
+    com.rabie.tv2.domain.catalogue.M3uCatalogueAssembler191(
+        catalogueStore191,
+        { navigationState191.isKidsMode },
+        { item -> isAdultContent(item) }
+    )
 
-internal fun MainM3uScope191.getOrCreateM3uSeason(seriesFolder: Ch, seasonNum: Int, logo: String): Ch? { var logo: String = logo; if (seriesFolder == null) return null; if (logo == null) logo =       ""      ; var key: String = seriesFolder.id +       "|"       + seasonNum; var existing: Ch? = catalogueStore191.m3uSeasonFolders.get(key); if (existing != null) { if ((existing.l == null || existing.l.isEmpty()) && !logo.isEmpty()) existing.l = logo; return existing; }; var s: Ch = Ch(); s.n =       "الموسم "       + seasonNum; s.u =       ""      ; s.g = seriesFolder.g; s.l = logo; s.id =       "m3u_season_"       + seriesFolder.id +       "_"       + seasonNum; s.pid = seriesFolder.id; s.isF =       "1"      ; s.streamType =       "season"      ; s.streamId = java.util.Objects.toString(seasonNum); s.movieId = seriesFolder.streamId; s.seasonId = java.util.Objects.toString(seasonNum); s.order = catalogueStore191.database.size; synchronized (catalogueStore191.database) { catalogueStore191.database.add(s); }; catalogueStore191.m3uSeasonFolders.put(key, s); return s; }
-
-internal fun MainM3uScope191.addM3UItem(c: Ch) { if (c == null) return; if (navigationState191.isKidsMode && isAdultContent(c)) return; if (c.id == null || c.id.isEmpty()) c.id =       "m3u_"       + UUID.randomUUID().toString(); if (c.g == null || c.g.isEmpty()) c.g =       "عام"      ; if (c.pid == null || c.pid.isEmpty()) c.pid =       "root"      ; var type: String = (if (c.streamType == null)     ""     else c.streamType.toLowerCase()); if (      "1"      .equals(c.isF) || type!!.equals(      "series"      ) || type!!.equals(      "season"      )) { if (type!!.isEmpty()) c.streamType =(if ((c.pid != null && !      "root"      .equals(c.pid)))     "season"     else     "series"    ); if (c.streamId == null || c.streamId.isEmpty()) c.streamId = c.id; if (      "season"      .equals(c.streamType) && (c.movieId == null || c.movieId.isEmpty()) && c.pid != null && !      "root"      .equals(c.pid)) c.movieId = c.pid; synchronized (catalogueStore191.database) { catalogueStore191.database.add(c); }; if (getT(c).equals(      "series"      )) catalogueStore191.series.getOrPut(c.g) { java.util.Collections.synchronizedList(ArrayList<Ch>()) } .add(c); return; }; if (!type!!.equals(      "movie"      ) && !type!!.equals(      "live"      )) { val episode = M3uEpisodeClassifier191.classify(c.n, c.g); if (episode != null) { val seriesFolder: Ch = getOrCreateM3uSeries(c.g, episode.seriesName, c.l); val seasonFolder: Ch? = getOrCreateM3uSeason(seriesFolder, episode.seasonNumber, c.l); if (seasonFolder != null) { c.pid = seasonFolder.id; c.streamType =       "episode"      ; c.movieId = seriesFolder.streamId; c.seasonId = java.util.Objects.toString(episode.seasonNumber); if (seriesFolder.l == null || seriesFolder.l.isEmpty()) seriesFolder.l = c.l; if (seasonFolder.l == null || seasonFolder.l.isEmpty()) seasonFolder.l = c.l; } } }; synchronized (catalogueStore191.database) { catalogueStore191.database.add(c); }; var t: String = getT(c); var target: MutableMap<String, MutableList<Ch>> = (if (t.equals(      "movie"      )) catalogueStore191.movie else ((if (t.equals(      "series"      )) catalogueStore191.series else catalogueStore191.live))); target.getOrPut(c.g) {  ArrayList() } .add(c); }
+internal fun MainM3uScope191.addM3UItem(c: Ch) {
+    m3uCatalogueAssembler191().add(c)
+}
 
 internal fun MainM3uScope191.loadData() = createSourceLoader191().load()
 
-internal fun MainM3uScope191.readLocalM3U(uri: Uri) { try {
-    contentResolver.openInputStream(uri)!!.bufferedReader().use { parseReader135(it) }
-    navigationState191.loadedThisSession = true; if(catalogueRefreshState191.active)finishRefresh151(catalogueStore191.database.isNotEmpty())else setModeAfterLoad()
-} catch (e: Exception) { if(catalogueRefreshState191.active)finishRefresh151(false);Toast.makeText(this, "خطأ في قراءة الملف", Toast.LENGTH_LONG).show() } }
+internal fun MainM3uScope191.readLocalM3U(uri: Uri) {
+    val result = com.rabie.tv2.domain.catalogue.M3uLocalImportCoordinator191(
+        readers = com.rabie.tv2.domain.catalogue.M3uLocalReaderProvider191 {
+            contentResolver.openInputStream(uri)?.bufferedReader()
+        },
+        importer = com.rabie.tv2.domain.catalogue.M3uCatalogueImport191(
+            com.rabie.tv2.domain.catalogue.M3uPlaylistParser(),
+            m3uCatalogueAssembler191(),
+            { catalogueStore191.database.size }
+        ),
+        catalogueSize = { catalogueStore191.database.size }
+    ).import()
+    when (result) {
+        is com.rabie.tv2.domain.catalogue.M3uLocalImportResult191.Imported -> {
+            navigationState191.loadedThisSession = true
+            if (catalogueRefreshState191.active) finishRefresh151(result.recordsInCatalogue > 0)
+            else setModeAfterLoad()
+        }
+        is com.rabie.tv2.domain.catalogue.M3uLocalImportResult191.Failed -> {
+            if (catalogueRefreshState191.active) finishRefresh151(false)
+            Toast.makeText(this, "خطأ في قراءة الملف", Toast.LENGTH_LONG).show()
+        }
+    }
+}
 
 internal fun MainM3uScope191.fetchM3U(url: String) {
     val generation = sourceRequests191.m3uGeneration.incrementAndGet()
@@ -96,21 +119,9 @@ internal fun MainM3uScope191.fetchM3U(url: String) {
 internal fun MainM3uScope191.parse(text: String) { text.reader().buffered().use { parseReader135(it) } }
 
 internal fun MainM3uScope191.parseReader135(reader: java.io.BufferedReader) {
-    catalogueStore191.database.clear(); catalogueStore191.live.clear(); catalogueStore191.movie.clear(); catalogueStore191.series.clear()
-    catalogueStore191.m3uSeriesFolders.clear(); catalogueStore191.m3uSeasonFolders.clear()
-    com.rabie.tv2.domain.catalogue.M3uPlaylistParser().read(reader, { catalogueStore191.database.size }) { record ->
-        val channel = Ch()
-        channel.n = record.n
-        channel.u = record.u
-        channel.g = record.g
-        channel.l = record.l
-        channel.id = record.id
-        channel.pid = record.pid
-        channel.isF = record.isF
-        channel.streamType = record.streamType
-        channel.movieId = record.movieId
-        channel.seasonId = record.seasonId
-        channel.order = record.order
-        addM3UItem(channel)
-    }
+    com.rabie.tv2.domain.catalogue.M3uCatalogueImport191(
+        com.rabie.tv2.domain.catalogue.M3uPlaylistParser(),
+        m3uCatalogueAssembler191(),
+        { catalogueStore191.database.size }
+    ).readIntoCatalogue(reader)
 }

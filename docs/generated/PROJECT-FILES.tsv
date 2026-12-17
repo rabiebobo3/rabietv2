@@ -485,7 +485,10 @@ domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CataloguePageCoordinator.k
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueSessionCoordinator.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueStore191.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueAssembler191.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueImport191.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uEpisodeClassifier191.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uLocalImportCoordinator191.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uPlaylistParser.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uRecord.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/OrderRepository.kt	domain / catalogue

@@ -51,7 +51,8 @@ public class FeatureBoundaries191Test {
                 }
             }
         }
-        assertEquals("Guard must cover every migrated feature method", 351, declarations);
+        // M3U folder helpers are now Domain-owned; one screen adapter was added.
+        assertEquals("Guard must cover every migrated feature method", 350, declarations);
     }
     @Test public void bindingContractsCannotReceiveOtherBindingsOrWholeScreenGraph() throws Exception {
         int scopes = 0;
