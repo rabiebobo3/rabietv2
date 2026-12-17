@@ -1,0 +1,9 @@
+# Steps 1–5 integration — experimental build
+
+Integrated the focused Stalker transport/session/catalogue/series ports, split playback bindings and login-update installer, associated boundary checks and selected import cleanup from Rabie23-steps1-5-final.zip (SHA256 7bbac17e51584800f972e84cee3892d84b1f895f8dd9b3e0a3607d5636207b73). Starting point is 1cd989f on work/rabie23-architecture; that branch's fixes, 352-method path/name inventory and ownership guard were retained. No merge of different app versions.
+
+Import cleanup is not identical to the archive: removed imports were restored where needed for safe compilation and where guard checks allowed, particularly the playback binding split; targeted cleanup was retained for the boundary checks. No claim that every original proposed cleanup is included. The old composite Stalker workflow interfaces remain for compatibility; active Stalker scopes use independent focused contracts.
+
+Verification: :app:assembleDebug passed with architecture guards enabled and no exclusions. 93/93 verify_*.py and audit_project.py passed (613 files/resources). :domain:test reports 774 tests, 0 failures. :app:testDebugUnitTest reports 951 tests, 14 failures — same failing test names as pre-integration; results do not establish runtime equivalence or prove that failures are unrelated to this change. No device/provider/Cast/DLNA test of this build. Firebase file and signing keys are local and not included.
+
+Debug applicationId remains com.rabie.tv2.compare23; signed using local debug certificate, same certificate as prior test APK. Compatible devices may offer an update to the existing app with the same applicationId, not a separate installation. Back up local data first. Firebase services and source data may be shared. Do not use as a production release.

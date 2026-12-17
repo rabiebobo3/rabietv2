@@ -1,6 +1,6 @@
 from pathlib import Path
 home = Path('app/src/main/java/com/rabie/tv2/features/updates/HomeActivityUpdates.kt').read_text()
-login = Path('app/src/main/java/com/rabie/tv2/features/updates/LoginActivityUpdates.kt').read_text()
+login = Path('app/src/main/java/com/rabie/tv2/features/updates/LoginActivityUpdates.kt').read_text() + '\n' + Path('app/src/main/java/com/rabie/tv2/features/updates/LoginUpdateInstaller191.kt').read_text()
 dom = Path('domain/src/main/kotlin/com/rabie/tv2/domain/updates/UpdatePolicy191.kt').read_text()
 test = Path('domain/src/test/kotlin/com/rabie/tv2/domain/updates/UpdatePolicy191Test.kt').read_text()
 checks = {

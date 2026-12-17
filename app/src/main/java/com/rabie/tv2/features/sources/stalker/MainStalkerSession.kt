@@ -33,7 +33,7 @@ import com.rabie.tv2.presentation.adapters.*
 /** One existing data transport, configured exactly like the191 StringRequest blocks.
  * Headers are read at request use, not captured as a stale session snapshot. */
 internal fun MainStalkerSessionScope191.legacyStalkerText191(timeoutMillis: Int = 300000): com.rabie.tv2.domain.sources.TextRequestTransport =
-    com.rabie.tv2.domain.sources.ScopedTextTransport191(stalkerDataPort191().transport(
+    com.rabie.tv2.domain.sources.ScopedTextTransport191(stalkerTransportPort191().transport(
         sourceRequests191.requestTag, timeoutMillis,
         headers = { stalkerSessionState.requestHeaders191() }
     ), sourceActivationLease(sourceRuntime191.activeServerId))
@@ -90,7 +90,7 @@ internal fun MainStalkerSessionScope191.performHandshake(base: String, mac: Stri
     sourceRequests191.generations.advanceStalkerContent()
     sourceRequests191.coordinator.invalidateStalkerRequests()
     com.rabie.tv2.domain.sources.StalkerBootstrapCoordinator191(
-        port, { response -> stalkerDataPort191().token(response) }, current
+        port, { response -> stalkerSessionDataPort191().token(response) }, current
     ).start(base, mac, attempt)
 }
 

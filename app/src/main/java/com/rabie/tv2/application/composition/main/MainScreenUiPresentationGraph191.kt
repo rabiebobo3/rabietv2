@@ -35,6 +35,7 @@ import com.rabie.tv2.presentation.adapters.CatalogueGroupAdapter191
 import com.rabie.tv2.presentation.adapters.CatalogueItemAdapter191
 import com.rabie.tv2.presentation.adapters.CatalogueSideAdapter191
 
+
 import com.rabie.tv2.*
 import com.rabie.tv2.features.main.binding.MainSettingsDialogEvents191Scope191Actions
 import com.rabie.tv2.features.main.binding.MainAdapterEvents191Scope191Actions

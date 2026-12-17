@@ -45,7 +45,7 @@ internal fun MainStalkerCatalogueScope191.fetchStalkerLive(basePath: String, onC
     com.rabie.tv2.domain.sources.StalkerLiveCatalogueLoad191.run(
         { current() },
         { onSuccess, onError ->
-            stalkerDataPort191().catalogueTransport(
+            stalkerTransportPort191().catalogueTransport(
                 sourceRequests191.requestTag, 12000, 2
             ) { HashMap(stalkerSessionState.headers).also { it["Cookie"] = stalkerSessionState.cookie } }.get(
                 url,
@@ -54,7 +54,7 @@ internal fun MainStalkerCatalogueScope191.fetchStalkerLive(basePath: String, onC
             )
         },
         { response ->
-            stalkerDataPort191().decodeLive(
+            stalkerCatalogueDataPort191().decodeLive(
                 response, basePath, genres = { catalogueStore191.stalkerGenres },
                 resolveUrl = { cmd, base, id -> extractStalkerUrl(cmd, base, id) },
                 nextOrder = { catalogueStore191.database.size },
@@ -101,7 +101,7 @@ private fun MainStalkerCatalogueScope191.loadStalkerCategories191(
             )
         },
         { response ->
-            stalkerDataPort191().decodeCategories(response, kind, current) {
+            stalkerCatalogueDataPort191().decodeCategories(response, kind, current) {
                 when (kind) {
                     "live" -> catalogueStore191.stalkerGenres
                     "movie" -> catalogueStore191.stalkerMovieCategories
@@ -151,13 +151,13 @@ private fun MainStalkerCatalogueScope191.loadStalkerCategoryPage191(
     val current = { source() && pageLease() }
     val url: String = com.rabie.tv2.domain.sources.StalkerRequestCandidates(Uri::encode)
         .orderedCategoryPage(stalkerSessionState.basePath, kind.portalType(), categoryId, page)
-    stalkerDataPort191().loadPage191(
+    stalkerCatalogueDataPort191().loadPage191(
         url, com.rabie.tv2.domain.sources.ScopedTextTransport191(legacyStalkerText191(), current),
         accept = accept@{ item ->
             val entry: Ch =
-                if (movies) stalkerDataPort191().mapMovie191(item, categoryName) { Ch() }
-                else stalkerDataPort191().mapSeries191(item, categoryId, categoryName) { Ch() }
-            stalkerDataPort191().accept191(
+                if (movies) stalkerCatalogueDataPort191().mapMovie191(item, categoryName) { Ch() }
+                else stalkerCatalogueDataPort191().mapSeries191(item, categoryId, categoryName) { Ch() }
+            stalkerCatalogueDataPort191().accept191(
                 entry, database = { catalogueStore191.database },
                 groups = { if (movies) catalogueStore191.movie else catalogueStore191.series },
                 allow = { candidate -> !(navigationState191.isKidsMode && isAdultContent(candidate)) }

@@ -44,6 +44,12 @@ import com.rabie.tv2.features.sources.binding.XtreamDataPort191
 import com.rabie.tv2.portal.SessionKey
 import com.rabie.tv2.presentation.adapters.CatalogueServerAdapter191
 
+import com.rabie.tv2.features.sources.binding.StalkerCatalogueDataPort191
+import com.rabie.tv2.features.sources.binding.StalkerSeriesDataPort191
+import com.rabie.tv2.features.sources.binding.StalkerSessionDataPort191
+import com.rabie.tv2.features.sources.binding.StalkerTransportPort191
+
+
 import com.rabie.tv2.*
 import com.rabie.tv2.features.sources.binding.MainStalkerScope191Actions
 import com.rabie.tv2.features.sources.binding.MainStalkerCatalogueScope191Actions
@@ -115,7 +121,8 @@ internal fun MainScreenComposition191.provideBinding_MainStalkerCatalogue(): Mai
         { stalkerScreen191 },
         { stalkerSessionState },
         object : MainStalkerCatalogueScope191Actions {
-            override fun stalkerDataPort191(): com.rabie.tv2.features.sources.binding.StalkerCatalogueWorkflowPort191 = StalkerDataPortAdapter191(sourceRequestsProvider)
+            override fun stalkerTransportPort191(): StalkerTransportPort191 = StalkerHttpTransportAdapter191(sourceRequestsProvider)
+            override fun stalkerCatalogueDataPort191(): StalkerCatalogueDataPort191 = StalkerCatalogueDataAdapter191()
             override fun bumpCatLoading(): kotlin.Unit = binding_MainUi.bumpCatLoading()
             override fun extractStalkerUrl(cmd: kotlin.String, base: kotlin.String, streamId: kotlin.String): kotlin.String = binding_MainStalkerSeries.extractStalkerUrl(cmd = cmd, base = base, streamId = streamId)
             override fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean = binding_MainDialogs.isAdultContent(c = c)
@@ -135,7 +142,8 @@ internal fun MainScreenComposition191.provideBinding_MainStalkerLiveGroups(): Ma
         { stalkerSessionState },
         { uiTasks191 },
         object : MainStalkerLiveGroupsScope191Actions {
-            override fun stalkerDataPort191(): com.rabie.tv2.features.sources.binding.StalkerSessionWorkflowPort191 = StalkerDataPortAdapter191(sourceRequestsProvider)
+            override fun stalkerTransportPort191(): StalkerTransportPort191 = StalkerHttpTransportAdapter191(sourceRequestsProvider)
+            override fun stalkerSessionDataPort191(): StalkerSessionDataPort191 = StalkerSessionDecoderAdapter191()
             override fun clearLinkCache(): kotlin.Unit = binding_MainSmartCache.clearLinkCache()
             override fun renderGallery(pid: kotlin.String): kotlin.Unit = binding_MainNavigation.renderGallery(pid = pid)
             override fun showLoading(show: kotlin.Boolean): kotlin.Unit = binding_MainUi.showLoading(show = show)
@@ -153,7 +161,8 @@ internal fun MainScreenComposition191.provideBinding_MainStalkerSeries(): MainSt
         { sourceRuntime191 },
         { stalkerSessionState },
         object : MainStalkerSeriesScope191Actions {
-            override fun stalkerDataPort191(): com.rabie.tv2.features.sources.binding.StalkerSeriesWorkflowPort191 = StalkerDataPortAdapter191(sourceRequestsProvider)
+            override fun stalkerTransportPort191(): StalkerTransportPort191 = StalkerHttpTransportAdapter191(sourceRequestsProvider)
+            override fun stalkerSeriesDataPort191(): StalkerSeriesDataPort191 = StalkerSeriesDataAdapter191()
             override fun databaseSnapshot136(): kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord> = binding_MainUtils.databaseSnapshot136()
             override fun findChById(id: kotlin.String): com.rabie.tv2.domain.model.ChannelRecord? = binding_MainNavigation.findChById(id = id)
             override fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean = binding_MainDialogs.isAdultContent(c = c)
@@ -178,7 +187,8 @@ internal fun MainScreenComposition191.provideBinding_MainStalkerSession(): MainS
         { stalkerSessionState },
         { uiTasks191 },
         object : MainStalkerSessionScope191Actions {
-            override fun stalkerDataPort191(): com.rabie.tv2.features.sources.binding.StalkerSessionWorkflowPort191 = StalkerDataPortAdapter191(sourceRequestsProvider)
+            override fun stalkerTransportPort191(): StalkerTransportPort191 = StalkerHttpTransportAdapter191(sourceRequestsProvider)
+            override fun stalkerSessionDataPort191(): StalkerSessionDataPort191 = StalkerSessionDecoderAdapter191()
             override fun catalogueSnapshot136(map: kotlin.collections.Map<kotlin.String, kotlin.collections.MutableList<com.rabie.tv2.domain.model.ChannelRecord>>): kotlin.collections.Map<kotlin.String, kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord>> = binding_MainUtils.catalogueSnapshot136(map = map)
             override fun cleanAllNames(): kotlin.Unit = binding_MainSearch.cleanAllNames()
             override fun clearLinkCache(): kotlin.Unit = binding_MainSmartCache.clearLinkCache()

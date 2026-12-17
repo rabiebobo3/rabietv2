@@ -21,7 +21,7 @@ internal fun MainStalkerLiveGroupsScope191.renewStalkerLive186(valid: () -> Bool
     val current = { valid() && liveGroupRefreshOwnership191.isCurrent(refreshLease) }
     if (!current()) return
     val api = stalkerApi9()
-    val transport = stalkerDataPort191().portalTransport(sourceRequests191.requestTag, 15000) {
+    val transport = stalkerTransportPort191().portalTransport(sourceRequests191.requestTag, 15000) {
         HashMap(stalkerSessionState.headers).also { it["Cookie"] = stalkerSessionState.cookie }
     }
     // A refresh can traverse handshake/profile/settings, but each wire request and
@@ -48,5 +48,5 @@ internal fun MainStalkerLiveGroupsScope191.renewStalkerLive186(valid: () -> Bool
         override fun complete(base: String, mac: String) { if (current() && refreshTerminal.claim()) done(true) }
         override fun failed() { if (current() && refreshTerminal.claim()) done(false) }
     }
-    StalkerSessionCoordinator(port, { stalkerDataPort191().token(it) }, current).handshake(api, stalkerSessionState.mac, 0)
+    StalkerSessionCoordinator(port, { stalkerSessionDataPort191().token(it) }, current).handshake(api, stalkerSessionState.mac, 0)
 }

@@ -1,7 +1,5 @@
 package com.rabie.tv2.features.offline.ui
 
-import com.rabie.tv2.domain.offline.OfflineDownloadFailure191
-import android.app.Activity.RESULT_OK
 import com.rabie.tv2.R
 
 import android.app.*;

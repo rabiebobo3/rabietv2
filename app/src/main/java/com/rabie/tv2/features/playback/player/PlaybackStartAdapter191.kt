@@ -1,6 +1,7 @@
 package com.rabie.tv2.features.playback.player
 
 import android.view.View;
+
 import com.rabie.tv2.R
 
 import com.rabie.tv2.features.playback.binding.PlaybackStartAdapter191Scope191

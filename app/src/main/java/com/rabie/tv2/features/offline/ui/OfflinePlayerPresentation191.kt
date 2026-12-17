@@ -1,6 +1,5 @@
 package com.rabie.tv2.features.offline.ui
 
-import android.app.Activity.RESULT_OK
 import com.rabie.tv2.R
 
 import com.rabie.tv2.domain.offline.OfflineDownloadStatus191;

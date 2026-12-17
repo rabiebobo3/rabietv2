@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def read(p): return (ROOT / p).read_text(encoding='utf-8')
 coordinator = read('domain/src/main/kotlin/com/rabie/tv2/domain/playback/SurfaceCoordinator191.kt')
 scope = read('app/src/main/java/com/rabie/tv2/features/playback/binding/NovaMedia3Adapter191Scope191.kt')
-graph = read('app/src/main/java/com/rabie/tv2/application/composition/main/MainPlaybackEngineBindings191.kt')
+graph = read('app/src/main/java/com/rabie/tv2/application/composition/main/MainPlaybackEngineBindings191.kt') + '\n' + read('app/src/main/java/com/rabie/tv2/application/composition/main/MainPlaybackAdaptersBindings191.kt')
 adapter = read('app/src/main/java/com/rabie/tv2/features/playback/player/NovaMedia3Adapter191.kt')
 checks = {
  'surface owner detaches small then full': coordinator.index('smallPV.setPlayer(null)') < coordinator.index('fullPV.setPlayer(null)'),

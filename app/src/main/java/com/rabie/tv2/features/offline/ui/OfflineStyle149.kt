@@ -1,6 +1,7 @@
 package com.rabie.tv2.features.offline.ui
 
 import android.app.Activity;
+
 import com.rabie.tv2.R
 
 import android.content.Context;

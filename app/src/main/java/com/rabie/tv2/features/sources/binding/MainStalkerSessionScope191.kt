@@ -26,7 +26,8 @@ import com.rabie.tv2.presentation.catalogue.StalkerScreenState191
 /** Only actions required by MainStalkerSession.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainStalkerSessionScope191Actions {
-    fun stalkerDataPort191(): StalkerSessionWorkflowPort191
+    fun stalkerTransportPort191(): StalkerTransportPort191
+    fun stalkerSessionDataPort191(): StalkerSessionDataPort191
     fun catalogueSnapshot136(map: kotlin.collections.Map<kotlin.String, kotlin.collections.MutableList<com.rabie.tv2.domain.model.ChannelRecord>>): kotlin.collections.Map<kotlin.String, kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord>>
     fun cleanAllNames(): kotlin.Unit
     fun clearLinkCache(): kotlin.Unit
@@ -69,7 +70,8 @@ internal class MainStalkerSessionScope191(
     internal val stalkerScreen191: com.rabie.tv2.presentation.catalogue.StalkerScreenState191 get() = provide_stalkerScreen191()
     internal val stalkerSessionState: com.rabie.tv2.domain.sources.StalkerSessionState191 get() = provide_stalkerSessionState()
     internal val uiTasks191: com.rabie.tv2.core.ui.tasks.MainUiTasks191 get() = provide_uiTasks191()
-    internal fun stalkerDataPort191(): StalkerSessionWorkflowPort191 = actions.stalkerDataPort191()
+    internal fun stalkerTransportPort191(): StalkerTransportPort191 = actions.stalkerTransportPort191()
+    internal fun stalkerSessionDataPort191(): StalkerSessionDataPort191 = actions.stalkerSessionDataPort191()
     internal fun catalogueSnapshot136(map: kotlin.collections.Map<kotlin.String, kotlin.collections.MutableList<com.rabie.tv2.domain.model.ChannelRecord>>): kotlin.collections.Map<kotlin.String, kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord>> = actions.catalogueSnapshot136(map = map)
     internal fun cleanAllNames(): kotlin.Unit = actions.cleanAllNames()
     internal fun clearLinkCache(): kotlin.Unit = actions.clearLinkCache()

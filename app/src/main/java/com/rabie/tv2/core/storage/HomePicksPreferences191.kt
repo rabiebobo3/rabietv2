@@ -1,6 +1,5 @@
 package com.rabie.tv2.core.storage
 
-import android.text.TextUtils;
 
 import android.content.SharedPreferences
 import com.rabie.tv2.domain.library.HomePicksPolicy191

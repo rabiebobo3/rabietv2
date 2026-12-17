@@ -19,7 +19,13 @@ for name in ("XtreamDataPortAdapter191.kt", "StalkerDataPortAdapter191.kt"):
     if not (composition / name).is_file():
         errors.append(f"missing composition adapter: {name}")
 graph = "\n".join(path.read_text(encoding="utf-8") for path in composition.glob("MainScreen*Graph191.kt"))
-for method in ("xtreamDataPort191()", "stalkerDataPort191()"):
+for method in (
+    "xtreamDataPort191()",
+    "stalkerTransportPort191()",
+    "stalkerCatalogueDataPort191()",
+    "stalkerSessionDataPort191()",
+    "stalkerSeriesDataPort191()",
+):
     if method not in graph:
         errors.append(f"composition root does not wire {method}")
 if errors:

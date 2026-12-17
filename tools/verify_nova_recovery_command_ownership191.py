@@ -3,7 +3,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 recovery = (root/'app/src/main/java/com/rabie/tv2/features/playback/player/NovaRecoveryAdapter191.kt').read_text()
 scope = (root/'app/src/main/java/com/rabie/tv2/features/playback/binding/NovaRecoveryAdapter191Scope191.kt').read_text()
-composition = (root/'app/src/main/java/com/rabie/tv2/application/composition/main/MainPlaybackEngineBindings191.kt').read_text()
+composition = (root/'app/src/main/java/com/rabie/tv2/application/composition/main/MainPlaybackEngineBindings191.kt').read_text() + '\n' + (root/'app/src/main/java/com/rabie/tv2/application/composition/main/MainPlaybackAdaptersBindings191.kt').read_text()
 session = (root/'app/src/main/java/com/rabie/tv2/features/playback/session/MainNovaSession191.kt').read_text()
 owner = (root/'domain/src/main/kotlin/com/rabie/tv2/domain/playback/RecoveryAttemptOwner191.kt').read_text()
 test = (root/'domain/src/test/kotlin/com/rabie/tv2/domain/playback/RecoveryAttemptOwner191Test.kt').read_text()

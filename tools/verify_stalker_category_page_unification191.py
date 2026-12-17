@@ -15,7 +15,7 @@ checks = {
  'kind enum is pure JVM': 'import android' not in kind and 'org.json' not in kind,
  'movies page entry point is a thin wrapper': 'loadStalkerCategoryPage191(true, categoryId, categoryName, page)' in wrapper_m and 'loadPage191' not in wrapper_m,
  'series page entry point is a thin wrapper': 'loadStalkerCategoryPage191(false, categoryId, categoryName, page)' in wrapper_s and 'loadPage191' not in wrapper_s,
- 'exactly one production loadPage191 call remains for category pages': app.count('stalkerDataPort191().loadPage191(') == 1,
+ 'exactly one production loadPage191 call remains for category pages': app.count('stalkerCatalogueDataPort191().loadPage191(') == 1,
  'request owned by source lease and per-kind page lease': 'val current = { source() && pageLease() }' in body and 'sourceActivationLease(sourceRuntime191.activeServerId)' in body and 'state.lease()' in body,
  'transport is scoped by the same ownership predicate': 'ScopedTextTransport191(legacyStalkerText191(), current)' in body,
  'portal type comes from domain kind, no inline vod/series literals': 'kind.portalType()' in body and '"vod"' not in body and '"series"' not in body,
