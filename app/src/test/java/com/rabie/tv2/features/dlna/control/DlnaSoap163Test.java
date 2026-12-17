@@ -1,4 +1,4 @@
-package com.rabie.tv2;
+package com.rabie.tv2.features.dlna.control;
 import org.junit.Test;
 import static org.junit.Assert.*;
 import javax.xml.parsers.*;

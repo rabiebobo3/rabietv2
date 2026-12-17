@@ -78,7 +78,8 @@ class FailoverReadinessPoller(
                         val delivered = deliver {
                             port.busy = false
                             if (name.isNotEmpty()) port.replay(name, type, position)
-                            port.silent = false
+                            // replay may synchronously start another activation and revoke this lease.
+                            if (valid() && !port.busy) port.silent = false
                         }
                         if (!delivered) cancel()
                     } finally { notifyFinished() }

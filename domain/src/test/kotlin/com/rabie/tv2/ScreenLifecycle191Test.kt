@@ -32,15 +32,15 @@ class ScreenLifecycle191Test {
   fun result(f:()->Unit):String=try{f();"ok"}catch(e:Throwable){e.javaClass.name}
  }
  private fun callNew(n:String,r:Rig){val x=ScreenLifecycle191(r.host);when(n){"pause"->x.pause{r.superCall()};"stop"->x.stop{r.superCall()};"start"->x.start{r.superCall()};"resume"->x.resume{r.superCall()};"destroy"->x.destroy{r.superCall()};else->x.userLeaveHint{r.superCall()}}}
- private fun callOld(n:String,r:Rig){val x=FrozenLifecycle191(r.host);when(n){"pause"->x.pause{r.superCall()};"stop"->x.stop{r.superCall()};"start"->x.start{r.superCall()};"resume"->x.resume{r.superCall()};"destroy"->x.destroy{r.superCall()};else->x.userLeaveHint{r.superCall()}}}
- @Test fun completeLifecycleMatchesFrozenSequenceAndStateAcrossAllFlags(){
+ private fun callOld(n:String,r:Rig){val x=LegacyLifecycleWithPlaybackHooks191(r.host);when(n){"pause"->x.pause{r.superCall()};"stop"->x.stop{r.superCall()};"start"->x.start{r.superCall()};"resume"->x.resume{r.superCall()};"destroy"->x.destroy{r.superCall()};else->x.userLeaveHint{r.superCall()}}}
+ @Test fun lifecycleMatchesLegacySequenceWithExplicitPlaybackHooksAcrossAllFlags(){
   for(mask in 0..255)for(n in listOf("pause","stop","start","resume","destroy","hint")){
    val a=Rig(mask);val b=Rig(mask);assertEquals(a.result{callOld(n,a)},b.result{callNew(n,b)});assertEquals("$mask:$n",a.events,b.events);assertEquals(a.state.keys,b.state.keys)
    for(k in a.state.keys)if(!k.contains("Player"))assertEquals(k,a.state[k],b.state[k])else assertEquals(k,a.state[k]==null,b.state[k]==null)
    assertEquals(a.scheduled.size,b.scheduled.size);a.scheduled.forEach{it()};b.scheduled.forEach{it()};assertEquals(a.events,b.events)
   }
  }
- @Test fun everyLegacyOperationFailureHasSameCatchOrAbortBoundary(){
+ @Test fun legacyOperationsAndPlaybackHooksPreserveExpectedFailureBoundaries(){
   for(mask in listOf(0,1,8,17,33,255))for(n in listOf("pause","stop","start","resume","destroy","hint")){
    val baseline=Rig(mask);callOld(n,baseline)
    for(index in baseline.events.indices){val a=Rig(mask,index);val b=Rig(mask,index);assertEquals("$n:$index",a.result{callOld(n,a)},b.result{callNew(n,b)});assertEquals("$n:$index",a.events,b.events)}
@@ -55,14 +55,15 @@ class ScreenLifecycle191Test {
  }
 }
 
-private class FrozenLifecycle191(private val host: ScreenLifecyclePort191) {
-fun pause(superCall: () -> Unit) {  host.foreground=false;host.removeLiveWatch();host.resetLiveGate();host.liveRetry=false;superCall(); host.savePlayback(); try { if (host.player != null) host.player!!.pause(); } catch (e: Exception) { host.error(e) }  }
+// Legacy sequence extended with the three intentional playback-generation hooks.
+private class LegacyLifecycleWithPlaybackHooks191(private val host: ScreenLifecyclePort191) {
+fun pause(superCall: () -> Unit) {  host.foreground=false;host.removeLiveWatch();host.resetLiveGate();host.liveRetry=false;superCall(); host.savePlayback(); host.playbackPaused(); try { if (host.player != null) host.player!!.pause(); } catch (e: Exception) { host.error(e) }  }
 fun stop(superCall: () -> Unit) {  superCall();
 try { host.wasPlaying = (host.player != null && (host.player!!.isPlaying() || host.player!!.playbackState() == 2)); if (host.wasPlaying && host.player != null) { host.player!!.stop(); host.player!!.clearMediaItems() } } catch (eOS9: Exception) { host.error(eOS9) }
 // Order is persisted on explicit moves, never from a transient onStop adapter.
-host.releaseLocks(); host.savePlayback(); try { if (host.player != null) { host.player!!.stop(); } } catch (e: Exception) { host.error(e) }  }
+host.releaseLocks(); host.savePlayback(); host.playbackStopped(); try { if (host.player != null) { host.player!!.stop(); } } catch (e: Exception) { host.error(e) }  }
 fun start(superCall: () -> Unit) {  superCall(); try { if (host.wasPlaying && !host.casting && !host.castProxyActive) { host.wasPlaying = false; host.postDelayed(600) { try { if (host.channelReady) host.reprepare() } catch (eRS9: Exception) { host.error(eRS9) } } } } catch (eST9: Exception) { host.error(eST9) }  }
-fun resume(superCall: () -> Unit) {  superCall(); host.hideSystemUi();host.foreground=true;host.removeLiveWatch();host.postLiveWatch();  }
+fun resume(superCall: () -> Unit) {  superCall(); host.hideSystemUi();host.foreground=true;host.playbackForeground();host.removeLiveWatch();host.postLiveWatch();  }
 fun destroy(superCall: () -> Unit) { 
 host.cancelUltimate()
 host.invalidateActivation()
