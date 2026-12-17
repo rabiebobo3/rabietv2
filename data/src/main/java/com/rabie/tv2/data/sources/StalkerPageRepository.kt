@@ -51,8 +51,7 @@ class StalkerPageRepository<T : ChannelRecord>(
                             if (pageItems == null && valid()) onFailure()
                             if (pageItems == null || pageItems.length() == 0) {
                                 stopped = true
-                                return@parse
-                            }
+                            } else {
                             var added = 0
                             for (index in 0 until pageItems.length()) {
                                 if (!valid()) return@parse
@@ -69,6 +68,7 @@ class StalkerPageRepository<T : ChannelRecord>(
                             if (!valid()) return@parse
                             progress()
                             stopped = com.rabie.tv2.domain.sources.StalkerPageBoundary.done(page, pageItems.length(), added, pageCount, stopOnNoNewItems)
+                            }
                         } catch (_: Exception) {
                             // Retain accepted rows and the legacy stop-on-error policy.
                             if (valid()) onFailure()
