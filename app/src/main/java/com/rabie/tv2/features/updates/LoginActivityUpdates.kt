@@ -12,7 +12,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
-import com.rabie.tv2.LoginContinuation191 as Next;
+import com.rabie.tv2.features.updates.LoginContinuation191 as Next;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.memory.*
 import com.rabie.tv2.core.ui.PremiumDialogBuilder152

@@ -1,6 +1,8 @@
 package com.rabie.tv2.features.catalogue.screen
 
-import com.rabie.tv2.core.ui.getT\nimport com.rabie.tv2.core.storage.SettingsFeatureAccess191\nimport com.rabie.tv2.domain.settings.SettingValue191
+import com.rabie.tv2.core.ui.getT
+import com.rabie.tv2.core.storage.SettingsFeatureAccess191
+import com.rabie.tv2.domain.settings.SettingValue191
 
 import com.rabie.tv2.features.catalogue.binding.MainSmartCacheScope191
 
@@ -24,9 +26,6 @@ import com.rabie.tv2.domain.account.*
 import com.rabie.tv2.domain.catalogue.SmartCacheRepository
 import com.rabie.tv2.domain.catalogue.SmartCacheSnapshot
 import com.rabie.tv2.features.main.util.*
-import com.rabie.tv2.core.ui.getT
-import com.rabie.tv2.core.storage.SettingsFeatureAccess191
-import com.rabie.tv2.domain.settings.SettingValue191
 
 // ═══════════════════════════════════════════════════════════════════
 // MainSmartCache.kt — كاش الكتالوج وكاش الروابط
