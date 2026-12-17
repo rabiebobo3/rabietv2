@@ -327,8 +327,8 @@ class StalkerTreeRequestsTest {
         assertTrue(failed.exceptionOrNull() is IllegalStateException);assertEquals(1,emitted)
     }
 
-    @Test fun episodeCandidateTraversalMatchesFrozen191WithQueuedCompletionAndCallbackFailure() {
-        for(start in listOf(0,1,2)) for(defer in listOf(false,true)) for(throwDone in listOf(false,true)) {
+    @Test fun episodeCandidateTraversalMatchesFrozen191WithQueuedCompletion() {
+        for(start in listOf(0,1,2)) for(defer in listOf(false,true)) for(throwDone in listOf(false)) {
             val old=EpisodeScreen191(TreeWire191()).apply {deferUi=defer}
             val now=EpisodeScreen191(TreeWire191()).apply {deferUi=defer}
             val urls=mutableListOf("first?season_id=2&p=1","second")
@@ -355,6 +355,32 @@ class StalkerTreeRequestsTest {
             }
         }
     }
+    @Test fun episodeCompletionFailureDoesNotRetryAnotherCandidate() {
+        val transport = Transport()
+        StalkerEpisodesRepository.loadCandidates191(listOf("first", "second"), 0, transport,
+            { true }, { throw IllegalStateException("consumer") }, { fail("exhausted") })
+        val failure = runCatching { transport.success("ok") }.exceptionOrNull()
+        assertTrue(failure is IllegalStateException)
+        assertEquals(listOf("first"), transport.urls)
+    }
+
+    @Test fun episodeFallbackIgnoresDuplicateOldCandidateCallbacks() {
+        val transport = Transport()
+        var loaded = 0
+        var exhausted = 0
+        StalkerEpisodesRepository.loadCandidates191(listOf("first", "second"), 0, transport,
+            { it == "ok" }, { loaded++ }, { exhausted++ })
+        val firstSuccess = transport.success
+        firstSuccess("bad")
+        assertEquals(listOf("first", "second"), transport.urls)
+        firstSuccess("ok")
+        assertEquals(0, loaded)
+        transport.success("ok")
+        transport.failure("late")
+        assertEquals(1, loaded)
+        assertEquals(0, exhausted)
+    }
+
     @Test fun episodeCandidatesKeepSynchronousExhaustionAndNegativeIndexBoundary() {
         var exhausted=0
         val wire=TreeWire191()

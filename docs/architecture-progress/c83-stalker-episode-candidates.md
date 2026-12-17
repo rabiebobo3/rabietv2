@@ -1,0 +1,5 @@
+# C83 Stalker episode candidate traversal
+
+Add the Android-free C83 candidate traversal owner and its JVM tests. Adapt only the single-response episode candidate path in StalkerEpisodesRepository; production's StalkerOrderedPagesTransport and renew-once/source-scoped transport remain in place. Preserve candidate ordering, empty-response fallback, negative-index boundary and episode mapping. One callback per candidate and one terminal outcome prevent an old duplicate response from advancing a newer candidate or completing twice. Callback consumer exceptions now propagate rather than being treated as a reason to try another candidate; a regression test covers that deliberate behavior change.
+
+Series-tree traversal is not moved in this phase: its asynchronous processing completion is different and needs separate integration. isCurrent in the Domain owner is available, but the adapter currently relies on the upstream captured source lease rather than passing a validity supplier directly; no claim of atomic validity checks or fully verified cancellation. Domain tests, app JVM tests, architecture audit and debug build pass; no device or provider testing.

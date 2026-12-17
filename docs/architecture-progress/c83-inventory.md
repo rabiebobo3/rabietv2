@@ -168,7 +168,7 @@ Source: Rabie-c83-fixed.zip, MD5 d12ec6e76d4acf817b7e79377a130677. Path-based co
 - domain/src/main/kotlin/com/rabie/tv2/domain/sources/CancellableTextRequestTransport.kt — not copied
 - domain/src/main/kotlin/com/rabie/tv2/domain/sources/M3uRemoteDownloadRunner191.kt — present
 - domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerBootstrapCoordinator191.kt — not copied
-- domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerCandidateTraversal191.kt — not copied
+- domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerCandidateTraversal191.kt — present
 - domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerLiveGroupRefreshOwnership191.kt — present
 - domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectCoordinator191.kt — not copied
 - domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCallbackOwner191.kt — present
@@ -186,7 +186,7 @@ Source: Rabie-c83-fixed.zip, MD5 d12ec6e76d4acf817b7e79377a130677. Path-based co
 - domain/src/test/kotlin/com/rabie/tv2/domain/sources/M3uRemoteDownloadRunner191Test.kt — present
 - domain/src/test/kotlin/com/rabie/tv2/domain/sources/SourceProtocolGeneration191Test.kt — not copied
 - domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerBootstrapCoordinator191Test.kt — not copied
-- domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerCandidateTraversal191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerCandidateTraversal191Test.kt — present
 - domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerCategoryKind191Test.kt — present
 - domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerLiveCatalogueLoad191Test.kt — present
 - domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerLiveGroupRefreshOwnership191Test.kt — present

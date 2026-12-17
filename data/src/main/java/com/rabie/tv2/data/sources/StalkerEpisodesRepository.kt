@@ -89,14 +89,15 @@ class StalkerEpisodesRepository<T : ChannelRecord>(
             urls: List<String>?, index: Int, transport: TextRequestTransport,
             process: (String) -> Boolean, onLoaded: () -> Unit, onExhausted: () -> Unit
         ) {
-            if (urls == null || index >= urls.size) { onExhausted(); return }
-            fun next() = loadCandidates191(urls, index + 1, transport, process, onLoaded, onExhausted)
-            transport.get(urls[index], success@{ response ->
-                try {
-                    if (response.trim().isEmpty()) { next(); return@success }
-                    if (process(response)) onLoaded() else next()
-                } catch (_: Exception) { next() }
-            }, { next() })
+            if (urls != null && index < 0) throw IndexOutOfBoundsException("negative candidate index: $index")
+            StalkerCandidateTraversal191().traverse(
+                candidates = urls,
+                startIndex = index,
+                request = { url, success, error -> transport.get(url, success, error) },
+                accept = { response -> response.isNotBlank() && process(response) },
+                onAccepted = onLoaded,
+                onExhausted = onExhausted
+            )
         }
 
         /** Exact191 response envelope only; no pagination or explicit-episode reinterpretation. */
