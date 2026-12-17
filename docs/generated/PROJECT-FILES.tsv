@@ -5,6 +5,7 @@ app/src/main/java/com/rabie/tv2/application/CrashReportActivity.kt	app applicati
 app/src/main/java/com/rabie/tv2/application/CrashReportPresentation191.kt	app application / shared
 app/src/main/java/com/rabie/tv2/application/MyFirebaseMessagingService.kt	app application / shared
 app/src/main/java/com/rabie/tv2/application/composition/main/MainFeatureSessions191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/MainPlaybackAdaptersBindings191.kt	app application / composition/main
 app/src/main/java/com/rabie/tv2/application/composition/main/MainPlaybackEngineBindings191.kt	app application / composition/main
 app/src/main/java/com/rabie/tv2/application/composition/main/MainPlaybackRecoveryBindings191.kt	app application / composition/main
 app/src/main/java/com/rabie/tv2/application/composition/main/MainPlaybackUiBindings191.kt	app application / composition/main
@@ -280,6 +281,7 @@ app/src/main/java/com/rabie/tv2/features/sources/xtream/CatalogueJson135.kt	app 
 app/src/main/java/com/rabie/tv2/features/sources/xtream/MainXtream.kt	app feature / sources / xtream
 app/src/main/java/com/rabie/tv2/features/updates/HomeActivityUpdates.kt	app feature / updates / screen
 app/src/main/java/com/rabie/tv2/features/updates/LoginActivityUpdates.kt	app feature / updates / screen
+app/src/main/java/com/rabie/tv2/features/updates/LoginUpdateInstaller191.kt	app feature / updates / screen
 app/src/main/java/com/rabie/tv2/features/updates/README.md	app resources/configuration
 app/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt	app feature / updates / screen
 app/src/main/java/com/rabie/tv2/presentation/README.md	app resources/configuration
