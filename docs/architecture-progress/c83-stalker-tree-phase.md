@@ -1,0 +1,5 @@
+# Stalker tree candidate ownership
+
+Adapt C83's candidate-ownership idea to the newer async series-tree processor rather than copying C83's synchronous traversal. Domain owner guards duplicate transport and processing completions; buffers a synchronous completion until the processor returns and rejects it if the processor created zero items, then falls back. Keeps the newer ordered-page aggregation and session-renewal transport unmodified, preserves original URL order and propagates consumer errors instead of treating them as transport failures. The old frozen comparison deliberately excluded the zero-created completion case; dedicated tests cover the changed behavior.
+
+Domain tests, app JVM unit tests, project audit and debug build passed. Current-source checks in the generic owner are optional; this integration relies on the upstream lease and UI guard rather than passing it to the owner. Validity checks and effects are not atomic across arbitrary threads; real provider/device/receiver validation remains necessary. Other C83 areas remain open.

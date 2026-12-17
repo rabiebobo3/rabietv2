@@ -143,12 +143,12 @@ class StalkerTreeRequestsTest {
         StalkerSeriesTreeRepository(t).load(listOf("a", "b"), 0, { _, _ -> fail(); 0 }, { fail() }, { exhausted++ })
         t.success("{\"js\":[]}"); t.failure("error"); assertEquals(1, exhausted)
     }
-    @Test fun treeZeroCreatedRetainsFallbackAfterProcessorCallback() {
+    @Test fun treeZeroCreatedIgnoresCompletionAndFallsBack() {
         val t = Transport(); val events = arrayListOf<String>()
         StalkerSeriesTreeRepository(t).load(listOf("a", "b"), 0,
             { _, complete -> complete(); 0 }, { events.add("loaded") }, { events.add("exhausted") })
         t.success("""{"js":[{"id":1}]}""")
-        assertEquals(listOf("loaded"), events); assertEquals(listOf("a", "b"), t.urls)
+        assertTrue(events.isEmpty()); assertEquals(listOf("a", "b"), t.urls)
     }
     @Test fun treeAsyncProcessorOwnsCompletionTiming() {
         val t = Transport(); var complete: (() -> Unit)? = null; var loaded = 0
@@ -157,6 +157,26 @@ class StalkerTreeRequestsTest {
         t.success("""{"js":[{"id":1}]}"""); assertEquals(0, loaded)
         complete!!(); assertEquals(1, loaded)
     }
+    @Test fun treeRejectsDuplicateTransportAndProcessorCompletions() {
+        val t = Transport(); var complete: (() -> Unit)? = null; var processed = 0; var loaded = 0
+        StalkerSeriesTreeRepository(t).load(listOf("a", "b"), 0,
+            { _, done -> processed++; complete = done; 1 }, { loaded++ }, { fail() })
+        val oldSuccess = t.success
+        oldSuccess("""{"js":[{"id":1}]}""")
+        oldSuccess("""{"js":[{"id":1}]}""")
+        t.failure("late")
+        complete!!(); complete!!()
+        assertEquals(1, processed); assertEquals(1, loaded); assertEquals(listOf("a"), t.urls)
+    }
+    @Test fun staleTreeCompletionAfterRejectedCandidateIsIgnored() {
+        val t = Transport(); var stale: (() -> Unit)? = null; var loaded = 0
+        StalkerSeriesTreeRepository(t).load(listOf("a", "b"), 0,
+            { _, done -> stale = done; 0 }, { loaded++ }, { fail() })
+        t.success("""{"js":[{"id":1}]}""")
+        stale!!()
+        assertEquals(0, loaded); assertEquals(listOf("a", "b"), t.urls)
+    }
+
     @Test fun treeProcessorFailureIsNotSilentlyRetried() {
         val t = Transport()
         StalkerSeriesTreeRepository(t).load(listOf("a", "b"), 0,
@@ -181,7 +201,9 @@ class StalkerTreeRequestsTest {
             listOf("{\"js\":[]}","{\"js\":[{\"id\":\"s\"}]}"),
             listOf("{\"js\":{\"data\":[{\"id\":\"s\"}],\"total_items\":200,\"max_page_items\":1}}")
         )
-        for (responses in scenarios) for (created in listOf(0,1)) for (defer in listOf(false,true)) {
+        // Zero-created callback is intentionally no longer a successful completion;
+        // its new fallback behavior is exercised by dedicated tests above.
+        for (responses in scenarios) for (created in listOf(1)) for (defer in listOf(false,true)) {
             val before=TreeScreen191().apply { this.created=created;this.defer=defer }
             val after=TreeScreen191().apply { this.created=created;this.defer=defer }
             val urls= mutableListOf("http://fixture/server/load.php?action=get_ordered_list&type=series&movie_id=42&p=1", "second")
