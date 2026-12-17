@@ -53,9 +53,37 @@ class XtreamEpisodeParserTest {
         val result = parse("""{"episodes":{"1":[{"id":"1","title":"adult"},{"id":"2","title":"safe"}]}}""", kids = true)
         assertEquals("safe", result.entries.single().n); assertEquals(0, result.entries.single().order)
     }
-    @Test fun malformedItemKeepsEarlierResults() {
-        assertEquals(1, parse("""{"episodes":{"1":[{"id":"1"},null,{"id":"3"}]}}""").entries.size)
+    @Test fun malformedItemDoesNotSuppressLaterValidEpisodes() {
+        val result = Output()
+        XtreamEpisodeParser({ ChannelRecord() }, { "encoded($it)" }).read(
+            """{"episodes":{"1":[{"id":"1"},null,{"id":"3"}]}}""",
+            "http://fixture", "user", "pass", "42", "Series", "cover",
+            result::folder, { it in result.existing }, { result.entries.size }, { true }, result::emit)
+        assertEquals(listOf("ep_42_1_1", "ep_42_1_3"), result.entries.map { it.id })
     }
+
+    @Test fun malformedResponseIsNotSilentlyReportedAsEmptyCatalogue() {
+        val parser = XtreamEpisodeParser({ ChannelRecord() }, { it })
+        try {
+            parser.read("{not-json", "http://fixture", "user", "pass", "42", "Series", "cover",
+                { "folder" }, { false }, { 0 }, { true }, { })
+            fail("malformed response must reach the request owner")
+        } catch (_: com.google.gson.JsonParseException) {
+            // Expected: the series coordinator owns failure presentation and terminal state.
+        }
+    }
+
+    @Test fun catalogueMutationFailureIsNotSwallowedByEpisodeParser() {
+        val parser = XtreamEpisodeParser({ ChannelRecord() }, { it })
+        try {
+            parser.read("""{"episodes":{"1":[{"id":"1"}]}}""", "http://fixture", "user", "pass", "42", "Series", "cover",
+                { "folder" }, { false }, { 0 }, { true }, { throw IllegalStateException("storage") })
+            fail("storage failure must reach the request owner")
+        } catch (expected: IllegalStateException) {
+            assertEquals("storage", expected.message)
+        }
+    }
+
     @Test fun absentEpisodesAndNullResponseKeepEmptyResults() {
         assertTrue(parse("{}").entries.isEmpty()); assertTrue(parse(null).entries.isEmpty())
     }

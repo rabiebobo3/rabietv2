@@ -494,6 +494,7 @@ domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/SmartCacheCodec.kt	domain 
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/SmartCacheRepository.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/StalkerLiveMerge191.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/XtreamCatalogueLoader.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/XtreamSeriesInfoCoordinator191.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/collections/MapDefaults.kt	domain / collections
 domain/src/main/kotlin/com/rabie/tv2/domain/compat/CatalogueSafety136.kt	domain / compat
 domain/src/main/kotlin/com/rabie/tv2/domain/guide/PrayerTimes191.kt	domain / guide

@@ -162,7 +162,7 @@ Source: Rabie-c83-fixed.zip, MD5 d12ec6e76d4acf817b7e79377a130677. Path-based co
 - domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueAssembler191.kt — not copied
 - domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueImport191.kt — not copied
 - domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uLocalImportCoordinator191.kt — not copied
-- domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/XtreamSeriesInfoCoordinator191.kt — not copied
+- domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/XtreamSeriesInfoCoordinator191.kt — present
 - domain/src/main/kotlin/com/rabie/tv2/domain/playback/LiveRecoveryWindow191.kt — not copied
 - domain/src/main/kotlin/com/rabie/tv2/domain/playback/RecoveryAttemptOwner191.kt — not copied
 - domain/src/main/kotlin/com/rabie/tv2/domain/sources/CancellableTextRequestTransport.kt — not copied
@@ -180,7 +180,7 @@ Source: Rabie-c83-fixed.zip, MD5 d12ec6e76d4acf817b7e79377a130677. Path-based co
 - domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueAssembler191Test.kt — not copied
 - domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueImport191Test.kt — not copied
 - domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/M3uLocalImportCoordinator191Test.kt — not copied
-- domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/XtreamSeriesInfoCoordinator191Test.kt — not copied
+- domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/XtreamSeriesInfoCoordinator191Test.kt — present
 - domain/src/test/kotlin/com/rabie/tv2/domain/playback/LiveRecoveryWindow191Test.kt — not copied
 - domain/src/test/kotlin/com/rabie/tv2/domain/playback/RecoveryAttemptOwner191Test.kt — not copied
 - domain/src/test/kotlin/com/rabie/tv2/domain/sources/M3uRemoteDownloadRunner191Test.kt — not copied

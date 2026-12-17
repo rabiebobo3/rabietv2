@@ -108,13 +108,44 @@ internal fun MainXtreamScope191.loadAllXtreamContent() {
 }
 
 // Reads one channel/movie object at a time; closes and deletes the spool even on failure.
-internal fun MainXtreamScope191.fetchXtreamSeriesInfo(apiBase: String, username: String, password: String, seriesId: String, parentId: String, genreName: String, coverImage: String) { val current = sourceActivationLease(sourceRuntime191.activeServerId); if (seriesId == null || seriesId.isEmpty()) return; startCatLoading(      "📺 جاري تحميل الحلقات..."      ); var params: MutableMap<String, String> = HashMap(); params.put(      "series_id"      , seriesId); fetchXtreamApi(      "get_series_info"      , params, object : XtreamCallback191 {override fun onSuccess(response: String?) { xtreamEpisodePort191().readEpisodes(
-    response, xtreamSessionState191, seriesId, genreName, coverImage, { Uri.encode(it) },
-    seasonFolderId = { key -> findOrCreateXtreamSeasonFolder(
-        seriesId, parentId, genreName, coverImage, key, "الموسم " + key).id },
-    exists = { findChById(it) != null }, nextOrder = { catalogueStore191.database.size },
-    allow = { !navigationState191.isKidsMode || !isAdultContent(it) },
-    emit = { channel -> synchronized(catalogueStore191.database) { catalogueStore191.database.add(channel) } }
-); runOnUiThread({ -> if (!current()) return@runOnUiThread; showLoading(false); if (catalogueScreenState.mode.equals(      "series"      )) renderGallery(catalogueScreenState.parentId); }); }; public override fun onError(error: String?){ runOnUiThread({ -> if (!current()) return@runOnUiThread; showLoading(false); }); } }); }
+internal fun MainXtreamScope191.fetchXtreamSeriesInfo(apiBase: String, username: String, password: String, seriesId: String, parentId: String, genreName: String, coverImage: String) {
+    val current = sourceActivationLease(sourceRuntime191.activeServerId)
+    lateinit var coordinator: com.rabie.tv2.domain.catalogue.XtreamSeriesInfoCoordinator191
+    coordinator = com.rabie.tv2.domain.catalogue.XtreamSeriesInfoCoordinator191(
+        object : com.rabie.tv2.domain.catalogue.XtreamSeriesInfoPort191 {
+            override fun showLoading() = startCatLoading("📺 جاري تحميل الحلقات...")
+            override fun request(seriesId: String, success: (String?) -> Unit, error: (String?) -> Unit) {
+                val params: MutableMap<String, String> = HashMap()
+                params["series_id"] = seriesId
+                fetchXtreamApi("get_series_info", params, object : XtreamCallback191 {
+                    override fun onSuccess(response: String?) = success(response)
+                    override fun onError(message: String?) = error(message)
+                })
+            }
+            override fun isCurrent() = current()
+            override fun importEpisodes(response: String?) {
+                xtreamEpisodePort191().readEpisodes(
+                    response, xtreamSessionState191, seriesId, genreName, coverImage, { Uri.encode(it) },
+                    seasonFolderId = { key -> findOrCreateXtreamSeasonFolder(
+                        seriesId, parentId, genreName, coverImage, key, "الموسم " + key).id },
+                    exists = { findChById(it) != null }, nextOrder = { catalogueStore191.database.size },
+                    allow = { !navigationState191.isKidsMode || !isAdultContent(it) },
+                    emit = { channel -> synchronized(catalogueStore191.database) { catalogueStore191.database.add(channel) } }
+                )
+            }
+            override fun completed() {
+                runOnUiThread {
+                    if (!coordinator.isCurrent()) return@runOnUiThread
+                    showLoading(false)
+                    if (catalogueScreenState.mode.equals("series")) renderGallery(catalogueScreenState.parentId)
+                }
+            }
+            override fun failed(error: String?) {
+                runOnUiThread { if (coordinator.isCurrent()) showLoading(false) }
+            }
+        }
+    )
+    coordinator.load(seriesId)
+}
 
 internal fun MainXtreamScope191.findOrCreateXtreamSeasonFolder(seriesId: String, parentId: String, genre: String, cover: String, seasonKey: String, seasonName: String): Ch { var genre: String = genre; var cover: String = cover; var seasonName: String = seasonName; if (genre == null || genre.isEmpty()) genre =       "عام"      ; if (cover == null) cover =       ""      ; if (seasonName == null || seasonName.isEmpty()) seasonName =       "موسم "       + seasonKey; var folderId: String =  "xseason_"       + seriesId +       "_"       + seasonKey; var existing: Ch? = findChById(folderId); if (existing != null) return existing; var s: Ch = Ch(); s.n = seasonName; s.u =       ""      ; s.g = genre; s.l = cover; s.id = folderId; s.pid = parentId; s.isF =       "1"      ; s.streamType =       "season"      ; s.streamId = seasonKey; s.movieId = seriesId; s.seasonId = seasonKey; s.order = catalogueStore191.database.size; synchronized (catalogueStore191.database) { catalogueStore191.database.add(s); }; return s; }
