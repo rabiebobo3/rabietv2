@@ -22,7 +22,7 @@ import com.rabie.tv2.presentation.catalogue.StalkerScreenState191
 /** Only actions required by MainStalkerCatalogue.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainStalkerCatalogueScope191Actions {
-    fun stalkerDataPort191(): StalkerDataPort191
+    fun stalkerDataPort191(): StalkerCatalogueWorkflowPort191
     fun bumpCatLoading(): kotlin.Unit
     fun extractStalkerUrl(cmd: kotlin.String, base: kotlin.String, streamId: kotlin.String): kotlin.String
     fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean
@@ -53,7 +53,7 @@ internal class MainStalkerCatalogueScope191(
     internal val sourceRuntime191: com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_sourceRuntime191()
     internal val stalkerScreen191: com.rabie.tv2.presentation.catalogue.StalkerScreenState191 get() = provide_stalkerScreen191()
     internal val stalkerSessionState: com.rabie.tv2.domain.sources.StalkerSessionState191 get() = provide_stalkerSessionState()
-    internal fun stalkerDataPort191(): StalkerDataPort191 = actions.stalkerDataPort191()
+    internal fun stalkerDataPort191(): StalkerCatalogueWorkflowPort191 = actions.stalkerDataPort191()
     internal fun bumpCatLoading(): kotlin.Unit = actions.bumpCatLoading()
     internal fun extractStalkerUrl(cmd: kotlin.String, base: kotlin.String, streamId: kotlin.String): kotlin.String = actions.extractStalkerUrl(cmd = cmd, base = base, streamId = streamId)
     internal fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean = actions.isAdultContent(c = c)

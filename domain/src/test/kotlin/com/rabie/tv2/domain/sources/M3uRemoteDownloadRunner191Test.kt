@@ -53,7 +53,7 @@ class M3uRemoteDownloadRunner191Test {
                 override fun download(url: String, checkCancelled: () -> Unit) = file
             },
             executeWorker = { it() }, dispatchCallback = { callbacks += it },
-            onDownloaded = { published = true }, onFailed = { fail(it) }
+            onDownloaded = { published = true }, onFailed = { fail(it.toString()) }
         )
         lease.current = false
         callbacks.single().invoke()

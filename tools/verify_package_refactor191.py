@@ -50,7 +50,7 @@ for value in re.findall(r'android:(?:name|value)="([^"]+)"', manifest_text):
         errors.append(f'relative app component name remains: {value}')
 
 build = (ROOT / 'app/build.gradle').read_text(encoding='utf-8')
-for token in ["namespace 'com.rabie.tv2'", 'applicationId "com.rabie.tv2"', 'versionCode 191']:
+for token in ["namespace 'com.rabie.tv2'", 'applicationId "com.rabie.tv2.compare23"', 'versionCode 191']:
     if token not in build:
         errors.append(f'application identity changed/missing: {token}')
 

@@ -1,7 +1,7 @@
 package com.rabie.tv2.domain.sources
 
 import org.junit.Assert.assertEquals
-import org.junit.AssertNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 

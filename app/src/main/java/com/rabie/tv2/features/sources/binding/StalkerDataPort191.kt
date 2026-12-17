@@ -1,12 +1,12 @@
 package com.rabie.tv2.features.sources.binding
 
-/**
- * Aggregate compatibility contract retained only for the legacy screen composition.
- * Workflow contracts remain independent; transport is composed explicitly here rather
- * than being inherited by catalogue, session, and series responsibilities.
- */
+/** Narrow per-workflow views; transport and decoding contracts remain independently defined. */
+internal interface StalkerSessionWorkflowPort191 : StalkerTransportPort191, StalkerSessionDataPort191
+internal interface StalkerCatalogueWorkflowPort191 : StalkerTransportPort191, StalkerCatalogueDataPort191
+internal interface StalkerSeriesWorkflowPort191 : StalkerTransportPort191, StalkerSeriesDataPort191
+
+/** Compatibility adapter supplies all workflow capabilities at the composition boundary. */
 internal interface StalkerDataPort191 :
-    StalkerTransportPort191,
-    StalkerSessionDataPort191,
-    StalkerCatalogueDataPort191,
-    StalkerSeriesDataPort191
+    StalkerSessionWorkflowPort191,
+    StalkerCatalogueWorkflowPort191,
+    StalkerSeriesWorkflowPort191

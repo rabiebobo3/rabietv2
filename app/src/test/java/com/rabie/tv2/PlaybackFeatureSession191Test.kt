@@ -8,6 +8,9 @@ class PlaybackFeatureSession191Test {
     @Test fun playbackStateAndPlayerOwnershipArePerScreenSession() {
         val first = PlaybackFeatureSession191()
         val second = PlaybackFeatureSession191()
+        assertNotSame(first.session, second.session)
+        assertSame(first.session.players, first.playerOwner)
+        assertSame(first.session.commands, first.commands)
         assertNotSame(first.playerOwner, second.playerOwner)
         assertNotSame(first.nova, second.nova)
         assertNotSame(first.recovery, second.recovery)
