@@ -78,42 +78,39 @@ internal fun MainM3uScope191.fetchM3U(url: String) {
     val request = sourceRequests191.playlist.begin(generation, { sourceRequests191.m3uGeneration.get() }, currentSource)
     if (!request.isCurrent()) return
     showLoading(true)
-    Thread {
-        val downloader = createPlaylistDownloader191()
-        if (!request.attachCancellation { downloader.cancel() }) {
-            request.complete()
-            return@Thread
-        }
-        try {
-            val file = downloader.download(url) {
-                if (!request.isCurrent()) throw java.io.InterruptedIOException("Cancelled")
-            }
-            runOnUiThread {
-                val ownsResult = request.isCurrent()
-                try {
-                    if (ownsResult) {
-                        file.bufferedReader(Charsets.UTF_8).use { parseReader135(it) }
-                        navigationState191.loadedThisSession = true; smartPlayback191.m3uRetries = 0
-                        if (catalogueRefreshState191.active) finishRefresh151(catalogueStore191.database.isNotEmpty()) else setModeAfterLoad()
-                    }
-                } finally {
-                    file.delete()
-                    request.complete()
-                    if (ownsResult) showLoading(false)
+    val downloader = createPlaylistDownloader191()
+    com.rabie.tv2.domain.sources.M3uRemoteDownloadRunner191().start(
+        url = url,
+        request = object : com.rabie.tv2.domain.sources.M3uRequestLease191 {
+            override fun isCurrent() = request.isCurrent()
+            override fun attachCancellation(cancel: () -> Unit) = request.attachCancellation(cancel)
+            override fun complete() = request.complete()
+        },
+        downloader = downloader,
+        executeWorker = { work -> Thread { work() }.start() },
+        dispatchCallback = { callback -> runOnUiThread { callback() } },
+        onDownloaded = { file ->
+            val ownsResult = request.isCurrent()
+            try {
+                if (ownsResult) {
+                    file.bufferedReader(Charsets.UTF_8).use { parseReader135(it) }
+                    navigationState191.loadedThisSession = true; smartPlayback191.m3uRetries = 0
+                    if (catalogueRefreshState191.active) finishRefresh151(catalogueStore191.database.isNotEmpty()) else setModeAfterLoad()
                 }
+            } finally {
+                file.delete()
+                if (ownsResult) showLoading(false)
             }
-        } catch (error: Exception) {
-            runOnUiThread {
-                val ownsFailure = request.isCurrent()
-                if (ownsFailure) {
-                    showLoading(false)
-                    if (catalogueRefreshState191.active) finishRefresh151(false)
-                    Toast.makeText(this, "تعذر تحميل قائمة M3U: " + error.message, Toast.LENGTH_LONG).show()
-                }
-                request.complete()
+        },
+        onFailed = { error ->
+            val ownsFailure = request.isCurrent()
+            if (ownsFailure) {
+                showLoading(false)
+                if (catalogueRefreshState191.active) finishRefresh151(false)
+                Toast.makeText(this, "تعذر تحميل قائمة M3U: " + error.message, Toast.LENGTH_LONG).show()
             }
         }
-    }.start()
+    )
 }
 
 internal fun MainM3uScope191.parse(text: String) { text.reader().buffered().use { parseReader135(it) } }
