@@ -1,5 +1,7 @@
 package com.rabie.tv2.features.playback.player
 
+import com.rabie.tv2.R
+
 import com.rabie.tv2.features.playback.binding.NovaMedia3Adapter191Scope191
 
 import android.os.*;

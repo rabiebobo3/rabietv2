@@ -26,6 +26,7 @@ import com.rabie.tv2.presentation.catalogue.ScreenNavigationState191
 /** Only actions required by MainLiveRecovery.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainLiveRecoveryScope191Actions {
+    fun sourceActivationLease(expectedServerId: String): () -> Boolean
     fun addDebug(msg: kotlin.String): kotlin.Unit
     fun failoverTo(idx: kotlin.Int, label: kotlin.String): kotlin.Unit
     fun loadData(): kotlin.Unit
@@ -67,6 +68,7 @@ internal class MainLiveRecoveryScope191(
     internal val smartPlayback191: com.rabie.tv2.domain.playback.SmartPlaybackState191 get() = provide_smartPlayback191()
     internal val sourceRuntime191: com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_sourceRuntime191()
     internal val uiTasks191: com.rabie.tv2.core.ui.tasks.MainUiTasks191 get() = provide_uiTasks191()
+    internal fun sourceActivationLease(expectedServerId: String): () -> Boolean = actions.sourceActivationLease(expectedServerId)
     internal fun addDebug(msg: kotlin.String): kotlin.Unit = actions.addDebug(msg = msg)
     internal fun failoverTo(idx: kotlin.Int, label: kotlin.String): kotlin.Unit = actions.failoverTo(idx = idx, label = label)
     internal fun loadData(): kotlin.Unit = actions.loadData()

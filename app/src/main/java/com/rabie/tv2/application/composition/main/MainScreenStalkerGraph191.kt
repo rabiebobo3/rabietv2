@@ -1,5 +1,49 @@
 package com.rabie.tv2.application.composition.main
 
+import com.rabie.tv2.features.catalogue.binding.MainOrderScope191Actions
+import com.rabie.tv2.features.catalogue.binding.MainSmartCacheScope191Actions
+import com.rabie.tv2.features.catalogue.binding.MainCatalogueSession158Scope191Actions
+import com.rabie.tv2.features.catalogue.binding.MainRefreshScope191Actions
+import com.rabie.tv2.features.sources.binding.MainUltimate187MoviePlaybackScope191Actions
+import com.rabie.tv2.features.sources.binding.SourceLoadAdapter191Scope191Actions
+import com.rabie.tv2.features.sources.binding.MainM3uScope191Actions
+import com.rabie.tv2.features.sources.binding.MainServersScope191Actions
+import com.rabie.tv2.features.sources.binding.MainUltimate187CatalogueScope191Actions
+import com.rabie.tv2.features.sources.binding.MainPortalComposition191Scope191Actions
+import com.rabie.tv2.features.sources.binding.MainXtreamScope191Actions
+import com.rabie.tv2.application.composition.main.XtreamDataPortAdapter191
+import com.rabie.tv2.features.sources.binding.MainSourceComposition191Scope191Actions
+import com.rabie.tv2.features.sources.binding.MainFailoverScope191Actions
+import com.rabie.tv2.features.sources.binding.MainSourceCancellation191Scope191Actions
+import com.rabie.tv2.features.catalogue.binding.MainCatalogueSession158Scope191
+import com.rabie.tv2.features.catalogue.binding.MainOrderScope191
+import com.rabie.tv2.features.catalogue.binding.MainRefreshScope191
+import com.rabie.tv2.features.catalogue.binding.MainSmartCacheScope191
+import com.rabie.tv2.features.sources.binding.MainFailoverScope191
+import com.rabie.tv2.features.sources.binding.MainM3uScope191
+import com.rabie.tv2.features.sources.binding.MainPortalComposition191Scope191
+import com.rabie.tv2.features.sources.binding.MainServersScope191
+import com.rabie.tv2.features.sources.binding.MainSourceCancellation191Scope191
+import com.rabie.tv2.features.sources.binding.MainSourceComposition191Scope191
+import com.rabie.tv2.features.sources.binding.MainUltimate187CatalogueScope191
+import com.rabie.tv2.features.sources.binding.MainUltimate187MoviePlaybackScope191
+import com.rabie.tv2.features.sources.binding.MainXtreamScope191
+import com.rabie.tv2.features.sources.binding.SourceLoadAdapter191Scope191
+import com.rabie.tv2.core.contracts.PortalScreenSnapshot191
+import com.rabie.tv2.features.sources.stalker.Ultimate187Host
+import com.rabie.tv2.data.catalogue.FileSmartCacheRepository
+import com.rabie.tv2.data.catalogue.GsonSmartCacheCodec
+import com.rabie.tv2.data.catalogue.StoredOrderRepository
+import com.rabie.tv2.data.sources.CatalogueReplySource
+import com.rabie.tv2.data.sources.HttpPlaylistDownloader
+import com.rabie.tv2.data.storage.JsonStringListCodec
+import com.rabie.tv2.data.storage.PreferencesTextStore
+import com.rabie.tv2.domain.sources.SourceLoadCoordinator191
+import com.rabie.tv2.features.sources.binding.StalkerDataPort191
+import com.rabie.tv2.features.sources.binding.XtreamDataPort191
+import com.rabie.tv2.portal.SessionKey
+import com.rabie.tv2.presentation.adapters.CatalogueServerAdapter191
+
 import com.rabie.tv2.*
 import com.rabie.tv2.features.sources.binding.MainStalkerScope191Actions
 import com.rabie.tv2.features.sources.binding.MainStalkerCatalogueScope191Actions
@@ -71,7 +115,7 @@ internal fun MainScreenComposition191.provideBinding_MainStalkerCatalogue(): Mai
         { stalkerScreen191 },
         { stalkerSessionState },
         object : MainStalkerCatalogueScope191Actions {
-            override fun stalkerDataPort191(): com.rabie.tv2.features.sources.binding.StalkerCatalogueDataPort191 = StalkerDataPortAdapter191(sourceRequestsProvider)
+            override fun stalkerDataPort191(): com.rabie.tv2.features.sources.binding.StalkerDataPort191 = StalkerDataPortAdapter191(sourceRequestsProvider)
             override fun bumpCatLoading(): kotlin.Unit = binding_MainUi.bumpCatLoading()
             override fun extractStalkerUrl(cmd: kotlin.String, base: kotlin.String, streamId: kotlin.String): kotlin.String = binding_MainStalkerSeries.extractStalkerUrl(cmd = cmd, base = base, streamId = streamId)
             override fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean = binding_MainDialogs.isAdultContent(c = c)
@@ -91,7 +135,7 @@ internal fun MainScreenComposition191.provideBinding_MainStalkerLiveGroups(): Ma
         { stalkerSessionState },
         { uiTasks191 },
         object : MainStalkerLiveGroupsScope191Actions {
-            override fun stalkerDataPort191(): com.rabie.tv2.features.sources.binding.StalkerSessionDataPort191 = StalkerDataPortAdapter191(sourceRequestsProvider)
+            override fun stalkerDataPort191(): com.rabie.tv2.features.sources.binding.StalkerDataPort191 = StalkerDataPortAdapter191(sourceRequestsProvider)
             override fun clearLinkCache(): kotlin.Unit = binding_MainSmartCache.clearLinkCache()
             override fun renderGallery(pid: kotlin.String): kotlin.Unit = binding_MainNavigation.renderGallery(pid = pid)
             override fun showLoading(show: kotlin.Boolean): kotlin.Unit = binding_MainUi.showLoading(show = show)
@@ -109,7 +153,7 @@ internal fun MainScreenComposition191.provideBinding_MainStalkerSeries(): MainSt
         { sourceRuntime191 },
         { stalkerSessionState },
         object : MainStalkerSeriesScope191Actions {
-            override fun stalkerDataPort191(): com.rabie.tv2.features.sources.binding.StalkerSeriesDataPort191 = StalkerDataPortAdapter191(sourceRequestsProvider)
+            override fun stalkerDataPort191(): com.rabie.tv2.features.sources.binding.StalkerDataPort191 = StalkerDataPortAdapter191(sourceRequestsProvider)
             override fun databaseSnapshot136(): kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord> = binding_MainUtils.databaseSnapshot136()
             override fun findChById(id: kotlin.String): com.rabie.tv2.domain.model.ChannelRecord? = binding_MainNavigation.findChById(id = id)
             override fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean = binding_MainDialogs.isAdultContent(c = c)
@@ -134,18 +178,18 @@ internal fun MainScreenComposition191.provideBinding_MainStalkerSession(): MainS
         { stalkerSessionState },
         { uiTasks191 },
         object : MainStalkerSessionScope191Actions {
-            override fun stalkerDataPort191(): com.rabie.tv2.features.sources.binding.StalkerSessionDataPort191 = StalkerDataPortAdapter191(sourceRequestsProvider)
+            override fun stalkerDataPort191(): com.rabie.tv2.features.sources.binding.StalkerDataPort191 = StalkerDataPortAdapter191(sourceRequestsProvider)
             override fun catalogueSnapshot136(map: kotlin.collections.Map<kotlin.String, kotlin.collections.MutableList<com.rabie.tv2.domain.model.ChannelRecord>>): kotlin.collections.Map<kotlin.String, kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord>> = binding_MainUtils.catalogueSnapshot136(map = map)
             override fun cleanAllNames(): kotlin.Unit = binding_MainSearch.cleanAllNames()
             override fun clearLinkCache(): kotlin.Unit = binding_MainSmartCache.clearLinkCache()
             override fun failoverNext(reason: kotlin.String): kotlin.Unit = binding_MainFailover.failoverNext(reason = reason)
-            override fun fetchStalkerGenres(basePath: kotlin.String, onComplete: java.lang.Runnable): kotlin.Unit = binding_MainStalkerCatalogue.fetchStalkerGenres(basePath = basePath, onComplete = onComplete)
-            override fun fetchStalkerLive(basePath: kotlin.String, onComplete: java.lang.Runnable): kotlin.Unit = binding_MainStalkerCatalogue.fetchStalkerLive(basePath = basePath, onComplete = onComplete)
+            override fun fetchStalkerGenres(basePath: kotlin.String, onComplete: java.lang.Runnable, valid: () -> Boolean): kotlin.Unit = binding_MainStalkerCatalogue.fetchStalkerGenres(basePath = basePath, onComplete = onComplete, valid = valid)
+            override fun fetchStalkerLive(basePath: kotlin.String, onComplete: java.lang.Runnable, valid: () -> Boolean): kotlin.Unit = binding_MainStalkerCatalogue.fetchStalkerLive(basePath = basePath, onComplete = onComplete, valid = valid)
             override fun getActiveServer(): com.rabie.tv2.domain.model.ServerRecord? = binding_MainServers.getActiveServer()
             override fun getServersList(): kotlin.collections.MutableList<com.rabie.tv2.domain.model.ServerRecord> = binding_MainServers.getServersList()
             override fun isNetworkAvailable(): kotlin.Boolean = binding_MainUtils.isNetworkAvailable()
-            override fun loadStalkerMovieCategories(basePath: kotlin.String?, onComplete: java.lang.Runnable): kotlin.Unit = binding_MainStalkerCatalogue.loadStalkerMovieCategories(basePath = basePath, onComplete = onComplete)
-            override fun loadStalkerSeriesCategories(basePath: kotlin.String?, onComplete: java.lang.Runnable): kotlin.Unit = binding_MainStalkerCatalogue.loadStalkerSeriesCategories(basePath = basePath, onComplete = onComplete)
+            override fun loadStalkerMovieCategories(basePath: kotlin.String?, onComplete: java.lang.Runnable, valid: () -> Boolean): kotlin.Unit = binding_MainStalkerCatalogue.loadStalkerMovieCategories(basePath = basePath, onComplete = onComplete, valid = valid)
+            override fun loadStalkerSeriesCategories(basePath: kotlin.String?, onComplete: java.lang.Runnable, valid: () -> Boolean): kotlin.Unit = binding_MainStalkerCatalogue.loadStalkerSeriesCategories(basePath = basePath, onComplete = onComplete, valid = valid)
             override fun saveSmartCache(): kotlin.Unit = binding_MainSmartCache.saveSmartCache()
             override fun setMode(m: kotlin.String): kotlin.Unit = binding_MainNavigation.setMode(m = m)
             override fun setModeAfterLoad(): kotlin.Unit = binding_MainRefresh.setModeAfterLoad()

@@ -1,5 +1,7 @@
 package com.rabie.tv2.features.playback.player
 
+import com.rabie.tv2.R
+
 import com.rabie.tv2.features.playback.binding.MainQualityToolsScope191
 
 import android.content.DialogInterface;

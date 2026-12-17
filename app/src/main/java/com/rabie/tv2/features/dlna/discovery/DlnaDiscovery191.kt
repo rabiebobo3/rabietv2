@@ -1,5 +1,7 @@
 package com.rabie.tv2.features.dlna.discovery
 
+import java.net.URI;
+
 import java.net.DatagramPacket;
 import java.net.HttpURLConnection;
 import java.net.InetAddress;

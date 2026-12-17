@@ -77,7 +77,7 @@ internal class MainNovaSession191(internal val playerOwner191: PlaybackPlayerOwn
     var novaXbusy9: Boolean = false
     /** Active cross-source HTTP lookup; cancelled whenever Nova selection ownership advances. */
     @Volatile var crossSourceSearchCancellation191: CrossSourceSearch191.Cancellation? = null
-    fun cancelCrossSourceSearch191() {
+    override fun cancelCrossSourceSearch191() {
         crossSourceSearchCancellation191?.cancel()
         crossSourceSearchCancellation191 = null
     }

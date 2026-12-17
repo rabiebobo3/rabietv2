@@ -1,5 +1,7 @@
 package com.rabie.tv2.features.home
 
+import com.rabie.tv2.R
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;

@@ -1,5 +1,8 @@
 package com.rabie.tv2.features.updates
 
+import com.rabie.tv2.features.sources.m3u.*
+import com.rabie.tv2.R
+
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.net.Uri;

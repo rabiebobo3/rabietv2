@@ -1,5 +1,7 @@
 package com.rabie.tv2.core.navigation
 
+import com.rabie.tv2.R
+
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.TextView;

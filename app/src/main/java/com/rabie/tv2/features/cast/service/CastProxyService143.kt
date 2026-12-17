@@ -1,5 +1,7 @@
 package com.rabie.tv2.features.cast.service
 
+import com.rabie.tv2.R
+
 import android.app.*;
 import android.content.*;
 import android.net.wifi.WifiManager;

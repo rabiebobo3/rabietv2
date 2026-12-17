@@ -1,5 +1,38 @@
 package com.rabie.tv2.application.composition.main
 
+import com.rabie.tv2.features.dlna.binding.MainMediaHttp187Scope191Actions
+import com.rabie.tv2.features.dlna.binding.MainMovieDlna174Scope191Actions
+import com.rabie.tv2.features.playback.binding.MainQualityToolsScope191Actions
+import com.rabie.tv2.features.playback.binding.NovaRecoveryAdapter191Scope191Actions
+import com.rabie.tv2.features.playback.binding.MainNovaScope191Actions
+import com.rabie.tv2.features.playback.binding.NovaSourceAdapter191Scope191Actions
+import com.rabie.tv2.features.playback.binding.MainPlayerScope191Actions
+import com.rabie.tv2.features.main.binding.MainSurfaceScope191Actions
+import com.rabie.tv2.features.playback.binding.NovaMedia3Adapter191Scope191Actions
+import com.rabie.tv2.features.playback.binding.Media3PreparationAdapter191Scope191Actions
+import com.rabie.tv2.features.main.binding.MainSurfaceCoordinator191Scope191Actions
+import com.rabie.tv2.features.main.binding.MainLiveWatch191Scope191Actions
+import com.rabie.tv2.features.playback.binding.PlaybackStartAdapter191Scope191Actions
+import com.rabie.tv2.features.dlna.binding.MainMediaHttp187Scope191
+import com.rabie.tv2.features.dlna.binding.MainMovieDlna174Scope191
+import com.rabie.tv2.features.main.binding.MainLiveWatch191Scope191
+import com.rabie.tv2.features.playback.binding.MainNovaScope191
+import com.rabie.tv2.features.playback.binding.MainPlayerScope191
+import com.rabie.tv2.features.playback.binding.MainQualityToolsScope191
+import com.rabie.tv2.features.main.binding.MainSurfaceCoordinator191Scope191
+import com.rabie.tv2.features.main.binding.MainSurfaceScope191
+import com.rabie.tv2.features.playback.binding.Media3PreparationAdapter191Scope191
+import com.rabie.tv2.features.playback.binding.NovaMedia3Adapter191Scope191
+import com.rabie.tv2.features.playback.binding.NovaRecoveryAdapter191Scope191
+import com.rabie.tv2.features.playback.binding.NovaSourceAdapter191Scope191
+import com.rabie.tv2.features.playback.binding.PlaybackStartAdapter191Scope191
+import com.rabie.tv2.core.contracts.PortalScreenSnapshot191
+import com.rabie.tv2.core.contracts.XtreamCallback191
+import com.rabie.tv2.features.sources.stalker.Ultimate187Host
+import com.rabie.tv2.domain.model.ServerRecord
+import com.rabie.tv2.domain.playback.PlaybackStartCoordinator191
+import com.rabie.tv2.features.playback.player.Media3Preparation191
+
 import com.rabie.tv2.*
 import com.rabie.tv2.features.playback.binding.MainLiveRecoveryScope191Actions
 import com.rabie.tv2.features.playback.binding.MainFreezeGuard191Scope191Actions
@@ -47,6 +80,7 @@ internal fun MainScreenComposition191.provideBinding_MainLiveRecovery(): MainLiv
         { sourceRuntime191 },
         { uiTasks191 },
         object : MainLiveRecoveryScope191Actions {
+            override fun sourceActivationLease(expectedServerId: String): () -> Boolean = binding_MainSourceComposition191.sourceActivationLease(expectedServerId)
             override fun addDebug(msg: kotlin.String): kotlin.Unit = binding_MainUtils.addDebug(msg = msg)
             override fun failoverTo(idx: kotlin.Int, label: kotlin.String): kotlin.Unit = binding_MainFailover.failoverTo(idx = idx, label = label)
             override fun loadData(): kotlin.Unit = binding_MainM3u.loadData()

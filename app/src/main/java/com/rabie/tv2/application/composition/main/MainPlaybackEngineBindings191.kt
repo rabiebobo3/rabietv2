@@ -1,5 +1,24 @@
 package com.rabie.tv2.application.composition.main
 
+import com.rabie.tv2.features.dlna.binding.MainMediaHttp187Scope191Actions
+import com.rabie.tv2.features.dlna.binding.MainMovieDlna174Scope191Actions
+import com.rabie.tv2.features.playback.binding.MainQualityToolsScope191Actions
+import com.rabie.tv2.features.playback.binding.MainLiveRecoveryScope191Actions
+import com.rabie.tv2.features.playback.binding.MainFreezeGuard191Scope191Actions
+import com.rabie.tv2.features.playback.binding.MainHeartbeat191Scope191Actions
+import com.rabie.tv2.features.main.binding.MainSurfaceScope191Actions
+import com.rabie.tv2.features.main.binding.MainSurfaceCoordinator191Scope191Actions
+import com.rabie.tv2.features.main.binding.MainLiveWatch191Scope191Actions
+import com.rabie.tv2.features.dlna.binding.MainMediaHttp187Scope191
+import com.rabie.tv2.features.dlna.binding.MainMovieDlna174Scope191
+import com.rabie.tv2.features.playback.binding.MainFreezeGuard191Scope191
+import com.rabie.tv2.features.playback.binding.MainHeartbeat191Scope191
+import com.rabie.tv2.features.playback.binding.MainLiveRecoveryScope191
+import com.rabie.tv2.features.main.binding.MainLiveWatch191Scope191
+import com.rabie.tv2.features.playback.binding.MainQualityToolsScope191
+import com.rabie.tv2.features.main.binding.MainSurfaceCoordinator191Scope191
+import com.rabie.tv2.features.main.binding.MainSurfaceScope191
+
 import com.rabie.tv2.*
 import com.rabie.tv2.features.playback.binding.NovaRecoveryAdapter191Scope191Actions
 import com.rabie.tv2.features.playback.binding.MainNovaScope191Actions
@@ -210,6 +229,7 @@ internal fun MainScreenComposition191.provideBinding_PlaybackStartAdapter191(): 
         { navigationState191 },
         { novaSession191 },
         { playbackResources191 },
+        { playbackCommands191 },
         { recoverySession191 },
         { screenPreferences191 },
         { screenViews191 },

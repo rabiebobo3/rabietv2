@@ -1,4 +1,6 @@
 package com.rabie.tv2.application.composition.main
+import com.rabie.tv2.features.main.navigation.*
+import com.rabie.tv2.features.library.*
 
 import com.rabie.tv2.*
 import com.rabie.tv2.core.ui.tasks.MainUiTasks191

@@ -1,5 +1,7 @@
 package com.rabie.tv2.features.main.navigation
 
+import com.rabie.tv2.R
+
 import com.rabie.tv2.features.catalogue.binding.MainSearchScope191
 
 import android.content.Intent;

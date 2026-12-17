@@ -1,4 +1,6 @@
 package com.rabie.tv2.features.main.binding
+
+import com.rabie.tv2.domain.playback.PlaybackCommandOwner191
 import com.rabie.tv2.core.ui.tasks.MainUiTasks191
 import com.rabie.tv2.core.playback.NovaSessionAccess191
 import com.rabie.tv2.core.playback.RecoverySessionAccess191
@@ -40,6 +42,7 @@ internal class MainLifecycle191Scope191(
     private val provide_heartbeatTaskOwner191: () -> com.rabie.tv2.domain.playback.HeartbeatTaskOwner191,
     private val provide_novaSession191: () -> com.rabie.tv2.core.playback.NovaSessionAccess191,
     private val provide_playbackResources191: () -> com.rabie.tv2.core.playback.PlaybackResourcesAccess191,
+    private val provide_playbackCommands191: () -> com.rabie.tv2.domain.playback.PlaybackCommandOwner191,
     private val provide_recoverySession191: () -> com.rabie.tv2.core.playback.RecoverySessionAccess191,
     private val provide_sourceRequests191: () -> com.rabie.tv2.features.sources.servers.SourceRequests191,
     private val provide_uiTasks191: () -> com.rabie.tv2.core.ui.tasks.MainUiTasks191,
@@ -49,6 +52,7 @@ internal class MainLifecycle191Scope191(
     internal val heartbeatTaskOwner191: com.rabie.tv2.domain.playback.HeartbeatTaskOwner191 get() = provide_heartbeatTaskOwner191()
     internal val novaSession191: com.rabie.tv2.core.playback.NovaSessionAccess191 get() = provide_novaSession191()
     internal val playbackResources191: com.rabie.tv2.core.playback.PlaybackResourcesAccess191 get() = provide_playbackResources191()
+    internal val playbackCommands191 get() = provide_playbackCommands191()
     internal val recoverySession191: com.rabie.tv2.core.playback.RecoverySessionAccess191 get() = provide_recoverySession191()
     internal val sourceRequests191: com.rabie.tv2.features.sources.servers.SourceRequests191 get() = provide_sourceRequests191()
     internal val uiTasks191: com.rabie.tv2.core.ui.tasks.MainUiTasks191 get() = provide_uiTasks191()

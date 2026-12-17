@@ -1,5 +1,20 @@
 package com.rabie.tv2.application.composition.main
 
+import android.content.SharedPreferences;
+import android.net.ConnectivityManager;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.media3.ui.PlayerView;
+import com.google.gson.Gson;
+import com.rabie.tv2.domain.model.ChannelRecord;
+import java.util.concurrent.atomic.AtomicInteger;
+import com.rabie.tv2.features.cast.session.CastFeatureSession191
+import com.rabie.tv2.features.catalogue.session.CatalogueFeatureSession191
+import com.rabie.tv2.features.dlna.session.DlnaFeatureSession191
+import com.rabie.tv2.features.playback.session.PlaybackFeatureSession191
+import com.rabie.tv2.features.sources.session.SourceFeatureSession191
+
 import com.rabie.tv2.*
 import com.rabie.tv2.presentation.screen.MainViewBindings191
 
@@ -107,7 +122,7 @@ internal val screenRemote191 by lazy { createRemote191() }
 internal val screenInputRouter191 by lazy { createInputRouter191() }
 
 internal val screenViews191 = MainViewBindings191()
-private val featureSessions191 = MainFeatureSessions191(
+private val featureSessions191: MainFeatureSessions191 = MainFeatureSessions191(
     saveFavorites = { saveFavs() },
     saveWatchHistory = { saveWatchHistory() },
     diagnostics = { error -> com.rabie.tv2.core.diagnostics.Diag.swallowed(error) },

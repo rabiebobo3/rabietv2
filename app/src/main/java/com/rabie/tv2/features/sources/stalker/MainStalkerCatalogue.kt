@@ -1,4 +1,6 @@
 package com.rabie.tv2.features.sources.stalker
+import com.rabie.tv2.features.main.util.ST_MAX_PAGES
+import com.rabie.tv2.features.main.util.ST_WINDOW
 
 import com.rabie.tv2.features.sources.binding.MainStalkerCatalogueScope191
 

@@ -13,7 +13,7 @@ import com.rabie.tv2.domain.sources.StalkerLiveGroupRefreshOwnership191
 /** Only actions required by MainStalkerLiveGroups.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainStalkerLiveGroupsScope191Actions {
-    fun stalkerDataPort191(): StalkerSessionDataPort191
+    fun stalkerDataPort191(): StalkerDataPort191
     fun clearLinkCache(): kotlin.Unit
     fun renderGallery(pid: kotlin.String): kotlin.Unit
     fun showLoading(show: kotlin.Boolean): kotlin.Unit
@@ -35,7 +35,7 @@ internal class MainStalkerLiveGroupsScope191(
     internal val liveGroupRefreshOwnership191 = StalkerLiveGroupRefreshOwnership191()
     internal val stalkerSessionState: com.rabie.tv2.domain.sources.StalkerSessionState191 get() = provide_stalkerSessionState()
     internal val uiTasks191: com.rabie.tv2.core.ui.tasks.MainUiTasks191 get() = provide_uiTasks191()
-    internal fun stalkerDataPort191(): StalkerSessionDataPort191 = actions.stalkerDataPort191()
+    internal fun stalkerDataPort191(): StalkerDataPort191 = actions.stalkerDataPort191()
     internal fun clearLinkCache(): kotlin.Unit = actions.clearLinkCache()
     internal fun renderGallery(pid: kotlin.String): kotlin.Unit = actions.renderGallery(pid = pid)
     internal fun showLoading(show: kotlin.Boolean): kotlin.Unit = actions.showLoading(show = show)

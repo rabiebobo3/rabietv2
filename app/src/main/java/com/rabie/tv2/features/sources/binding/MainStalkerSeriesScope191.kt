@@ -22,7 +22,7 @@ import com.rabie.tv2.presentation.catalogue.ScreenNavigationState191
 /** Only actions required by MainStalkerSeries.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainStalkerSeriesScope191Actions {
-    fun stalkerDataPort191(): StalkerSeriesDataPort191
+    fun stalkerDataPort191(): StalkerDataPort191
     fun databaseSnapshot136(): kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord>
     fun findChById(id: kotlin.String): com.rabie.tv2.domain.model.ChannelRecord?
     fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean
@@ -52,7 +52,7 @@ internal class MainStalkerSeriesScope191(
     internal val sourceRequests191: com.rabie.tv2.features.sources.servers.SourceRequests191 get() = provide_sourceRequests191()
     internal val sourceRuntime191: com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_sourceRuntime191()
     internal val stalkerSessionState: com.rabie.tv2.domain.sources.StalkerSessionState191 get() = provide_stalkerSessionState()
-    internal fun stalkerDataPort191(): StalkerSeriesDataPort191 = actions.stalkerDataPort191()
+    internal fun stalkerDataPort191(): StalkerDataPort191 = actions.stalkerDataPort191()
     internal fun databaseSnapshot136(): kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord> = actions.databaseSnapshot136()
     internal fun findChById(id: kotlin.String): com.rabie.tv2.domain.model.ChannelRecord? = actions.findChById(id = id)
     internal fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean = actions.isAdultContent(c = c)

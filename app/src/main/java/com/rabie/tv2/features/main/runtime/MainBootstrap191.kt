@@ -1,4 +1,7 @@
 package com.rabie.tv2.features.main.runtime
+import com.rabie.tv2.features.home.WELCOME_SHOWN
+
+import com.rabie.tv2.R
 
 import com.rabie.tv2.features.main.binding.MainBootstrap191Scope191
 

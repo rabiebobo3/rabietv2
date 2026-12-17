@@ -57,6 +57,7 @@ internal class PlaybackStartAdapter191Scope191(
     private val provide_navigationState191: () -> com.rabie.tv2.presentation.catalogue.ScreenNavigationState191,
     private val provide_novaSession191: () -> com.rabie.tv2.features.playback.session.MainNovaSession191,
     private val provide_playbackResources191: () -> com.rabie.tv2.features.playback.session.MainPlaybackResources191,
+    private val provide_playbackCommands191: () -> com.rabie.tv2.domain.playback.PlaybackCommandOwner191,
     private val provide_recoverySession191: () -> com.rabie.tv2.features.playback.session.MainRecoverySession191,
     private val provide_screenPreferences191: () -> com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord>,
     private val provide_screenViews191: () -> com.rabie.tv2.presentation.screen.MainViewBindings191,
@@ -68,6 +69,7 @@ internal class PlaybackStartAdapter191Scope191(
     internal val navigationState191: com.rabie.tv2.presentation.catalogue.ScreenNavigationState191 get() = provide_navigationState191()
     internal val novaSession191: com.rabie.tv2.features.playback.session.MainNovaSession191 get() = provide_novaSession191()
     internal val playbackResources191: com.rabie.tv2.features.playback.session.MainPlaybackResources191 get() = provide_playbackResources191()
+    internal val playbackCommands191 get() = provide_playbackCommands191()
     internal val recoverySession191: com.rabie.tv2.features.playback.session.MainRecoverySession191 get() = provide_recoverySession191()
     internal val screenPreferences191: com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_screenPreferences191()
     internal val screenViews191: com.rabie.tv2.presentation.screen.MainViewBindings191 get() = provide_screenViews191()

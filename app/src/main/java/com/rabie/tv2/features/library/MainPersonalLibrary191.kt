@@ -1,5 +1,7 @@
 package com.rabie.tv2.features.library
 
+import com.rabie.tv2.R
+
 import com.rabie.tv2.features.library.binding.MainPersonalLibrary191Scope191
 
 import android.widget.Button;

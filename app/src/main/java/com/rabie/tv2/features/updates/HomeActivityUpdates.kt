@@ -1,5 +1,9 @@
 package com.rabie.tv2.features.updates
 
+import com.rabie.tv2.core.memory.*
+import com.rabie.tv2.features.sources.m3u.*
+import com.rabie.tv2.R
+
 import android.content.Intent;
 import android.net.Uri;
 import android.widget.LinearLayout;

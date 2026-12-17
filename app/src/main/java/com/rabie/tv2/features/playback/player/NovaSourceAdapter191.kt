@@ -1,5 +1,7 @@
 package com.rabie.tv2.features.playback.player
 
+import com.rabie.tv2.R
+
 import com.rabie.tv2.features.playback.binding.NovaSourceAdapter191Scope191
 
 import android.net.Uri;
@@ -61,7 +63,7 @@ internal fun NovaSourceAdapter191Scope191.novaBuildCross9(msg: String) {
     val capacity = (3 - novaSession191.novaXQ9.size).coerceAtLeast(0)
     val servers = getServersList().map { source ->
         com.rabie.tv2.domain.model.ServerRecord().apply {
-            id = source.id; name = source.name; type = source.type; url = source.url
+            id = source.id; this.name = source.name; type = source.type; url = source.url
             username = source.username; password = source.password
         }
     }

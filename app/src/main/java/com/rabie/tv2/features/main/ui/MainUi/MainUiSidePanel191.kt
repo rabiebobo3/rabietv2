@@ -1,5 +1,7 @@
 package com.rabie.tv2.features.main.ui.MainUi
 
+import com.rabie.tv2.R
+
 import com.rabie.tv2.features.main.binding.MainUiScope191
 
 import android.os.*;

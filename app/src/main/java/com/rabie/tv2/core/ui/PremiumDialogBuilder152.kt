@@ -1,5 +1,7 @@
 package com.rabie.tv2.core.ui
 
+import com.rabie.tv2.R
+
 import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
 import androidx.appcompat.app.AlertDialog;

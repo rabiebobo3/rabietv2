@@ -1,5 +1,7 @@
 package com.rabie.tv2.features.playback.recovery
 
+import com.rabie.tv2.domain.model.ServerRecord as Server;
+
 import com.rabie.tv2.features.playback.binding.MainLiveRecoveryScope191
 
 import android.os.*;

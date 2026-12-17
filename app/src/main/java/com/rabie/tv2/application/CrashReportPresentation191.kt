@@ -1,5 +1,7 @@
 package com.rabie.tv2.application
 
+import android.app.Activity.RESULT_OK
+
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;

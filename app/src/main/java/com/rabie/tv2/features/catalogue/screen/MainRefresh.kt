@@ -1,5 +1,7 @@
 package com.rabie.tv2.features.catalogue.screen
 
+import com.rabie.tv2.R
+
 import com.rabie.tv2.features.catalogue.binding.MainRefreshScope191
 
 import android.content.Context.MODE_PRIVATE;

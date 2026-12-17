@@ -1,5 +1,8 @@
 package com.rabie.tv2.features.guide
 
+import com.rabie.tv2.features.main.runtime.*
+import com.rabie.tv2.core.storage.*
+
 import android.content.Context
 import android.graphics.Typeface
 import android.view.Gravity

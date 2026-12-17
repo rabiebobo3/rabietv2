@@ -1,5 +1,7 @@
 package com.rabie.tv2.features.sources.stalker
 
+import com.rabie.tv2.R
+
 import com.rabie.tv2.features.sources.binding.MainStalkerSessionScope191
 
 import android.net.Uri;

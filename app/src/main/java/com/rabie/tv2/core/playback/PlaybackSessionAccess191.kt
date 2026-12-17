@@ -10,6 +10,7 @@ internal interface NovaSessionAccess191 {
     var novaStartRun9: Runnable?
     var novaPendPlayer9: ExoPlayer?
     var oldFailN9: Int
+    fun cancelCrossSourceSearch191()
     fun takePendingPlayer(): ExoPlayer?
 }
 

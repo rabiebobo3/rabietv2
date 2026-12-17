@@ -1,5 +1,7 @@
 package com.rabie.tv2.application
 
+import com.rabie.tv2.R
+
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;

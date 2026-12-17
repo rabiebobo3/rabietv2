@@ -1,5 +1,8 @@
 package com.rabie.tv2.features.home
 
+import androidx.appcompat.app.AlertDialog
+import com.rabie.tv2.R
+
 import android.content.Intent
 import android.view.View
 import android.widget.LinearLayout

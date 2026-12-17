@@ -1,5 +1,7 @@
 package com.rabie.tv2.features.main.runtime
 
+import com.rabie.tv2.R
+
 import com.rabie.tv2.features.main.binding.MainRemote191Scope191
 
 import android.os.*;

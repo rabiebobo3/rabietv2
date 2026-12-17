@@ -1,4 +1,5 @@
 package com.rabie.tv2.features.main.ui
+import com.rabie.tv2.features.main.util.KIDS_PIN
 
 import com.rabie.tv2.features.main.binding.MainSettingsDialogEvents191Scope191
 

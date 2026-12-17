@@ -1,5 +1,7 @@
 package com.rabie.tv2.features.home
 
+import com.rabie.tv2.R
+
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView

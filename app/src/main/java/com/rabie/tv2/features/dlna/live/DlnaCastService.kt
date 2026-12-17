@@ -1,5 +1,8 @@
 package com.rabie.tv2.features.dlna.live
 
+import android.os.PowerManager;
+import com.rabie.tv2.R
+
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;

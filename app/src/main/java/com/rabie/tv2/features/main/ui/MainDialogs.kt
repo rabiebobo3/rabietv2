@@ -1,5 +1,7 @@
 package com.rabie.tv2.features.main.ui
 
+import com.rabie.tv2.R
+
 import com.rabie.tv2.features.main.binding.MainDialogsScope191
 
 import android.content.DialogInterface;
