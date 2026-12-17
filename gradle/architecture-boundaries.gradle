@@ -107,18 +107,29 @@ tasks.register('verifyMainScreenArchitecture') {
                 if (match[1] != own) throw new GradleException('Binding depends on foreign binding in ' + f)
             }
         }
-        def methods = 0
+        def methods = []
         fileTree(base) { include '**/*.kt' }.files.each { f ->
             def source = f.getText('UTF-8')
             if (source =~ /\bfun\s+MainActivity\s*\./) throw new GradleException('Activity feature extension returned: ' + f)
-            methods += (source =~ /\bfun\s+\w+Scope191\s*\./).count
+            (source =~ /\bfun\s+(\w+Scope191)\s*\.\s*(\w+)/).each { match ->
+                def relative = base.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+                methods.add(relative + ':' + match[1] + '.' + match[2])
+            }
             if (source =~ /\bfun\s+\w+Scope191\s*\./) {
                 if (source.contains('MainScreenComposition191')) throw new GradleException('Feature reaches composition graph: ' + f)
                 if (source.contains('featurePorts191')) throw new GradleException('Aggregate facade returned: ' + f)
             }
         }
-        if (methods != 354) throw new GradleException('Screen method coverage changed: ' + methods + '; update audited contract inventory deliberately')
-        logger.lifecycle('Main screen capability boundary: 54 contracts / 354 migrated methods PASS')
+        def inventoryFile = rootProject.file('tools/main-screen-scope-inventory191.txt')
+        if (!inventoryFile.isFile()) throw new GradleException('Missing audited screen method inventory')
+        def expected = inventoryFile.readLines('UTF-8').findAll { it && !it.startsWith('#') }.sort()
+        def actual = methods.sort()
+        if (actual != expected) {
+            def missing = new ArrayList(expected); actual.each { missing.remove(it) }
+            def extra = new ArrayList(actual); expected.each { extra.remove(it) }
+            throw new GradleException('Screen method inventory changed: missing=' + missing + ' extra=' + extra)
+        }
+        logger.lifecycle('Main screen capability boundary: 54 contracts / ' + actual.size() + ' inventoried migrated methods PASS')
     }
 }
 tasks.named('preBuild') { dependsOn 'verifyMainScreenArchitecture' }
@@ -250,7 +261,10 @@ tasks.register('verifyFeatureSessionOwnership') {
         ])
         if (playerOwner =~ /(?m)^\s*import\s+(android|androidx)\./) throw new GradleException('Domain player owner must remain platform independent')
         requireAll('app/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt', ['val sdk = CastSessionOwner191()', 'fun close()'])
-        requireAll('app/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt', ['val control = DlnaControlTransport191', 'val discovery = DlnaDiscovery191', 'control.cancelCommand()', 'discovery.close()'])
+        requireAll('app/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt', ['val control = DlnaControlTransport191', 'val discovery = DlnaDiscovery191', 'control.close()', 'discovery.close()'])
+        requireAll('app/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControlTransport191.java', [
+            'public void close()', 'closed = true;', 'commandRevision.incrementAndGet();', 'disconnectActiveLocked();'
+        ])
         def sessions = requireAll('app/src/main/java/com/rabie/tv2/application/composition/main/MainFeatureSessions191.kt', [
             'class MainFeatureSessions191(', 'val catalogue = CatalogueFeatureSession191(',
             'val playback = PlaybackFeatureSession191()', 'val dlna = DlnaFeatureSession191(',
