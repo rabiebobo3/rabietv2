@@ -58,6 +58,7 @@ internal fun MainStalkerSessionScope191.isStalkerServer(): Boolean { if (sourceR
 internal fun MainStalkerSessionScope191.performHandshake(base: String, mac: String, attempt: Int) {
     val source = sourceActivationLease(sourceRuntime191.activeServerId)
     val owner = sourceRequests191.stalkerSessionAttempts191
+    sourceRequests191.stalkerLiveSnapshotRecovery191.interrupt()
     sourceRequests191.generations.invalidateStalkerContent()
     val ticket = owner.begin()
     val current = { source() && owner.isCurrent(ticket) }
@@ -91,11 +92,13 @@ internal fun MainStalkerSessionScope191.performHandshake(base: String, mac: Stri
 }
 
 internal fun MainStalkerSessionScope191.fetchStalkerContent(basePath: String, mac: String) {
+    sourceRequests191.stalkerLiveSnapshotRecovery191.reset()
     val source = sourceActivationLease(sourceRuntime191.activeServerId)
     val contentTicket = sourceRequests191.generations.issueStalkerContent()
     val current = { source() && sourceRequests191.generations.isStalkerContentCurrent(contentTicket) }
     val names = arrayOf("جاري تحميل القنوات...", "جاري تحميل الأفلام...", "جاري تحميل المسلسلات...")
     var liveSnapshotComplete = false
+    var indexPublished = false
     val port = object : com.rabie.tv2.domain.sources.StalkerContentCoordinator.Port {
         override val silent: Boolean get() = sourceRuntime191.failover.silent
         override var loaded: Boolean
@@ -104,7 +107,16 @@ internal fun MainStalkerSessionScope191.fetchStalkerContent(basePath: String, ma
         override fun setPending(count: Int) { stalkerSessionState.pendingContent.set(count) }
         override fun decrementPending(): Int = stalkerSessionState.pendingContent.decrementAndGet()
         override fun genres(base: String, done: () -> Unit) { fetchStalkerGenres(base, Runnable { done() }, current) }
-        override fun live(base: String, done: () -> Unit) { fetchStalkerLive(base, { complete -> liveSnapshotComplete = complete; done() }, current) }
+        override fun live(base: String, done: () -> Unit) {
+            if (!current()) return
+            val snapshot = sourceRequests191.stalkerLiveSnapshotRecovery191
+            val ticket = snapshot.begin(indexPublished && !sourceRuntime191.failover.silent)
+            fetchStalkerLive(base, { complete ->
+                snapshot.complete(ticket)
+                liveSnapshotComplete = complete
+                done()
+            }, current)
+        }
         override fun liveSnapshotComplete() = liveSnapshotComplete
         override fun movies(base: String, done: () -> Unit) { loadStalkerMovieCategories(base, Runnable { done() }, current) }
         override fun series(base: String, done: () -> Unit) { loadStalkerSeriesCategories(base, Runnable { done() }, current) }
@@ -113,7 +125,7 @@ internal fun MainStalkerSessionScope191.fetchStalkerContent(basePath: String, ma
         override fun later(delay: Long, action: () -> Unit) { uiTasks191.handler.postDelayed({ action() }, delay) }
         override fun hideLoading() { showLoading(false) }
         override fun save() { saveSmartCache() }
-        override fun setMode() { setModeAfterLoad() }
+        override fun setMode() { setModeAfterLoad(); indexPublished = true }
         override fun cleanNames() { cleanAllNames() }
         override fun totalGroups(): Int = catalogueStore191.live.size + catalogueStore191.stalkerGenres.size + catalogueStore191.stalkerMovieCategories.size + catalogueStore191.stalkerSeriesCategories.size
         override fun liveItems(): Int {
@@ -153,8 +165,23 @@ internal fun MainStalkerSessionScope191.reconnectStalkerIfNeeded(force: Boolean 
 
 internal fun MainStalkerSessionScope191.finishStalkerReconnect() {
     val source = sourceActivationLease(sourceRuntime191.activeServerId)
+    val snapshot = sourceRequests191.stalkerLiveSnapshotRecovery191
+    // A newer top-up supersedes any older full-live recovery under the same source.
+    snapshot.interrupt()
     val contentTicket = sourceRequests191.generations.issueStalkerContent()
     val current = { source() && sourceRequests191.generations.isStalkerContentCurrent(contentTicket) }
+    val recovery = if (current()) snapshot.takeRetry() else com.rabie.tv2.domain.sources.StalkerLiveSnapshotRecovery191.Action.NONE
+    if (recovery == com.rabie.tv2.domain.sources.StalkerLiveSnapshotRecovery191.Action.RESTART_CONTENT && current()) {
+        fetchStalkerContent(stalkerSessionState.basePath, stalkerSessionState.mac)
+        return
+    }
+    if (recovery == com.rabie.tv2.domain.sources.StalkerLiveSnapshotRecovery191.Action.BACKGROUND_LIVE && current()) {
+        val ticket = snapshot.begin(true)
+        fetchStalkerLive(stalkerSessionState.basePath, { complete ->
+            snapshot.complete(ticket)
+            if (complete && current()) runOnUiThread { if (current()) saveSmartCache() }
+        }, current)
+    }
     com.rabie.tv2.domain.sources.StalkerReconnectTopUp.topUpOwned191(
         valid = current,
         clear = { if (current()) clearLinkCache() },

@@ -1,0 +1,35 @@
+package com.rabie.tv2.domain.sources
+
+/** Tracks an interrupted full-live request without letting old callbacks finish newer work. */
+class StalkerLiveSnapshotRecovery191 {
+    enum class Action { NONE, BACKGROUND_LIVE, RESTART_CONTENT }
+    private data class Active(val ticket: Long, val backgroundSafe: Boolean)
+    private var serial = 0L
+    private var active: Active? = null
+    private var retry = Action.NONE
+
+    @Synchronized fun begin(backgroundSafe: Boolean): Long {
+        val ticket = ++serial
+        active = Active(ticket, backgroundSafe)
+        return ticket
+    }
+    @Synchronized fun complete(ticket: Long) {
+        if (active?.ticket == ticket) active = null
+    }
+    @Synchronized fun interrupt() {
+        active?.let {
+            val requested = if (it.backgroundSafe) Action.BACKGROUND_LIVE else Action.RESTART_CONTENT
+            if (requested.ordinal > retry.ordinal) retry = requested
+        }
+        active = null
+    }
+    @Synchronized fun takeRetry(): Action {
+        val value = retry
+        retry = Action.NONE
+        return value
+    }
+    @Synchronized fun reset() {
+        active = null
+        retry = Action.NONE
+    }
+}
