@@ -108,7 +108,7 @@ tasks.register('verifyMainScreenArchitecture') {
         }
         def methods = []
         def featureFiles = fileTree(base) { include '**/*.kt' }.files
-        def playbackRoot = file('../playback/src/main/java/com/rabie/tv2')
+        def playbackRoot = rootProject.file('playback/src/main/java/com/rabie/tv2')
         def playbackFiles = fileTree(playbackRoot) { include '**/*.kt' }.files
         (featureFiles + playbackFiles).each { f ->
             def source = f.getText('UTF-8')
@@ -318,11 +318,11 @@ tasks.register('verifyPlaybackFeaturePort191') {
     doLast {
         def appBase = file('src/main/java/com/rabie/tv2')
         def featureBase = file('../feature/src/main/java/com/rabie/tv2')
-        def contractFile = new File('../playback/src/main/java/com/rabie/tv2/playback/session/PlaybackResourcesAccess191.kt')
-        def sessionPortFile = new File('../playback/src/main/java/com/rabie/tv2/playback/session/PlaybackSessionAccess191.kt')
-        def implementationFile = new File('../playback/src/main/java/com/rabie/tv2/playback/session/MainPlaybackResources191.kt')
-        def novaImplementationFile = new File('../playback/src/main/java/com/rabie/tv2/playback/session/MainNovaSession191.kt')
-        def recoveryImplementationFile = new File('../playback/src/main/java/com/rabie/tv2/playback/session/MainRecoverySession191.kt')
+        def contractFile = rootProject.file('playback/src/main/java/com/rabie/tv2/playback/session/PlaybackResourcesAccess191.kt')
+        def sessionPortFile = rootProject.file('playback/src/main/java/com/rabie/tv2/playback/session/PlaybackSessionAccess191.kt')
+        def implementationFile = rootProject.file('playback/src/main/java/com/rabie/tv2/playback/session/MainPlaybackResources191.kt')
+        def novaImplementationFile = rootProject.file('playback/src/main/java/com/rabie/tv2/playback/session/MainNovaSession191.kt')
+        def recoveryImplementationFile = rootProject.file('playback/src/main/java/com/rabie/tv2/playback/session/MainRecoverySession191.kt')
         [contractFile, sessionPortFile, implementationFile, novaImplementationFile, recoveryImplementationFile].each { f ->
             if (!f.isFile()) throw new GradleException('Playback port/implementation is missing: ' + f)
         }
