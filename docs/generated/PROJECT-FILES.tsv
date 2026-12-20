@@ -179,29 +179,29 @@ app/tv/res/xml/data_extraction_rules.xml	app resources/configuration
 app/tv/res/xml/file_paths.xml	app resources/configuration
 app/tv/res/xml/network_security_config.xml	app resources/configuration
 core/src/main/java/com/rabie/tv2/core/common/concurrency/CoalescingTask.kt	core / common
-core/src/main/java/com/rabie/tv2/core/common/contracts/PortalScreenPort191.kt	core / common
 core/src/main/java/com/rabie/tv2/core/common/contracts/XtreamCallback191.kt	core / common
 core/src/main/java/com/rabie/tv2/core/common/diagnostics/BoundedDiagnostic169.java	core / common
 core/src/main/java/com/rabie/tv2/core/common/diagnostics/BoundedDiagnosticBuffer.java	core / common
 core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java	core / common
 core/src/main/java/com/rabie/tv2/core/common/memory/MemoryManager.kt	core / common
 core/src/main/java/com/rabie/tv2/core/common/ui/BindingCache191.kt	core / common
-core/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt	core / common
 core/src/main/java/com/rabie/tv2/core/common/ui/ScreenRecordUtilities191.kt	core / common
 core/src/main/java/com/rabie/tv2/core/common/ui/ScreenViewUtilities191.kt	core / common
-core/src/main/java/com/rabie/tv2/core/common/ui/tasks/MainUiTasks191.kt	core / common
 core/src/main/java/com/rabie/tv2/core/database/README.md	core resources/configuration
-core/src/main/java/com/rabie/tv2/core/lifecycle/AndroidActivityHost191.kt	core / lifecycle
-core/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHost191.kt	core / lifecycle
 core/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt	core / settings
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateArchive.java	core / settings
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateIdentityPolicy.java	core / settings
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateInput.java	core / settings
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdatePackageVerifier.java	core / settings
-core/src/main/java/com/rabie/tv2/core/storage/FirebaseValues191.kt	core / storage
 core/src/main/java/com/rabie/tv2/core/storage/HomePicksPreferences191.kt	core / storage
-core/src/main/java/com/rabie/tv2/core/storage/PersonalLibraryPreferences191.kt	core / storage
-core/src/main/java/com/rabie/tv2/core/storage/ScreenPreferences191.kt	core / storage
+feature/src/main/java/com/rabie/tv2/core/common/contracts/PortalScreenPort191.kt	feature / host-adapters
+feature/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt	feature / host-adapters
+feature/src/main/java/com/rabie/tv2/core/common/ui/tasks/MainUiTasks191.kt	feature / host-adapters
+feature/src/main/java/com/rabie/tv2/core/lifecycle/AndroidActivityHost191.kt	feature / host-adapters
+feature/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHost191.kt	feature / host-adapters
+feature/src/main/java/com/rabie/tv2/core/storage/FirebaseValues191.kt	feature / host-adapters
+feature/src/main/java/com/rabie/tv2/core/storage/PersonalLibraryPreferences191.kt	feature / host-adapters
+feature/src/main/java/com/rabie/tv2/core/storage/ScreenPreferences191.kt	feature / host-adapters
 feature/src/main/java/com/rabie/tv2/features/cast/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/cast/binding/MainCastScope191.kt	feature / cast
 feature/src/main/java/com/rabie/tv2/features/cast/live/CastSwitch167.java	feature / cast

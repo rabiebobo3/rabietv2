@@ -51,12 +51,28 @@ check('"package_name": "com.rabie.tv2"' in firebase_example,
 
 # 2) Gradle modules and one-way dependency direction.
 settings = read("settings.gradle")
-for module in ("':app'", "':data'", "':domain'", "':feature:live'", "':feature:movies'", "':feature:series'", "':feature:downloads'"):
+for module in ("':app'", "':core'", "':data'", "':domain'", "':feature:live'", "':feature:movies'", "':feature:series'", "':feature:downloads'"):
     check(module in settings, f"required Gradle module missing: {module}")
 check("implementation project(':domain')" in read("data/build.gradle"),
       "Data must depend on Domain")
+check("implementation project(':core')" in app_gradle and
+      "../core/src/main/java" not in app_gradle,
+      "Core production code must be built by its own module and composed by App")
+check("../tests/unit/core/java" in read("core/build.gradle"),
+      "Core unit tests must be executed by the Core module")
+check((ROOT / "tests/unit/core/java/com/rabie/tv2/DiagTest.java").is_file() and
+      (ROOT / "tests/unit/core/java/com/rabie/tv2/core/common/diagnostics/DiagPrivacyTest.java").is_file(),
+      "Core unit regression tests must live under tests/unit/core")
 check("implementation project(':data')" in app_gradle and "implementation project(':domain')" in app_gradle,
-      "App must compose both Data and Domain")
+      "App must compose Data and Domain")
+core_gradle = read("core/build.gradle")
+check("project(':domain')" in core_gradle and "project(':data')" not in core_gradle and
+      "../core/src/main/java" not in app_gradle,
+      "Core is a separate module that depends inward on Domain only")
+for source in sources_under("core/src/main"):
+    text = source.read_text(encoding="utf-8", errors="replace")
+    if re.search(r"(?m)^\s*import\s+com\.rabie\.tv2\.(?:application|data|features|portal)\.", text):
+        errors.append(f"Core has an outer-layer dependency: {source.relative_to(ROOT)}")
 check("implementation project(':app')" not in read("data/build.gradle"),
       "Data must never depend on App")
 for module in ("live", "movies", "series", "downloads"):

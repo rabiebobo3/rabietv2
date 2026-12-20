@@ -22,6 +22,8 @@ def owner(path):
             return 'data / ' + tail[1]
         return 'data / shared'
     if area == 'feature':
+        if tail and tail[0] == 'core':
+            return 'feature / host-adapters'
         return 'feature / ' + (tail[1] if len(tail) > 1 else 'shared')
     if area == 'playback':
         return 'playback / ' + (tail[1] if len(tail) > 1 else 'shared')

@@ -3,6 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "feature/src/main/java/com/rabie/tv2/features/downloads/core"
+MODULE = ROOT / "feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core"
 DOMAIN_POLICY = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/downloads/OfflinePolicy148.kt"
 DOMAIN_TEST = ROOT / "tests/unit/domain/kotlin/com/rabie/tv2/domain/downloads/OfflinePolicy148Test.kt"
 LIFECYCLE = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/downloads/OfflineDownloadLifecycle191.kt"
@@ -10,8 +11,8 @@ LIFECYCLE_TEST = ROOT / "tests/unit/domain/kotlin/com/rabie/tv2/domain/downloads
 ADAPTER_TEST = ROOT / "tests/unit/app/kotlin/com/rabie/tv2/features/downloads/core/OfflineDownloadManagerAdapter148Test.kt"
 manager = (BASE / "OfflineDownloads148.kt").read_text()
 store = (BASE / "OfflineRecordStore148.kt").read_text()
-gateway = (BASE / "OfflineDownloadManagerGateway148.kt").read_text()
-preflight = (BASE / "OfflineDownloadPreflight148.kt").read_text()
+gateway = (MODULE / "OfflineDownloadManagerGateway148.kt").read_text()
+preflight = (MODULE / "OfflineDownloadPreflight148.kt").read_text()
 checks = {
     "orchestrator delegates persistence": "recordStore.read" in manager and "recordStore.write" in manager,
     "orchestrator does not encode JSON persistence": "JSONArray" not in manager and "JSONObject" not in manager,

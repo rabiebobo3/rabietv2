@@ -67,7 +67,7 @@ android {
     sourceSets {
         main {
             // The APK remains the Android host; implementation ownership is separated by top-level source areas.
-            java.srcDirs = ['src/main/java', '../core/src/main/java', '../feature/src/main/java', '../playback/src/main/java']
+            java.srcDirs = ['src/main/java', '../feature/src/main/java', '../playback/src/main/java']
             manifest.srcFile 'src/main/AndroidManifest.xml'
             res.srcDirs = ['tv/res']
         }
@@ -88,6 +88,7 @@ android {
     }
 }
 dependencies {
+    implementation project(':core')
     implementation project(':domain')
     implementation project(':data')
     implementation project(':feature:live')
