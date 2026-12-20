@@ -35,7 +35,6 @@ else if (which == 6) showUnifiedExitDialog();
 else if (which == 7) startActivity(android.content.Intent(this, OfflineLibraryActivity148::class.java));
 else if (which == 8) { if(playbackResources191.channelReady) askDownload148(playbackResources191.currentCh) else Toast.makeText(this,"اختر فيلمًا أو حلقة أولًا",Toast.LENGTH_SHORT).show() }
         } }
-        override fun openServerManager() { screen.showServerManager() }
         override fun setKidsMode(enable: Boolean) {
             screen.navigationState191.isKidsMode = enable
             com.rabie.tv2.core.storage.SettingsFeatureAccess191.from(screen.screenPreferences191.settingsPref).setKidsModeEnabled(enable)

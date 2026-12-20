@@ -176,7 +176,6 @@ internal fun MainScreenComposition191.provideBinding_MainSettingsDialogEvents191
             override fun showKidsPinDialog(enable: kotlin.Boolean): kotlin.Unit = binding_MainDialogs.showKidsPinDialog(enable = enable)
             override fun showManageContentDialog(): kotlin.Unit = binding_MainDialogs.showManageContentDialog()
             override fun showUnifiedExitDialog(): kotlin.Unit = binding_MainDialogs.showUnifiedExitDialog()
-            override fun showServerManager(): kotlin.Unit = binding_MainServers.showServerManager()
         }
     )
     }

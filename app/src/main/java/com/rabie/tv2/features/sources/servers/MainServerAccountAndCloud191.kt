@@ -122,16 +122,19 @@ var dialogView: View = LayoutInflater.from(this).inflate(R.layout.dialog_cloud_s
 var container: LinearLayout = dialogView.findViewById<LinearLayout>(R.id.cloudServersContainer)
 var btnRefresh: Button = dialogView.findViewById<Button>(R.id.btnRefreshCloud)
 var btnClose: Button = dialogView.findViewById<Button>(R.id.btnCloseCloud)
-var btnMainServer: Button = dialogView.findViewById<Button>(R.id.btnMainRabieProServer)
 serverScreen191.cloudDialog = PremiumDialogBuilder152(this).setView(dialogView).setCancelable(true).create();
 btnClose.setOnClickListener({ v ->  serverScreen191.cloudDialog.dismiss() });
-// The legacy "main server" button has no corresponding Firebase operation.
-// Keep the actionable controls honest and provide refresh for the real cloud list.
-if (btnMainServer != null) btnMainServer.setVisibility(View.GONE);
-if (btnRefresh != null) btnRefresh.setOnClickListener({ v -> fetchCloudServers(container) });
+if (btnRefresh != null) btnRefresh.setVisibility(View.GONE);
+container.removeAllViews();
+var info: TextView = TextView(this)
+info.setText(      "🔒 قائمتك مرتبطة بحسابك ويديرها المدير من اللوحة.\n\nلا توجد قوائم إضافية متاحة — لتغيير سيرفرك تواصل مع الإدارة."      );
+info.setTextColor(android.graphics.Color.WHITE);
+info.setTextSize(15f);
+info.setGravity(android.view.Gravity.CENTER);
+info.setPadding(24, 40, 24, 40);
+container.addView(info);
 animateDialogShow(serverScreen191.cloudDialog);
 serverScreen191.cloudDialog.show();
-fetchCloudServers(container);
 }
 
 internal fun MainServersScope191.fetchCloudServers(container: LinearLayout) {
