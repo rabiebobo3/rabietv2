@@ -14,7 +14,7 @@ import com.rabie.tv2.features.sources.session.SourceFeatureSession191;
 /** Source boundary checks, deliberately not represented as Android lifecycle tests. */
 public class SourceOwnershipArchitecture191Test {
     private String source(String relative) throws Exception {
-        return new String(Files.readAllBytes(Path.of("src/main/java/com/rabie/tv2/" + relative)), java.nio.charset.StandardCharsets.UTF_8);
+        return new String(Files.readAllBytes(Path.of("../feature/src/main/java/com/rabie/tv2/" + relative)), java.nio.charset.StandardCharsets.UTF_8);
     }
     @Test public void sourceResourceOwnerDoesNotRetainScreen() throws Exception {
         String text = source("features/sources/servers/SourceRequests191.kt");

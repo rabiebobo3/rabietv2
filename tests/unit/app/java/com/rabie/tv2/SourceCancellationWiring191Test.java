@@ -30,7 +30,7 @@ import com.rabie.tv2.presentation.adapters.*;
  */
 public class SourceCancellationWiring191Test {
     private static File appJava() {
-        for (String c : new String[] {"src/main/java", "app/src/main/java"}) {
+        for (String c : new String[] {"../feature/src/main/java", "feature/src/main/java", "src/main/java", "app/src/main/java"}) {
             File f = new File(c);
             if (f.isDirectory()) return f;
         }

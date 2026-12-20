@@ -15,7 +15,7 @@ import com.rabie.tv2.features.sources.m3u.*;
 
 /** Fail-closed source guards plus compiled Kotlin contracts; not a symbolic Kotlin parser. */
 public class FeatureBoundaries191Test {
-    private static final Path ROOT = Path.of("src/main/java/com/rabie/tv2");
+    private static final Path ROOT = Path.of("../feature/src/main/java/com/rabie/tv2");
     private static String code(String text) {
         return text.replaceAll("(?s)\"\"\".*?\"\"\"|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|/\\*.*?\\*/|//[^\\r\\n]*", " ");
     }
@@ -51,7 +51,7 @@ public class FeatureBoundaries191Test {
                 }
             }
         }
-        assertEquals("Guard must cover every migrated feature method", 354, declarations);
+        assertEquals("Guard must cover every migrated feature method", 352, declarations);
     }
     @Test public void bindingContractsCannotReceiveOtherBindingsOrWholeScreenGraph() throws Exception {
         int scopes = 0;

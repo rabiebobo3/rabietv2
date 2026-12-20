@@ -21,7 +21,7 @@ import com.rabie.tv2.presentation.catalogue.StalkerScreenState191;
 /** Structural boundary checks; not a substitute for device acceptance. */
 public class ScreenOwnershipCompletion191Test {
     private String read(String name) throws Exception {
-        return new String(Files.readAllBytes(Path.of("src/main/java/com/rabie/tv2/" + name)), java.nio.charset.StandardCharsets.UTF_8);
+        return new String(Files.readAllBytes(Path.of("../feature/src/main/java/com/rabie/tv2/" + name)), java.nio.charset.StandardCharsets.UTF_8);
     }
     @Test public void activityHasNoMutableStorageForwardersOrBusinessFields() throws Exception {
         String activity = read("features/main/MainActivity.kt");
@@ -31,7 +31,7 @@ public class ScreenOwnershipCompletion191Test {
             assertFalse("State returned to Activity: " + field, activity.matches("(?s).*\\b(?:val|var)\\s+" + field + "\\b.*"));
     }
     @Test public void activeAdaptersAreNotNestedActivityTypes() throws Exception {
-        try (var files = Files.walk(Path.of("src/main/java"))) {
+        try (var files = Files.walk(Path.of("../feature/src/main/java"))) {
             for (Path file : files.filter(Files::isRegularFile).toList()) {
                 if (!file.toString().endsWith(".kt") && !file.toString().endsWith(".java")) continue;
                 String source = new String(Files.readAllBytes(file), java.nio.charset.StandardCharsets.UTF_8);

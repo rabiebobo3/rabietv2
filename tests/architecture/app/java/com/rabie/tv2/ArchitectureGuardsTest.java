@@ -54,7 +54,7 @@ public class ArchitectureGuardsTest {
         return null;
     }
 
-    private static File appJava() { return root("src/main/java", "app/src/main/java"); }
+    private static File appJava() { return root("../feature/src/main/java", "feature/src/main/java", "src/main/java", "app/src/main/java"); }
 
     private static List<File> sources(File dir) {
         List<File> out = new ArrayList<>();
