@@ -12,7 +12,7 @@ import android.os.Bundle
 import android.view.KeyEvent
 import androidx.appcompat.app.AppCompatActivity
 import com.rabie.tv2.core.common.memory.*
-import com.rabie.tv2.core.common.ui.AndroidCompatActivityHost191
+import com.rabie.tv2.core.lifecycle.AndroidCompatActivityHost191
 import com.rabie.tv2.domain.account.*
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.model.ServerRecord

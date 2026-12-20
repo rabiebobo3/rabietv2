@@ -3,7 +3,7 @@ package com.rabie.tv2.features.login
 import android.os.Bundle
 import android.content.Intent
 import android.view.KeyEvent
-import com.rabie.tv2.core.common.ui.AndroidCompatActivityHost191
+import com.rabie.tv2.core.lifecycle.AndroidCompatActivityHost191
 
 /** Framework entry point only; presentation and feature state are not exposed. */
 class LoginActivity : androidx.appcompat.app.AppCompatActivity() {
