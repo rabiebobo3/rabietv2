@@ -5,8 +5,6 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 
-import com.rabie.tv2.features.login.*;
-import com.rabie.tv2.core.storage.*;
 
 public class CatalogueStore145Test {
     private CatalogueStore145 store() throws Exception { return new CatalogueStore145(Files.createTempDirectory("catalog145").toFile()); }
