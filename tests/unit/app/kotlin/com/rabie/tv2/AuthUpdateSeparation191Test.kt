@@ -10,6 +10,7 @@ import androidx.activity.OnBackPressedDispatcher
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleRegistry
 import org.junit.Assert.*
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -17,6 +18,8 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
+import com.rabie.tv2.core.settings.SettingsFeatureAccess191
+import com.rabie.tv2.data.repositories.settings.SharedPreferencesSettingsRepository191
 import com.rabie.tv2.features.home.HomeAccount191
 import com.rabie.tv2.features.home.HomeChrome191
 import com.rabie.tv2.features.home.HomeMatches191
@@ -37,6 +40,10 @@ import com.rabie.tv2.features.updates.LoginUpdateState191
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, sdk = [28])
 class AuthUpdateSeparation191Test {
+    @Before fun installSettingsAdapter() {
+        SettingsFeatureAccess191.installRepositoryFactory { SharedPreferencesSettingsRepository191(it) }
+    }
+
     private class Host : AndroidScreenHost191 {
         override val context: Context get() = RuntimeEnvironment.getApplication()
         override val lifecycle: Lifecycle = LifecycleRegistry(this)

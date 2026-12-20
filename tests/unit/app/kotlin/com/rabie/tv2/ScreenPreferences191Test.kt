@@ -3,6 +3,7 @@ package com.rabie.tv2
 import android.content.SharedPreferences;
 import com.rabie.tv2.core.storage.ScreenPreferences191;
 import com.rabie.tv2.domain.storage.ListCodec;
+import com.rabie.tv2.domain.sources.ServerRepository
 import java.lang.reflect.Proxy;
 import org.junit.Assert.*;
 import org.junit.Test;
@@ -30,8 +31,18 @@ class ScreenPreferences191Test {
         override fun decode(text:String):MutableList<String>?{events.add("decode:"+text);if(text=="corrupt")throw IllegalArgumentException("json");return if(text=="null")null else arrayListOf(text)}
         override fun encode(values:List<String>):String{events.add("encode");return values.joinToString()}
     }
+    private fun newState(events: MutableList<String>, codecFactory: () -> ListCodec<String> = { codec(events) }) =
+        ScreenPreferences191<String>(serverRepositoryFactory = { preferences, listCodec ->
+            object : ServerRepository<String> {
+                override fun load(): MutableList<String> =
+                    listCodec.decode(preferences.getString("servers_list", "[]") ?: "[]") ?: arrayListOf()
+                override fun save(servers: List<String>) {
+                    preferences.edit().putString("servers_list", listCodec.encode(servers)).apply()
+                }
+            }
+        }) { events.add("codec"); codecFactory() }
     @Test fun uninitializedPreferencesRemainLazyAndCacheReadinessIsIndependent() {
-        val events=arrayListOf<String>();val state=ScreenPreferences191<String>{events.add("codec");codec(events)}
+        val events=arrayListOf<String>();val state=newState(events)
         assertFalse(state.cacheReady)
         try{state.serverRepository();fail("expected uninitialized") }catch(_:UninitializedPropertyAccessException){}
         assertTrue(events.isEmpty())
@@ -41,7 +52,7 @@ class ScreenPreferences191Test {
         state.cachePref=p.value;assertTrue(state.cacheReady);assertSame(p.value,state.settingsPref);assertSame(p.value,state.serverPref);assertSame(p.value,state.cachePref)
     }
     @Test fun eachRepositoryUsesCurrentPreferenceAndFreshCodecButRetainsItsOwnCapturedStore() {
-        val events=arrayListOf<String>();val state=ScreenPreferences191<String>{events.add("codec");codec(events)}
+        val events=arrayListOf<String>();val state=newState(events)
         val a=Prefs("A",events);val b=Prefs("B",events);a.data["servers_list"]="first";b.data["servers_list"]="second"
         state.serverPref=a.value;val old=state.serverRepository();state.serverPref=b.value;val current=state.serverRepository()
         assertEquals(listOf("codec","codec"),events);events.clear()
@@ -50,12 +61,12 @@ class ScreenPreferences191Test {
         assertEquals(listOf("get:A:servers_list","decode:first","get:B:servers_list","decode:second","encode","edit:B","put:B:servers_list","apply:B"),events)
     }
     @Test fun nullDecodeAndReadWriteCodecErrorsKeepOriginalPropagation() {
-        val events=arrayListOf<String>();val p=Prefs("one",events);val state=ScreenPreferences191<String>{codec(events)};state.serverPref=p.value
+        val events=arrayListOf<String>();val p=Prefs("one",events);val state=newState(events);state.serverPref=p.value
         p.data["servers_list"]="null";val repository=state.serverRepository();assertTrue(repository.load().isEmpty())
         p.data["servers_list"]="corrupt";try{repository.load();fail("expected parse error")}catch(_:IllegalArgumentException){}
         p.fail=true;try{repository.load();fail("expected read error")}catch(_:IllegalStateException){}
         try{repository.save(listOf("value"));fail("expected write error")}catch(_:IllegalStateException){}
-        val bad=ScreenPreferences191<String>{throw AssertionError("codec")};bad.serverPref=p.value
+        val bad=newState(events, codecFactory = { throw AssertionError("codec") });bad.serverPref=p.value
         try{bad.serverRepository();fail("expected codec error")}catch(_:AssertionError){}
     }
 }

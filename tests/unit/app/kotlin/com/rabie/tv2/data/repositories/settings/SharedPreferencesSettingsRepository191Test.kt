@@ -5,6 +5,7 @@ import com.rabie.tv2.domain.settings.SettingValue191
 import com.rabie.tv2.domain.settings.SettingsFeatureSession191
 import com.rabie.tv2.core.settings.SettingsFeatureAccess191
 import org.junit.Assert.*
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -12,6 +13,10 @@ import org.robolectric.RuntimeEnvironment
 
 @RunWith(RobolectricTestRunner::class)
 class SharedPreferencesSettingsRepository191Test {
+    @Before fun installSettingsAdapter() {
+        SettingsFeatureAccess191.installRepositoryFactory { SharedPreferencesSettingsRepository191(it) }
+    }
+
     @Test fun readsAndWritesLegacyKidsModeKeyWithoutClearingOtherSettings() {
         val context = RuntimeEnvironment.getApplication()
         val preferences = context.getSharedPreferences("app_settings", Context.MODE_PRIVATE)
