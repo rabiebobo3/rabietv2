@@ -65,7 +65,7 @@ abstract class AndroidWindowContext191(private val androidHost: AndroidWindowHos
 }
 
 abstract class AndroidBindingContext191(private val lifecycleHost: AndroidScreenHost191) : AndroidWindowContext191(lifecycleHost), LifecycleOwner {
-    override val lifecycle: Lifecycle get() = lifecycleHost.lifecycle
+    override fun getLifecycle(): Lifecycle = lifecycleHost.getLifecycle()
     val onBackPressedDispatcher get() = lifecycleHost.onBackPressedDispatcher
     fun <I, O> registerForActivityResult(contract: ActivityResultContract<I, O>, callback: ActivityResultCallback<O>) = lifecycleHost.registerForActivityResult(contract, callback)
 }

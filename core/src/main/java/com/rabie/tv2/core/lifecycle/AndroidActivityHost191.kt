@@ -31,7 +31,7 @@ open class AndroidActivityHost191(private val activity: Activity) : AndroidWindo
 }
 
 class AndroidCompatActivityHost191(private val activity: AppCompatActivity) : AndroidActivityHost191(activity), AndroidScreenHost191 {
-    override val lifecycle get() = activity.lifecycle
+    override fun getLifecycle() = activity.lifecycle
     override val onBackPressedDispatcher get() = activity.onBackPressedDispatcher
     override fun <I, O> registerForActivityResult(contract: ActivityResultContract<I, O>, callback: ActivityResultCallback<O>) = activity.registerForActivityResult(contract, callback)
 }
