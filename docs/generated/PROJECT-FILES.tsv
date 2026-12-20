@@ -8,6 +8,8 @@ app/src/main/java/com/rabie/tv2/application/MyFirebaseMessagingService.kt	app / 
 app/src/main/java/com/rabie/tv2/castproxy/CastRelay143.java	app / castproxy
 app/src/main/java/com/rabie/tv2/castproxy/TsWindow143.java	app / castproxy
 app/src/main/java/com/rabie/tv2/compat/catalogue/OrderPolicy156.java	app / compat
+app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidActivityHost191.kt	app / core
+app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHost191.kt	app / core
 app/src/main/java/com/rabie/tv2/di/composition/home/HomeScreenComposition191.kt	app / di
 app/src/main/java/com/rabie/tv2/di/composition/main/BoundedHurlStack135.java	app / di
 app/src/main/java/com/rabie/tv2/di/composition/main/MainFeatureSessions191.kt	app / di
@@ -189,8 +191,6 @@ core/src/main/java/com/rabie/tv2/core/common/ui/ScreenRecordUtilities191.kt	core
 core/src/main/java/com/rabie/tv2/core/common/ui/ScreenViewUtilities191.kt	core / common
 core/src/main/java/com/rabie/tv2/core/common/ui/tasks/MainUiTasks191.kt	core / common
 core/src/main/java/com/rabie/tv2/core/database/README.md	core resources/configuration
-core/src/main/java/com/rabie/tv2/core/lifecycle/AndroidActivityHost191.kt	core / lifecycle
-core/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHost191.kt	core / lifecycle
 core/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt	core / settings
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateArchive.java	core / settings
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateIdentityPolicy.java	core / settings

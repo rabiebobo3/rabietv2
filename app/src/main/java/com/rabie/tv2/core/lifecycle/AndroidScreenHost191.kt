@@ -11,9 +11,10 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
+import com.rabie.tv2.features.main.runtime.*
 
 /** Android capabilities only. Never exposes feature state, a screen controller or a graph. */
-interface AndroidWindowHost191 {
+internal interface AndroidWindowHost191 {
     val context: Context
     val window: Window
     val intent: Intent
@@ -35,13 +36,13 @@ interface AndroidWindowHost191 {
     fun enterPictureInPictureMode(parameters: android.app.PictureInPictureParams): Boolean
 }
 
-interface AndroidScreenHost191 : AndroidWindowHost191, LifecycleOwner {
+internal interface AndroidScreenHost191 : AndroidWindowHost191, LifecycleOwner {
     val onBackPressedDispatcher: OnBackPressedDispatcher
     fun <I, O> registerForActivityResult(contract: ActivityResultContract<I, O>, callback: ActivityResultCallback<O>): ActivityResultLauncher<I>
 }
 
 /** Android binding support only; not available to domain/data policies. */
-abstract class AndroidWindowContext191(private val androidHost: AndroidWindowHost191) : ContextWrapper(androidHost.context) {
+internal abstract class AndroidWindowContext191(private val androidHost: AndroidWindowHost191) : ContextWrapper(androidHost.context) {
     fun <T> observeSuccess(task: com.google.android.gms.tasks.Task<T>, listener: com.google.android.gms.tasks.OnSuccessListener<in T>) = androidHost.observeSuccess(task, listener)
     fun <T> observeFailure(task: com.google.android.gms.tasks.Task<T>, listener: com.google.android.gms.tasks.OnFailureListener) = androidHost.observeFailure(task, listener)
     fun getWindow(): Window = androidHost.window
@@ -64,11 +65,11 @@ abstract class AndroidWindowContext191(private val androidHost: AndroidWindowHos
     fun enterPictureInPictureMode(parameters: android.app.PictureInPictureParams) = androidHost.enterPictureInPictureMode(parameters)
 }
 
-abstract class AndroidBindingContext191(private val lifecycleHost: AndroidScreenHost191) : AndroidWindowContext191(lifecycleHost), LifecycleOwner {
-    override fun getLifecycle(): Lifecycle = lifecycleHost.getLifecycle()
+internal abstract class AndroidBindingContext191(private val lifecycleHost: AndroidScreenHost191) : AndroidWindowContext191(lifecycleHost), LifecycleOwner {
+    override val lifecycle: Lifecycle get() = lifecycleHost.lifecycle
     val onBackPressedDispatcher get() = lifecycleHost.onBackPressedDispatcher
     fun <I, O> registerForActivityResult(contract: ActivityResultContract<I, O>, callback: ActivityResultCallback<O>) = lifecycleHost.registerForActivityResult(contract, callback)
 }
 
-fun <T> com.google.android.gms.tasks.Task<T>.observeSuccess191(host: AndroidWindowContext191, listener: com.google.android.gms.tasks.OnSuccessListener<in T>) = host.observeSuccess(this, listener)
-fun <T> com.google.android.gms.tasks.Task<T>.observeFailure191(host: AndroidWindowContext191, listener: com.google.android.gms.tasks.OnFailureListener) = host.observeFailure(this, listener)
+internal fun <T> com.google.android.gms.tasks.Task<T>.observeSuccess191(host: AndroidWindowContext191, listener: com.google.android.gms.tasks.OnSuccessListener<in T>) = host.observeSuccess(this, listener)
+internal fun <T> com.google.android.gms.tasks.Task<T>.observeFailure191(host: AndroidWindowContext191, listener: com.google.android.gms.tasks.OnFailureListener) = host.observeFailure(this, listener)

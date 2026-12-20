@@ -7,6 +7,6 @@
 - `navigation/`: روابط التنقل والبحث وإسقاط التصفح.
 - `util/`: ثوابت وأدوات مستقلة.
 - `binding/`: عقود النطاقات الخاصة بميزة Main فقط؛ أما عقود Playback وSources وCatalogue وCast وDLNA وLibrary وOffline فأصبحت داخل `features/<owner>/binding/` مع اعتماد صريح عليها.
-- `../../core/ui/AndroidScreenHost191.kt`: بوابة Android دون حالة الميزات.
+- `app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHost191.kt`: بوابة Activity/Lifecycle في مضيف Android، بلا حالة ميزات؛ Core لا يعتمد على LifecycleOwner.
 
 راجع `docs/architecture/COMPLETE-SCREEN-ARCHITECTURE-191-AR.md` و`docs/architecture/SCREEN-CAPABILITIES-191.tsv` في جذر المشروع. المستندات الأقدم سجلات تاريخية.

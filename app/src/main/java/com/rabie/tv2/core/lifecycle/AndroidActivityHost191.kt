@@ -6,9 +6,10 @@ import android.view.View
 import androidx.activity.result.ActivityResultCallback
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.appcompat.app.AppCompatActivity
+import com.rabie.tv2.features.main.runtime.*
 
 /** The only adapter that retains the framework Activity. It never reads feature state. */
-open class AndroidActivityHost191(private val activity: Activity) : AndroidWindowHost191 {
+internal open class AndroidActivityHost191(private val activity: Activity) : AndroidWindowHost191 {
     override val context get() = activity
     override val window get() = activity.window
     override val intent get() = activity.intent
@@ -30,8 +31,8 @@ open class AndroidActivityHost191(private val activity: Activity) : AndroidWindo
     override fun enterPictureInPictureMode(parameters: android.app.PictureInPictureParams) = activity.enterPictureInPictureMode(parameters)
 }
 
-class AndroidCompatActivityHost191(private val activity: AppCompatActivity) : AndroidActivityHost191(activity), AndroidScreenHost191 {
-    override fun getLifecycle() = activity.lifecycle
+internal class AndroidCompatActivityHost191(private val activity: AppCompatActivity) : AndroidActivityHost191(activity), AndroidScreenHost191 {
+    override val lifecycle get() = activity.lifecycle
     override val onBackPressedDispatcher get() = activity.onBackPressedDispatcher
     override fun <I, O> registerForActivityResult(contract: ActivityResultContract<I, O>, callback: ActivityResultCallback<O>) = activity.registerForActivityResult(contract, callback)
 }

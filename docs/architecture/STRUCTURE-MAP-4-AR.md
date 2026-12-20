@@ -4,12 +4,12 @@
 
 ```text
 RabieTV2/
-├── app/             Android host: application, navigation, presentation, di/composition, tv/res
-├── core/            common, network, storage, settings, lifecycle; database/ توثيق حدّ لا تنفيذ عام
+├── app/             Android host: application, lifecycle/effect adapters, navigation, presentation, di/composition, tv/res
+├── core/            Android core library: common, network, storage, settings; database/ توثيق حدّ لا تنفيذ عام
 ├── domain/          sources, playback, catalogue, search, favorites, history, downloads,
 │                    recovery, failover, cast, dlna
 ├── data/            sources/{m3u,xtream,stalker}, repositories, database, storage
-├── playback/        engine, commands, session, watchdog, recovery
+├── playback/        `:playback` Gradle module owns per-screen session state; engine/commands/watchdog/recovery Android adapters remain app-host sources
 ├── feature/         جذور الملكية الفعلية للميزات داخل package features/*
 └── tests/           unit/{app,domain}, integration, architecture
 ```
@@ -20,21 +20,23 @@ RabieTV2/
 |---|---|
 | `app/application` | `app/src/main/java/com/rabie/tv2/application` و`di/composition` |
 | `app/navigation`, `presentation`, `tv` | `app/src/main/java/.../navigation`, `presentation` و`app/tv/res` |
-| `core/common`, `network`, `storage`, `settings`, `lifecycle` | `core/src/main/java/com/rabie/tv2/core/*`، وتُربط هذه المصادر حالياً ضمن `:app` |
+| `core/common`, `network`, `storage`, `settings` | `core/src/main/java/com/rabie/tv2/core/*`، مبنية ومختبرة ضمن `:core` |
+| Android `lifecycle`/Activity host adapters | `app/src/main/java/com/rabie/tv2/core/lifecycle/*`؛ تبقى في composition host لأنها تعتمد على LifecycleOwner/Activity Result وAppCompat |
 | `core/database` | `core/.../core/database/README.md`: توثيق يشرح لماذا لا تُضاف واجهة ثانية في طبقة App؛ منفذ التخزين في Domain والتنفيذ في Data |
 | `domain/history` | `WatchHistory191` لسلوك التاريخ، و`WatchHistoryPersistence191` لمنفذ التخزين المستقل عن المنصة |
 | `data/sources/{m3u,xtream,stalker}` | `data/src/main/java/com/rabie/tv2/data/sources/{m3u,xtream,stalker}` |
 | `data/repositories`, `storage` | `data/.../repositories`, `data/.../storage` مع تفضيلات Android القديمة في محولات App القائمة |
 | `data/database` | `WatchHistoryDatabase191`: SQLite، ترحيل أول قراءة من `watch_history` في SharedPreferences، ومرآة كتابة للتوافق مع الرجوع |
-| `playback/*` | `playback/src/main/java/com/rabie/tv2/playback/{engine,commands,session,watchdog,recovery}` |
+| `playback/session` | `playback/src/main/java/com/rabie/tv2/playback/session`، ملكية `:playback` الفعلية واختباراتها في `tests/unit/playback` |
+| Playback Android effects/adapters | `playback/src/main/java/com/rabie/tv2/playback/{engine,commands,watchdog,recovery}` تُستهلك من app-host source set، وتُستثنى جلسات Playback التي يملكها الموديول |
 | `feature/live`, `movies`, `series` | لكل منها `*CatalogueFeature191` فعلي يملك قسم الكتالوج، ويجمع `CatalogueContentDispatch191` التوجيه من دون نسخ حالة المتجر؛ parsing والتحميل الخاص بالمزود يبقيان داخل source adapters |
 | `feature/player`, `favorites`, `search`, `downloads` | `feature/.../features/{player,favorites,search,downloads}`؛ سجل المشاهدة أصبح منطق Domain مستقلًا، وربط المكتبة الشخصية باقٍ في ميزة favorites |
-| `tests/unit`, `integration`, `architecture` | اختبارات Domain/App وArchitecture، واختبار Robolectric تكاملي يربط سياسة Domain بمحوّل SQLite/التفضيلات في Data |
+| `tests/unit`, `integration`, `architecture` | اختبارات موزعة بحسب مالكها في `core`, `playback`, `features/*`, `domain`, و`app`، مع اختبارات تكامل وArchitecture مركزية |
 
 ## اتجاه الاعتماد وحدود التغيير
 
-- وحدات Gradle الفعلية ما زالت `:app`, `:data`, `:domain`. `core`, `feature`, و`playback` مناطق مصدر compile ضمن Android host، وليست Gradle modules جديدة.
-- `:data → :domain` فقط؛ `:app` يركب الاثنين. لا يعتمد Data على كود `core` الذي يُبنى ضمن App.
+- وحدات Gradle الفعلية تشمل `:app`, `:core`, `:data`, `:domain`, `:playback` وميزات ذات ملكية مستقلة مثل `:feature:downloads`, `:feature:favorites`, `:feature:search`, `:feature:live`, `:feature:movies`, و`:feature:series`.
+- `:core` يبني مصادره واختباراته بنفسه، و`:playback` يبني جلسات التشغيل واختباراتها؛ تبقى آثار Android المعتمدة على Activity/Views في app host. `:app` يركّب الوحدات، بينما `:data → :domain` وميزات السياسة تتجه للداخل فقط.
 - SQLite موجود حالياً لميزة سجل المشاهدة فقط؛ لا يوجد Room أو قاعدة موحدة للكتالوج/التفضيلات/التحميلات. بقية التخزين تبقى بواجهات التفضيلات والملفات للحفاظ على مفاتيح المستخدم وبياناته.
 - `live`, `movies`, و`series` لها مالك فعلي لقسم الكتالوج؛ لا تُنشأ لها نسخ مستقلة من حالة التصفح لأن تدفق المصادر الحالي يشارك مخزن الشاشة.
 - نقل تنفيذ إضافي يتطلب تقليل روابط الميزات وحارساً يمنع تكرار حالة مصدر/كتالوج، ثم اختبارات سلوك لكل مسار. هذه القيود جزء من تعريف الشجرة، وليست إخفاءً عن مستوى اكتمالها.
