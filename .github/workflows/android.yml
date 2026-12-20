@@ -232,7 +232,9 @@ jobs:
       - name: Android Lint (debug)
         id: lint
         continue-on-error: true
-        run: ./gradlew :app:lintDebug :app:lintRelease :data:lintDebug --stacktrace -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m"
+        run: |
+          set -o pipefail
+          ./gradlew :app:lintDebug :app:lintRelease :data:lintDebug --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$RUNNER_TEMP/gradle-lint.log"
 
       - name: Upload release APK and R8 mapping
         if: success()
@@ -281,6 +283,7 @@ jobs:
           for report in reports:
               try:
                   root = ET.parse(report).getroot()
+                  findings.append(f'{report}: report attributes {root.attrib}')
                   for issue in root.iter('issue'):
                       location = issue.find('location')
                       file_name = location.get('file', '') if location is not None else ''
@@ -293,6 +296,11 @@ jobs:
                   findings.extend(report.read_text(errors='replace').splitlines()[-100:])
           if not findings:
               findings = ['Lint failed but no XML or text report was produced.']
+          log = pathlib.Path(__import__('os').environ.get('RUNNER_TEMP', '/tmp')) / 'gradle-lint.log'
+          if log.is_file():
+              tail = chr(10).join(log.read_text(errors='replace').splitlines()[-100:])
+              tail = tail.replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A')
+              print(f'::warning title=Gradle Lint task output::{tail[:12000]}')
           for finding in findings[:80]:
               message = finding.replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A')
               print(f'::warning title=Android Lint finding::{message[:3500]}')
