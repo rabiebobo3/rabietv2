@@ -78,7 +78,7 @@ jobs:
 
           log = pathlib.Path(sys.argv[1]).read_text(errors="replace").splitlines()
           diagnostics = [line for line in log if re.search(
-              r"(^e: |error:|FAILURE:|What went wrong|Execution failed|> Task .* FAILED|Could not)",
+              r"(^e: |error:|FAILURE:|What went wrong|Execution failed|> Task .* FAILED|Could not|FAILED|Exception|AssertionError|NoSuchMethodError|Caused by:)",
               line,
               re.IGNORECASE,
           )]
@@ -100,7 +100,34 @@ jobs:
           if-no-files-found: error
 
       - name: Unit tests (debug + release)
-        run: ./gradlew :domain:check :data:check :app:testDebugUnitTest :app:testReleaseUnitTest --stacktrace -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m"
+        id: unit_tests
+        run: |
+          set -o pipefail
+          ./gradlew :domain:check :data:check :app:testDebugUnitTest :app:testReleaseUnitTest --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$RUNNER_TEMP/gradle-unit-tests.log"
+
+      - name: Report unit test failure excerpt
+        if: ${{ failure() && steps.unit_tests.outcome == 'failure' }}
+        run: |
+          python3 - "$RUNNER_TEMP/gradle-unit-tests.log" <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          log = pathlib.Path(sys.argv[1]).read_text(errors="replace").splitlines()
+          diagnostics = [line for line in log if re.search(
+              r"(^e: |error:|FAILURE:|What went wrong|Execution failed|> Task .* FAILED|Could not|FAILED|Exception|AssertionError|NoSuchMethodError|Caused by:)",
+              line,
+              re.IGNORECASE,
+          )]
+          excerpt = "\n".join([
+              "--- test/build diagnostics ---",
+              *diagnostics[-100:],
+              "--- final Gradle output ---",
+              *log[-20:],
+          ])
+          excerpt = excerpt.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+          print(f"::error title=Unit test failure excerpt::{excerpt[:50000]}")
+          PY
 
       # Release مع R8: موقّع بمفتاح CI المؤقت (ليس مفتاحك الأصلي)
       - name: Build release APK (R8 + mapping)
