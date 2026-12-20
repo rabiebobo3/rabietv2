@@ -187,9 +187,14 @@ internal val heartbeatTaskOwner191 by lazy {
 internal val dlnaControl191 get() = dlnaFeatureSession191.control
 internal val dlnaDiscovery191 get() = dlnaFeatureSession191.discovery
 internal val castOwner191 get() = castFeatureSession191.sdk
-internal val screenPreferences191 = com.rabie.tv2.core.storage.ScreenPreferences191<ServerRecord> {
-    com.rabie.tv2.data.storage.GsonListCodec<ServerRecord>(object : TypeToken<List<ServerRecord>>() {}.type)
-}
+internal val screenPreferences191 = com.rabie.tv2.core.storage.ScreenPreferences191<ServerRecord>(
+    codec = { com.rabie.tv2.data.storage.GsonListCodec<ServerRecord>(object : TypeToken<List<ServerRecord>>() {}.type) },
+    serverRepositoryFactory = { preferences, listCodec ->
+        com.rabie.tv2.data.repositories.StoredServerRepository(
+            com.rabie.tv2.data.storage.PreferencesTextStore(preferences), listCodec
+        )
+    }
+)
 private val watchHistoryDatabase191Owner = lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
     WatchHistoryDatabase191(applicationContext, screenPreferences191.settingsPref)
 }

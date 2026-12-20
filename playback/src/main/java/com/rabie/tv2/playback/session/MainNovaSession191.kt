@@ -3,7 +3,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import com.rabie.tv2.domain.model.ChannelRecord as Ch
 import com.rabie.tv2.domain.playback.PlaybackPlayerOwner191
 import com.rabie.tv2.domain.recovery.RecoveryAttemptOwner191
-import com.rabie.tv2.data.repositories.CrossSourceSearch191
+import com.rabie.tv2.domain.search.CrossSourceSearchCancellation191
 import com.rabie.tv2.playback.session.NovaSessionAccess191
 
 
@@ -76,7 +76,7 @@ internal class MainNovaSession191(internal val playerOwner191: PlaybackPlayerOwn
     var novaXBuilt9: Boolean = false
     var novaXbusy9: Boolean = false
     /** Active cross-source HTTP lookup; cancelled whenever Nova selection ownership advances. */
-    @Volatile var crossSourceSearchCancellation191: CrossSourceSearch191.Cancellation? = null
+    @Volatile var crossSourceSearchCancellation191: CrossSourceSearchCancellation191? = null
     override fun cancelCrossSourceSearch191() {
         crossSourceSearchCancellation191?.cancel()
         crossSourceSearchCancellation191 = null

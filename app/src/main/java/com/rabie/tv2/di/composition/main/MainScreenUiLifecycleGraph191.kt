@@ -106,6 +106,11 @@ internal fun MainScreenComposition191.provideBinding_MainBootstrap191(): MainBoo
             override fun applyBackground(bgName: kotlin.String): kotlin.Unit = binding_MainUi.applyBackground(bgName = bgName)
             override fun applyPendingFirebaseServer(): kotlin.Unit = binding_MainServers.applyPendingFirebaseServer()
             override fun configureXtream(host: kotlin.String, username: kotlin.String, password: kotlin.String): kotlin.Unit = binding_MainXtream.configureXtream(host = host, username = username, password = password)
+            override fun createPrimaryRequestQueue(): com.android.volley.RequestQueue = com.android.volley.RequestQueue(
+                com.android.volley.toolbox.NoCache(),
+                com.android.volley.toolbox.BasicNetwork(com.rabie.tv2.di.composition.main.BoundedHurlStack135(applicationContext)),
+                1
+            )
             override fun getActiveServer(): com.rabie.tv2.domain.model.ServerRecord? = binding_MainServers.getActiveServer()
             override fun getFileName(uri: android.net.Uri): kotlin.String = binding_MainServers.getFileName(uri = uri)
             override fun handleHomeIntent(): kotlin.Unit = binding_MainNavigation.handleHomeIntent()

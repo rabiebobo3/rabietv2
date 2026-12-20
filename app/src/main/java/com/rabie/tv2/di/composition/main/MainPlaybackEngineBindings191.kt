@@ -219,6 +219,11 @@ internal fun MainScreenComposition191.provideBinding_NovaSourceAdapter191(): Nov
         { stalkerSessionState },
         object : NovaSourceAdapter191Scope191Actions {
             override fun catalogueSnapshot136(map: kotlin.collections.Map<kotlin.String, kotlin.collections.MutableList<com.rabie.tv2.domain.model.ChannelRecord>>): kotlin.collections.Map<kotlin.String, kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord>> = binding_MainUtils.catalogueSnapshot136(map = map)
+            override fun crossSourceSearch191(): com.rabie.tv2.domain.search.CrossSourceSearchPort191 = com.rabie.tv2.data.repositories.CrossSourceSearch191(
+                { raw -> binding_MainSearch.cleanChName(raw = raw) },
+                { a, b -> searchSession191.lcsRatio(a, b) },
+                { error -> com.rabie.tv2.core.common.diagnostics.Diag.swallowed(error) }
+            )
             override fun cleanChName(raw: kotlin.String): kotlin.String = binding_MainSearch.cleanChName(raw = raw)
             override fun createUltimate187Host191(): com.rabie.tv2.features.sources.stalker.Ultimate187Host = binding_MainPortalComposition191.createUltimate187Host191()
             override fun getServersList(): kotlin.collections.MutableList<com.rabie.tv2.domain.model.ServerRecord> = binding_MainServers.getServersList()

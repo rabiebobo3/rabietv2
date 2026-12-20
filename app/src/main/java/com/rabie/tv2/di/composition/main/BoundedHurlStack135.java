@@ -1,4 +1,4 @@
-package com.rabie.tv2.core.network;
+package com.rabie.tv2.di.composition.main;
 import android.content.Context;
 import com.android.volley.AuthFailureError;
 import com.android.volley.Request;

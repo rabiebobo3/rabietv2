@@ -2,14 +2,24 @@ package com.rabie.tv2.core.settings
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.rabie.tv2.data.repositories.settings.SharedPreferencesSettingsRepository191
 import com.rabie.tv2.domain.settings.SettingValue191
 import com.rabie.tv2.domain.settings.SettingsFeatureSession191
+import com.rabie.tv2.domain.settings.SettingsRepository191
 
 /** Composition boundary for a legacy preference namespace. */
 object SettingsFeatureAccess191 {
+    @Volatile private var repositoryFactory: ((SharedPreferences) -> SettingsRepository191)? = null
+
+    /** Installed once by the Android application composition root; keeps core independent of Data. */
+    fun installRepositoryFactory(factory: (SharedPreferences) -> SettingsRepository191) {
+        repositoryFactory = factory
+    }
+
     fun from(preferences: SharedPreferences): SettingsFeatureSession191 =
-        SettingsFeatureSession191(SharedPreferencesSettingsRepository191(preferences)).also { it.refresh() }
+        SettingsFeatureSession191(
+            checkNotNull(repositoryFactory) { "Settings repository factory was not installed by the application" }
+                .invoke(preferences)
+        ).also { it.refresh() }
 
     fun from(context: Context): SettingsFeatureSession191 = from(
         context.getSharedPreferences("app_settings", Context.MODE_PRIVATE)

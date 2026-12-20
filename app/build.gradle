@@ -71,7 +71,7 @@ android {
             manifest.srcFile 'src/main/AndroidManifest.xml'
             res.srcDirs = ['tv/res']
         }
-        test.java.srcDirs = ['../tests/unit/app/java', '../tests/unit/app/kotlin', '../tests/architecture/app/java']
+        test.java.srcDirs = ['../tests/unit/app/java', '../tests/unit/app/kotlin', '../tests/integration/app/java', '../tests/integration/app/kotlin', '../tests/architecture/app/java']
         test.resources.srcDirs = ['../tests/unit/app/resources']
     }
     lint {

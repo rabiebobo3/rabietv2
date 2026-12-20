@@ -15,7 +15,7 @@
 | `data` | الشبكة، فك الاستجابات، التخزين، تحويل بيانات المزوّد | `domain` |
 | `app` | الشاشات وجسور Android ودورة الحياة | `domain`, `data` |
 
-يمنع `gradle/architecture-boundaries.gradle` أن يستورد `data` أي شيء من `app`، ويمنع `domain` من الاعتماد على Android، ويمنع بروتوكولات M3U/Xtream/Stalker من تجاوز منافذها إلى Data. بقيت ستة ملفات legacy خارج Composition ذات اعتماد Data مباشر؛ قائمة الانتقال الدقيقة في [خطة الهيكلة](docs/architecture/REORGANIZATION-MASTER-191-AR.md)، ولا يُدّعى اكتمال فصلها بعد.
+يمنع `gradle/architecture-boundaries.gradle` أن يستورد `data` أي شيء من `app`، ويمنع `domain` من الاعتماد على Android، ويمنع بروتوكولات M3U/Xtream/Stalker من تجاوز منافذها إلى Data. أزيلت مراجع Data المباشرة من Core وFeature وPlayback؛ الاستثناءات محصورة في ملفات تركيب App المعلنة في [خطة الهيكلة](docs/architecture/REORGANIZATION-MASTER-191-AR.md).
 
 ## تنظيم `app` (حسب الميزة)
 - `application/` — Composition Root لتجميع ميزات التطبيق (`composition/main/`)، CrashGuard، شاشة الأعطال، خدمة Firebase
@@ -85,7 +85,7 @@ The final continuation adds a per-generation `MovieRelaySession191` owner for th
 
 M3U downloads now retain an active `HttpPlaylistDownloader` reference in the Activity adapter and disconnect the active connection on source cancellation. Stalker and Xtream keep their captured source-lease callback gates. Heartbeat harness evidence was corrected to expect invalid `postOwned` contexts to be rejected before enqueue; fresh JARs were compiled from the final source tree and the Tick→post→postOwned path was exercised with a JVM scheduler adapter.
 
-This increment does not complete feature decoupling: the measured main↔playback, main↔sources, and playback↔sources mutual references remain. Scheduling ownership is not recovery-state ownership or Player ownership. Android Handler integration, Gradle/JUnit, Android compile, Lint, R8, Release signing, APK verification, and real Cast/DLNA receiver tests remain unavailable/unverified in the current environment.
+The package-level feature owners share the app host and catalogue state intentionally; their remaining main/source/playback collaboration is exposed through the audited binding contracts, not separate Gradle modules. This does not prove standalone Gradle-module independence. Device-only Cast/DLNA receiver and network tests remain external validation requirements.
 
 
 ## تحقق الهوية والحدود في نسخة المصدر الحالية

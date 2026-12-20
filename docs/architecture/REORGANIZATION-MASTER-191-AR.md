@@ -64,7 +64,7 @@
 ## 4. قواعد الملكية والتفاعل بين الميزات
 
 1. `MainActivity` مدخل منصة، وليس مستودعاً لقواعد الأعمال أو مالكاً للاعب أو الجلسات.
-2. `application/composition` هو جذر الربط المعتمد للـadapters الجديدة. بعد نقل واجهة الطلب التوافقية إلى Data ونقل HurlStack إلى جذر App Composition وإزالة استيراد Data غير المستخدم من StalkerScreenState، بقيت ستة ملفات legacy خارج هذا الجذر تشير مباشرةً إلى Data؛ هذه دين تقني متبقٍ ومدرج بالاسم في الحارس أدناه.
+2. `application/composition` هو جذر الربط المعتمد للـadapters الجديدة. أزيلت مراجع Data من Core وFeature وPlayback: مخازن الخوادم، إعدادات SharedPreferences، محلل روابط Stalker، بحث Nova عبر المصادر، وخلفيات Home تُقدّم الآن عبر مصانع/منافذ يركبها App. يسمح الحارس بمراجع Data في جذر Main Composition ومركّب Home فقط.
 3. `features/sources/{m3u,xtream,stalker}` لا تستورد `data` مباشرة؛ تستعمل عقود/Ports، وتبقى مواءمة Volley وفك البيانات داخل Data أو Composition adapters. الحارس يمنع عودة هذا الاعتماد.
 4. Catalogue لا يستورد مستودعات Data مباشرة؛ يعتمد على عقود Domain.
 5. وصول الميزات الأخرى إلى موارد Playback يمر من عقود `core/playback`، ولا يجوز الرجوع إلى أصناف مالك الجلسة الداخلية.
@@ -82,7 +82,7 @@
 - جلسات مستقلة ومربوطة بدورة الحياة لمجالات Sources وCatalogue وPlayback وCast وDLNA.
 - سياسات Playback وSurface وSource request ownership موجودة في Domain.
 - M3U وXtream وStalker مفصولة كمسارات ملكية، مع adapters مركبة من جذر التركيب.
-- Data وDomain لهما حراس Gradle؛ أضيف حارس يمنع رجوع Data مباشرة إلى مسارات بروتوكولات المصادر، وحارس Python يسجل الستة المراجع القديمة المتبقية خارج Composition بدقة.
+- Data وDomain لهما حراس Gradle؛ حارس Python يضمن عدم وجود مراجع Data مباشرة في Core/Feature/Playback، ويحصي مراجع Data المسموح بها داخل App Composition فقط.
 - تصحيح `applicationId` وحارس يمنع عودة `.compare23`.
 - CI يستعمل إعداد Firebase المثال فقط لتجميع اختبارات البناء عندما لا يوجد secret؛ لا ينتج هذا اتصال Firebase صالحاً أو بيانات تشغيل إنتاجية.
 
@@ -97,11 +97,11 @@
 ## 7. ما لا يجوز إعلانه مكتملاً
 
 - إزالة كل روابط Main/Sources/Playback/Catalogue المتبقية؛ بعض عقود ربط الشاشة ما زالت تجمع state من أكثر من ميزة.
-- بقيت ستة مواضع Data خارج Composition تحتاج منافذ/مصانع حقن قبل فصل أقوى: `core/storage/ScreenPreferences191.kt`، `core/settings/SettingsFeatureAccess191.kt`، `core/common/ui/ScreenRecordUtilities191.kt`، `features/home/HomeChrome191.kt`، `playback/engine/NovaSourceAdapter191.kt`، و`playback/session/MainNovaSession191.kt`. هذه قائمة دين تقني صريحة وليست اعتماداً مسموحاً للتوسع.
+- لا توجد مراجع Data مباشرة خارج App Composition. يمر بحث Nova عبر `CrossSourceSearchPort191` في Domain، وتهيئة التفضيلات/المحللات/خلفيات Home عبر مصانع App مسجلة أو منافذ ضيقة.
 - استقلال كل ميزة كـGradle module؛ لم يثبت بعد graph خالٍ من الاعتماد المتبادل.
 - اكتمال ترحيل كل إعدادات المستخدم إلى Settings repository؛ يجب إنهاء بقية المفاتيح القديمة واختبار namespace/type/default لكل واحد.
 - اختبار Cast وDLNA على مستقبل حقيقي، واختبارات SOAP/SSDP على شبكة فعلية.
-- نجاح Android compile وRobolectric وLint وR8/Release وAPK؛ لا يُستنتج هذا من حراس Python أو Kotlin.
+- الاختبارات الآلية وبناء CI نجحا للالتزام السابق؛ يجب إعادة تشغيل CI على التغييرات الجديدة الحالية قبل تسليم APK جديد. لا يُستنتج اختبار الأجهزة من حراس Python أو Kotlin.
 - تحديث التطبيق المثبت بنفس الشهادة؛ مفتاح التوقيع الإنتاجي الأصلي غير موجود في الأرشيف.
 
 ## 8. متطلبات تحقق خارجي قبل أي APK إنتاجي

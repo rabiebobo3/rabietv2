@@ -3,6 +3,8 @@ package com.rabie.tv2.data.repositories
 import android.net.Uri
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.model.ServerRecord
+import com.rabie.tv2.domain.search.CrossSourceSearchCancellation191
+import com.rabie.tv2.domain.search.CrossSourceSearchPort191
 import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.URL
@@ -20,8 +22,8 @@ class CrossSourceSearch191(
     private val ratio: (String, String) -> Float,
     private val diagnostic: (Exception) -> Unit,
     private val encode: (String) -> String = { Uri.encode(it) }
-) {
-    class Cancellation {
+) : CrossSourceSearchPort191 {
+    class Cancellation : CrossSourceSearchCancellation191 {
         private class ActiveRequest(val sourceId: String, val connection: HttpURLConnection) {
             @Volatile var input: InputStream? = null
         }
@@ -31,7 +33,7 @@ class CrossSourceSearch191(
         )
         private val active = AtomicReference<ActiveRequest?>(null)
 
-        fun cancel() {
+        override fun cancel() {
             if (cancelled.compareAndSet(false, true)) stop(active.getAndSet(null))
         }
 
@@ -48,15 +50,15 @@ class CrossSourceSearch191(
         }
 
         /** Cancels one provider request without invalidating the other providers in this search. */
-        fun cancelSource(sourceId: String) {
+        override fun cancelSource(sourceId: String) {
             if (sourceId.isEmpty()) return
             cancelledSources.add(sourceId)
             val request = active.get()
             if (request != null && request.sourceId == sourceId && active.compareAndSet(request, null)) stop(request)
         }
 
-        fun isCancelled(): Boolean = cancelled.get()
-        fun isSourceCancelled(sourceId: String): Boolean = cancelledSources.contains(sourceId)
+        override fun isCancelled(): Boolean = cancelled.get()
+        override fun isSourceCancelled(sourceId: String): Boolean = cancelledSources.contains(sourceId)
 
         internal fun attach(sourceId: String, connection: HttpURLConnection): Boolean {
             if (cancelled.get() || isSourceCancelled(sourceId)) return false
@@ -88,6 +90,17 @@ class CrossSourceSearch191(
             if (request != null && request.sourceId == sourceId && request.connection === connection) active.compareAndSet(request, null)
         }
     }
+
+    override fun newCancellation(): CrossSourceSearchCancellation191 = Cancellation()
+
+    override fun find(
+        servers: List<ServerRecord>, activeId: String, xtreamType: String, name: String,
+        remembered: String, capacity: Int, cancellation: CrossSourceSearchCancellation191,
+        current: () -> Boolean
+    ): List<ChannelRecord> = find(
+        servers, activeId, xtreamType, name, remembered, capacity,
+        cancellation as? Cancellation ?: error("Cancellation must be created by this Data adapter"), current
+    )
 
     fun find(
         servers: List<ServerRecord>, activeId: String, xtreamType: String, name: String,

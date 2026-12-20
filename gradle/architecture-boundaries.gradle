@@ -64,7 +64,7 @@ tasks.register('verifyProjectOrganization') {
     group = 'verification'
     description = 'Enforces project-wide production source placement and the tracked file inventory.'
     doLast {
-        def featureOwners = ['main', 'home', 'login', 'updates', 'guide', 'sources', 'catalogue', 'player', 'cast', 'dlna', 'search', 'downloads', 'favorites', 'library']
+        def featureOwners = ['main', 'home', 'login', 'updates', 'guide', 'sources', 'catalogue', 'player', 'cast', 'dlna', 'search', 'downloads', 'favorites', 'library', 'live', 'movies', 'series']
         def base = file('../feature/src/main/java/com/rabie/tv2')
         def entries = rootProject.file('docs/generated/PROJECT-FILES.tsv').readLines('UTF-8').drop(1).collect { it.split('\t')[0] } as Set
         ['app', 'data', 'domain', 'core', 'feature', 'playback'].each { module ->

@@ -31,6 +31,7 @@ import com.rabie.tv2.playback.commands.*
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface NovaSourceAdapter191Scope191Actions {
     fun catalogueSnapshot136(map: kotlin.collections.Map<kotlin.String, kotlin.collections.MutableList<com.rabie.tv2.domain.model.ChannelRecord>>): kotlin.collections.Map<kotlin.String, kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord>>
+    fun crossSourceSearch191(): com.rabie.tv2.domain.search.CrossSourceSearchPort191
     fun cleanChName(raw: kotlin.String): kotlin.String
     fun createUltimate187Host191(): com.rabie.tv2.features.sources.stalker.Ultimate187Host
     fun getServersList(): kotlin.collections.MutableList<com.rabie.tv2.domain.model.ServerRecord>
@@ -65,6 +66,7 @@ internal class NovaSourceAdapter191Scope191(
     internal val sourceRuntime191: com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_sourceRuntime191()
     internal val stalkerSessionState: com.rabie.tv2.domain.sources.StalkerSessionState191 get() = provide_stalkerSessionState()
     internal fun catalogueSnapshot136(map: kotlin.collections.Map<kotlin.String, kotlin.collections.MutableList<com.rabie.tv2.domain.model.ChannelRecord>>): kotlin.collections.Map<kotlin.String, kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord>> = actions.catalogueSnapshot136(map = map)
+    internal fun crossSourceSearch191(): com.rabie.tv2.domain.search.CrossSourceSearchPort191 = actions.crossSourceSearch191()
     internal fun cleanChName(raw: kotlin.String): kotlin.String = actions.cleanChName(raw = raw)
     internal fun createUltimate187Host191(): com.rabie.tv2.features.sources.stalker.Ultimate187Host = actions.createUltimate187Host191()
     internal fun getServersList(): kotlin.collections.MutableList<com.rabie.tv2.domain.model.ServerRecord> = actions.getServersList()

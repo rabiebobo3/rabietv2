@@ -95,17 +95,12 @@ for source in data_sources:
     if forbidden_data.search(text):
         errors.append(f"Data imports App/UI/backend/player implementation: {source.relative_to(ROOT)}")
 
-# 4b) Existing Data references outside Composition are explicitly inventoried migration debt.
+# 4b) Data implementations may be referenced only by explicit App composition adapters.
 composition_root = ROOT / "app/src/main/java/com/rabie/tv2/di/composition"
-legacy_data_reference_allowlist = {
-    "core/src/main/java/com/rabie/tv2/core/storage/ScreenPreferences191.kt",
-    "core/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt",
-    "core/src/main/java/com/rabie/tv2/core/common/ui/ScreenRecordUtilities191.kt",
-    "feature/src/main/java/com/rabie/tv2/features/home/HomeChrome191.kt",
-    "playback/src/main/java/com/rabie/tv2/playback/engine/NovaSourceAdapter191.kt",
-    "playback/src/main/java/com/rabie/tv2/playback/session/MainNovaSession191.kt",
+app_adapter_allowlist = {
+    "app/src/main/java/com/rabie/tv2/RabieTV2Application.kt",
 }
-actual_legacy_data_references: set[str] = set()
+actual_data_references: set[str] = set()
 source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "feature/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
 for root in source_roots:
     for source in sources_under(root):
@@ -114,12 +109,12 @@ for root in source_roots:
             continue
         body = source.read_text(encoding="utf-8", errors="replace")
         if "com.rabie.tv2.data." in body:
-            actual_legacy_data_references.add(rel)
-check(actual_legacy_data_references == legacy_data_reference_allowlist,
-      "non-composition Data references changed; migrate them through ports or update the explicit debt inventory: "
-      f"expected={sorted(legacy_data_reference_allowlist)} actual={sorted(actual_legacy_data_references)}")
-check(len(actual_legacy_data_references) == 6,
-      "the remaining documented Data migration debt must remain exactly six source files")
+            actual_data_references.add(rel)
+check(actual_data_references == app_adapter_allowlist,
+      "Data may be referenced outside the main composition package only by the two registered App adapters: "
+      f"expected={sorted(app_adapter_allowlist)} actual={sorted(actual_data_references)}")
+check(not any(path.startswith(("core/", "feature/", "playback/")) for path in actual_data_references),
+      "Core, Feature and Playback source areas must use ports and never import Data")
 
 # 5) Provider workflows consume ports; their implementation adapters stay at the composition edge.
 protocol_roots = (
@@ -143,8 +138,21 @@ required_features = {
 actual_features = {p.name for p in feature_root.iterdir() if p.is_dir()} if feature_root.exists() else set()
 check(actual_features == required_features,
       f"feature ownership roots changed: expected={sorted(required_features)} actual={sorted(actual_features)}")
-for name in ("live", "movies", "series"):
-    check((feature_root / name / "README.md").is_file(), f"missing shared-catalogue ownership note: {name}")
+for name, owner in (("live", "LiveCatalogueFeature191.kt"), ("movies", "MoviesCatalogueFeature191.kt"), ("series", "SeriesCatalogueFeature191.kt")):
+    check((feature_root / name / owner).is_file(), f"feature root lacks executable catalogue ownership: {name}")
+check((feature_root / "catalogue/CatalogueContentDispatch191.kt").is_file(),
+      "shared catalogue must dispatch to the live/movie/series feature owners")
+check((ROOT / "tests/unit/app/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191Test.kt").is_file(),
+      "content dispatch must have route regression tests")
+check((ROOT / "tests/integration/app/kotlin/com/rabie/tv2/history/WatchHistoryIntegration191Test.kt").is_file(),
+      "cross-layer integration test must exist")
+check("../tests/integration/app/kotlin" in app_gradle,
+      "App integration tests must be part of the Gradle test source set")
+check("installRepositoryFactory" in read("app/src/main/java/com/rabie/tv2/RabieTV2Application.kt") and
+      "StalkerResponseLinkAccess191.install" in read("app/src/main/java/com/rabie/tv2/RabieTV2Application.kt"),
+      "Android Data adapters must be installed by Application before feature screens")
+check((ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/search/CrossSourceSearchPort191.kt").is_file(),
+      "Playback cross-provider lookup must depend on a Domain-owned port")
 composition = sources_under("app/src/main/java/com/rabie/tv2/di/composition/main")
 check(len(composition) >= 15, "Main screen composition graph must remain split into focused providers")
 check((ROOT / "tools/main-screen-scope-inventory191.txt").is_file(),
@@ -185,6 +193,9 @@ required_paths = (
     "tests/unit/domain/kotlin/com/rabie/tv2/domain/history/WatchHistory191Test.kt",
     "tests/unit/app/kotlin/com/rabie/tv2/data/database/WatchHistoryDatabase191Test.kt",
     "core/src/main/java/com/rabie/tv2/core/database/README.md",
+    "app/src/main/java/com/rabie/tv2/RabieTV2Application.kt",
+    "app/src/main/java/com/rabie/tv2/di/composition/home/HomeScreenComposition191.kt",
+    "feature/src/main/java/com/rabie/tv2/features/home/HomeBackgroundAccess191.kt",
 )
 for path in required_paths:
     check((ROOT / path).is_file(), f"critical architecture owner missing: {path}")

@@ -4,10 +4,13 @@ import android.os.Bundle
 import android.content.Intent
 import android.view.KeyEvent
 import com.rabie.tv2.core.lifecycle.AndroidCompatActivityHost191
+import com.rabie.tv2.di.composition.home.HomeScreenComposition191
 
 /** Framework entry point only; presentation and feature state are not exposed. */
 class HomeActivity : androidx.appcompat.app.AppCompatActivity() {
-    private val screen by lazy { HomePresentation191(AndroidCompatActivityHost191(this)) }
+    private val screen by lazy {
+        HomeScreenComposition191.create(AndroidCompatActivityHost191(this), filesDir)
+    }
     override fun onStop() { screen.onStop() { super.onStop() } }
     override fun onCreate(savedInstanceState: Bundle?) { screen.onCreate(savedInstanceState) { super.onCreate(savedInstanceState) } }
     override fun onNewIntent(intent: android.content.Intent?) { screen.onNewIntent(intent) { super.onNewIntent(intent) } }

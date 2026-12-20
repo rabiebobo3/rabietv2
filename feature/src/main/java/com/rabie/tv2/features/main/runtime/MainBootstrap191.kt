@@ -29,7 +29,6 @@ import com.rabie.tv2.application.*
 import com.rabie.tv2.application.CrashGuard
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.core.common.memory.MemoryManager
-import com.rabie.tv2.core.network.BoundedHurlStack135
 import com.rabie.tv2.features.cast.ui.*
 import com.rabie.tv2.features.catalogue.screen.*
 import com.rabie.tv2.features.main.ui.*
@@ -74,7 +73,7 @@ override fun systemUi() { with(screen) { hideSystemUI();
  } }
 override fun cutout() { with(screen) { try { if (android.os.Build.VERSION.SDK_INT >= 28) { var wa: android.view.WindowManager.LayoutParams = getWindow().getAttributes(); wa.layoutInDisplayCutoutMode = android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES; getWindow().setAttributes(wa); } } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
  } }
-override fun queues() { with(screen) { sourceRequests191.requestQueue = RequestQueue(NoCache(), BasicNetwork(BoundedHurlStack135(this)), 1);
+override fun queues() { with(screen) { sourceRequests191.requestQueue = createPrimaryRequestQueue();
 sourceRequests191.requestQueue.start();
 // Catalogue downloads stay serial; portal session/link control has its own serial worker.
 sourceRequests191.portalRequestQueue = RequestQueue(NoCache(), BasicNetwork(HurlStack()), 1)

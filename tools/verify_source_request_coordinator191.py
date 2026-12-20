@@ -7,7 +7,7 @@ m3u = (root / 'feature/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.
 checks = {
     'domain coordinator owns generations': 'private final RequestGenerations191 generations' in coordinator,
     'domain coordinator owns playlist leases': 'private final PlaylistRequestOwner191 playlists' in coordinator,
-    'M3U issuance and registration are one operation': 'beginM3uPlaylist(BooleanSupplier sourceLease)' in coordinator,
+    'M3U issuance and registration are one operation': 'beginM3uPlaylist(BooleanSupplier191 sourceLease)' in coordinator,
     'coordinator exposes physical playlist cancellation owner': 'playlists.cancelCurrent()' in coordinator,
     'screen resource adapter delegates generation ownership': 'val generations get() = coordinator.generations()' in requests,
     'screen resource adapter delegates playlist ownership': 'val playlist get() = coordinator.playlists()' in requests,

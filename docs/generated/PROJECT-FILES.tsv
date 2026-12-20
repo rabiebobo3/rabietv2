@@ -1,5 +1,6 @@
 path	responsibility
 app/src/main/AndroidManifest.xml	app resources/configuration
+app/src/main/java/com/rabie/tv2/RabieTV2Application.kt	app / RabieTV2Application.kt
 app/src/main/java/com/rabie/tv2/application/CrashGuard.kt	app / application
 app/src/main/java/com/rabie/tv2/application/CrashReportActivity.kt	app / application
 app/src/main/java/com/rabie/tv2/application/CrashReportPresentation191.kt	app / application
@@ -7,6 +8,7 @@ app/src/main/java/com/rabie/tv2/application/MyFirebaseMessagingService.kt	app / 
 app/src/main/java/com/rabie/tv2/castproxy/CastRelay143.java	app / castproxy
 app/src/main/java/com/rabie/tv2/castproxy/TsWindow143.java	app / castproxy
 app/src/main/java/com/rabie/tv2/compat/catalogue/OrderPolicy156.java	app / compat
+app/src/main/java/com/rabie/tv2/di/composition/home/HomeScreenComposition191.kt	app / di
 app/src/main/java/com/rabie/tv2/di/composition/main/BoundedHurlStack135.java	app / di
 app/src/main/java/com/rabie/tv2/di/composition/main/MainFeatureSessions191.kt	app / di
 app/src/main/java/com/rabie/tv2/di/composition/main/MainPlaybackEngineBindings191.kt	app / di
@@ -30,6 +32,7 @@ app/src/main/java/com/rabie/tv2/di/composition/main/StalkerHttpTransportAdapter1
 app/src/main/java/com/rabie/tv2/di/composition/main/StalkerSeriesDataAdapter191.kt	app / di
 app/src/main/java/com/rabie/tv2/di/composition/main/StalkerSessionDecoderAdapter191.kt	app / di
 app/src/main/java/com/rabie/tv2/di/composition/main/XtreamDataPortAdapter191.kt	app / di
+app/src/main/java/com/rabie/tv2/features/home/HomeActivity.kt	app / features
 app/src/main/java/com/rabie/tv2/navigation/BackRoute154.java	app / navigation
 app/src/main/java/com/rabie/tv2/navigation/ExitConfirm154.kt	app / navigation
 app/src/main/java/com/rabie/tv2/presentation/README.md	app resources/configuration
@@ -211,6 +214,7 @@ feature/src/main/java/com/rabie/tv2/features/cast/service/CastProxySessionOwner1
 feature/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt	feature / cast
 feature/src/main/java/com/rabie/tv2/features/cast/ui/CastSessionOwner191.kt	feature / cast
 feature/src/main/java/com/rabie/tv2/features/cast/ui/MainCast.kt	feature / cast
+feature/src/main/java/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191.kt	feature / catalogue
 feature/src/main/java/com/rabie/tv2/features/catalogue/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/catalogue/binding/MainBrowseProjection191Scope191.kt	feature / catalogue
 feature/src/main/java/com/rabie/tv2/features/catalogue/binding/MainCatalogueSession158Scope191.kt	feature / catalogue
@@ -274,7 +278,7 @@ feature/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt	feature
 feature/src/main/java/com/rabie/tv2/features/guide/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/home/HomeAccount191.kt	feature / home
 feature/src/main/java/com/rabie/tv2/features/home/HomeAccountGateway191.kt	feature / home
-feature/src/main/java/com/rabie/tv2/features/home/HomeActivity.kt	feature / home
+feature/src/main/java/com/rabie/tv2/features/home/HomeBackgroundAccess191.kt	feature / home
 feature/src/main/java/com/rabie/tv2/features/home/HomeChrome191.kt	feature / home
 feature/src/main/java/com/rabie/tv2/features/home/HomeMatches191.kt	feature / home
 feature/src/main/java/com/rabie/tv2/features/home/HomePrayer191.kt	feature / home
@@ -282,6 +286,7 @@ feature/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt	feature 
 feature/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt	feature / home
 feature/src/main/java/com/rabie/tv2/features/home/HomeRows191.kt	feature / home
 feature/src/main/java/com/rabie/tv2/features/home/README.md	feature resources/configuration
+feature/src/main/java/com/rabie/tv2/features/live/LiveCatalogueFeature191.kt	feature / live
 feature/src/main/java/com/rabie/tv2/features/live/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt	feature / login
 feature/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt	feature / login
@@ -333,6 +338,7 @@ feature/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiWidgets191.kt	
 feature/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiZap191.kt	feature / main
 feature/src/main/java/com/rabie/tv2/features/main/util/MainStatics.kt	feature / main
 feature/src/main/java/com/rabie/tv2/features/main/util/MainUtils.kt	feature / main
+feature/src/main/java/com/rabie/tv2/features/movies/MoviesCatalogueFeature191.kt	feature / movies
 feature/src/main/java/com/rabie/tv2/features/movies/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/player/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/player/binding/MainFreezeGuard191Scope191.kt	feature / player
@@ -360,6 +366,7 @@ feature/src/main/java/com/rabie/tv2/features/player/player/MainQualityTools.kt	f
 feature/src/main/java/com/rabie/tv2/features/search/MainSearch.kt	feature / search
 feature/src/main/java/com/rabie/tv2/features/search/binding/MainSearchScope191.kt	feature / search
 feature/src/main/java/com/rabie/tv2/features/series/README.md	feature resources/configuration
+feature/src/main/java/com/rabie/tv2/features/series/SeriesCatalogueFeature191.kt	feature / series
 feature/src/main/java/com/rabie/tv2/features/sources/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt	feature / sources
 feature/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt	feature / sources
@@ -575,6 +582,7 @@ domain/src/main/kotlin/com/rabie/tv2/domain/screen/ScreenLifecycle191.kt	domain 
 domain/src/main/kotlin/com/rabie/tv2/domain/screen/ScreenRemote191.kt	domain / screen
 domain/src/main/kotlin/com/rabie/tv2/domain/screen/SessionLifecycle191.kt	domain / screen
 domain/src/main/kotlin/com/rabie/tv2/domain/search/CatalogueSearch191.kt	domain / search
+domain/src/main/kotlin/com/rabie/tv2/domain/search/CrossSourceSearchPort191.kt	domain / search
 domain/src/main/kotlin/com/rabie/tv2/domain/search/SearchSession191.kt	domain / search
 domain/src/main/kotlin/com/rabie/tv2/domain/search/TmdbQuery191.kt	domain / search
 domain/src/main/kotlin/com/rabie/tv2/domain/settings/SettingsFeatureSession191.kt	domain / settings

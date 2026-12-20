@@ -36,6 +36,7 @@ internal interface MainBootstrap191Scope191Actions {
     fun applyBackground(bgName: kotlin.String): kotlin.Unit
     fun applyPendingFirebaseServer(): kotlin.Unit
     fun configureXtream(host: kotlin.String, username: kotlin.String, password: kotlin.String): kotlin.Unit
+    fun createPrimaryRequestQueue(): com.android.volley.RequestQueue
     fun getActiveServer(): com.rabie.tv2.domain.model.ServerRecord?
     fun getFileName(uri: android.net.Uri): kotlin.String
     fun handleHomeIntent(): kotlin.Unit
@@ -96,6 +97,7 @@ internal class MainBootstrap191Scope191(
     internal fun applyBackground(bgName: kotlin.String): kotlin.Unit = actions.applyBackground(bgName = bgName)
     internal fun applyPendingFirebaseServer(): kotlin.Unit = actions.applyPendingFirebaseServer()
     internal fun configureXtream(host: kotlin.String, username: kotlin.String, password: kotlin.String): kotlin.Unit = actions.configureXtream(host = host, username = username, password = password)
+    internal fun createPrimaryRequestQueue(): com.android.volley.RequestQueue = actions.createPrimaryRequestQueue()
     internal fun getActiveServer(): com.rabie.tv2.domain.model.ServerRecord? = actions.getActiveServer()
     internal fun getFileName(uri: android.net.Uri): kotlin.String = actions.getFileName(uri = uri)
     internal fun handleHomeIntent(): kotlin.Unit = actions.handleHomeIntent()

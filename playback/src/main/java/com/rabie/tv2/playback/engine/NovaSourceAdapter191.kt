@@ -41,7 +41,8 @@ internal fun NovaSourceAdapter191Scope191.novaBuildCross9(msg: String) {
     val channel = novaSession191.novaCh9
     if (channel == null) { novaSession191.novaXbusy9 = false; novaFail9(msg); return }
     novaSession191.cancelCrossSourceSearch191()
-    val cancellation = com.rabie.tv2.data.repositories.CrossSourceSearch191.Cancellation()
+    val crossSourceSearch = crossSourceSearch191()
+    val cancellation = crossSourceSearch.newCancellation()
     novaSession191.crossSourceSearchCancellation191 = cancellation
     val sequence = novaSession191.novaSeq9
     val activation = sourceActivationLease(sourceRuntime191.activeServerId)
@@ -69,10 +70,7 @@ internal fun NovaSourceAdapter191Scope191.novaBuildCross9(msg: String) {
     }
     Thread({
         try {
-            val matches = com.rabie.tv2.data.repositories.CrossSourceSearch191(
-                { cleanChName(it) }, { a, b -> searchSession191.lcsRatio(a, b) },
-                { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(it) }
-            ).find(servers, activeServerId, xtreamType, name,
+            val matches = crossSourceSearch.find(servers, activeServerId, xtreamType, name,
                 memory, capacity, cancellation, current)
             runOnUiThread {
                 if (current() && !cancellation.isCancelled() && novaSession191.crossSourceSearchCancellation191 === cancellation) {

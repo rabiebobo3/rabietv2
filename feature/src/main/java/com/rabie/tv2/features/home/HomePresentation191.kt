@@ -30,9 +30,9 @@ import com.rabie.tv2.domain.sources.*
  * Home composition: launcher wiring, lifecycle forwarding and the owners below.
  * Feature logic lives in HomeChrome191 / HomePrayer191 / HomeMatches191 / HomeRows191 / HomeAccount191 / features/updates.
  */
-internal class HomePresentation191(host: AndroidScreenHost191) : AndroidBindingContext191(host) {
+internal class HomePresentation191(host: AndroidScreenHost191, backgrounds: HomeBackgroundAccess191) : AndroidBindingContext191(host) {
 internal val preferences = HomePreferences191(applicationContext)
-internal val chrome = HomeChrome191(this)
+internal val chrome = HomeChrome191(this, backgrounds)
 internal val prayer = HomePrayer191(this)
 internal val matches = HomeMatches191(this)
 internal val rows = HomeRows191(this)

@@ -23,16 +23,12 @@ import com.rabie.tv2.core.storage.*
  * Backgrounds, clock, hero banner and launcher entry. Owns its own rotation index only;
  * views, files and context come from the screen.
  */
-internal class HomeChrome191(private val screen: HomePresentation191) {
+internal class HomeChrome191(
+    private val screen: HomePresentation191,
+    private val backgrounds: HomeBackgroundAccess191
+) {
     private var heroIdx = 0
     private val heroImgs = intArrayOf(R.drawable.bg_pack_1, R.drawable.bg_pack_1, R.drawable.bg_pack_1, R.drawable.bg_pack_1)
-    private val backgrounds by lazy {
-        com.rabie.tv2.data.repositories.home.HomeBackgroundRepository191(screen.filesDir,
-            "https://rabiepro-bb7e9-default-rtdb.firebaseio.com/updates/rabie_tv2/assets/bg_") {
-            com.rabie.tv2.core.common.diagnostics.Diag.swallowed(it)
-        }
-    }
-
     private fun setBgInto(iv: ImageView, i: Int) {
         try {
             val f = backgrounds.file(i)
