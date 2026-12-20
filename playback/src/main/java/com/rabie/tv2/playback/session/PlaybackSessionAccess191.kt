@@ -4,7 +4,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import com.rabie.tv2.domain.recovery.LiveRecovery151
 
 /** Cross-feature ports for the screen-scoped Playback sessions. */
-internal interface NovaSessionAccess191 {
+interface NovaSessionAccess191 {
     var novaOn9: Boolean
     var novaSeq9: Int
     var novaStartRun9: Runnable?
@@ -15,7 +15,7 @@ internal interface NovaSessionAccess191 {
 }
 
 /** Only the recovery state consumed outside Playback is exposed across the feature boundary. */
-internal interface RecoverySessionAccess191 {
+interface RecoverySessionAccess191 {
     val videoFrameAt135: Long
     var liveForeground151: Boolean
     var liveSelectedAt151: Long

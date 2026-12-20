@@ -8,7 +8,7 @@ import com.rabie.tv2.playback.session.NovaSessionAccess191
 
 
 /** One Activity-owned Nova session. Existing execution and retry policies remain unchanged. */
-internal class MainNovaSession191(internal val playerOwner191: PlaybackPlayerOwner191<ExoPlayer> = PlaybackPlayerOwner191()) : NovaSessionAccess191 {
+class MainNovaSession191(val playerOwner191: PlaybackPlayerOwner191<ExoPlayer> = PlaybackPlayerOwner191()) : NovaSessionAccess191 {
     override var novaOn9: Boolean = false
         set(value) {
             if (field != value) {

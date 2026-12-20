@@ -1,4 +1,4 @@
-package com.rabie.tv2.core.storage
+package com.rabie.tv2.features.favorites.storage
 
 import android.content.SharedPreferences;
 import com.google.gson.Gson;
@@ -7,11 +7,9 @@ import com.rabie.tv2.domain.favorites.PersonalLibrary191;
 import com.rabie.tv2.domain.history.WatchHistoryPersistence191;
 import com.rabie.tv2.domain.model.ChannelRecord;
 import java.lang.reflect.Type;
-import com.rabie.tv2.features.main.runtime.*
-import com.rabie.tv2.features.main.ui.*
 
 /** Exact legacy keys, JSON type and apply transaction boundaries; no eager reads or caching. */
-internal class PersonalLibraryPreferences191<T : ChannelRecord>(
+class PersonalLibraryPreferences191<T : ChannelRecord>(
     private val library: PersonalLibrary191<T>,
     private val settings: () -> SharedPreferences,
     private val favourites: () -> SharedPreferences,

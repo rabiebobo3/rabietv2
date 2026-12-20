@@ -34,7 +34,7 @@ import com.rabie.tv2.features.main.binding.MainRemote191Scope191
 import com.rabie.tv2.features.main.binding.MainSettingsDialogEvents191Scope191
 import com.rabie.tv2.features.main.binding.MainUiTaskBindings191Scope191
 import com.rabie.tv2.features.downloads.binding.MainDownloadsScope191
-import com.rabie.tv2.core.storage.PersonalLibraryPreferences191
+import com.rabie.tv2.features.favorites.storage.PersonalLibraryPreferences191
 import com.rabie.tv2.domain.catalogue.CatalogueBrowseProjection191
 import com.rabie.tv2.domain.model.ServerRecord
 import com.rabie.tv2.presentation.adapters.CatalogueGroupAdapter191

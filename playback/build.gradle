@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.rabie.tv2.playback'
+    compileSdk 34
+    defaultConfig { minSdk 23 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+    sourceSets {
+        main.java {
+            srcDirs = ['src/main/java']
+            include 'com/rabie/tv2/playback/session/**/*.kt'
+        }
+        test.java.srcDirs = ['../tests/unit/playback/java', '../tests/unit/playback/kotlin']
+    }
+    testOptions { unitTests.returnDefaultValues = true }
+    lint { abortOnError true; htmlReport true; xmlReport true; textReport true }
+}
+
+dependencies {
+    api project(':domain')
+    api 'androidx.media3:media3-exoplayer:1.2.1'
+    testImplementation 'junit:junit:4.13.2'
+}

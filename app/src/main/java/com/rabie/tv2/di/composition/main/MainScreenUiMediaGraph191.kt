@@ -63,7 +63,7 @@ import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.features.downloads.ui.*
 import com.rabie.tv2.features.sources.servers.*
 import com.rabie.tv2.features.sources.stalker.*
-import com.rabie.tv2.core.storage.PersonalLibraryPreferences191
+import com.rabie.tv2.features.favorites.storage.PersonalLibraryPreferences191
 import com.rabie.tv2.data.sources.*
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.features.favorites.*
@@ -129,7 +129,7 @@ internal fun MainScreenComposition191.provideBinding_MainPersonalLibrary191(): M
         { playbackResources191 },
         { screenViews191 },
         object : MainPersonalLibrary191Scope191Actions {
-            override fun libraryPreferences191(): com.rabie.tv2.core.storage.PersonalLibraryPreferences191<com.rabie.tv2.domain.model.ChannelRecord> = binding_PersonalLibraryComposition191.libraryPreferences191()
+            override fun libraryPreferences191(): com.rabie.tv2.features.favorites.storage.PersonalLibraryPreferences191<com.rabie.tv2.domain.model.ChannelRecord> = binding_PersonalLibraryComposition191.libraryPreferences191()
         }
     )
     }

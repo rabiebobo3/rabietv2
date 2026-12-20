@@ -51,7 +51,7 @@ check('"package_name": "com.rabie.tv2"' in firebase_example,
 
 # 2) Gradle modules and one-way dependency direction.
 settings = read("settings.gradle")
-for module in ("':app'", "':core'", "':data'", "':domain'", "':feature:live'", "':feature:movies'", "':feature:series'", "':feature:downloads'"):
+for module in ("':app'", "':core'", "':data'", "':domain'", "':playback'", "':feature:live'", "':feature:movies'", "':feature:series'", "':feature:downloads'", "':feature:favorites'", "':feature:search'"):
     check(module in settings, f"required Gradle module missing: {module}")
 check("implementation project(':domain')" in read("data/build.gradle"),
       "Data must depend on Domain")
@@ -60,6 +60,14 @@ check("implementation project(':core')" in app_gradle and
       "Core production code must be built by its own module and composed by App")
 check("../tests/unit/core/java" in read("core/build.gradle"),
       "Core unit tests must be executed by the Core module")
+playback_gradle = read("playback/build.gradle")
+check("project(':playback')" in app_gradle and "../playback/src/main/java" in app_gradle and
+      "java.exclude '**/playback/session/**'" in app_gradle and
+      "../tests/unit/playback/kotlin" in playback_gradle,
+      "Playback session ownership and unit tests must be built by the Playback module")
+for test in ("MainRecoverySession191Test.kt", "PlaybackResources191Test.kt", "PlaybackFeatureSession191Test.kt"):
+    check((ROOT / f"tests/unit/playback/kotlin/com/rabie/tv2/{test}").is_file(),
+          f"Playback module regression test missing: {test}")
 check((ROOT / "tests/unit/core/java/com/rabie/tv2/DiagTest.java").is_file() and
       (ROOT / "tests/unit/core/java/com/rabie/tv2/core/common/diagnostics/DiagPrivacyTest.java").is_file(),
       "Core unit regression tests must live under tests/unit/core")
@@ -75,7 +83,7 @@ for source in sources_under("core/src/main"):
         errors.append(f"Core has an outer-layer dependency: {source.relative_to(ROOT)}")
 check("implementation project(':app')" not in read("data/build.gradle"),
       "Data must never depend on App")
-for module in ("live", "movies", "series", "downloads"):
+for module in ("live", "movies", "series", "downloads", "favorites", "search"):
     feature_gradle = read(f"feature/{module}/build.gradle")
     check("project(':domain')" in feature_gradle,
           f"{module} feature module must depend on Domain")
@@ -166,12 +174,26 @@ for name, owner in (("live", "LiveCatalogueFeature191.kt"), ("movies", "MoviesCa
     module_owner = ROOT / f"feature/{name}/src/main/kotlin/com/rabie/tv2/features/{name}/{owner}"
     check(module_owner.is_file(), f"feature module lacks executable catalogue ownership: {name}")
     check(not (feature_root / name / owner).exists(), f"{name} ownership must not remain in the legacy feature source set")
+check((ROOT / "feature/search/src/main/kotlin/com/rabie/tv2/features/search/SearchFeatureCoordinator191.kt").is_file() and
+      "SearchFeatureCoordinator191<Ch>" in (feature_root / "search/MainSearch.kt").read_text(encoding="utf-8"),
+      "Search feature orchestration must be owned by the search module and used by the screen adapter")
+check((ROOT / "tests/unit/features/search/kotlin/com/rabie/tv2/features/search/SearchFeatureCoordinator191Test.kt").is_file() and
+      "tests/unit/features/search/kotlin" in read("feature/search/build.gradle"),
+      "Search module regression tests must live under tests/unit/features/search")
+check((ROOT / "feature/favorites/src/main/java/com/rabie/tv2/features/favorites/storage/PersonalLibraryPreferences191.kt").is_file() and
+      "tests/unit/features/favorites/kotlin" in read("feature/favorites/build.gradle") and
+      (ROOT / "tests/unit/features/favorites/kotlin/com/rabie/tv2/PersonalLibraryIntegrated191Test.kt").is_file(),
+      "favorites persistence and its behavior-parity tests must be owned by the favorites module")
 check((ROOT / "feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadManagerGateway148.kt").is_file() and
       (ROOT / "feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadPreflight148.kt").is_file(),
       "downloads platform adapters must be owned by the downloads feature module")
 check(not (feature_root / "downloads/core/OfflineDownloadManagerGateway148.kt").exists() and
       not (feature_root / "downloads/core/OfflineDownloadPreflight148.kt").exists(),
       "downloads platform adapters must not remain in the legacy feature source set")
+check("tests/unit/features/downloads/kotlin" in read("feature/downloads/build.gradle") and
+      (ROOT / "tests/unit/features/downloads/kotlin/com/rabie/tv2/features/downloads/core/OfflineDownloadManagerAdapter148Test.kt").is_file() and
+      (ROOT / "tests/unit/features/downloads/kotlin/com/rabie/tv2/OfflineDownloadPreflight148Test.kt").is_file(),
+      "downloads feature regression tests must execute from the downloads Gradle module")
 check((feature_root / "catalogue/CatalogueContentDispatch191.kt").is_file(),
       "shared catalogue must dispatch to the live/movie/series feature owners")
 check((ROOT / "tests/unit/app/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191Test.kt").is_file(),

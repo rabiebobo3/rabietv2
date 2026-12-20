@@ -56,7 +56,7 @@ import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.features.downloads.ui.*
 import com.rabie.tv2.features.sources.servers.*
 import com.rabie.tv2.features.sources.stalker.*
-import com.rabie.tv2.core.storage.PersonalLibraryPreferences191
+import com.rabie.tv2.features.favorites.storage.PersonalLibraryPreferences191
 import com.rabie.tv2.data.sources.*
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.model.ServerRecord
@@ -159,7 +159,7 @@ internal fun MainScreenComposition191.provideBinding_MainDialogs(): MainDialogsS
         object : MainDialogsScope191Actions {
             override fun addDebug(msg: kotlin.String): kotlin.Unit = binding_MainUtils.addDebug(msg = msg)
             override fun databaseSnapshot136(): kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord> = binding_MainUtils.databaseSnapshot136()
-            override fun libraryPreferences191(): com.rabie.tv2.core.storage.PersonalLibraryPreferences191<com.rabie.tv2.domain.model.ChannelRecord> = binding_PersonalLibraryComposition191.libraryPreferences191()
+            override fun libraryPreferences191(): com.rabie.tv2.features.favorites.storage.PersonalLibraryPreferences191<com.rabie.tv2.domain.model.ChannelRecord> = binding_PersonalLibraryComposition191.libraryPreferences191()
             override fun saveSmartCache(): kotlin.Unit = binding_MainSmartCache.saveSmartCache()
             override fun setMode(m: kotlin.String): kotlin.Unit = binding_MainNavigation.setMode(m = m)
             override fun settingsDialogs191(): com.rabie.tv2.presentation.dialogs.ScreenSettingsDialogs191 = binding_MainSettingsDialogEvents191.settingsDialogs191()

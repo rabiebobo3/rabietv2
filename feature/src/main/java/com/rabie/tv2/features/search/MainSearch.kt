@@ -88,7 +88,7 @@ screenViews191.lists.bind(screenViews191.rvI, this@filterSearchUi191.createItemA
 return;
 }
 catalogueScreenState.beginSearch(catalogueScreenState.items)
-val coordinator = com.rabie.tv2.domain.search.CatalogueSearch191<Ch>(searchSession191) {
+val coordinator = SearchFeatureCoordinator191<Ch>(searchSession191) {
     com.rabie.tv2.core.common.diagnostics.Diag.swallowed(it)
 }
 val target = com.rabie.tv2.features.catalogue.CatalogueContentDispatch191.groups(catalogueScreenState.mode, catalogueStore191)

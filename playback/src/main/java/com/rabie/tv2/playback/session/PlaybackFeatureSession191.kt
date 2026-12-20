@@ -16,7 +16,7 @@ import com.rabie.tv2.domain.playback.PlaybackRecovery191
  * a process singleton. Playback coordinators and Android effects are assembled by the composition
  * root around this state owner.
  */
-internal class PlaybackFeatureSession191 {
+class PlaybackFeatureSession191 {
     val session = PlaybackSession191<androidx.media3.exoplayer.ExoPlayer>()
     val commands: PlaybackCommandOwner191 get() = session.commands
     val playerOwner: PlaybackPlayerOwner191<androidx.media3.exoplayer.ExoPlayer> get() = session.players

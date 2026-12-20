@@ -11,7 +11,7 @@ import com.rabie.tv2.domain.account.*
  * Feature packages depend on this contract rather than the Playback feature's concrete resource
  * holder. The concrete implementation remains owned by the Playback session package.
  */
-internal interface PlaybackResourcesAccess191 {
+interface PlaybackResourcesAccess191 {
     val channelReady: Boolean
     val currentCh: ChannelRecord
     var exoPlayer: ExoPlayer?

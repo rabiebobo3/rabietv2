@@ -22,6 +22,8 @@ android {
 
 dependencies {
     api project(':domain')
+    api 'androidx.appcompat:appcompat:1.6.1'
     api 'androidx.recyclerview:recyclerview:1.3.0'
+    api 'com.google.android.gms:play-services-tasks:18.2.0'
     testImplementation 'junit:junit:4.13.2'
 }

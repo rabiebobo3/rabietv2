@@ -8,7 +8,7 @@ import com.rabie.tv2.playback.session.RecoverySessionAccess191
 
 
 /** Stable recovery and rescue state per Activity; never replace during a request. */
-internal class MainRecoverySession191(commands: PlaybackCommandOwner191 = PlaybackCommandOwner191()) : RecoverySessionAccess191 {
+class MainRecoverySession191(commands: PlaybackCommandOwner191 = PlaybackCommandOwner191()) : RecoverySessionAccess191 {
     /** Recovery attempts are generation-scoped to the owning playback session. */
     val playbackRecovery191: PlaybackRecovery191 = PlaybackRecovery191(commands)
     @Volatile override var videoFrameAt135: Long = 0L

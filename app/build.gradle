@@ -68,6 +68,7 @@ android {
         main {
             // The APK remains the Android host; implementation ownership is separated by top-level source areas.
             java.srcDirs = ['src/main/java', '../feature/src/main/java', '../playback/src/main/java']
+            java.exclude '**/playback/session/**'
             manifest.srcFile 'src/main/AndroidManifest.xml'
             res.srcDirs = ['tv/res']
         }
@@ -95,6 +96,9 @@ dependencies {
     implementation project(':feature:movies')
     implementation project(':feature:series')
     implementation project(':feature:downloads')
+    implementation project(':feature:favorites')
+    implementation project(':feature:search')
+    implementation project(':playback')
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.media3:media3-exoplayer:1.2.1'
     implementation 'androidx.media3:media3-ui:1.2.1'

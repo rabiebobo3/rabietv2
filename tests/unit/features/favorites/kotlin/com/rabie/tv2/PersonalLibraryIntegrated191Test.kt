@@ -3,14 +3,12 @@ package com.rabie.tv2
 import android.content.SharedPreferences;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import com.rabie.tv2.core.storage.PersonalLibraryPreferences191;
+import com.rabie.tv2.features.favorites.storage.PersonalLibraryPreferences191;
 import com.rabie.tv2.domain.favorites.PersonalLibrary191;
 import com.rabie.tv2.domain.model.ChannelRecord;
 import java.lang.reflect.Proxy;
 import org.junit.Assert.*;
 import org.junit.Test;
-import com.rabie.tv2.features.main.runtime.*
-import com.rabie.tv2.features.main.ui.*
 
 private class MemoryPreferences191 {
  val values = linkedMapOf<String,String?>()

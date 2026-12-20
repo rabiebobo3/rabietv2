@@ -9,7 +9,7 @@ import com.rabie.tv2.domain.account.*
 import com.rabie.tv2.domain.model.ChannelRecord
 
 /** Android player, surface-transition, lock and HUD resources; scoped to one Activity. */
-internal class MainPlaybackResources191(internal val playerOwner191: PlaybackPlayerOwner191<ExoPlayer> = PlaybackPlayerOwner191()) : PlaybackResourcesAccess191 {
+class MainPlaybackResources191(val playerOwner191: PlaybackPlayerOwner191<ExoPlayer> = PlaybackPlayerOwner191()) : PlaybackResourcesAccess191 {
     /** Compatibility view; the actual active player is owned by PlaybackPlayerOwner191. */
     override var exoPlayer: ExoPlayer?
         get() = playerOwner191.active

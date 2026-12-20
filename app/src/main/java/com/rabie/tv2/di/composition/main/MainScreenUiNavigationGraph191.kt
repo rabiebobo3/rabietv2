@@ -32,7 +32,7 @@ import com.rabie.tv2.features.main.binding.MainUiScope191
 import com.rabie.tv2.features.main.binding.MainUiTaskBindings191Scope191
 import com.rabie.tv2.features.main.binding.MainUtilsScope191
 import com.rabie.tv2.features.downloads.binding.MainDownloadsScope191
-import com.rabie.tv2.core.storage.PersonalLibraryPreferences191
+import com.rabie.tv2.features.favorites.storage.PersonalLibraryPreferences191
 import com.rabie.tv2.presentation.adapters.CatalogueServerAdapter191
 import com.rabie.tv2.presentation.adapters.CatalogueSideAdapter191
 import com.rabie.tv2.presentation.adapters.GroupRowEvents191
