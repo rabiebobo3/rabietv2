@@ -63,6 +63,7 @@ check("../tests/unit/core/java" in read("core/build.gradle"),
 playback_gradle = read("playback/build.gradle")
 check("project(':playback')" in app_gradle and "../playback/src/main/java" in app_gradle and
       "java.exclude '**/playback/session/**'" in app_gradle and
+      "src/main/java/com/rabie/tv2/playback/session" in playback_gradle and
       "../tests/unit/playback/kotlin" in playback_gradle,
       "Playback session ownership and unit tests must be built by the Playback module")
 for test in ("MainRecoverySession191Test.kt", "PlaybackResources191Test.kt", "PlaybackFeatureSession191Test.kt"):

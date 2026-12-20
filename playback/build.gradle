@@ -13,10 +13,7 @@ android {
     }
     kotlinOptions { jvmTarget = '17' }
     sourceSets {
-        main.java {
-            srcDirs = ['src/main/java']
-            include 'com/rabie/tv2/playback/session/**/*.kt'
-        }
+        main.java.srcDirs = ['src/main/java/com/rabie/tv2/playback/session']
         test.java.srcDirs = ['../tests/unit/playback/java', '../tests/unit/playback/kotlin']
     }
     testOptions { unitTests.returnDefaultValues = true }
