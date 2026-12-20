@@ -1,41 +1,119 @@
 #!/usr/bin/env python3
-"""Read-only architecture inventory for RabieTV2 r4.1 -> R5 migration planning."""
+"""Inventory source ownership and Gradle/test coverage for Structure 4.
+
+This is a migration aid, not a compiler-resolved dependency proof. It reports
+feature implementation sources that remain in App's shared source root.
+"""
+from __future__ import annotations
+
+from collections import Counter
 from pathlib import Path
-import re, collections
+import csv
+import re
+
 ROOT = Path(__file__).resolve().parents[1]
-APP = ROOT / 'app/src/main/java/com/rabie/tv2'
+APP = ROOT / "app/src/main/java"
+APP_MAIN = APP / "com/rabie/tv2/features/main"
+FEATURE_ROOT = ROOT / "feature/src/main/java/com/rabie/tv2"
+FEATURE = FEATURE_ROOT / "features"
+TESTS = ROOT / "tests/unit"
+EXTS = {".kt", ".java"}
 
-def read(p):
-    return p.read_text(encoding='utf-8', errors='replace')
 
-sources = [p for p in APP.rglob('*') if p.is_file() and p.suffix in {'.kt', '.java'}]
-feature_files = collections.Counter()
-package_counts = collections.Counter()
-feature_refs = collections.Counter()
-for p in sources:
-    rel = p.relative_to(APP)
-    parts = rel.parts
-    owner = parts[1] if len(parts) > 1 and parts[0] == 'features' else parts[0]
-    feature_files[owner] += 1
-    s = read(p)
-    m = re.search(r'^\s*package\s+([\w.]+)', s, re.M)
-    package_counts[m.group(1) if m else '<missing>'] += 1
-    # Imports are only one signal; same-package references are not visible here.
-    for target in re.findall(r'^\s*import\s+com\.rabie\.tv2\.features\.([\w]+)', s, re.M):
-        if owner != target:
-            feature_refs[(owner, target)] += 1
+def sources(base: Path):
+    return sorted(p for p in base.rglob("*") if p.is_file() and p.suffix in EXTS)
 
-composition = APP / 'application/composition/main/MainScreenComposition191.kt'
-cs = read(composition)
-bindings = re.findall(r'\bbinding_(\w+)\s+by\s+lazy', cs)
-providers = re.findall(r'provideBinding_(\w+)\s*\(', cs)
 
-print('RABIE_TV2_R5_ARCHITECTURE_INVENTORY')
-print(f'app_source_files={len(sources)}')
-print(f'app_package_names={dict(package_counts)}')
-print(f'feature_file_counts={dict(sorted(feature_files.items()))}')
-print(f'main_composition_lines={len(cs.splitlines())}')
-print(f'main_composition_binding_properties={len(bindings)}')
-print(f'main_composition_provider_references={len(providers)}')
-print(f'explicit_cross_feature_imports={dict(feature_refs)}')
-print('NOTE: imports do not detect same-package coupling; do not interpret zero as zero runtime coupling.')
+def main():
+    app_files = sources(APP)
+    shared_feature_files = sources(FEATURE)
+    package_counts = Counter(p.relative_to(FEATURE).parts[0] for p in shared_feature_files)
+    feature_module_dirs = {
+        p.name for p in (ROOT / "feature").iterdir()
+        if p.is_dir() and (p / "build.gradle").is_file()
+    }
+    packages = sorted(set(package_counts) | feature_module_dirs)
+    rows = []
+    for package in packages:
+        count = package_counts[package]
+        module = f":feature:{package}" if package in feature_module_dirs else "—"
+        if package == "main":
+            status = "App-host composition; lives in app source"
+        elif package in feature_module_dirs and count:
+            module_count = len(sources(ROOT / "feature" / package / "src/main"))
+            status = f"Partial extraction only: {count} remain in App source; module owns {module_count}"
+        elif package in feature_module_dirs:
+            module_count = len(sources(ROOT / "feature" / package / "src/main"))
+            status = f"No shared files remain; module owns {module_count} (review functional completeness)"
+        else:
+            status = f"No Gradle module; {count} files remain in App shared source"
+        rows.append((package, count, module, status))
+
+    composition = APP / "com/rabie/tv2/di/composition/main/MainScreenComposition191.kt"
+    if not composition.is_file():
+        raise SystemExit(f"Main composition source missing: {composition.relative_to(ROOT)}")
+    composition_text = composition.read_text(encoding="utf-8", errors="replace")
+    binding_names = set(re.findall(r"provideBinding_(\w+)\s*\(", composition_text))
+
+    test_counts = Counter()
+    for path in sources(TESTS):
+        rel = path.relative_to(TESTS)
+        owner = rel.parts[0] if rel.parts else "unknown"
+        if owner == "features" and len(rel.parts) > 1:
+            owner += "/" + rel.parts[1]
+        test_counts[owner] += 1
+
+    graph_path = ROOT / "docs/generated/R5-FEATURE-DEPENDENCY-GRAPH.csv"
+    graph_rows = 0
+    if graph_path.is_file():
+        with graph_path.open(encoding="utf-8", newline="") as f:
+            graph_rows = sum(1 for _ in csv.DictReader(f))
+
+    feature_root_sources = sources(FEATURE_ROOT)
+    nonfeature_shared = [p for p in feature_root_sources if not p.is_relative_to(FEATURE)]
+    lines = [
+        "# Structure 4 — source ownership inventory",
+        "",
+        "Generated by `python3 tools/r5_architecture_inventory.py`.",
+        "",
+        "> Counts are Kotlin/Java files. Package ownership is not the same as Gradle isolation; the App source set still compiles the shared feature tree.",
+        "",
+        "## Current source counts",
+        "",
+        f"- App source tree (includes the relocated `features/main` composition): **{len(app_files)}** files.",
+        f"- Feature implementation still in shared `feature/src/main/java/.../features`: **{len(shared_feature_files)}** files.",
+        f"- Other non-feature sources still under `feature/src/main/java/com/rabie/tv2`: **{len(nonfeature_shared)}** files.",
+        f"- Main-screen composition provider references: **{len(binding_names)}**.",
+        f"- Lexical dependency graph rows: **{graph_rows}** (evidence only, not compiler-resolved edges).",
+        "",
+        "## Feature-package to module coverage",
+        "",
+        "| Package | Shared App-source files | Module | Current state |",
+        "|---|---:|---|---|",
+    ]
+    for package, count, module, status in rows:
+        lines.append(f"| `{package}` | {count} | `{module}` | {status} |")
+    lines += ["", "## Unit-test ownership", "", "| Test owner | Kotlin/Java tests |", "|---|---:|"]
+    for owner, count in sorted(test_counts.items()):
+        lines.append(f"| `{owner}` | {count} |")
+    lines += [
+        "",
+        "## Extraction acceptance rule",
+        "",
+        "A package is not considered extracted merely because a directory or Gradle module exists. Extraction is complete only when production sources have one build owner, App no longer compiles that feature implementation, dependencies point inward through explicit contracts, and the feature's tests run from the same owner.",
+        "",
+        "`MainActivity`, DI, navigation, and Activity/Lifecycle adapters are host/composition concerns and may remain in `:app`. Feature policies, storage adapters, presentation implementations, and their tests should have explicit owners without reverse dependencies on the App host.",
+        "",
+    ]
+    out = ROOT / "docs/generated/STRUCTURE-4-OWNERSHIP-INVENTORY.md"
+    out.write_text("\n".join(lines), encoding="utf-8")
+    print(f"STRUCTURE4_OWNERSHIP_INVENTORY_PASS app={len(app_files)} shared_feature={len(shared_feature_files)} packages={len(packages)} bindings={len(binding_names)} graph_rows={graph_rows}")
+    print(f"Non-feature files under shared feature root: {len(nonfeature_shared)}")
+    print(f"Unit-test owners: {dict(sorted(test_counts.items()))}")
+    print(f"Report: {out.relative_to(ROOT)}")
+    for package, count, module, status in rows:
+        print(f"{package}: {count} shared files; {module}; {status}")
+
+
+if __name__ == "__main__":
+    main()

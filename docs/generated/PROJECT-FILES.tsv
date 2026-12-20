@@ -34,7 +34,50 @@ app/src/main/java/com/rabie/tv2/di/composition/main/StalkerHttpTransportAdapter1
 app/src/main/java/com/rabie/tv2/di/composition/main/StalkerSeriesDataAdapter191.kt	app / di
 app/src/main/java/com/rabie/tv2/di/composition/main/StalkerSessionDecoderAdapter191.kt	app / di
 app/src/main/java/com/rabie/tv2/di/composition/main/XtreamDataPortAdapter191.kt	app / di
-app/src/main/java/com/rabie/tv2/features/home/HomeActivity.kt	app / features
+app/src/main/java/com/rabie/tv2/features/home/HomeActivity.kt	app / host-composition / home
+app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/README.md	app resources/configuration
+app/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterComposition191Scope191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterEvents191Scope191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/binding/MainBootstrap191Scope191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/binding/MainDialogsScope191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/binding/MainInput191Scope191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/binding/MainLifecycle191Scope191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/binding/MainLiveWatch191Scope191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/binding/MainRemote191Scope191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/binding/MainSettingsDialogEvents191Scope191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/binding/MainSurfaceCoordinator191Scope191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/binding/MainSurfaceScope191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/binding/MainUiScope191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/binding/MainUiTaskBindings191Scope191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/binding/MainUtilsScope191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/navigation/MainBrowseProjection191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/navigation/MainNavigation.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/runtime/MainBootstrap191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/runtime/MainInput191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/runtime/MainLifecycle191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/runtime/MainLiveWatch191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/runtime/MainPortalComposition191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/runtime/MainRemote191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/runtime/MainSourceCancellation191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/runtime/MainSourceComposition191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/runtime/MainUiTaskBindings191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/ui/MainAdapterComposition191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/ui/MainAdapterEvents191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/ui/MainDialogs.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/ui/MainSettingsDialogEvents191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/ui/MainSurface.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/ui/MainSurfaceCoordinator191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiEvents191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiFloatingText191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiInit191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiLoading191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiSidePanel191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiSystem191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiWidgets191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiZap191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/util/MainStatics.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/util/MainUtils.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/navigation/BackRoute154.java	app / navigation
 app/src/main/java/com/rabie/tv2/navigation/ExitConfirm154.kt	app / navigation
 app/src/main/java/com/rabie/tv2/presentation/README.md	app resources/configuration
@@ -291,49 +334,6 @@ feature/src/main/java/com/rabie/tv2/features/login/LoginNotifications191.kt	feat
 feature/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt	feature / login
 feature/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt	feature / login
 feature/src/main/java/com/rabie/tv2/features/login/README.md	feature resources/configuration
-feature/src/main/java/com/rabie/tv2/features/main/MainActivity.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/README.md	feature resources/configuration
-feature/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterComposition191Scope191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterEvents191Scope191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/binding/MainBootstrap191Scope191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/binding/MainDialogsScope191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/binding/MainInput191Scope191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/binding/MainLifecycle191Scope191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/binding/MainLiveWatch191Scope191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/binding/MainRemote191Scope191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/binding/MainSettingsDialogEvents191Scope191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/binding/MainSurfaceCoordinator191Scope191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/binding/MainSurfaceScope191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/binding/MainUiScope191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/binding/MainUiTaskBindings191Scope191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/binding/MainUtilsScope191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/navigation/MainBrowseProjection191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/navigation/MainNavigation.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/runtime/MainBootstrap191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/runtime/MainInput191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/runtime/MainLifecycle191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/runtime/MainLiveWatch191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/runtime/MainPortalComposition191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/runtime/MainRemote191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/runtime/MainSourceCancellation191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/runtime/MainSourceComposition191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/runtime/MainUiTaskBindings191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/ui/MainAdapterComposition191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/ui/MainAdapterEvents191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/ui/MainDialogs.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/ui/MainSettingsDialogEvents191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/ui/MainSurface.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/ui/MainSurfaceCoordinator191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiEvents191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiFloatingText191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiInit191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiLoading191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiSidePanel191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiSystem191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiWidgets191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiZap191.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/util/MainStatics.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/main/util/MainUtils.kt	feature / main
 feature/src/main/java/com/rabie/tv2/features/movies/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/player/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/player/binding/MainFreezeGuard191Scope191.kt	feature / player

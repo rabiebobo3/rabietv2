@@ -177,8 +177,13 @@ required_features = {
 actual_features = {p.name for p in feature_root.iterdir() if p.is_dir()} if feature_root.exists() else set()
 actual_features.update(name for name in ("live", "movies", "series")
                        if (ROOT / f"feature/{name}/build.gradle").is_file())
+main_host = ROOT / "app/src/main/java/com/rabie/tv2/features/main"
+if main_host.is_dir():
+    actual_features.add("main")
 check(actual_features == required_features,
       f"feature ownership roots changed: expected={sorted(required_features)} actual={sorted(actual_features)}")
+check(main_host.is_dir() and not (feature_root / "main").exists(),
+      "Main screen composition, Activity, and binding runtime must be owned by the App host")
 for name, owner in (("live", "LiveCatalogueFeature191.kt"), ("movies", "MoviesCatalogueFeature191.kt"), ("series", "SeriesCatalogueFeature191.kt")):
     module_owner = ROOT / f"feature/{name}/src/main/kotlin/com/rabie/tv2/features/{name}/{owner}"
     check(module_owner.is_file(), f"feature module lacks executable catalogue ownership: {name}")

@@ -18,7 +18,7 @@ RabieTV2/
 
 | المسار في الشجرة المطلوبة | موقع التنفيذ الحالي |
 |---|---|
-| `app/application` | `app/src/main/java/com/rabie/tv2/application` و`di/composition` |
+| `app/application`, host composition | `app/src/main/java/com/rabie/tv2/application`, `di/composition`، و`features/main` (نُقلت شاشة Main وعقود الربط/runtime إليها؛ ليست ميزة مستقلة قابلة للفصل عن Activity بعد) |
 | `app/navigation`, `presentation`, `tv` | `app/src/main/java/.../navigation`, `presentation` و`app/tv/res` |
 | `core/common`, `network`, `storage`, `settings` | `core/src/main/java/com/rabie/tv2/core/*`، مبنية ومختبرة ضمن `:core` |
 | Android `lifecycle`/Activity host adapters | `app/src/main/java/com/rabie/tv2/core/lifecycle/*`؛ تبقى في composition host لأنها تعتمد على LifecycleOwner/Activity Result وAppCompat |

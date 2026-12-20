@@ -55,7 +55,7 @@ def scan(path):
             depth-=1
         i+=1
     return props,funs,classes
-props,funs,classes=scan('feature/src/main/java/com/rabie/tv2/features/main/MainActivity.kt')
+props,funs,classes=scan('app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt')
 cat={'lateinit':[], 'delegated':[], 'accessor':[], 'backing':[]}
 vol=0
 for name,mods,tail,nxt in props:

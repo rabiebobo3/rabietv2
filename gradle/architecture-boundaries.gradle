@@ -90,12 +90,17 @@ tasks.register('verifyMainScreenArchitecture') {
     description = 'Rejects Activity feature extensions and implicit whole-screen binding dependencies.'
     doLast {
         def base = file('../feature/src/main/java/com/rabie/tv2')
-        def scopes = fileTree(new File(base, 'features')) { include '**/binding/*Scope191.kt' }.files
-        if (scopes.size() != 54) throw new GradleException('Expected 54 feature-owned binding contracts, got ' + scopes.size())
+        def appBase = file('../app/src/main/java/com/rabie/tv2')
+        def appMain = new File(appBase, 'features/main')
+        def scopes = (fileTree(new File(base, 'features')) { include '**/binding/*Scope191.kt' }.files +
+                      fileTree(new File(appMain, 'binding')) { include '*Scope191.kt' }.files).unique()
+        if (scopes.size() != 54) throw new GradleException('Expected 54 feature-owned binding contracts across feature owners and App composition, got ' + scopes.size())
         scopes.each { f ->
             def source = f.getText('UTF-8')
             def own = f.name.replace('.kt', '')
-            def parts = base.toPath().relativize(f.toPath()).toString().split('/')
+            def parts = f.toPath().startsWith(base.toPath())
+                ? base.toPath().relativize(f.toPath()).toString().split('/')
+                : java.nio.file.Paths.get('features/main').resolve(appMain.toPath().relativize(f.toPath())).toString().replace('\\\\', '/').split('/')
             if (parts.length != 4 || parts[0] != 'features' || parts[2] != 'binding') throw new GradleException('Binding contract outside feature binding owner: ' + f)
             def expectedPackage = 'com.rabie.tv2.features.' + parts[1] + '.binding'
             def packageMatch = source =~ /(?m)^package\s+([\w.]+)\s*$/
@@ -108,15 +113,18 @@ tasks.register('verifyMainScreenArchitecture') {
         }
         def methods = []
         def featureFiles = fileTree(base) { include '**/*.kt' }.files
+        def appMainFiles = fileTree(appMain) { include '**/*.kt' }.files
         def playbackRoot = rootProject.file('playback/src/main/java/com/rabie/tv2')
         def playbackFiles = fileTree(playbackRoot) { include '**/*.kt' }.files
-        (featureFiles + playbackFiles).each { f ->
+        (featureFiles + appMainFiles + playbackFiles).each { f ->
             def source = f.getText('UTF-8')
             if (source =~ /\bfun\s+MainActivity\s*\./) throw new GradleException('Activity feature extension returned: ' + f)
             (source =~ /\bfun\s+(\w+Scope191)\s*\.\s*(\w+)/).each { match ->
                 def relative = f.toPath().startsWith(playbackRoot.toPath())
                     ? 'playback/' + playbackRoot.toPath().relativize(f.toPath()).toString().replace('\\', '/')
-                    : base.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+                    : f.toPath().startsWith(appMain.toPath())
+                        ? 'features/main/' + appMain.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+                        : base.toPath().relativize(f.toPath()).toString().replace('\\', '/')
                 methods.add(relative + ':' + match[1] + '.' + match[2])
             }
             if (source =~ /\bfun\s+\w+Scope191\s*\./) {

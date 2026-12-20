@@ -30,6 +30,8 @@ def owner(path):
     if area == 'core':
         return 'core / ' + (tail[1] if len(tail) > 1 and tail[0] == 'core' else tail[0] if tail else 'shared')
     if area == 'app':
+        if len(tail) > 1 and tail[0] == 'features':
+            return 'app / host-composition / ' + tail[1]
         return 'app / ' + (tail[0] if tail else 'shared')
     raise ValueError('Unknown source area: ' + str(path))
 
