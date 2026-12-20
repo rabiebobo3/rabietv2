@@ -16,7 +16,7 @@ class StalkerLiveCatalogueLoad191Test {
         decode: (String) -> Unit = {},
         failures: (Exception) -> Unit = {},
         complete: () -> Unit,
-        dispatch: (java.util.function.Consumer<String>, Runnable) -> Unit,
+        dispatch: (Callback191<String>, Runnable) -> Unit,
     ) = StalkerLiveCatalogueLoad191.run(
         { current() },
         { ok, err -> dispatch(ok, err) },

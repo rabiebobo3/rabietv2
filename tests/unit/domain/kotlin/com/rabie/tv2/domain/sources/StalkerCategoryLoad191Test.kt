@@ -8,7 +8,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
-import java.util.function.Consumer
+import com.rabie.tv2.domain.sources.Callback191
 
 class StalkerCategoryLoad191Test {
     @Test
@@ -24,7 +24,7 @@ class StalkerCategoryLoad191Test {
                 onError.run()
             },
             { decodes.incrementAndGet() },
-            Consumer { failures.incrementAndGet() },
+            Callback191 { failures.incrementAndGet() },
             Runnable { completes.incrementAndGet() }
         )
         assertEquals(1, decodes.get())
@@ -44,7 +44,7 @@ class StalkerCategoryLoad191Test {
                 onError.run()
             },
             { decodes.incrementAndGet() },
-            Consumer { },
+            Callback191 { },
             Runnable { completes.incrementAndGet() }
         )
         assertEquals(0, decodes.get())
@@ -59,7 +59,7 @@ class StalkerCategoryLoad191Test {
             { true },
             { onSuccess, _ -> onSuccess.accept("bad") },
             { throw IllegalStateException("bad json") },
-            Consumer { failures.incrementAndGet() },
+            Callback191 { failures.incrementAndGet() },
             Runnable { completes.incrementAndGet() }
         )
         assertEquals(1, failures.get())
@@ -73,7 +73,7 @@ class StalkerCategoryLoad191Test {
             { true },
             { _, _ -> throw RuntimeException("transport failed") },
             { },
-            Consumer { },
+            Callback191 { },
             Runnable { completes.incrementAndGet() }
         )
         assertEquals(1, completes.get())
@@ -87,7 +87,7 @@ class StalkerCategoryLoad191Test {
                 { true },
                 { onSuccess, _ -> onSuccess.accept("ok") },
                 { },
-                Consumer { },
+                Callback191 { },
                 Runnable {
                     completes.incrementAndGet()
                     throw IllegalArgumentException("downstream boom")
@@ -120,7 +120,7 @@ class StalkerCategoryLoad191Test {
                         done.await(5, TimeUnit.SECONDS)
                     },
                     { decodes.incrementAndGet() },
-                    Consumer { },
+                    Callback191 { },
                     Runnable { completes.incrementAndGet() }
                 )
                 assertEquals(1, completes.get())
