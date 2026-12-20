@@ -73,10 +73,21 @@ jobs:
         run: |
           python3 - "$RUNNER_TEMP/gradle-debug-build.log" <<'PY'
           import pathlib
+          import re
           import sys
 
           log = pathlib.Path(sys.argv[1]).read_text(errors="replace").splitlines()
-          excerpt = "\n".join(log[-60:])
+          diagnostics = [line for line in log if re.search(
+              r"(^e: |error:|FAILURE:|What went wrong|Execution failed|> Task .* FAILED|Could not)",
+              line,
+              re.IGNORECASE,
+          )]
+          excerpt = "\n".join([
+              "--- compiler/build diagnostics ---",
+              *diagnostics[-120:],
+              "--- final Gradle output ---",
+              *log[-20:],
+          ])
           excerpt = excerpt.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
           print(f"::error title=Gradle debug build failure excerpt::{excerpt[:50000]}")
           PY
