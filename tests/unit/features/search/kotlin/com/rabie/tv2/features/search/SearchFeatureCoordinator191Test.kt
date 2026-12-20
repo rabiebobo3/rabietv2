@@ -9,7 +9,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SearchFeatureCoordinator191Test {
-    private fun record(name: String, parent: String? = "root") = ChannelRecord().also {
+    private fun record(name: String, parent: String = "root") = ChannelRecord().also {
         it.n = name
         it.pid = parent
     }
