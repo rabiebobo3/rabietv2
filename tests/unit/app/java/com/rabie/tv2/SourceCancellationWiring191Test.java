@@ -87,7 +87,8 @@ public class SourceCancellationWiring191Test {
         assertTrue(sourceSession.contains("val requests = SourceRequests191()"));
         assertFalse(a.contains("val sourceRequests191"));
         String owner = read(new File(appJava(), "com/rabie/tv2/features/sources/servers/SourceRequests191.kt"));
-        assertTrue(owner.contains("val generations = RequestGenerations191()"));
+        assertTrue(owner.contains("val coordinator = SourceRequestCoordinator191()"));
+        assertTrue(owner.contains("val generations get() = coordinator.generations()"));
         int at = -1;
         for (String queue : new String[]{"requestQueue", "portalRequestQueue", "stalkerPageRequestQueue"}) {
             int index = owner.indexOf(queue + ".cancelAll(requestTag)");

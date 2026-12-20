@@ -190,17 +190,35 @@ jobs:
           python3 - "$RUNNER_TEMP/gradle-unit-tests.log" <<'PY'
           import pathlib
           import sys
+          import xml.etree.ElementTree as ET
 
           log_path = pathlib.Path(sys.argv[1])
-          try:
-              lines = log_path.read_text(errors='replace').splitlines()
-          except Exception as error:
-              lines = [f'Unable to read Gradle unit-test log at {log_path}: {error}']
-          markers = ('FAILURE:', 'What went wrong', 'Execution failed', '> Task ', 'e: ', 'FAILED', 'failed')
-          selected = [line for line in lines if any(marker in line for marker in markers)]
-          excerpt = '\n'.join(selected[-30:] if selected else lines[-60:])
-          excerpt = excerpt.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
-          print(f'::warning title=Unit test failure summary::{excerpt[:3500]}')
+          failures = []
+          for report in pathlib.Path('.').glob('**/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              try:
+                  root = ET.parse(report).getroot()
+                  for case in root.iter('testcase'):
+                      failure = case.find('failure')
+                      if failure is None:
+                          failure = case.find('error')
+                      if failure is not None:
+                          detail = (failure.get('message') or '').strip()
+                          trace = (failure.text or '').strip().splitlines()
+                          failures.append(f"{case.get('classname')}#{case.get('name')}: {detail}" + chr(10) + chr(10).join(trace[:12]))
+              except Exception as error:
+                  failures.append(f'Unable to parse {report}: {error}')
+          if failures:
+              excerpt = (chr(10) * 2).join(failures)
+          else:
+              try:
+                  lines = log_path.read_text(errors='replace').splitlines()
+              except Exception as error:
+                  lines = [f'Unable to read Gradle unit-test log at {log_path}: {error}']
+              markers = ('FAILURE:', 'What went wrong', 'Execution failed', '> Task ', 'e: ', 'FAILED', 'failed')
+              selected = [line for line in lines if any(marker in line for marker in markers)]
+              excerpt = chr(10).join(selected[-30:] if selected else lines[-60:])
+          excerpt = excerpt.replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A')
+          print(f'::warning title=Unit test failure summary::{excerpt[:14000]}')
           PY
 
       # Release مع R8: موقّع بمفتاح CI المؤقت (ليس مفتاحك الأصلي)

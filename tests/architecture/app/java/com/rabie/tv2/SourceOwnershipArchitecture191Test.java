@@ -47,7 +47,7 @@ public class SourceOwnershipArchitecture191Test {
         assertTrue(text.contains("sourceRequests191.playlist.cancelCurrent()"));
         String m3u = source("features/sources/m3u/MainM3u.kt");
         assertTrue(m3u.contains("sourceRequests191.coordinator.beginM3uPlaylist"));
-        assertTrue(m3u.contains("sourceRequests191.generations.issueM3uPlaylist()"));
-        assertTrue(m3u.contains("sourceRequests191.generations.m3uPlaylist"));
+        assertTrue(m3u.contains("request.attachCancellation"));
+        assertTrue(m3u.contains("request.complete()"));
     }
 }

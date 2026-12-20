@@ -61,7 +61,8 @@ public class ScreenOwnershipCompletion191Test {
     @Test public void lifecycleClosesOwnedCallbackQueueAndDialogs() throws Exception {
         String lifecycle = read("features/main/runtime/MainLifecycle191.kt");
         assertTrue(lifecycle.contains("screen.uiTasks191.close()"));
-        assertTrue(read("di/composition/main/MainScreenComposition191.kt").contains("serverScreen191.close()"));
+        assertTrue(read("di/composition/main/MainScreenComposition191.kt").contains("featureSessions191.close()"));
+        assertTrue(read("features/sources/session/SourceFeatureSession191.kt").contains("screenResources.close()"));
         assertTrue(read("features/main/MainActivity.kt").contains("screen.destroy { super.onDestroy() }"));
         String scope = read("core/common/ui/tasks/MainUiTasks191.kt");
         assertTrue(scope.contains("handler.removeCallbacksAndMessages(null)"));
