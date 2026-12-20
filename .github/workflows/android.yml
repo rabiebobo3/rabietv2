@@ -190,36 +190,15 @@ jobs:
           python3 - "$RUNNER_TEMP/gradle-unit-tests.log" <<'PY'
           import pathlib
           import sys
-          import xml.etree.ElementTree as ET
-
-          failures = []
-          for report in pathlib.Path('.').glob('**/build/test-results/**/*.xml'):
-              try:
-                  root = ET.parse(report).getroot()
-              except ET.ParseError:
-                  continue
-              for case in root.iter('testcase'):
-                  for issue in list(case.findall('failure')) + list(case.findall('error')):
-                      detail = issue.get('message') or ''.join(issue.itertext()).splitlines()[0:1]
-                      if isinstance(detail, list):
-                          detail = ' '.join(detail)
-                      failures.append((case.get('classname', '?'), case.get('name', '?'), str(detail)))
 
           log_path = pathlib.Path(sys.argv[1])
           try:
-              log = log_path.read_text(errors='replace').splitlines()
-          except OSError as error:
-              log = [f'Unable to read Gradle unit-test log at {log_path}: {error}']
-          excerpt_lines = [f'Failed test cases: {len(failures)}']
-          for classname, name, detail in failures[:10]:
-              excerpt_lines.append(f'{classname} > {name}: {detail[:240]}')
-          if not failures:
-              excerpt_lines.extend(line for line in log if any(
-                  marker in line for marker in ('FAILURE:', 'What went wrong', 'Execution failed', '> Task ', 'e: ')
-              )[-25:])
-              if len(excerpt_lines) == 1:
-                  excerpt_lines.extend(log[-60:])
-          excerpt = '\n'.join(excerpt_lines)
+              lines = log_path.read_text(errors='replace').splitlines()
+          except Exception as error:
+              lines = [f'Unable to read Gradle unit-test log at {log_path}: {error}']
+          markers = ('FAILURE:', 'What went wrong', 'Execution failed', '> Task ', 'e: ', 'FAILED', 'failed')
+          selected = [line for line in lines if any(marker in line for marker in markers)]
+          excerpt = '\n'.join(selected[-30:] if selected else lines[-60:])
           excerpt = excerpt.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
           print(f'::warning title=Unit test failure summary::{excerpt[:3500]}')
           PY
