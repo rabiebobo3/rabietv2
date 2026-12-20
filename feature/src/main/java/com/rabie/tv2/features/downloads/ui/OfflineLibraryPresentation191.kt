@@ -11,8 +11,8 @@ import android.os.*;
 import android.view.*;
 import android.widget.*;
 import com.rabie.tv2.application.*
-import com.rabie.tv2.core.common.ui.AndroidWindowContext191
-import com.rabie.tv2.core.common.ui.AndroidWindowHost191
+import com.rabie.tv2.core.lifecycle.AndroidWindowContext191
+import com.rabie.tv2.core.lifecycle.AndroidWindowHost191
 import com.rabie.tv2.features.downloads.core.OfflineDownloads148
 import com.rabie.tv2.domain.downloads.OfflinePolicy148
 import com.rabie.tv2.domain.downloads.OfflineDownloadStatus191

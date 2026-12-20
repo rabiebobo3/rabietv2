@@ -8,8 +8,8 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import com.rabie.tv2.core.common.ui.AndroidWindowContext191
-import com.rabie.tv2.core.common.ui.AndroidWindowHost191
+import com.rabie.tv2.core.lifecycle.AndroidWindowContext191
+import com.rabie.tv2.core.lifecycle.AndroidWindowHost191
 import com.rabie.tv2.core.common.diagnostics.Diag
 
 /**

@@ -1,6 +1,6 @@
 package com.rabie.tv2.features.updates
-import com.rabie.tv2.core.common.ui.AndroidWindowContext191
-import com.rabie.tv2.core.common.ui.AndroidWindowHost191
+import com.rabie.tv2.core.lifecycle.AndroidWindowContext191
+import com.rabie.tv2.core.lifecycle.AndroidWindowHost191
 import com.rabie.tv2.features.main.runtime.*
 /** Continuations are update-flow events, not nested types owned by the login Activity. */
 internal fun interface LoginContinuation191 { fun run() }
