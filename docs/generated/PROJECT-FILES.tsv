@@ -487,6 +487,7 @@ domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaRelayHeaderPolicy191.java	dom
 domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaSoapPolicy191.java	domain / dlna
 domain/src/main/java/com/rabie/tv2/domain/dlna/MovieXmlPolicy191.java	domain / dlna
 domain/src/main/java/com/rabie/tv2/domain/search/ChannelNameCleaner191.kt	domain / search
+domain/src/main/java/com/rabie/tv2/domain/sources/Callback191.java	domain / sources
 domain/src/main/java/com/rabie/tv2/domain/sources/RequestGenerations191.java	domain / sources
 domain/src/main/java/com/rabie/tv2/domain/sources/ServerReachabilityProbe191.kt	domain / sources
 domain/src/main/java/com/rabie/tv2/domain/sources/SourceCancellation191.java	domain / sources

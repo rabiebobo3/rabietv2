@@ -1,7 +1,6 @@
 package com.rabie.tv2.domain.sources;
 
 import java.util.function.BooleanSupplier;
-import java.util.function.Consumer;
 
 /**
  * Domain owner of the terminal lifecycle of ONE Stalker category fetch (live genres, movie
@@ -20,7 +19,7 @@ public final class StalkerCategoryLoad191 {
     private StalkerCategoryLoad191() { }
 
     public interface Dispatch {
-        void send(Consumer<String> onSuccess, Runnable onError) throws Exception;
+        void send(Callback191<String> onSuccess, Runnable onError) throws Exception;
     }
 
     public interface Decoder {
@@ -31,7 +30,7 @@ public final class StalkerCategoryLoad191 {
             BooleanSupplier current,
             Dispatch dispatch,
             Decoder decoder,
-            Consumer<Exception> onDecodeFailure,
+            Callback191<Exception> onDecodeFailure,
             Runnable onComplete) throws Exception {
         if (current == null) throw new NullPointerException("current");
         if (dispatch == null) throw new NullPointerException("dispatch");
