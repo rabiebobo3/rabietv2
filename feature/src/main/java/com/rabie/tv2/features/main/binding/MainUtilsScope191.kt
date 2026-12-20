@@ -1,6 +1,6 @@
 package com.rabie.tv2.features.main.binding
 
-import com.rabie.tv2.core.common.ui.AndroidBindingContext191
+import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
 import com.rabie.tv2.domain.catalogue.CatalogueStore191
 import com.rabie.tv2.domain.model.ChannelRecord

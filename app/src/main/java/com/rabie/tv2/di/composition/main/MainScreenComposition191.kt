@@ -33,7 +33,7 @@ import com.rabie.tv2.domain.model.ServerRecord;
 import java.io.*;
 import java.util.*;
 import com.rabie.tv2.core.common.memory.*
-import com.rabie.tv2.core.common.ui.AndroidBindingContext191
+import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
 import com.rabie.tv2.core.common.ui.BindingCache191
 import com.rabie.tv2.features.catalogue.screen.*

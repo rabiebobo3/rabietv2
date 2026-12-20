@@ -12,7 +12,7 @@ import androidx.media3.common.*;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.ui.PlayerView;
 import com.rabie.tv2.application.*
-import com.rabie.tv2.core.common.ui.AndroidBindingContext191
+import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
 import com.rabie.tv2.features.downloads.core.OfflineDownloads148
 import com.rabie.tv2.domain.downloads.OfflinePlaybackFormat191

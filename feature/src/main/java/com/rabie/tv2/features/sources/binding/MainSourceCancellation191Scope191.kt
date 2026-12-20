@@ -1,6 +1,6 @@
 package com.rabie.tv2.features.sources.binding
 
-import com.rabie.tv2.core.common.ui.AndroidBindingContext191
+import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
 import com.rabie.tv2.features.sources.servers.SourceRequests191
 import com.rabie.tv2.domain.search.SearchSession191

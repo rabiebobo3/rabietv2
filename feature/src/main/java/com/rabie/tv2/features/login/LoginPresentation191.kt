@@ -25,7 +25,7 @@ import androidx.appcompat.app.AlertDialog;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.application.CrashGuard
 import com.rabie.tv2.navigation.ExitConfirm154
-import com.rabie.tv2.core.common.ui.AndroidBindingContext191
+import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
 import com.rabie.tv2.features.home.HomeActivity
 import com.rabie.tv2.features.main.runtime.*
