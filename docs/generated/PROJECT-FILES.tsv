@@ -257,8 +257,6 @@ feature/src/main/java/com/rabie/tv2/features/dlna/movie/MovieXml174.java	feature
 feature/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt	feature / dlna
 feature/src/main/java/com/rabie/tv2/features/downloads/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/downloads/binding/MainDownloadsScope191.kt	feature / downloads
-feature/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadManagerGateway148.kt	feature / downloads
-feature/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadPreflight148.kt	feature / downloads
 feature/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloads148.kt	feature / downloads
 feature/src/main/java/com/rabie/tv2/features/downloads/core/OfflineRecordStore148.kt	feature / downloads
 feature/src/main/java/com/rabie/tv2/features/downloads/ui/MainDownloads.kt	feature / downloads
@@ -286,7 +284,6 @@ feature/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt	feature 
 feature/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt	feature / home
 feature/src/main/java/com/rabie/tv2/features/home/HomeRows191.kt	feature / home
 feature/src/main/java/com/rabie/tv2/features/home/README.md	feature resources/configuration
-feature/src/main/java/com/rabie/tv2/features/live/LiveCatalogueFeature191.kt	feature / live
 feature/src/main/java/com/rabie/tv2/features/live/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt	feature / login
 feature/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt	feature / login
@@ -338,7 +335,6 @@ feature/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiWidgets191.kt	
 feature/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiZap191.kt	feature / main
 feature/src/main/java/com/rabie/tv2/features/main/util/MainStatics.kt	feature / main
 feature/src/main/java/com/rabie/tv2/features/main/util/MainUtils.kt	feature / main
-feature/src/main/java/com/rabie/tv2/features/movies/MoviesCatalogueFeature191.kt	feature / movies
 feature/src/main/java/com/rabie/tv2/features/movies/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/player/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/player/binding/MainFreezeGuard191Scope191.kt	feature / player
@@ -366,7 +362,6 @@ feature/src/main/java/com/rabie/tv2/features/player/player/MainQualityTools.kt	f
 feature/src/main/java/com/rabie/tv2/features/search/MainSearch.kt	feature / search
 feature/src/main/java/com/rabie/tv2/features/search/binding/MainSearchScope191.kt	feature / search
 feature/src/main/java/com/rabie/tv2/features/series/README.md	feature resources/configuration
-feature/src/main/java/com/rabie/tv2/features/series/SeriesCatalogueFeature191.kt	feature / series
 feature/src/main/java/com/rabie/tv2/features/sources/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt	feature / sources
 feature/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt	feature / sources
@@ -420,6 +415,11 @@ feature/src/main/java/com/rabie/tv2/features/updates/HomeActivityUpdates.kt	feat
 feature/src/main/java/com/rabie/tv2/features/updates/LoginActivityUpdates.kt	feature / updates
 feature/src/main/java/com/rabie/tv2/features/updates/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt	feature / updates
+feature/live/src/main/kotlin/com/rabie/tv2/features/live/LiveCatalogueFeature191.kt	feature / live
+feature/movies/src/main/kotlin/com/rabie/tv2/features/movies/MoviesCatalogueFeature191.kt	feature / movies
+feature/series/src/main/kotlin/com/rabie/tv2/features/series/SeriesCatalogueFeature191.kt	feature / series
+feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadManagerGateway148.kt	feature / downloads
+feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadPreflight148.kt	feature / downloads
 playback/src/main/java/com/rabie/tv2/playback/commands/PlaybackStartAdapter191.kt	playback / commands
 playback/src/main/java/com/rabie/tv2/playback/engine/Media3Preparation191.kt	playback / engine
 playback/src/main/java/com/rabie/tv2/playback/engine/Media3PreparationAdapter191.kt	playback / engine

@@ -37,7 +37,7 @@ for token in (
     "namespace 'com.rabie.tv2'",
     'applicationId "com.rabie.tv2"',
     "versionCode 191",
-    'versionName "10.9-mac148-complete-191"',
+    'versionName "10.9-mac148-complete-191-structure4"',
     "minSdk 23",
     "targetSdk 34",
 ):
@@ -51,7 +51,7 @@ check('"package_name": "com.rabie.tv2"' in firebase_example,
 
 # 2) Gradle modules and one-way dependency direction.
 settings = read("settings.gradle")
-for module in ("':app'", "':data'", "':domain'"):
+for module in ("':app'", "':data'", "':domain'", "':feature:live'", "':feature:movies'", "':feature:series'", "':feature:downloads'"):
     check(module in settings, f"required Gradle module missing: {module}")
 check("implementation project(':domain')" in read("data/build.gradle"),
       "Data must depend on Domain")
@@ -59,6 +59,12 @@ check("implementation project(':data')" in app_gradle and "implementation projec
       "App must compose both Data and Domain")
 check("implementation project(':app')" not in read("data/build.gradle"),
       "Data must never depend on App")
+for module in ("live", "movies", "series", "downloads"):
+    feature_gradle = read(f"feature/{module}/build.gradle")
+    check("project(':domain')" in feature_gradle,
+          f"{module} feature module must depend on Domain")
+    check(f"implementation project(':feature:{module}')" in app_gradle,
+          f"App must compose the {module} feature module")
 
 # 3) Domain remains framework/provider/UI independent.
 domain_sources = sources_under("domain/src/main")
@@ -136,10 +142,20 @@ required_features = {
     "live", "movies", "series", "player", "cast", "dlna", "downloads", "favorites", "search",
 }
 actual_features = {p.name for p in feature_root.iterdir() if p.is_dir()} if feature_root.exists() else set()
+actual_features.update(name for name in ("live", "movies", "series")
+                       if (ROOT / f"feature/{name}/build.gradle").is_file())
 check(actual_features == required_features,
       f"feature ownership roots changed: expected={sorted(required_features)} actual={sorted(actual_features)}")
 for name, owner in (("live", "LiveCatalogueFeature191.kt"), ("movies", "MoviesCatalogueFeature191.kt"), ("series", "SeriesCatalogueFeature191.kt")):
-    check((feature_root / name / owner).is_file(), f"feature root lacks executable catalogue ownership: {name}")
+    module_owner = ROOT / f"feature/{name}/src/main/kotlin/com/rabie/tv2/features/{name}/{owner}"
+    check(module_owner.is_file(), f"feature module lacks executable catalogue ownership: {name}")
+    check(not (feature_root / name / owner).exists(), f"{name} ownership must not remain in the legacy feature source set")
+check((ROOT / "feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadManagerGateway148.kt").is_file() and
+      (ROOT / "feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadPreflight148.kt").is_file(),
+      "downloads platform adapters must be owned by the downloads feature module")
+check(not (feature_root / "downloads/core/OfflineDownloadManagerGateway148.kt").exists() and
+      not (feature_root / "downloads/core/OfflineDownloadPreflight148.kt").exists(),
+      "downloads platform adapters must not remain in the legacy feature source set")
 check((feature_root / "catalogue/CatalogueContentDispatch191.kt").is_file(),
       "shared catalogue must dispatch to the live/movie/series feature owners")
 check((ROOT / "tests/unit/app/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191Test.kt").is_file(),

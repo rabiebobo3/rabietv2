@@ -23,9 +23,9 @@ android {
         minSdk 23
         targetSdk 34
         versionCode 191
-        versionName "10.9-mac148-complete-191"
-        // User-visible structural release counter; increment only when shipping a structure pass.
-        buildConfigField 'int', 'STRUCTURE_REVISION', '3'
+        versionName "10.9-mac148-complete-191-structure4"
+        // User-visible structural release counter for this named architecture iteration.
+        buildConfigField 'int', 'STRUCTURE_REVISION', '4'
         buildConfigField 'String', 'TMDB_API_KEY', "\"${tmdbKey}\""
         manifestPlaceholders = [appLabel: 'Rabie23 Compare']
     }
@@ -90,6 +90,10 @@ android {
 dependencies {
     implementation project(':domain')
     implementation project(':data')
+    implementation project(':feature:live')
+    implementation project(':feature:movies')
+    implementation project(':feature:series')
+    implementation project(':feature:downloads')
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.media3:media3-exoplayer:1.2.1'
     implementation 'androidx.media3:media3-ui:1.2.1'
@@ -120,7 +124,8 @@ tasks.register('verifyProductionIdentity191') {
     doLast {
         def c = android.defaultConfig
         if (c.applicationId != 'com.rabie.tv2' || c.versionCode != 191 ||
-            c.versionName != '10.9-mac148-complete-191') {
+            c.versionName != '10.9-mac148-complete-191-structure4' ||
+            c.buildConfigFields.get('STRUCTURE_REVISION')?.value != '4') {
             throw new GradleException('Production identity/version mismatch')
         }
     }
