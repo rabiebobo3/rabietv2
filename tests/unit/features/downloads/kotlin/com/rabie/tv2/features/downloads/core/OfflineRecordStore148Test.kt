@@ -1,6 +1,5 @@
 package com.rabie.tv2.features.downloads.core
 
-import android.app.Application
 import android.content.Context
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -11,7 +10,7 @@ import org.robolectric.RuntimeEnvironment
 
 @RunWith(RobolectricTestRunner::class)
 class OfflineRecordStore148Test {
-    private val context: Context = RuntimeEnvironment.getApplication<Application>()
+    private val context: Context = RuntimeEnvironment.getApplication()
     private val store = OfflineRecordStore148()
 
     @Test fun roundTripsPersistedRowsAndLegacyFieldNames() {
