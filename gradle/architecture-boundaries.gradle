@@ -107,11 +107,16 @@ tasks.register('verifyMainScreenArchitecture') {
             }
         }
         def methods = []
-        fileTree(base) { include '**/*.kt' }.files.each { f ->
+        def featureFiles = fileTree(base) { include '**/*.kt' }.files
+        def playbackRoot = file('../playback/src/main/java/com/rabie/tv2')
+        def playbackFiles = fileTree(playbackRoot) { include '**/*.kt' }.files
+        (featureFiles + playbackFiles).each { f ->
             def source = f.getText('UTF-8')
             if (source =~ /\bfun\s+MainActivity\s*\./) throw new GradleException('Activity feature extension returned: ' + f)
             (source =~ /\bfun\s+(\w+Scope191)\s*\.\s*(\w+)/).each { match ->
-                def relative = base.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+                def relative = f.toPath().startsWith(playbackRoot.toPath())
+                    ? 'playback/' + playbackRoot.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+                    : base.toPath().relativize(f.toPath()).toString().replace('\\', '/')
                 methods.add(relative + ':' + match[1] + '.' + match[2])
             }
             if (source =~ /\bfun\s+\w+Scope191\s*\./) {
