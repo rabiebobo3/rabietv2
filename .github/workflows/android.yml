@@ -234,7 +234,7 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
-          ./gradlew :app:lintDebug :app:lintRelease :data:lintDebug --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$RUNNER_TEMP/gradle-lint.log"
+          ./gradlew -PciStandalone=true :app:lintDebug :app:lintRelease :data:lintDebug --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$RUNNER_TEMP/gradle-lint.log"
 
       - name: Upload release APK and R8 mapping
         if: success()
