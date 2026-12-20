@@ -24,7 +24,8 @@ public class FeatureBoundaries191Test {
                 Path.of("feature/src/main/java/com/rabie/tv2"),
                 Path.of("app/src/main/java/com/rabie/tv2"),
                 Path.of("src/main/java/com/rabie/tv2"))) {
-            if (Files.isDirectory(candidate) && !roots.contains(candidate)) roots.add(candidate);
+            Path normalized = candidate.toAbsolutePath().normalize();
+            if (Files.isDirectory(normalized) && !roots.contains(normalized)) roots.add(normalized);
         }
         if (roots.isEmpty()) roots.add(Path.of("feature/src/main/java/com/rabie/tv2"));
         return roots;

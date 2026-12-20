@@ -29,13 +29,26 @@ import com.rabie.tv2.presentation.adapters.*;
  * properties or non-atomic increments, and exercises the production adapter pattern directly.
  */
 public class SourceCancellationWiring191Test {
-    private static File appJava() {
-        for (String c : new String[] {"../feature/src/main/java", "feature/src/main/java", "src/main/java", "app/src/main/java"}) {
-            File f = new File(c);
-            if (f.isDirectory()) return f;
+    private static List<File> productionJavaRoots() {
+        List<File> roots = new ArrayList<>();
+        for (String c : new String[] {"../app/src/main/java", "../feature/src/main/java", "app/src/main/java", "feature/src/main/java", "src/main/java"}) {
+            File f = new File(c).getAbsoluteFile().toPath().normalize().toFile();
+            if (f.isDirectory() && !roots.contains(f)) roots.add(f);
         }
-        fail("app source root not found, cwd=" + new File(".").getAbsolutePath());
-        return null;
+        if (roots.isEmpty()) fail("production source roots not found, cwd=" + new File(".").getAbsolutePath());
+        return roots;
+    }
+    private static File sourceFile(String relative) {
+        for (File root : productionJavaRoots()) {
+            File candidate = new File(root, "com/rabie/tv2/" + relative);
+            if (candidate.isFile()) return candidate;
+        }
+        return new File(productionJavaRoots().get(0), "com/rabie/tv2/" + relative);
+    }
+    private static List<File> allProductionSources() {
+        List<File> files = new ArrayList<>();
+        for (File root : productionJavaRoots()) all(root, files);
+        return files;
     }
     private static File appRoot() {
         for (String c : new String[] {"app/src/main/java", "src/main/java"}) {
@@ -55,7 +68,7 @@ public class SourceCancellationWiring191Test {
         }
     }
     private static String wiring() throws Exception {
-        return read(new File(appJava(), "com/rabie/tv2/features/main/runtime/MainSourceCancellation191.kt"));
+        return read(sourceFile("features/main/runtime/MainSourceCancellation191.kt"));
     }
 
     @Test public void wiringBindsStepsInTheDocumentedOrder() throws Exception {
@@ -79,14 +92,14 @@ public class SourceCancellationWiring191Test {
     }
 
     @Test public void activityUsesTheCoordinatorAndExposesNoMutableCounterForwarders() throws Exception {
-        String a = read(new File(appJava(), "com/rabie/tv2/features/main/MainActivity.kt"));
+        String a = read(sourceFile("features/main/MainActivity.kt"));
         String graph = read(new File(appRoot(), "com/rabie/tv2/di/composition/main/MainScreenComposition191.kt"));
         assertTrue(graph.contains("private val sourceCancellation191 by lazy { createSourceCancellation191() }"));
         assertTrue(graph.contains("internal val sourceRequests191 get() = sourceFeatureSession191.requests"));
-        String sourceSession = read(new File(appJava(), "com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt"));
+        String sourceSession = read(sourceFile("features/sources/session/SourceFeatureSession191.kt"));
         assertTrue(sourceSession.contains("val requests = SourceRequests191()"));
         assertFalse(a.contains("val sourceRequests191"));
-        String owner = read(new File(appJava(), "com/rabie/tv2/features/sources/servers/SourceRequests191.kt"));
+        String owner = read(sourceFile("features/sources/servers/SourceRequests191.kt"));
         assertTrue(owner.contains("val coordinator = SourceRequestCoordinator191()"));
         assertTrue(owner.contains("val generations get() = coordinator.generations()"));
         int at = -1;
@@ -102,7 +115,7 @@ public class SourceCancellationWiring191Test {
 
     @Test public void noProductionSourceUsesNonAtomicCounterIncrementsOrSetters() throws Exception {
         List<File> files = new ArrayList<>();
-        all(appJava(), files);
+        files.addAll(allProductionSources());
         String[] forbidden = {
                 "portalPlaybackSelection", "proxyCastRequest143", "liveCastRequest142", "catalogueRequest158",
                 "setPortalPlayback", "setProxyCast", "setLiveCast", "setCatalogueRequest"
@@ -117,7 +130,7 @@ public class SourceCancellationWiring191Test {
 
     @Test public void onlyOneFacadeExistsAndTheOldInlineSequenceIsGone() throws Exception {
         List<File> files = new ArrayList<>();
-        all(appJava(), files);
+        files.addAll(allProductionSources());
         int facades = 0;
         for (File f : files) {
             if (!f.getName().endsWith(".kt")) continue;

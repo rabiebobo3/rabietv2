@@ -57,7 +57,7 @@ public class ArchitectureGuardsTest {
     private static List<File> productionJavaRoots() {
         List<File> roots = new ArrayList<>();
         for (String candidate : new String[] {"../app/src/main/java", "../feature/src/main/java", "app/src/main/java", "feature/src/main/java", "src/main/java"}) {
-            File dir = new File(candidate);
+            File dir = new File(candidate).getAbsoluteFile().toPath().normalize().toFile();
             if (dir.isDirectory() && !roots.contains(dir)) roots.add(dir);
         }
         if (roots.isEmpty()) return Arrays.asList(root("../feature/src/main/java", "feature/src/main/java", "src/main/java", "app/src/main/java"));
