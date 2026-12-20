@@ -273,7 +273,10 @@ class StalkerPageRepositoryTest {
         val response=runCatching {screen.success("{\"js\":[]}")}
         assertTrue(response.exceptionOrNull() is IllegalStateException);assertEquals(1,finishes)
         finishes=0
-        val error=runCatching {screen.failure("network")}
+        val errorScreen=PageEntryScreen191()
+        val errorTransport=errorScreen.legacyStalkerText191()
+        StalkerPageRepository.loadPage191("exact",errorTransport,{true},{},{finishes++;throw IllegalStateException("finish")})
+        val error=runCatching {errorScreen.failure("network")}
         assertTrue(error.exceptionOrNull() is IllegalStateException);assertEquals(1,finishes)
     }
 

@@ -83,7 +83,7 @@ class CrossSourceSearch191Test {
 
     @Test fun cancellationDuringEntryScoringPreventsPublication() {
         val http = MockWebServer()
-        http.enqueue(MockResponse().setBody("[{\"stream_id\":\"42\",\"name\":\"sport\"}]") )
+        http.enqueue(MockResponse().setBody("[{\"stream_id\":\"42\",\"name\":\"sports\"}]") )
         http.start()
         val scoring = CountDownLatch(1)
         val continueScoring = CountDownLatch(1)
@@ -107,7 +107,7 @@ class CrossSourceSearch191Test {
     @Test fun staleGenerationCannotPublishAfterNewerGenerationCompletes() {
         val oldHttp = MockWebServer()
         val newHttp = MockWebServer()
-        oldHttp.enqueue(MockResponse().setBody("[{\"stream_id\":\"old\",\"name\":\"sport\"}]"))
+        oldHttp.enqueue(MockResponse().setBody("[{\"stream_id\":\"old\",\"name\":\"sports\"}]"))
         newHttp.enqueue(MockResponse().setBody("[{\"stream_id\":\"new\",\"name\":\"sport\"}]"))
         oldHttp.start(); newHttp.start()
         val oldCurrent = AtomicBoolean(true)
