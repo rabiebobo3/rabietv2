@@ -1,5 +1,7 @@
 package com.rabie.tv2.domain.sources
 
+import com.rabie.tv2.domain.failover.FailoverState
+
 import com.rabie.tv2.domain.model.ServerRecord;
 import org.junit.Assert.*;
 import org.junit.Test;
