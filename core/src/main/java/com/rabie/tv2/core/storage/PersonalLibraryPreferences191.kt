@@ -20,7 +20,7 @@ internal class PersonalLibraryPreferences191<T : ChannelRecord>(
 ) {
 fun loadFavs() { var j: String = favourites().getString("f", "[]")!!; library.favList = Gson().fromJson(j, channelListType); if (library.favList == null) library.favList = ArrayList(); }
 
-fun loadWatchHistory() { library.watchHistory = watchHistoryPersistence?.load() ?: run { var j: String? = settings().getString(      "watch_history"      ,       "[]"      ) ?:     ""    ; Gson().fromJson(j, channelListType) ?: ArrayList() }; }
+fun loadWatchHistory() { val persistence = watchHistoryPersistence; if (persistence != null) { library.watchHistory = persistence.load(); return; }; var j: String? = settings().getString(      "watch_history"      ,       "[]"      ) ?:     ""    ; library.watchHistory = Gson().fromJson(j, channelListType); if (library.watchHistory == null) library.watchHistory = ArrayList(); }
 
 fun saveFavs() { favourites().edit().putString(      "f"      , Gson().toJson(library.favList)).apply(); }
 
