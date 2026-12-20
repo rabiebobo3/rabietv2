@@ -1,6 +1,7 @@
 package com.rabie.tv2.domain.sources
 
 import com.rabie.tv2.domain.model.ServerRecord;
+import com.rabie.tv2.domain.failover.FailoverState
 import com.rabie.tv2.domain.account.*
 /** Owns one screen's active identity and shared activation/failover revision.
  * Platform cancellation is synchronous and stays before invalidation and assignment, including

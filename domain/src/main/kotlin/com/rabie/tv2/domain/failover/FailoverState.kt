@@ -1,6 +1,7 @@
 package com.rabie.tv2.domain.failover
 
 import com.rabie.tv2.domain.model.ServerRecord;
+import com.rabie.tv2.domain.sources.SourceActivationScope
 import com.rabie.tv2.domain.account.*
 /**
  * One mutable runtime owner per screen instance. Not persisted, singleton or independently reset.

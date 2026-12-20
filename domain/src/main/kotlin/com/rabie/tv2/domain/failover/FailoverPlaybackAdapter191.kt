@@ -1,5 +1,7 @@
 package com.rabie.tv2.domain.failover
 
+import com.rabie.tv2.domain.playback.PlaybackCommandOwner191
+
 /**
  * Bridges a failover attempt to the active playback command generation.
  * A readiness callback may continue only while this lease still owns playback;
