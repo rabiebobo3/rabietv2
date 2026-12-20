@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+}
+android {
+    namespace 'com.rabie.tv2.data'
+    compileSdk 34
+    defaultConfig { minSdk 23 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+    sourceSets.main.java.srcDirs = ['src/main/java']
+    lint { abortOnError true; htmlReport true; xmlReport true; textReport true }
+}
+dependencies {
+    implementation project(':domain')
+    implementation 'com.android.volley:volley:1.2.1'
+    implementation 'com.google.code.gson:gson:2.10.1'
+}
+// There is deliberately NO :app project dependency or UI/Firebase/player dependency here.
+tasks.register('verifyDataModuleDependencies') {
+    group = 'verification'
+    doLast {
+        def projects = configurations.implementation.dependencies.withType(ProjectDependency).collect { it.dependencyProject.path }
+        if (projects != [':domain']) throw new GradleException('Data project dependency must be domain only: ' + projects)
+        def forbidden = configurations.releaseCompileClasspath.resolvedConfiguration.resolvedArtifacts.findAll {
+            def g = it.moduleVersion.id.group
+            g.startsWith('com.google.firebase') || g.startsWith('androidx.media3') || g.startsWith('com.google.android.gms') || g.startsWith('androidx.appcompat')
+        }
+        if (!forbidden.isEmpty()) throw new GradleException('Unexpected UI/player/backend dependency in data: ' + forbidden)
+        fileTree('src/main') { include '**/*.kt', '**/*.java' }.each { source ->
+            def imports = source.getText('UTF-8') =~ /(?m)^\s*import\s+(?:static\s+)?([\w.]+)/
+            imports.each { match ->
+                def name = match[1]
+                if (name.startsWith('com.rabie.tv2.') &&
+                    !(name.startsWith('com.rabie.tv2.domain.') || name.startsWith('com.rabie.tv2.data.') || name.startsWith('com.rabie.tv2.portal.'))) {
+                    throw new GradleException('Data must not import an app/screen class: ' + source.name + ': ' + name)
+                }
+            }
+        }
+    }
+}
+tasks.named('check') { dependsOn 'verifyDataModuleDependencies', ':domain:verifyDomainBoundary' }
+tasks.named('preBuild') { dependsOn 'verifyDataModuleDependencies', ':domain:verifyDomainBoundary' }

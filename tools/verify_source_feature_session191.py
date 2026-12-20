@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""Checks source activation and protocol session state are owned by one screen session."""
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+def read(p): return (ROOT / p).read_text(encoding='utf-8')
+owner = read('app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt')
+composition = read('app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt')
+catalogue = read('app/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt')
+checks = {
+ 'source owner groups requests, activation and both provider sessions': all(x in owner for x in ['val requests = SourceRequests191()', 'val stalker = StalkerSessionState191()', 'val xtream = XtreamSessionState191()', 'val verification = ServerVerification191()', 'val runtime = SourceRuntime191<ServerRecord>']),
+ 'composition creates one screen-scoped source feature session': 'private val sourceFeatureSession191 get() = featureSessions191.sources' in composition and 'sources = SourceFeatureSession191(onSourceChanged)' in read('app/src/main/java/com/rabie/tv2/application/composition/main/MainFeatureSessions191.kt'),
+ 'composition compatibility getters delegate to the source owner': all(f'get() = sourceFeatureSession191.{x}' in composition for x in ['requests','stalker','xtream','runtime','verification']),
+ 'source replacement invalidates dependent catalogue/search/DLNA work': all(x in composition for x in ['catalogueScreenState.clearSearch()', 'cancelSourceRequests()', 'searchSession191.invalidate()', 'dlnaControl191.cancelCommand()', 'session.verification.sourceChanged()']),
+ 'Stalker protocol session is not owned by Catalogue': 'StalkerSessionState191' not in catalogue,
+ 'owner is screen scoped, not singleton': 'object SourceFeatureSession191' not in owner,
+}
+for label, ok in checks.items(): print(('PASS' if ok else 'FAIL') + ': ' + label)
+if not all(checks.values()): raise SystemExit(1)
+print(f'SOURCE_FEATURE_SESSION_191_PASS: {len(checks)} checks')

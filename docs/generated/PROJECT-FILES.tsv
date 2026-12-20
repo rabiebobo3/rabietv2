@@ -1,0 +1,727 @@
+path	responsibility
+app/src/main/AndroidManifest.xml	app resources/configuration
+app/src/main/java/com/rabie/tv2/application/CrashGuard.kt	app application / shared
+app/src/main/java/com/rabie/tv2/application/CrashReportActivity.kt	app application / shared
+app/src/main/java/com/rabie/tv2/application/CrashReportPresentation191.kt	app application / shared
+app/src/main/java/com/rabie/tv2/application/MyFirebaseMessagingService.kt	app application / shared
+app/src/main/java/com/rabie/tv2/application/composition/main/MainFeatureSessions191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/MainPlaybackEngineBindings191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/MainPlaybackRecoveryBindings191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/MainPlaybackUiBindings191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenCatalogueGraph191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenHelpers191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourceLifecycleGraph191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourceRuntimeGraph191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenStalkerGraph191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenUiGraph191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenUiLifecycleGraph191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenUiMediaGraph191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenUiNavigationGraph191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenUiPresentationGraph191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/StalkerCatalogueDataAdapter191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/StalkerDataPortAdapter191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/StalkerHttpTransportAdapter191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/StalkerSeriesDataAdapter191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/StalkerSessionDecoderAdapter191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/application/composition/main/XtreamDataPortAdapter191.kt	app application / composition/main
+app/src/main/java/com/rabie/tv2/castproxy/CastRelay143.java	app castproxy / shared
+app/src/main/java/com/rabie/tv2/castproxy/TsWindow143.java	app castproxy / shared
+app/src/main/java/com/rabie/tv2/compat/catalogue/CatalogueStringRequest135.java	app compat / catalogue
+app/src/main/java/com/rabie/tv2/compat/catalogue/OrderPolicy156.java	app compat / catalogue
+app/src/main/java/com/rabie/tv2/core/concurrency/CoalescingTask.kt	app core / concurrency
+app/src/main/java/com/rabie/tv2/core/contracts/PortalScreenPort191.kt	app core / contracts
+app/src/main/java/com/rabie/tv2/core/contracts/XtreamCallback191.kt	app core / contracts
+app/src/main/java/com/rabie/tv2/core/diagnostics/BoundedDiagnostic169.java	app core / diagnostics
+app/src/main/java/com/rabie/tv2/core/diagnostics/BoundedDiagnosticBuffer.java	app core / diagnostics
+app/src/main/java/com/rabie/tv2/core/diagnostics/Diag.java	app core / diagnostics
+app/src/main/java/com/rabie/tv2/core/memory/MemoryManager.kt	app core / memory
+app/src/main/java/com/rabie/tv2/core/navigation/BackRoute154.java	app core / navigation
+app/src/main/java/com/rabie/tv2/core/navigation/ExitConfirm154.kt	app core / navigation
+app/src/main/java/com/rabie/tv2/core/network/BoundedHurlStack135.java	app core / network
+app/src/main/java/com/rabie/tv2/core/playback/PlaybackResourcesAccess191.kt	app core / playback
+app/src/main/java/com/rabie/tv2/core/playback/PlaybackSessionAccess191.kt	app core / playback
+app/src/main/java/com/rabie/tv2/core/storage/FirebaseValues191.kt	app core / storage
+app/src/main/java/com/rabie/tv2/core/storage/HomePicksPreferences191.kt	app core / storage
+app/src/main/java/com/rabie/tv2/core/storage/PersonalLibraryPreferences191.kt	app core / storage
+app/src/main/java/com/rabie/tv2/core/storage/ScreenPreferences191.kt	app core / storage
+app/src/main/java/com/rabie/tv2/core/storage/SettingsFeatureAccess191.kt	app core / storage
+app/src/main/java/com/rabie/tv2/core/ui/AndroidActivityHost191.kt	app core / ui
+app/src/main/java/com/rabie/tv2/core/ui/AndroidScreenHost191.kt	app core / ui
+app/src/main/java/com/rabie/tv2/core/ui/BindingCache191.kt	app core / ui
+app/src/main/java/com/rabie/tv2/core/ui/PremiumDialogBuilder152.kt	app core / ui
+app/src/main/java/com/rabie/tv2/core/ui/ScreenRecordUtilities191.kt	app core / ui
+app/src/main/java/com/rabie/tv2/core/ui/ScreenViewUtilities191.kt	app core / ui
+app/src/main/java/com/rabie/tv2/core/ui/tasks/MainUiTasks191.kt	app core / ui/tasks
+app/src/main/java/com/rabie/tv2/core/updates/UpdateArchive.java	app core / updates
+app/src/main/java/com/rabie/tv2/core/updates/UpdateIdentityPolicy.java	app core / updates
+app/src/main/java/com/rabie/tv2/core/updates/UpdateInput.java	app core / updates
+app/src/main/java/com/rabie/tv2/core/updates/UpdatePackageVerifier.java	app core / updates
+app/src/main/java/com/rabie/tv2/features/cast/README.md	app resources/configuration
+app/src/main/java/com/rabie/tv2/features/cast/binding/MainCastScope191.kt	app feature / cast / binding
+app/src/main/java/com/rabie/tv2/features/cast/live/CastSwitch167.java	app feature / cast / live
+app/src/main/java/com/rabie/tv2/features/cast/live/LiveCast142.kt	app feature / cast / live
+app/src/main/java/com/rabie/tv2/features/cast/live/LiveCastHandoff160.java	app feature / cast / live
+app/src/main/java/com/rabie/tv2/features/cast/live/LiveCastSource159.java	app feature / cast / live
+app/src/main/java/com/rabie/tv2/features/cast/service/CastOptionsProvider.kt	app feature / cast / service
+app/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt	app feature / cast / service
+app/src/main/java/com/rabie/tv2/features/cast/service/CastProxySessionOwner191.kt	app feature / cast / service
+app/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt	app feature / cast / session
+app/src/main/java/com/rabie/tv2/features/cast/ui/CastSessionOwner191.kt	app feature / cast / ui
+app/src/main/java/com/rabie/tv2/features/cast/ui/MainCast.kt	app feature / cast / ui
+app/src/main/java/com/rabie/tv2/features/catalogue/README.md	app resources/configuration
+app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainBrowseProjection191Scope191.kt	app feature / catalogue / binding
+app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainCatalogueSession158Scope191.kt	app feature / catalogue / binding
+app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainNavigationScope191.kt	app feature / catalogue / binding
+app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainOrderScope191.kt	app feature / catalogue / binding
+app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainRefreshScope191.kt	app feature / catalogue / binding
+app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainSearchScope191.kt	app feature / catalogue / binding
+app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainSmartCacheScope191.kt	app feature / catalogue / binding
+app/src/main/java/com/rabie/tv2/features/catalogue/screen/MainCatalogueSession158.kt	app feature / catalogue / screen
+app/src/main/java/com/rabie/tv2/features/catalogue/screen/MainOrder.kt	app feature / catalogue / screen
+app/src/main/java/com/rabie/tv2/features/catalogue/screen/MainRefresh.kt	app feature / catalogue / screen
+app/src/main/java/com/rabie/tv2/features/catalogue/screen/MainSmartCache.kt	app feature / catalogue / screen
+app/src/main/java/com/rabie/tv2/features/catalogue/screen/RefreshView156.kt	app feature / catalogue / screen
+app/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt	app feature / catalogue / session
+app/src/main/java/com/rabie/tv2/features/catalogue/store/CatalogueSession158.java	app feature / catalogue / store
+app/src/main/java/com/rabie/tv2/features/catalogue/store/CatalogueStore145.java	app feature / catalogue / store
+app/src/main/java/com/rabie/tv2/features/dlna/README.md	app resources/configuration
+app/src/main/java/com/rabie/tv2/features/dlna/binding/MainDlnaScope191.kt	app feature / dlna / binding
+app/src/main/java/com/rabie/tv2/features/dlna/binding/MainMediaHttp187Scope191.kt	app feature / dlna / binding
+app/src/main/java/com/rabie/tv2/features/dlna/binding/MainMovieDlna174Scope191.kt	app feature / dlna / binding
+app/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControl161.java	app feature / dlna / control
+app/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControlTransport191.java	app feature / dlna / control
+app/src/main/java/com/rabie/tv2/features/dlna/control/DlnaEndpoint162.java	app feature / dlna / control
+app/src/main/java/com/rabie/tv2/features/dlna/control/DlnaSend191.kt	app feature / dlna / control
+app/src/main/java/com/rabie/tv2/features/dlna/control/DlnaSoap163.java	app feature / dlna / control
+app/src/main/java/com/rabie/tv2/features/dlna/discovery/DlnaDiscovery191.kt	app feature / dlna / discovery
+app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaCastService.kt	app feature / dlna / live
+app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaLiveStream191.kt	app feature / dlna / live
+app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaProxyServer191.java	app feature / dlna / live
+app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaRelay163.java	app feature / dlna / live
+app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaServiceSessionOwner191.kt	app feature / dlna / live
+app/src/main/java/com/rabie/tv2/features/dlna/live/MainDlna.kt	app feature / dlna / live
+app/src/main/java/com/rabie/tv2/features/dlna/media/DlnaMediaHttp191.kt	app feature / dlna / media
+app/src/main/java/com/rabie/tv2/features/dlna/media/MainMediaHttp187.kt	app feature / dlna / media
+app/src/main/java/com/rabie/tv2/features/dlna/movie/MainMovieDlna174.kt	app feature / dlna / movie
+app/src/main/java/com/rabie/tv2/features/dlna/movie/MovieDlnaRuntime191.kt	app feature / dlna / movie
+app/src/main/java/com/rabie/tv2/features/dlna/movie/MovieRelay172.java	app feature / dlna / movie
+app/src/main/java/com/rabie/tv2/features/dlna/movie/MovieRelay174.java	app feature / dlna / movie
+app/src/main/java/com/rabie/tv2/features/dlna/movie/MovieRelaySession191.java	app feature / dlna / movie
+app/src/main/java/com/rabie/tv2/features/dlna/movie/MovieXml174.java	app feature / dlna / movie
+app/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt	app feature / dlna / session
+app/src/main/java/com/rabie/tv2/features/guide/MatchPolicy153.java	app feature / guide / screen
+app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt	app feature / guide / screen
+app/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt	app feature / guide / screen
+app/src/main/java/com/rabie/tv2/features/guide/README.md	app resources/configuration
+app/src/main/java/com/rabie/tv2/features/home/HomeAccount191.kt	app feature / home / screen
+app/src/main/java/com/rabie/tv2/features/home/HomeAccountGateway191.kt	app feature / home / screen
+app/src/main/java/com/rabie/tv2/features/home/HomeActivity.kt	app feature / home / screen
+app/src/main/java/com/rabie/tv2/features/home/HomeChrome191.kt	app feature / home / screen
+app/src/main/java/com/rabie/tv2/features/home/HomeMatches191.kt	app feature / home / screen
+app/src/main/java/com/rabie/tv2/features/home/HomePrayer191.kt	app feature / home / screen
+app/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt	app feature / home / screen
+app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt	app feature / home / screen
+app/src/main/java/com/rabie/tv2/features/home/HomeRows191.kt	app feature / home / screen
+app/src/main/java/com/rabie/tv2/features/home/README.md	app resources/configuration
+app/src/main/java/com/rabie/tv2/features/library/MainPersonalLibrary191.kt	app feature / library / screen
+app/src/main/java/com/rabie/tv2/features/library/PersonalLibraryComposition191.kt	app feature / library / screen
+app/src/main/java/com/rabie/tv2/features/library/README.md	app resources/configuration
+app/src/main/java/com/rabie/tv2/features/library/binding/MainPersonalLibrary191Scope191.kt	app feature / library / binding
+app/src/main/java/com/rabie/tv2/features/library/binding/PersonalLibraryComposition191Scope191.kt	app feature / library / binding
+app/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt	app feature / login / screen
+app/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt	app feature / login / screen
+app/src/main/java/com/rabie/tv2/features/login/LoginAuthProviders191.kt	app feature / login / screen
+app/src/main/java/com/rabie/tv2/features/login/LoginNotifications191.kt	app feature / login / screen
+app/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt	app feature / login / screen
+app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt	app feature / login / screen
+app/src/main/java/com/rabie/tv2/features/login/README.md	app resources/configuration
+app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt	app feature / main / screen
+app/src/main/java/com/rabie/tv2/features/main/README.md	app resources/configuration
+app/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterComposition191Scope191.kt	app feature / main / binding
+app/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterEvents191Scope191.kt	app feature / main / binding
+app/src/main/java/com/rabie/tv2/features/main/binding/MainBootstrap191Scope191.kt	app feature / main / binding
+app/src/main/java/com/rabie/tv2/features/main/binding/MainDialogsScope191.kt	app feature / main / binding
+app/src/main/java/com/rabie/tv2/features/main/binding/MainInput191Scope191.kt	app feature / main / binding
+app/src/main/java/com/rabie/tv2/features/main/binding/MainLifecycle191Scope191.kt	app feature / main / binding
+app/src/main/java/com/rabie/tv2/features/main/binding/MainLiveWatch191Scope191.kt	app feature / main / binding
+app/src/main/java/com/rabie/tv2/features/main/binding/MainRemote191Scope191.kt	app feature / main / binding
+app/src/main/java/com/rabie/tv2/features/main/binding/MainSettingsDialogEvents191Scope191.kt	app feature / main / binding
+app/src/main/java/com/rabie/tv2/features/main/binding/MainSurfaceCoordinator191Scope191.kt	app feature / main / binding
+app/src/main/java/com/rabie/tv2/features/main/binding/MainSurfaceScope191.kt	app feature / main / binding
+app/src/main/java/com/rabie/tv2/features/main/binding/MainUiScope191.kt	app feature / main / binding
+app/src/main/java/com/rabie/tv2/features/main/binding/MainUiTaskBindings191Scope191.kt	app feature / main / binding
+app/src/main/java/com/rabie/tv2/features/main/binding/MainUtilsScope191.kt	app feature / main / binding
+app/src/main/java/com/rabie/tv2/features/main/navigation/MainBrowseProjection191.kt	app feature / main / navigation
+app/src/main/java/com/rabie/tv2/features/main/navigation/MainNavigation.kt	app feature / main / navigation
+app/src/main/java/com/rabie/tv2/features/main/navigation/MainSearch.kt	app feature / main / navigation
+app/src/main/java/com/rabie/tv2/features/main/runtime/MainBootstrap191.kt	app feature / main / runtime
+app/src/main/java/com/rabie/tv2/features/main/runtime/MainInput191.kt	app feature / main / runtime
+app/src/main/java/com/rabie/tv2/features/main/runtime/MainLifecycle191.kt	app feature / main / runtime
+app/src/main/java/com/rabie/tv2/features/main/runtime/MainLiveWatch191.kt	app feature / main / runtime
+app/src/main/java/com/rabie/tv2/features/main/runtime/MainPortalComposition191.kt	app feature / main / runtime
+app/src/main/java/com/rabie/tv2/features/main/runtime/MainRemote191.kt	app feature / main / runtime
+app/src/main/java/com/rabie/tv2/features/main/runtime/MainSourceCancellation191.kt	app feature / main / runtime
+app/src/main/java/com/rabie/tv2/features/main/runtime/MainSourceComposition191.kt	app feature / main / runtime
+app/src/main/java/com/rabie/tv2/features/main/runtime/MainUiTaskBindings191.kt	app feature / main / runtime
+app/src/main/java/com/rabie/tv2/features/main/ui/MainAdapterComposition191.kt	app feature / main / ui
+app/src/main/java/com/rabie/tv2/features/main/ui/MainAdapterEvents191.kt	app feature / main / ui
+app/src/main/java/com/rabie/tv2/features/main/ui/MainDialogs.kt	app feature / main / ui
+app/src/main/java/com/rabie/tv2/features/main/ui/MainSettingsDialogEvents191.kt	app feature / main / ui
+app/src/main/java/com/rabie/tv2/features/main/ui/MainSurface.kt	app feature / main / ui
+app/src/main/java/com/rabie/tv2/features/main/ui/MainSurfaceCoordinator191.kt	app feature / main / ui
+app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiEvents191.kt	app feature / main / ui/MainUi
+app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiFloatingText191.kt	app feature / main / ui/MainUi
+app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiInit191.kt	app feature / main / ui/MainUi
+app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiLoading191.kt	app feature / main / ui/MainUi
+app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiSidePanel191.kt	app feature / main / ui/MainUi
+app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiSystem191.kt	app feature / main / ui/MainUi
+app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiWidgets191.kt	app feature / main / ui/MainUi
+app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiZap191.kt	app feature / main / ui/MainUi
+app/src/main/java/com/rabie/tv2/features/main/util/MainStatics.kt	app feature / main / util
+app/src/main/java/com/rabie/tv2/features/main/util/MainUtils.kt	app feature / main / util
+app/src/main/java/com/rabie/tv2/features/offline/README.md	app resources/configuration
+app/src/main/java/com/rabie/tv2/features/offline/binding/MainDownloadsScope191.kt	app feature / offline / binding
+app/src/main/java/com/rabie/tv2/features/offline/core/OfflineDownloadManagerGateway148.kt	app feature / offline / core
+app/src/main/java/com/rabie/tv2/features/offline/core/OfflineDownloadPreflight148.kt	app feature / offline / core
+app/src/main/java/com/rabie/tv2/features/offline/core/OfflineDownloads148.kt	app feature / offline / core
+app/src/main/java/com/rabie/tv2/features/offline/core/OfflineRecordStore148.kt	app feature / offline / core
+app/src/main/java/com/rabie/tv2/features/offline/ui/MainDownloads.kt	app feature / offline / ui
+app/src/main/java/com/rabie/tv2/features/offline/ui/OfflineLibraryActivity148.kt	app feature / offline / ui
+app/src/main/java/com/rabie/tv2/features/offline/ui/OfflineLibraryPresentation191.kt	app feature / offline / ui
+app/src/main/java/com/rabie/tv2/features/offline/ui/OfflinePlayerActivity148.kt	app feature / offline / ui
+app/src/main/java/com/rabie/tv2/features/offline/ui/OfflinePlayerPresentation191.kt	app feature / offline / ui
+app/src/main/java/com/rabie/tv2/features/offline/ui/OfflineStyle149.kt	app feature / offline / ui
+app/src/main/java/com/rabie/tv2/features/playback/README.md	app resources/configuration
+app/src/main/java/com/rabie/tv2/features/playback/binding/MainFreezeGuard191Scope191.kt	app feature / playback / binding
+app/src/main/java/com/rabie/tv2/features/playback/binding/MainHeartbeat191Scope191.kt	app feature / playback / binding
+app/src/main/java/com/rabie/tv2/features/playback/binding/MainLiveRecoveryScope191.kt	app feature / playback / binding
+app/src/main/java/com/rabie/tv2/features/playback/binding/MainNovaScope191.kt	app feature / playback / binding
+app/src/main/java/com/rabie/tv2/features/playback/binding/MainPlayerScope191.kt	app feature / playback / binding
+app/src/main/java/com/rabie/tv2/features/playback/binding/MainQualityToolsScope191.kt	app feature / playback / binding
+app/src/main/java/com/rabie/tv2/features/playback/binding/Media3PreparationAdapter191Scope191.kt	app feature / playback / binding
+app/src/main/java/com/rabie/tv2/features/playback/binding/NovaMedia3Adapter191Scope191.kt	app feature / playback / binding
+app/src/main/java/com/rabie/tv2/features/playback/binding/NovaRecoveryAdapter191Scope191.kt	app feature / playback / binding
+app/src/main/java/com/rabie/tv2/features/playback/binding/NovaSourceAdapter191Scope191.kt	app feature / playback / binding
+app/src/main/java/com/rabie/tv2/features/playback/binding/PlaybackStartAdapter191Scope191.kt	app feature / playback / binding
+app/src/main/java/com/rabie/tv2/features/playback/player/MainNova.kt	app feature / playback / player
+app/src/main/java/com/rabie/tv2/features/playback/player/MainPlayer/MainPlayerAspect191.kt	app feature / playback / player/MainPlayer
+app/src/main/java/com/rabie/tv2/features/playback/player/MainPlayer/MainPlayerControls191.kt	app feature / playback / player/MainPlayer
+app/src/main/java/com/rabie/tv2/features/playback/player/MainPlayer/MainPlayerHud191.kt	app feature / playback / player/MainPlayer
+app/src/main/java/com/rabie/tv2/features/playback/player/MainPlayer/MainPlayerInfo191.kt	app feature / playback / player/MainPlayer
+app/src/main/java/com/rabie/tv2/features/playback/player/MainPlayer/MainPlayerMedia191.kt	app feature / playback / player/MainPlayer
+app/src/main/java/com/rabie/tv2/features/playback/player/MainPlayer/MainPlayerPlayback191.kt	app feature / playback / player/MainPlayer
+app/src/main/java/com/rabie/tv2/features/playback/player/MainPlayer/MainPlayerResume191.kt	app feature / playback / player/MainPlayer
+app/src/main/java/com/rabie/tv2/features/playback/player/MainPlayer/MainPlayerSetup191.kt	app feature / playback / player/MainPlayer
+app/src/main/java/com/rabie/tv2/features/playback/player/MainPlayer/MainPlayerSmart191.kt	app feature / playback / player/MainPlayer
+app/src/main/java/com/rabie/tv2/features/playback/player/MainQualityTools.kt	app feature / playback / player
+app/src/main/java/com/rabie/tv2/features/playback/player/Media3Preparation191.kt	app feature / playback / player
+app/src/main/java/com/rabie/tv2/features/playback/player/Media3PreparationAdapter191.kt	app feature / playback / player
+app/src/main/java/com/rabie/tv2/features/playback/player/NovaMedia3Adapter191.kt	app feature / playback / player
+app/src/main/java/com/rabie/tv2/features/playback/player/NovaRecoveryAdapter191.kt	app feature / playback / player
+app/src/main/java/com/rabie/tv2/features/playback/player/NovaSourceAdapter191.kt	app feature / playback / player
+app/src/main/java/com/rabie/tv2/features/playback/player/PlaybackStartAdapter191.kt	app feature / playback / player
+app/src/main/java/com/rabie/tv2/features/playback/recovery/MainLiveRecovery.kt	app feature / playback / recovery
+app/src/main/java/com/rabie/tv2/features/playback/session/MainNovaSession191.kt	app feature / playback / session
+app/src/main/java/com/rabie/tv2/features/playback/session/MainPlaybackResources191.kt	app feature / playback / session
+app/src/main/java/com/rabie/tv2/features/playback/session/MainRecoverySession191.kt	app feature / playback / session
+app/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt	app feature / playback / session
+app/src/main/java/com/rabie/tv2/features/playback/smart/MainFreezeGuard191.kt	app feature / playback / smart
+app/src/main/java/com/rabie/tv2/features/playback/smart/MainHeartbeat191.kt	app feature / playback / smart
+app/src/main/java/com/rabie/tv2/features/sources/README.md	app resources/configuration
+app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/MainPortalComposition191Scope191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/MainServersScope191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/MainSourceCancellation191Scope191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/MainSourceComposition191Scope191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerCatalogueScope191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerLiveGroupsScope191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerScope191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerSeriesScope191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerSessionScope191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187CatalogueScope191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/MainXtreamScope191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/SourceLoadAdapter191Scope191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerCatalogueDataPort191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerDataPort191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerSeriesDataPort191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerSessionDataPort191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerTransportPort191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamCataloguePort191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamDataPort191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamEpisodePort191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamRequestPort191.kt	app feature / sources / binding
+app/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt	app feature / sources / m3u
+app/src/main/java/com/rabie/tv2/features/sources/servers/CloudServerCsvParser191.kt	app feature / sources / servers
+app/src/main/java/com/rabie/tv2/features/sources/servers/HttpServerReachabilityProbe191.kt	app feature / sources / servers
+app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverBackup191.kt	app feature / sources / servers/MainFailover
+app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt	app feature / sources / servers/MainFailover
+app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverServers191.kt	app feature / sources / servers/MainFailover
+app/src/main/java/com/rabie/tv2/features/sources/servers/MainServerAccountAndCloud191.kt	app feature / sources / servers
+app/src/main/java/com/rabie/tv2/features/sources/servers/MainServerManagementUi191.kt	app feature / sources / servers
+app/src/main/java/com/rabie/tv2/features/sources/servers/MainServers.kt	app feature / sources / servers
+app/src/main/java/com/rabie/tv2/features/sources/servers/ServerItem.kt	app feature / sources / servers
+app/src/main/java/com/rabie/tv2/features/sources/servers/ServerScreenResources191.kt	app feature / sources / servers
+app/src/main/java/com/rabie/tv2/features/sources/servers/SourceLoadAdapter191.kt	app feature / sources / servers
+app/src/main/java/com/rabie/tv2/features/sources/servers/SourceRequests191.kt	app feature / sources / servers
+app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt	app feature / sources / session
+app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalker.kt	app feature / sources / stalker
+app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt	app feature / sources / stalker
+app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerLiveGroups.kt	app feature / sources / stalker
+app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt	app feature / sources / stalker
+app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSession.kt	app feature / sources / stalker
+app/src/main/java/com/rabie/tv2/features/sources/stalker/MainUltimate187Catalogue.kt	app feature / sources / stalker
+app/src/main/java/com/rabie/tv2/features/sources/stalker/MainUltimate187MoviePlayback.kt	app feature / sources / stalker
+app/src/main/java/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt	app feature / sources / stalker
+app/src/main/java/com/rabie/tv2/features/sources/xtream/CatalogueJson135.kt	app feature / sources / xtream
+app/src/main/java/com/rabie/tv2/features/sources/xtream/MainXtream.kt	app feature / sources / xtream
+app/src/main/java/com/rabie/tv2/features/updates/HomeActivityUpdates.kt	app feature / updates / screen
+app/src/main/java/com/rabie/tv2/features/updates/LoginActivityUpdates.kt	app feature / updates / screen
+app/src/main/java/com/rabie/tv2/features/updates/README.md	app resources/configuration
+app/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt	app feature / updates / screen
+app/src/main/java/com/rabie/tv2/presentation/README.md	app resources/configuration
+app/src/main/java/com/rabie/tv2/presentation/adapters/CatalogueGroupAdapter191.kt	app presentation / adapters
+app/src/main/java/com/rabie/tv2/presentation/adapters/CatalogueItemAdapter191.kt	app presentation / adapters
+app/src/main/java/com/rabie/tv2/presentation/adapters/CatalogueListHost191.kt	app presentation / adapters
+app/src/main/java/com/rabie/tv2/presentation/adapters/CatalogueManageAdapter191.kt	app presentation / adapters
+app/src/main/java/com/rabie/tv2/presentation/adapters/CatalogueServerAdapter191.kt	app presentation / adapters
+app/src/main/java/com/rabie/tv2/presentation/adapters/CatalogueSideAdapter191.kt	app presentation / adapters
+app/src/main/java/com/rabie/tv2/presentation/adapters/ManageAdapter191.kt	app presentation / adapters
+app/src/main/java/com/rabie/tv2/presentation/adapters/RowEvents191.kt	app presentation / adapters
+app/src/main/java/com/rabie/tv2/presentation/adapters/UiMutationQueue191.kt	app presentation / adapters
+app/src/main/java/com/rabie/tv2/presentation/catalogue/CatalogueScreenState.kt	app presentation / catalogue
+app/src/main/java/com/rabie/tv2/presentation/catalogue/ScreenNavigationState191.kt	app presentation / catalogue
+app/src/main/java/com/rabie/tv2/presentation/catalogue/StalkerCategoryPages.kt	app presentation / catalogue
+app/src/main/java/com/rabie/tv2/presentation/catalogue/StalkerPageWork.kt	app presentation / catalogue
+app/src/main/java/com/rabie/tv2/presentation/catalogue/StalkerScreenState191.kt	app presentation / catalogue
+app/src/main/java/com/rabie/tv2/presentation/dialogs/ScreenNavigationDialogs191.kt	app presentation / dialogs
+app/src/main/java/com/rabie/tv2/presentation/dialogs/ScreenSettingsDialogs191.kt	app presentation / dialogs
+app/src/main/java/com/rabie/tv2/presentation/home/HomeRowRenderer191.kt	app presentation / home
+app/src/main/java/com/rabie/tv2/presentation/screen/MainViewBindings191.kt	app presentation / screen
+app/src/main/res/color/premium_button_text152.xml	app resources/configuration
+app/src/main/res/drawable/app_banner.xml	app resources/configuration
+app/src/main/res/drawable/app_logo.xml	app resources/configuration
+app/src/main/res/drawable/bg_card_crystal.xml	app resources/configuration
+app/src/main/res/drawable/bg_crystal_black_main.xml	app resources/configuration
+app/src/main/res/drawable/bg_dialog_gold.xml	app resources/configuration
+app/src/main/res/drawable/bg_floating_permanent.xml	app resources/configuration
+app/src/main/res/drawable/bg_gold_circle.xml	app resources/configuration
+app/src/main/res/drawable/bg_gold_fill.xml	app resources/configuration
+app/src/main/res/drawable/bg_gradient_black_blue.xml	app resources/configuration
+app/src/main/res/drawable/bg_gradient_black_gold.xml	app resources/configuration
+app/src/main/res/drawable/bg_gradient_black_green.xml	app resources/configuration
+app/src/main/res/drawable/bg_gradient_black_orange.xml	app resources/configuration
+app/src/main/res/drawable/bg_gradient_black_purple.xml	app resources/configuration
+app/src/main/res/drawable/bg_gradient_black_red.xml	app resources/configuration
+app/src/main/res/drawable/bg_gradient_black_silver.xml	app resources/configuration
+app/src/main/res/drawable/bg_home_card.xml	app resources/configuration
+app/src/main/res/drawable/bg_home_gold_btn.xml	app resources/configuration
+app/src/main/res/drawable/bg_home_logo_badge.xml	app resources/configuration
+app/src/main/res/drawable/bg_home_main.xml	app resources/configuration
+app/src/main/res/drawable/bg_home_navy_btn.xml	app resources/configuration
+app/src/main/res/drawable/bg_home_photo.jpg	app resources/configuration
+app/src/main/res/drawable/bg_home_pill.xml	app resources/configuration
+app/src/main/res/drawable/bg_loading_card.xml	app resources/configuration
+app/src/main/res/drawable/bg_login_admin_btn.xml	app resources/configuration
+app/src/main/res/drawable/bg_login_card.xml	app resources/configuration
+app/src/main/res/drawable/bg_login_input.xml	app resources/configuration
+app/src/main/res/drawable/bg_login_ribbon.xml	app resources/configuration
+app/src/main/res/drawable/bg_navy_panel.xml	app resources/configuration
+app/src/main/res/drawable/bg_pill_dark.xml	app resources/configuration
+app/src/main/res/drawable/bg_prayer_card.xml	app resources/configuration
+app/src/main/res/drawable/bg_row_card.xml	app resources/configuration
+app/src/main/res/drawable/bg_search_crystal.xml	app resources/configuration
+app/src/main/res/drawable/btn_gold.xml	app resources/configuration
+app/src/main/res/drawable/ctrl_btn.xml	app resources/configuration
+app/src/main/res/drawable/dialog_cloud_servers.xml	app resources/configuration
+app/src/main/res/drawable/dialog_multi_hide.xml	app resources/configuration
+app/src/main/res/drawable/dialog_server_form.xml	app resources/configuration
+app/src/main/res/drawable/floating_text_bg.xml	app resources/configuration
+app/src/main/res/drawable/focus_highlight.xml	app resources/configuration
+app/src/main/res/drawable/group_logo.xml	app resources/configuration
+app/src/main/res/drawable/hero_frame.xml	app resources/configuration
+app/src/main/res/drawable/hide_btn_orange.xml	app resources/configuration
+app/src/main/res/drawable/home_gold_line.xml	app resources/configuration
+app/src/main/res/drawable/home_logo_overlay.png	app resources/configuration
+app/src/main/res/drawable/ic_home_account.xml	app resources/configuration
+app/src/main/res/drawable/ic_home_changelist.xml	app resources/configuration
+app/src/main/res/drawable/ic_home_close.xml	app resources/configuration
+app/src/main/res/drawable/ic_home_exit.xml	app resources/configuration
+app/src/main/res/drawable/ic_home_live.xml	app resources/configuration
+app/src/main/res/drawable/ic_home_movies.xml	app resources/configuration
+app/src/main/res/drawable/ic_home_refresh.xml	app resources/configuration
+app/src/main/res/drawable/ic_home_series.xml	app resources/configuration
+app/src/main/res/drawable/ic_home_settings.xml	app resources/configuration
+app/src/main/res/drawable/ic_launcher_background.xml	app resources/configuration
+app/src/main/res/drawable/ic_launcher_foreground.xml	app resources/configuration
+app/src/main/res/drawable/item_channel.xml	app resources/configuration
+app/src/main/res/drawable/overlay_hero.xml	app resources/configuration
+app/src/main/res/drawable/overlay_scrim.xml	app resources/configuration
+app/src/main/res/drawable/pill_top.xml	app resources/configuration
+app/src/main/res/drawable/premium_background152.xml	app resources/configuration
+app/src/main/res/drawable/premium_button_states152.xml	app resources/configuration
+app/src/main/res/drawable/premium_card152.xml	app resources/configuration
+app/src/main/res/drawable/premium_focus152.xml	app resources/configuration
+app/src/main/res/drawable/premium_gold152.xml	app resources/configuration
+app/src/main/res/drawable/premium_input152.xml	app resources/configuration
+app/src/main/res/drawable/premium_input_states152.xml	app resources/configuration
+app/src/main/res/drawable/premium_tile152.xml	app resources/configuration
+app/src/main/res/drawable/r_monochrome154.xml	app resources/configuration
+app/src/main/res/drawable/round_btn.xml	app resources/configuration
+app/src/main/res/drawable/round_btn_orange.xml	app resources/configuration
+app/src/main/res/drawable/side_panel_bg.xml	app resources/configuration
+app/src/main/res/drawable/splash_window154.xml	app resources/configuration
+app/src/main/res/drawable/tab_button_style.xml	app resources/configuration
+app/src/main/res/drawable/vod_bar_bg.xml	app resources/configuration
+app/src/main/res/drawable-nodpi/bg_pack_1.jpg	app resources/configuration
+app/src/main/res/drawable-nodpi/brand_login154.webp	app resources/configuration
+app/src/main/res/drawable-nodpi/brand_r154.webp	app resources/configuration
+app/src/main/res/drawable-nodpi/brand_wordmark154.webp	app resources/configuration
+app/src/main/res/drawable-nodpi/launcher_r_foreground154.png	app resources/configuration
+app/src/main/res/drawable-nodpi/premium_live152.webp	app resources/configuration
+app/src/main/res/drawable-nodpi/premium_login_brand152.webp	app resources/configuration
+app/src/main/res/drawable-nodpi/premium_movies152.webp	app resources/configuration
+app/src/main/res/drawable-nodpi/premium_series152.webp	app resources/configuration
+app/src/main/res/drawable-nodpi/premium_wallpaper152.jpg	app resources/configuration
+app/src/main/res/drawable-nodpi/premium_wordmark152.webp	app resources/configuration
+app/src/main/res/drawable-nodpi/tv_banner154.webp	app resources/configuration
+app/src/main/res/layout/activity_home.xml	app resources/configuration
+app/src/main/res/layout/activity_login.xml	app resources/configuration
+app/src/main/res/layout/activity_main.xml	app resources/configuration
+app/src/main/res/layout/dialog_cloud_servers.xml	app resources/configuration
+app/src/main/res/layout/dialog_home_exit.xml	app resources/configuration
+app/src/main/res/layout/dialog_manage_content.xml	app resources/configuration
+app/src/main/res/layout/dialog_multi_hide.xml	app resources/configuration
+app/src/main/res/layout/dialog_server_form.xml	app resources/configuration
+app/src/main/res/layout/dialog_server_manager.xml	app resources/configuration
+app/src/main/res/layout/item_card.xml	app resources/configuration
+app/src/main/res/layout/item_channel.xml	app resources/configuration
+app/src/main/res/layout/item_server.xml	app resources/configuration
+app/src/main/res/layout/player_full_shared150.xml	app resources/configuration
+app/src/main/res/layout-land/activity_login.xml	app resources/configuration
+app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml	app resources/configuration
+app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml	app resources/configuration
+app/src/main/res/mipmap-anydpi-v33/ic_launcher.xml	app resources/configuration
+app/src/main/res/mipmap-anydpi-v33/ic_launcher_round.xml	app resources/configuration
+app/src/main/res/mipmap-hdpi/ic_launcher.png	app resources/configuration
+app/src/main/res/mipmap-hdpi/ic_launcher_round.png	app resources/configuration
+app/src/main/res/mipmap-mdpi/ic_launcher.png	app resources/configuration
+app/src/main/res/mipmap-mdpi/ic_launcher_round.png	app resources/configuration
+app/src/main/res/mipmap-xhdpi/ic_launcher.png	app resources/configuration
+app/src/main/res/mipmap-xhdpi/ic_launcher_round.png	app resources/configuration
+app/src/main/res/mipmap-xxhdpi/ic_launcher.png	app resources/configuration
+app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png	app resources/configuration
+app/src/main/res/mipmap-xxxhdpi/ic_launcher.png	app resources/configuration
+app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png	app resources/configuration
+app/src/main/res/values/brand154.xml	app resources/configuration
+app/src/main/res/values/colors.xml	app resources/configuration
+app/src/main/res/values/strings.xml	app resources/configuration
+app/src/main/res/values/themes.xml	app resources/configuration
+app/src/main/res/values-v23/brand154.xml	app resources/configuration
+app/src/main/res/values-v31/brand154.xml	app resources/configuration
+app/src/main/res/xml/data_extraction_rules.xml	app resources/configuration
+app/src/main/res/xml/file_paths.xml	app resources/configuration
+app/src/main/res/xml/network_security_config.xml	app resources/configuration
+data/src/main/AndroidManifest.xml	data resources/configuration
+data/src/main/java/com/rabie/tv2/data/catalogue/FileSmartCacheRepository.kt	data / catalogue
+data/src/main/java/com/rabie/tv2/data/catalogue/GsonSmartCacheCodec.kt	data / catalogue
+data/src/main/java/com/rabie/tv2/data/catalogue/StoredOrderRepository.kt	data / catalogue
+data/src/main/java/com/rabie/tv2/data/home/HomeBackgroundRepository191.kt	data / home
+data/src/main/java/com/rabie/tv2/data/settings/SharedPreferencesSettingsRepository191.kt	data / settings
+data/src/main/java/com/rabie/tv2/data/sources/CatalogueReplySource.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/CatalogueStringRequest.java	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/CrossSourceSearch191.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/HttpPlaylistDownloader.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/PageIdIndex.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerCatalogueGuardTransport.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerCategoryRepository.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerEpisodeMapper.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerEpisodesRepository.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveCommand.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveGroupRepository.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveLinkRepository.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveRepository.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerOrderedPagesTransport.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerPageCacheTransport.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerPageRepository.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerRenewOnceTransport.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerResponseDecoder.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerResponseStatus.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerSeasonFolderMapper.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerSeriesProcessor.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerSeriesTreeRepository.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StalkerTokenDecoder.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/StoredServerRepository.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/VolleyCatalogueTransport.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/VolleyStalkerTransport.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/XtreamApiClient.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/XtreamCatalogueContent191.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/XtreamCatalogueParser.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/XtreamEpisodeParser.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/XtreamSource191.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/storage/GsonListCodec.kt	data / storage
+data/src/main/java/com/rabie/tv2/data/storage/JsonStringListCodec.kt	data / storage
+data/src/main/java/com/rabie/tv2/data/storage/PreferencesTextStore.kt	data / storage
+data/src/main/java/com/rabie/tv2/portal/DiskCatalogueSnapshotStore.kt	data / portal
+data/src/main/java/com/rabie/tv2/portal/LegacyVodSeriesDecoder.kt	data / portal
+data/src/main/java/com/rabie/tv2/portal/MediaRequestPolicy.kt	data / portal
+data/src/main/java/com/rabie/tv2/portal/NativeSeriesDecoder.kt	data / portal
+data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt	data / portal
+data/src/main/java/com/rabie/tv2/portal/PortalCatalogueContract.kt	data / portal
+data/src/main/java/com/rabie/tv2/portal/PortalCatalogueCoordinator.kt	data / portal
+data/src/main/java/com/rabie/tv2/portal/PortalHttp.kt	data / portal
+data/src/main/java/com/rabie/tv2/portal/PortalNetworkRuntime.kt	data / portal
+data/src/main/java/com/rabie/tv2/portal/PortalPlaybackRuntime.kt	data / portal
+data/src/main/java/com/rabie/tv2/portal/PortalRecoveryGate.kt	data / portal
+data/src/main/java/com/rabie/tv2/portal/PortalSession.kt	data / portal
+data/src/main/java/com/rabie/tv2/portal/UltimateMediaResolver.kt	data / portal
+domain/src/main/java/com/rabie/tv2/domain/account/AccountAdmission191.kt	domain / account
+domain/src/main/java/com/rabie/tv2/domain/account/SubscriptionExpiry191.kt	domain / account
+domain/src/main/java/com/rabie/tv2/domain/cast/CastSwitchPolicy191.java	domain / cast
+domain/src/main/java/com/rabie/tv2/domain/cast/LiveCastSourcePolicy191.java	domain / cast
+domain/src/main/java/com/rabie/tv2/domain/cast/LiveCastUrlPlanner191.kt	domain / cast
+domain/src/main/java/com/rabie/tv2/domain/catalogue/CatalogueBrowseProjection191.kt	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/catalogue/CatalogueNameCleaning191.kt	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/catalogue/CataloguePageCoordinator.kt	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191.kt	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/catalogue/CatalogueSessionCoordinator.kt	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/catalogue/CatalogueStore191.kt	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/catalogue/M3uCatalogueAssembler191.kt	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/catalogue/M3uCatalogueImport191.kt	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/catalogue/M3uEpisodeClassifier191.kt	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/catalogue/M3uLocalImportCoordinator191.kt	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/catalogue/M3uPlaylistParser.kt	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/catalogue/M3uRecord.kt	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/catalogue/OrderPolicy.java	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/catalogue/OrderRepository.kt	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/catalogue/RegionalGroupOrder.kt	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/catalogue/SmartCacheCodec.kt	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/catalogue/SmartCacheRepository.kt	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/catalogue/XtreamCatalogueLoader.kt	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/catalogue/XtreamSeriesInfoCoordinator191.kt	domain / catalogue
+domain/src/main/java/com/rabie/tv2/domain/collections/MapDefaults.kt	domain / collections
+domain/src/main/java/com/rabie/tv2/domain/compat/CatalogueSafety136.kt	domain / compat
+domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaControlPolicy191.java	domain / dlna
+domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaDiscoveryPolicy191.kt	domain / dlna
+domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaEndpointPolicy191.java	domain / dlna
+domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaHlsPlaylistPolicy191.kt	domain / dlna
+domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaMediaRedirectPolicy191.kt	domain / dlna
+domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaRelayHeaderPolicy191.java	domain / dlna
+domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaSendPolicy191.kt	domain / dlna
+domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaSoapPolicy191.java	domain / dlna
+domain/src/main/java/com/rabie/tv2/domain/dlna/MovieXmlPolicy191.java	domain / dlna
+domain/src/main/java/com/rabie/tv2/domain/guide/MatchRowFormatter191.kt	domain / guide
+domain/src/main/java/com/rabie/tv2/domain/guide/PrayerTimes191.kt	domain / guide
+domain/src/main/java/com/rabie/tv2/domain/home/HomeRowsPolicy191.kt	domain / home
+domain/src/main/java/com/rabie/tv2/domain/library/HomePicksPolicy191.kt	domain / library
+domain/src/main/java/com/rabie/tv2/domain/library/PersonalLibrary191.kt	domain / library
+domain/src/main/java/com/rabie/tv2/domain/model/ChannelKind191.kt	domain / model
+domain/src/main/java/com/rabie/tv2/domain/model/ChannelRecord.kt	domain / model
+domain/src/main/java/com/rabie/tv2/domain/model/ServerRecord.kt	domain / model
+domain/src/main/java/com/rabie/tv2/domain/offline/OfflineDownloadLifecycle191.kt	domain / offline
+domain/src/main/java/com/rabie/tv2/domain/offline/OfflineLibraryStatusFormatter191.kt	domain / offline
+domain/src/main/java/com/rabie/tv2/domain/offline/OfflinePlaybackFormat191.kt	domain / offline
+domain/src/main/java/com/rabie/tv2/domain/offline/OfflinePolicy148.kt	domain / offline
+domain/src/main/java/com/rabie/tv2/domain/offline/OfflinePreflightPolicy191.kt	domain / offline
+domain/src/main/java/com/rabie/tv2/domain/playback/FailoverPlaybackAdapter191.kt	domain / playback
+domain/src/main/java/com/rabie/tv2/domain/playback/FreezeGuard191.kt	domain / playback
+domain/src/main/java/com/rabie/tv2/domain/playback/Heartbeat191.kt	domain / playback
+domain/src/main/java/com/rabie/tv2/domain/playback/HeartbeatTaskOwner191.kt	domain / playback
+domain/src/main/java/com/rabie/tv2/domain/playback/LiveFailureBudget136.kt	domain / playback
+domain/src/main/java/com/rabie/tv2/domain/playback/LiveRecovery151.kt	domain / playback
+domain/src/main/java/com/rabie/tv2/domain/playback/LiveRecoveryWindow191.kt	domain / playback
+domain/src/main/java/com/rabie/tv2/domain/playback/MovieCastCoordinator191.kt	domain / playback
+domain/src/main/java/com/rabie/tv2/domain/playback/PlaybackCommandOwner191.kt	domain / playback
+domain/src/main/java/com/rabie/tv2/domain/playback/PlaybackLinkCache191.kt	domain / playback
+domain/src/main/java/com/rabie/tv2/domain/playback/PlaybackPlayerOwner191.kt	domain / playback
+domain/src/main/java/com/rabie/tv2/domain/playback/PlaybackSession191.kt	domain / playback
+domain/src/main/java/com/rabie/tv2/domain/playback/PlaybackStartCoordinator191.kt	domain / playback
+domain/src/main/java/com/rabie/tv2/domain/playback/RecoveryAttemptOwner191.kt	domain / playback
+domain/src/main/java/com/rabie/tv2/domain/playback/SmartPlaybackState191.kt	domain / playback
+domain/src/main/java/com/rabie/tv2/domain/playback/SmartQuality191.kt	domain / playback
+domain/src/main/java/com/rabie/tv2/domain/playback/SurfaceCoordinator191.kt	domain / playback
+domain/src/main/java/com/rabie/tv2/domain/screen/LiveWatch191.kt	domain / screen
+domain/src/main/java/com/rabie/tv2/domain/screen/ScreenBootstrap191.kt	domain / screen
+domain/src/main/java/com/rabie/tv2/domain/screen/ScreenInputResults191.kt	domain / screen
+domain/src/main/java/com/rabie/tv2/domain/screen/ScreenInputRouter191.kt	domain / screen
+domain/src/main/java/com/rabie/tv2/domain/screen/ScreenLifecycle191.kt	domain / screen
+domain/src/main/java/com/rabie/tv2/domain/screen/ScreenRemote191.kt	domain / screen
+domain/src/main/java/com/rabie/tv2/domain/screen/SessionLifecycle191.kt	domain / screen
+domain/src/main/java/com/rabie/tv2/domain/search/CatalogueSearch191.kt	domain / search
+domain/src/main/java/com/rabie/tv2/domain/search/ChannelNameCleaner191.kt	domain / search
+domain/src/main/java/com/rabie/tv2/domain/search/SearchSession191.kt	domain / search
+domain/src/main/java/com/rabie/tv2/domain/search/TmdbQuery191.kt	domain / search
+domain/src/main/java/com/rabie/tv2/domain/settings/SettingsFeatureSession191.kt	domain / settings
+domain/src/main/java/com/rabie/tv2/domain/sources/CancellablePlaylistDownloader191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/CancellableTextRequestTransport.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/CatalogueReplySource191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/FailoverActivationCoordinator.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/FailoverChannelMatcher191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/FailoverReadinessPoller.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/FailoverRetryGate.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/FailoverState.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/FailoverTargetSelector.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/LiveErrorDispatch.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/LiveLinkFlight.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/M3uRemoteDownloadRunner191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/PlaylistDownloader.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/PlaylistLoadIdentity191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/PlaylistRequestOwner191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/RequestGenerations191.java	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/RescueChannelMatcher191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/ScopedTextTransport191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/ServerReachabilityProbe191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/ServerRepository.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/ServerVerification191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/SourceActivationScope.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/SourceCancellation191.java	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/SourceLoadCommand191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/SourceLoadCoordinator191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/SourceLoadDispatcher191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/SourceRequestCoordinator191.java	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/SourceRuntime191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerApiUrl.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerBootstrapCoordinator191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerCandidateTraversal191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerCategoryKind191.java	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerCategoryLoad191.java	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerContentCoordinator.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerIndexFirstCoordinator.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerLiveCatalogueLoad191.java	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerLiveFirstCoordinator.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerLiveGroupRefreshOwnership191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerPageBoundary.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerPlaybackCommand.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerPortalEndpoint.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerReconnectCoordinator191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerReconnectEndpoint.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerReconnectTopUp.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerRequestCallbackOwner191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerRequestCandidates.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerSeasonIdentity.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerSessionAttemptOwner191.java	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/StalkerSessionCoordinator.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/TextRequestTransport.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/XtreamApiAddress.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/XtreamLoginCoordinator191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/XtreamSessionState191.kt	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/storage/TextStore.kt	domain / storage
+domain/src/main/java/com/rabie/tv2/domain/updates/UpdatePolicy191.kt	domain / updates
+domain/src/main/kotlin/com/rabie/tv2/domain/account/AccountAdmission191.kt	domain / account
+domain/src/main/kotlin/com/rabie/tv2/domain/account/SubscriptionExpiry191.kt	domain / account
+domain/src/main/kotlin/com/rabie/tv2/domain/cast/LiveCastUrlPlanner191.kt	domain / cast
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueBrowseProjection191.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueNameCleaning191.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CataloguePageCoordinator.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueSessionCoordinator.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueStore191.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueAssembler191.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueImport191.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uEpisodeClassifier191.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uLocalImportCoordinator191.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uPlaylistParser.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uRecord.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/OrderRepository.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/RegionalGroupOrder.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/SmartCacheCodec.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/SmartCacheRepository.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/XtreamCatalogueLoader.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/XtreamSeriesInfoCoordinator191.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/collections/MapDefaults.kt	domain / collections
+domain/src/main/kotlin/com/rabie/tv2/domain/compat/CatalogueSafety136.kt	domain / compat
+domain/src/main/kotlin/com/rabie/tv2/domain/dlna/DlnaDiscoveryPolicy191.kt	domain / dlna
+domain/src/main/kotlin/com/rabie/tv2/domain/dlna/DlnaHlsPlaylistPolicy191.kt	domain / dlna
+domain/src/main/kotlin/com/rabie/tv2/domain/dlna/DlnaMediaRedirectPolicy191.kt	domain / dlna
+domain/src/main/kotlin/com/rabie/tv2/domain/dlna/DlnaSendPolicy191.kt	domain / dlna
+domain/src/main/kotlin/com/rabie/tv2/domain/guide/MatchRowFormatter191.kt	domain / guide
+domain/src/main/kotlin/com/rabie/tv2/domain/guide/PrayerTimes191.kt	domain / guide
+domain/src/main/kotlin/com/rabie/tv2/domain/home/HomeRowsPolicy191.kt	domain / home
+domain/src/main/kotlin/com/rabie/tv2/domain/library/HomePicksPolicy191.kt	domain / library
+domain/src/main/kotlin/com/rabie/tv2/domain/library/PersonalLibrary191.kt	domain / library
+domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelKind191.kt	domain / model
+domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt	domain / model
+domain/src/main/kotlin/com/rabie/tv2/domain/model/ServerRecord.kt	domain / model
+domain/src/main/kotlin/com/rabie/tv2/domain/offline/OfflineDownloadLifecycle191.kt	domain / offline
+domain/src/main/kotlin/com/rabie/tv2/domain/offline/OfflineLibraryStatusFormatter191.kt	domain / offline
+domain/src/main/kotlin/com/rabie/tv2/domain/offline/OfflinePlaybackFormat191.kt	domain / offline
+domain/src/main/kotlin/com/rabie/tv2/domain/offline/OfflinePolicy148.kt	domain / offline
+domain/src/main/kotlin/com/rabie/tv2/domain/offline/OfflinePreflightPolicy191.kt	domain / offline
+domain/src/main/kotlin/com/rabie/tv2/domain/playback/FailoverPlaybackAdapter191.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/playback/FreezeGuard191.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/playback/Heartbeat191.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/playback/HeartbeatTaskOwner191.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/playback/LiveFailureBudget136.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/playback/LiveRecovery151.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/playback/LiveRecoveryWindow191.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/playback/MovieCastCoordinator191.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackCommandOwner191.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackLinkCache191.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackPlayerOwner191.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackSession191.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackStartCoordinator191.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/playback/RecoveryAttemptOwner191.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/playback/SmartPlaybackState191.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/playback/SmartQuality191.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/playback/SurfaceCoordinator191.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/screen/LiveWatch191.kt	domain / screen
+domain/src/main/kotlin/com/rabie/tv2/domain/screen/ScreenBootstrap191.kt	domain / screen
+domain/src/main/kotlin/com/rabie/tv2/domain/screen/ScreenInputResults191.kt	domain / screen
+domain/src/main/kotlin/com/rabie/tv2/domain/screen/ScreenInputRouter191.kt	domain / screen
+domain/src/main/kotlin/com/rabie/tv2/domain/screen/ScreenLifecycle191.kt	domain / screen
+domain/src/main/kotlin/com/rabie/tv2/domain/screen/ScreenRemote191.kt	domain / screen
+domain/src/main/kotlin/com/rabie/tv2/domain/screen/SessionLifecycle191.kt	domain / screen
+domain/src/main/kotlin/com/rabie/tv2/domain/search/CatalogueSearch191.kt	domain / search
+domain/src/main/kotlin/com/rabie/tv2/domain/search/SearchSession191.kt	domain / search
+domain/src/main/kotlin/com/rabie/tv2/domain/search/TmdbQuery191.kt	domain / search
+domain/src/main/kotlin/com/rabie/tv2/domain/settings/SettingsFeatureSession191.kt	domain / settings
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/CancellablePlaylistDownloader191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/CancellableTextRequestTransport.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/CatalogueReplySource191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/FailoverActivationCoordinator.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/FailoverChannelMatcher191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/FailoverReadinessPoller.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/FailoverRetryGate.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/FailoverState.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/FailoverTargetSelector.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/LiveErrorDispatch.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/LiveLinkFlight.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/M3uRemoteDownloadRunner191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/PlaylistDownloader.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/PlaylistLoadIdentity191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/PlaylistRequestOwner191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/RescueChannelMatcher191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/ScopedTextTransport191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/ServerRepository.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/ServerVerification191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceActivationScope.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceLoadCommand191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceLoadCoordinator191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceLoadDispatcher191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceRuntime191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerApiUrl.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerBootstrapCoordinator191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerCandidateTraversal191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerContentCoordinator.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerIndexFirstCoordinator.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerLiveFirstCoordinator.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerLiveGroupRefreshOwnership191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPageBoundary.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPlaybackCommand.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPortalEndpoint.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectCoordinator191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectEndpoint.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectTopUp.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCallbackOwner191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCandidates.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSeasonIdentity.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSessionCoordinator.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/TextRequestTransport.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/XtreamApiAddress.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/XtreamLoginCoordinator191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/XtreamSessionState191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/storage/TextStore.kt	domain / storage
+domain/src/main/kotlin/com/rabie/tv2/domain/updates/UpdatePolicy191.kt	domain / updates

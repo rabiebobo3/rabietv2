@@ -1,0 +1,3 @@
+# انسخه إلى local.properties (مُتجاهَل في git) أو استخدم المتغير RABIE_TMDB_KEY
+TMDB_API_KEY=ضع_مفتاح_TMDB_هنا
+sdk.dir=/path/to/android-sdk

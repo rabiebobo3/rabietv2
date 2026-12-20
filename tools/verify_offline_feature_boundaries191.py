@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT / "app/src/main/java/com/rabie/tv2/features/offline/core"
+DOMAIN_POLICY = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/offline/OfflinePolicy148.kt"
+DOMAIN_TEST = ROOT / "domain/src/test/kotlin/com/rabie/tv2/domain/offline/OfflinePolicy148Test.kt"
+LIFECYCLE = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/offline/OfflineDownloadLifecycle191.kt"
+LIFECYCLE_TEST = ROOT / "domain/src/test/kotlin/com/rabie/tv2/domain/offline/OfflineDownloadLifecycle191Test.kt"
+ADAPTER_TEST = ROOT / "app/src/test/kotlin/com/rabie/tv2/features/offline/core/OfflineDownloadManagerAdapter148Test.kt"
+manager = (BASE / "OfflineDownloads148.kt").read_text()
+store = (BASE / "OfflineRecordStore148.kt").read_text()
+gateway = (BASE / "OfflineDownloadManagerGateway148.kt").read_text()
+preflight = (BASE / "OfflineDownloadPreflight148.kt").read_text()
+checks = {
+    "orchestrator delegates persistence": "recordStore.read" in manager and "recordStore.write" in manager,
+    "orchestrator does not encode JSON persistence": "JSONArray" not in manager and "JSONObject" not in manager,
+    "record store owns legacy preference key": '"offline148"' in store and '"items"' in store,
+    "DownloadManager isolated in data adapter": "DownloadManager." not in manager and "DownloadManager." in gateway,
+    "domain lifecycle has no Android dependency": LIFECYCLE.exists() and "interface OfflineDownloadPlatform191" in LIFECYCLE.read_text() and "android." not in LIFECYCLE.read_text(),
+    "Android adapter implements domain port": "OfflineDownloadPlatform191" in gateway and "OfflineDownloadSnapshot191" in gateway,
+    "domain lifecycle is wired by production facade": "OfflineDownloadLifecycle191(gateway(context), operationOwner)" in manager and "lifecycle(app).enqueue(token" in manager,
+    "stale operation ownership checked before persistence": "whileOwned(token)" in manager and "operationOwner.invalidate(key)" in LIFECYCLE.read_text() and "fun delete(id: Long)" in LIFECYCLE.read_text(),
+    "domain lifecycle regression tests exist": LIFECYCLE_TEST.exists() and "invalidatedOperationCannotCommitAfterRemoval" in LIFECYCLE_TEST.read_text(),
+    "adapter mapping contract tests exist": ADAPTER_TEST.exists() and "mapsPlatformFailureReasonsIntoDomainCategories" in ADAPTER_TEST.read_text(),
+    "HTTP connection isolated in preflight": "HttpURLConnection" not in manager and "HttpURLConnection" in preflight,
+    "header allowlist and CRLF rejection retained in domain": "OfflinePreflightPolicy191.safeHeaders" in preflight and (lambda p: "allowedHeaders" in p and "contains('\\r')" in p and "contains('\\n')" in p)((ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/offline/OfflinePreflightPolicy191.kt").read_text()),
+    "download policy owned by pure domain module": DOMAIN_POLICY.exists() and "package com.rabie.tv2.domain.offline" in DOMAIN_POLICY.read_text() and not (BASE / "OfflinePolicy148.kt").exists(),
+    "all production callers use domain policy": all("com.rabie.tv2.features.offline.core.OfflinePolicy148" not in p.read_text() for p in (ROOT / "app/src/main").rglob("*.kt")),
+    "policy tests moved with domain rules": DOMAIN_TEST.exists() and "class OfflinePolicy148Test" in DOMAIN_TEST.read_text(),
+    "legacy public facade preserved": "fun enqueue(" in manager and "fun records(" in manager and "fun states(" in manager,
+}
+failed = [name for name, passed in checks.items() if not passed]
+for name, passed in checks.items():
+    print(("PASS" if passed else "FAIL") + ": " + name)
+if failed:
+    raise SystemExit(1)
+print(f"OFFLINE_FEATURE_BOUNDARIES_PASS: {len(checks)} checks")

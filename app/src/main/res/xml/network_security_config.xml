@@ -1,2 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<network-security-config><base-config cleartextTrafficPermitted="true"/></network-security-config>
+<network-security-config>
+    <!-- Enforce HTTPS for Firebase, Google APIs, and TMDB -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">googleapis.com</domain>
+        <domain includeSubdomains="true">firebaseio.com</domain>
+        <domain includeSubdomains="true">firebaseapp.com</domain>
+        <domain includeSubdomains="true">themoviedb.org</domain>
+        <domain includeSubdomains="true">tmdb.org</domain>
+    </domain-config>
+    <!-- Allow cleartext for user-configured IPTV portals and dynamic local LAN DLNA/Cast proxies -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

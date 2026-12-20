@@ -1,0 +1,29 @@
+/.gradle/
+**/build/
+/local.properties
+**/*.keystore
+**/*.jks
+*.log
+
+# Local Firebase project configuration; supply privately when building
+# (see app/google-services.json.example and the CI step that restores it from a secret).
+app/google-services.json
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Python tooling caches (tools/*.py)
+__pycache__/
+*.pyc
+
+# Android native / profiling leftovers
+.cxx/
+captures/
+*.hprof
+
+# Downloaded CI test artifacts (do not commit APKs)
+/artifacts/

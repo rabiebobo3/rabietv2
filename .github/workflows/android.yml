@@ -1,0 +1,125 @@
+name: Android CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # مفتاح TMDB: السر RABIE_TMDB_KEY مفضّل، والاسم القديم TMDB_API_KEY ما زال مقبولًا (توافق). بدونهما يتوقف جلب الوصف فقط
+      RABIE_TMDB_KEY: ${{ secrets.RABIE_TMDB_KEY || secrets.TMDB_API_KEY }}
+      # اختياري: محتوى app/google-services.json كسر (Secret) إن لم يكن الملف ضمن المستودع
+      GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore google-services.json from secret (only when the secret is set)
+        if: env.GOOGLE_SERVICES_JSON != ''
+        run: printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+
+      - name: Use non-production Firebase configuration for compile checks when no secret is provided
+        if: env.GOOGLE_SERVICES_JSON == ''
+        run: cp app/google-services.json.example app/google-services.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install SDK 34
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      # توقيع مؤقت لبناء CI فقط. هذا ليس مفتاحك الأصلي، ولا يصلح لتحديث نسخة مثبّتة بمفتاحك.
+      - name: Create throwaway CI keystore (CI builds only)
+        run: |
+          keytool -genkeypair -v -keystore "$RUNNER_TEMP/ci.keystore" -storepass cipass123 \
+            -keypass cipass123 -alias ci -keyalg RSA -keysize 2048 -validity 10 \
+            -dname "CN=CI Test, O=CI, C=US"
+          echo "RABIE_KEYSTORE=$RUNNER_TEMP/ci.keystore" >> "$GITHUB_ENV"
+          echo "RABIE_STORE_PASSWORD=cipass123" >> "$GITHUB_ENV"
+          echo "RABIE_KEY_ALIAS=ci" >> "$GITHUB_ENV"
+          echo "RABIE_KEY_PASSWORD=cipass123" >> "$GITHUB_ENV"
+
+      # Build and upload the requested test APK before broader checks, so it remains available
+      # even when a later test, R8, or lint task fails.
+      - name: Build debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m"
+
+      - name: Upload debug APK for device testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: RabieTV2-debug-CI-SIGNED-not-an-update
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Unit tests (debug + release)
+        run: ./gradlew :domain:check :data:check :app:testDebugUnitTest :app:testReleaseUnitTest --stacktrace -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m"
+
+      # Release مع R8: موقّع بمفتاح CI المؤقت (ليس مفتاحك الأصلي)
+      - name: Build release APK (R8 + mapping)
+        run: ./gradlew :app:assembleRelease --stacktrace -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m"
+
+      # Lint بـ continue-on-error فقط ليُرفع تقريره والمخرجات؛ الخطوة الأخيرة تُفشل الـ job إن فشل Lint، فلا يُعدّ البناء ناجحًا مع Lint فاشل
+      - name: Android Lint (debug)
+        id: lint
+        continue-on-error: true
+        run: ./gradlew :app:lintDebug :app:lintRelease :data:lintDebug --stacktrace -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m"
+
+      - name: Upload release APK and R8 mapping
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RabieTV2-release-CI-SIGNED-not-an-update
+          path: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/mapping/release/mapping.txt
+            app/build/outputs/mapping/release/seeds.txt
+            app/build/outputs/mapping/release/usage.txt
+          if-no-files-found: error
+
+      - name: Upload lint report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-report
+          path: |
+            app/build/reports/lint-results-debug.html
+            app/build/reports/lint-results-debug.txt
+            app/build/reports/lint-results-debug.xml
+            app/build/reports/lint-results-release.*
+            data/build/reports/lint-results-*.*
+          if-no-files-found: ignore
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            **/build/reports/tests/**
+            **/build/test-results/**
+          if-no-files-found: ignore
+
+      - name: Fail job if lint failed
+        if: steps.lint.outcome == 'failure'
+        run: |
+          echo "::error::Android Lint failed. See the lint-report artifact. The job is intentionally marked failed."
+          exit 1

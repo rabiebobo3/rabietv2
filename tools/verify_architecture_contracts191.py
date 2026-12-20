@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Integrated architecture contract verifier for RabieTV2 191 (static/source-only)."""
+from __future__ import annotations
+
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+errors: list[str] = []
+checks = 0
+
+
+def read(rel: str) -> str:
+    path = ROOT / rel
+    if not path.is_file():
+        errors.append(f"missing required file: {rel}")
+        return ""
+    return path.read_text(encoding="utf-8", errors="replace")
+
+
+def check(condition: bool, label: str) -> None:
+    global checks
+    checks += 1
+    if not condition:
+        errors.append(label)
+
+
+def sources_under(rel: str) -> list[Path]:
+    base = ROOT / rel
+    return [p for p in base.rglob("*") if p.is_file() and p.suffix in {".kt", ".java"}] if base.exists() else []
+
+
+# 1) Public build identity is pinned to the production application ID/version.
+app_gradle = read("app/build.gradle")
+for token in (
+    "namespace 'com.rabie.tv2'",
+    'applicationId "com.rabie.tv2"',
+    "versionCode 191",
+    'versionName "10.9-mac148-complete-191"',
+    "minSdk 23",
+    "targetSdk 34",
+):
+    check(token in app_gradle, f"build identity/config missing: {token}")
+check('applicationId "com.rabie.tv2.compare23"' not in app_gradle,
+      "experimental compare23 application ID must not leak into the production build")
+
+firebase_example = read("app/google-services.json.example")
+check('"package_name": "com.rabie.tv2"' in firebase_example,
+      "Firebase example package must match the production application ID")
+
+# 2) Gradle modules and one-way dependency direction.
+settings = read("settings.gradle")
+for module in ("':app'", "':data'", "':domain'"):
+    check(module in settings, f"required Gradle module missing: {module}")
+check("implementation project(':domain')" in read("data/build.gradle"),
+      "Data must depend on Domain")
+check("implementation project(':data')" in app_gradle and "implementation project(':domain')" in app_gradle,
+      "App must compose both Data and Domain")
+check("implementation project(':app')" not in read("data/build.gradle"),
+      "Data must never depend on App")
+
+# 3) Domain remains framework/provider/UI independent.
+domain_sources = sources_under("domain/src/main")
+check(bool(domain_sources), "Domain production source set must not be empty")
+forbidden_domain = re.compile(
+    r"(?m)^\s*import\s+(?:android(?:x)?\.|com\.google\.firebase\.|"
+    r"com\.google\.android\.gms\.|com\.android\.volley\.|"
+    r"com\.google\.gson\.|com\.rabie\.tv2\.(?:data|portal|features|application|presentation)\.)"
+)
+for source in domain_sources:
+    text = source.read_text(encoding="utf-8", errors="replace")
+    if forbidden_domain.search(text):
+        errors.append(f"Domain has a forbidden framework/outer-layer import: {source.relative_to(ROOT)}")
+
+# 4) Data may adapt platforms and providers, but cannot import App/features/UI/player/firebase.
+data_sources = sources_under("data/src/main")
+check(bool(data_sources), "Data production source set must not be empty")
+forbidden_data = re.compile(
+    r"(?m)^\s*import\s+(?:com\.rabie\.tv2\.(?:features|application|presentation|core)\.|"
+    r"com\.google\.firebase\.|com\.google\.android\.gms\.|"
+    r"androidx\.(?:appcompat|fragment|lifecycle|media3|activity)\.)"
+)
+for source in data_sources:
+    text = source.read_text(encoding="utf-8", errors="replace")
+    if forbidden_data.search(text):
+        errors.append(f"Data imports App/UI/backend/player implementation: {source.relative_to(ROOT)}")
+
+# 4b) Existing Data references outside Composition are explicitly inventoried migration debt.
+composition_root = ROOT / "app/src/main/java/com/rabie/tv2/application/composition"
+legacy_data_reference_allowlist = {
+    "compat/catalogue/CatalogueStringRequest135.java",
+    "core/network/BoundedHurlStack135.java",
+    "core/storage/ScreenPreferences191.kt",
+    "core/storage/SettingsFeatureAccess191.kt",
+    "core/ui/ScreenRecordUtilities191.kt",
+    "features/home/HomeChrome191.kt",
+    "features/playback/player/NovaSourceAdapter191.kt",
+    "features/playback/session/MainNovaSession191.kt",
+    "presentation/catalogue/StalkerScreenState191.kt",
+}
+actual_legacy_data_references: set[str] = set()
+for source in sources_under("app/src/main/java/com/rabie/tv2"):
+    rel = source.relative_to(ROOT / "app/src/main/java/com/rabie/tv2").as_posix()
+    if source.is_relative_to(composition_root):
+        continue
+    body = source.read_text(encoding="utf-8", errors="replace")
+    if "com.rabie.tv2.data." in body:
+        actual_legacy_data_references.add(rel)
+check(actual_legacy_data_references == legacy_data_reference_allowlist,
+      "non-composition Data references changed; migrate them through ports or update the explicit debt inventory: "
+      f"expected={sorted(legacy_data_reference_allowlist)} actual={sorted(actual_legacy_data_references)}")
+check(len(actual_legacy_data_references) == 9,
+      "the current documented Data migration debt must remain exactly nine source files")
+
+# 5) Provider workflows consume ports; their implementation adapters stay at the composition edge.
+protocol_roots = (
+    "app/src/main/java/com/rabie/tv2/features/sources/m3u",
+    "app/src/main/java/com/rabie/tv2/features/sources/xtream",
+    "app/src/main/java/com/rabie/tv2/features/sources/stalker",
+)
+protocol_sources = [p for root in protocol_roots for p in sources_under(root)]
+check(bool(protocol_sources), "M3U/Xtream/Stalker production source roots must exist")
+for source in protocol_sources:
+    text = source.read_text(encoding="utf-8", errors="replace")
+    if re.search(r"(?m)^\s*import\s+com\.rabie\.tv2\.data\.", text) or "com.rabie.tv2.data." in text:
+        errors.append(f"Source protocol implementation reaches Data directly: {source.relative_to(ROOT)}")
+
+# 6) Required feature ownership roots and screen composition structure.
+feature_root = ROOT / "app/src/main/java/com/rabie/tv2/features"
+required_features = {
+    "main", "home", "login", "updates", "guide", "sources", "catalogue",
+    "playback", "cast", "dlna", "offline", "library",
+}
+actual_features = {p.name for p in feature_root.iterdir() if p.is_dir()} if feature_root.exists() else set()
+check(actual_features == required_features,
+      f"feature ownership roots changed: expected={sorted(required_features)} actual={sorted(actual_features)}")
+composition = sources_under("app/src/main/java/com/rabie/tv2/application/composition/main")
+check(len(composition) >= 15, "Main screen composition graph must remain split into focused providers")
+check((ROOT / "tools/main-screen-scope-inventory191.txt").is_file(),
+      "screen capability inventory must remain available")
+
+# 7) Data adapter implementations must not be placed inside the protocol feature packages.
+for name in (
+    "XtreamDataPortAdapter191.kt", "StalkerDataPortAdapter191.kt",
+    "StalkerHttpTransportAdapter191.kt", "StalkerCatalogueDataAdapter191.kt",
+    "StalkerSeriesDataAdapter191.kt", "StalkerSessionDecoderAdapter191.kt",
+):
+    check((ROOT / "app/src/main/java/com/rabie/tv2/application/composition/main" / name).is_file(),
+          f"missing composition-bound adapter: {name}")
+
+# 8) Manifest and signing safeguards remain explicit; secrets are not shipped in source.
+manifest = read("app/src/main/AndroidManifest.xml")
+check("${applicationId}.fileprovider" in manifest,
+      "FileProvider authority must continue to derive from applicationId")
+check("RABIE_KEYSTORE" in app_gradle and "RABIE_STORE_PASSWORD" in app_gradle,
+      "production signing must remain environment supplied")
+check(not (ROOT / "app/google-services.json").exists(),
+      "real Firebase configuration must not be embedded in the source archive")
+
+# 9) Critical architectural owners and domain ports remain present.
+required_paths = (
+    "domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackPlayerOwner191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/playback/SurfaceCoordinator191.kt",
+    "domain/src/main/java/com/rabie/tv2/domain/sources/SourceRequestCoordinator191.java",
+    "app/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt",
+    "app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
+    "app/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt",
+    "app/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt",
+    "app/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt",
+)
+for path in required_paths:
+    check((ROOT / path).is_file(), f"critical architecture owner missing: {path}")
+
+if errors:
+    print("ARCHITECTURE_CONTRACTS_191_FAIL")
+    print("\n".join(errors))
+    sys.exit(1)
+
+print(f"ARCHITECTURE_CONTRACTS_191_PASS: {checks} checks; "
+      f"Domain={len(domain_sources)} files; Data={len(data_sources)} files; "
+      f"protocol_sources={len(protocol_sources)} files; composition={len(composition)} files")
+print("NOTE: static source contracts do not replace Gradle/Android/Robolectric/Lint/R8/device validation.")
