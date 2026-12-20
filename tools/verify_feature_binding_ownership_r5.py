@@ -3,8 +3,8 @@
 from pathlib import Path
 import re
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / 'app/src/main/java/com/rabie/tv2'
-files = sorted((BASE / 'features').glob('*/binding/*Scope191.kt'))
+BASE = ROOT / 'feature/src/main/java/com/rabie/tv2'
+files = sorted((BASE / 'features').glob('**/binding/*Scope191.kt'))
 if len(files) != 54:
     raise SystemExit(f'Expected 54 feature binding contracts, found {len(files)}')
 for path in files:

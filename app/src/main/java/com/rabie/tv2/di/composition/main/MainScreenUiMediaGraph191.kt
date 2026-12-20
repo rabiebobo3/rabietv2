@@ -2,7 +2,7 @@ package com.rabie.tv2.di.composition.main
 
 import com.rabie.tv2.features.catalogue.binding.MainBrowseProjection191Scope191Actions
 import com.rabie.tv2.features.catalogue.binding.MainNavigationScope191Actions
-import com.rabie.tv2.features.search.MainSearchScope191Actions
+import com.rabie.tv2.features.search.binding.MainSearchScope191Actions
 import com.rabie.tv2.features.main.binding.MainSettingsDialogEvents191Scope191Actions
 import com.rabie.tv2.features.main.binding.MainLifecycle191Scope191Actions
 import com.rabie.tv2.features.main.binding.MainUiScope191Actions
@@ -16,7 +16,7 @@ import com.rabie.tv2.features.main.binding.MainUtilsScope191Actions
 import com.rabie.tv2.features.main.binding.MainAdapterComposition191Scope191Actions
 import com.rabie.tv2.features.catalogue.binding.MainBrowseProjection191Scope191
 import com.rabie.tv2.features.catalogue.binding.MainNavigationScope191
-import com.rabie.tv2.features.search.MainSearchScope191
+import com.rabie.tv2.features.search.binding.MainSearchScope191
 import com.rabie.tv2.features.main.binding.MainAdapterComposition191Scope191
 import com.rabie.tv2.features.main.binding.MainAdapterEvents191Scope191
 import com.rabie.tv2.features.main.binding.MainBootstrap191Scope191

@@ -2,7 +2,7 @@ package com.rabie.tv2.features.search
 
 import com.rabie.tv2.R
 
-import com.rabie.tv2.features.search.MainSearchScope191
+import com.rabie.tv2.features.search.binding.MainSearchScope191
 
 import android.content.Intent;
 import android.os.*;

@@ -1,4 +1,4 @@
-package com.rabie.tv2.features.search
+package com.rabie.tv2.features.search.binding
 import com.rabie.tv2.core.common.ui.tasks.MainUiTasks191
 import com.rabie.tv2.presentation.screen.MainViewBindings191
 

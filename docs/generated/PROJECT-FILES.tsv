@@ -356,7 +356,7 @@ feature/src/main/java/com/rabie/tv2/features/player/player/MainPlayer/MainPlayer
 feature/src/main/java/com/rabie/tv2/features/player/player/MainPlayer/MainPlayerSmart191.kt	feature / player
 feature/src/main/java/com/rabie/tv2/features/player/player/MainQualityTools.kt	feature / player
 feature/src/main/java/com/rabie/tv2/features/search/MainSearch.kt	feature / search
-feature/src/main/java/com/rabie/tv2/features/search/MainSearchScope191.kt	feature / search
+feature/src/main/java/com/rabie/tv2/features/search/binding/MainSearchScope191.kt	feature / search
 feature/src/main/java/com/rabie/tv2/features/sources/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt	feature / sources
 feature/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt	feature / sources

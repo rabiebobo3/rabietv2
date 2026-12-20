@@ -44,11 +44,11 @@ import com.rabie.tv2.presentation.dialogs.ScreenSettingsDialogs191
 import com.rabie.tv2.*
 import com.rabie.tv2.features.catalogue.binding.MainBrowseProjection191Scope191Actions
 import com.rabie.tv2.features.catalogue.binding.MainNavigationScope191Actions
-import com.rabie.tv2.features.search.MainSearchScope191Actions
+import com.rabie.tv2.features.search.binding.MainSearchScope191Actions
 
 import com.rabie.tv2.features.catalogue.binding.MainBrowseProjection191Scope191
 import com.rabie.tv2.features.catalogue.binding.MainNavigationScope191
-import com.rabie.tv2.features.search.MainSearchScope191
+import com.rabie.tv2.features.search.binding.MainSearchScope191
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.ui.BindingCache191
 import com.rabie.tv2.features.cast.ui.*

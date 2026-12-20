@@ -9,7 +9,7 @@ import com.rabie.tv2.domain.account.*
  * Narrow application-level port for features that coordinate with the active playback session.
  *
  * Feature packages depend on this contract rather than the Playback feature's concrete resource
- * holder. The concrete implementation remains owned by features.playback.session.
+ * holder. The concrete implementation remains owned by the Playback session package.
  */
 internal interface PlaybackResourcesAccess191 {
     val channelReady: Boolean

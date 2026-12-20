@@ -4,7 +4,7 @@ import com.rabie.tv2.features.cast.binding.MainCastScope191Actions
 import com.rabie.tv2.features.dlna.binding.MainDlnaScope191Actions
 import com.rabie.tv2.features.catalogue.binding.MainBrowseProjection191Scope191Actions
 import com.rabie.tv2.features.catalogue.binding.MainNavigationScope191Actions
-import com.rabie.tv2.features.search.MainSearchScope191Actions
+import com.rabie.tv2.features.search.binding.MainSearchScope191Actions
 import com.rabie.tv2.features.downloads.binding.MainDownloadsScope191Actions
 import com.rabie.tv2.features.main.binding.MainLifecycle191Scope191Actions
 import com.rabie.tv2.features.main.binding.MainUiScope191Actions
@@ -18,7 +18,7 @@ import com.rabie.tv2.features.favorites.binding.MainPersonalLibrary191Scope191Ac
 import com.rabie.tv2.features.cast.binding.MainCastScope191
 import com.rabie.tv2.features.catalogue.binding.MainBrowseProjection191Scope191
 import com.rabie.tv2.features.catalogue.binding.MainNavigationScope191
-import com.rabie.tv2.features.search.MainSearchScope191
+import com.rabie.tv2.features.search.binding.MainSearchScope191
 import com.rabie.tv2.features.dlna.binding.MainDlnaScope191
 import com.rabie.tv2.features.favorites.binding.MainPersonalLibrary191Scope191
 import com.rabie.tv2.features.favorites.binding.PersonalLibraryComposition191Scope191
