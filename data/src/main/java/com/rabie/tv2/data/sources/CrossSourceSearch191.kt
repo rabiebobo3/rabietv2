@@ -26,7 +26,9 @@ class CrossSourceSearch191(
             @Volatile var input: InputStream? = null
         }
         private val cancelled = AtomicBoolean(false)
-        private val cancelledSources = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+        private val cancelledSources = java.util.Collections.newSetFromMap(
+            java.util.concurrent.ConcurrentHashMap<String, Boolean>()
+        )
         private val active = AtomicReference<ActiveRequest?>(null)
 
         fun cancel() {

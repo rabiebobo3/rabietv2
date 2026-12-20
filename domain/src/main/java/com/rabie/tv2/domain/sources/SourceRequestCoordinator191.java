@@ -1,5 +1,6 @@
 package com.rabie.tv2.domain.sources;
 
+import java.util.Collections;
 import java.util.Objects;
 import java.util.function.BooleanSupplier;
 import java.util.Set;
@@ -14,7 +15,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public final class SourceRequestCoordinator191 {
     private final RequestGenerations191 generations;
     private final PlaylistRequestOwner191 playlists;
-    private final Set<RequestLease> activeProtocolRequests = ConcurrentHashMap.newKeySet();
+    private final Set<RequestLease> activeProtocolRequests = Collections.newSetFromMap(
+            new ConcurrentHashMap<RequestLease, Boolean>());
     /** One short delivery gate prevents cross-protocol lock ordering and global-invalidation deadlocks. */
     private final Object protocolSessionLock = new Object();
 
