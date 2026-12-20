@@ -3,6 +3,7 @@ package com.rabie.tv2.data.sources.stalker
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
+import com.rabie.tv2.data.sources.CatalogueReplySource
 
 /** Streaming validation of catalogue envelopes, without another full live array in memory. */
 class StalkerCatalogueGuardTransport(
