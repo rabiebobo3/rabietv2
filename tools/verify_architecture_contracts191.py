@@ -73,6 +73,9 @@ playback_boundaries = read("gradle/architecture-boundaries.gradle")
 check("tests/unit/playback/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt" in playback_boundaries and
       "tests/unit/app/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt" not in playback_boundaries,
       "Gradle playback ownership guard must track the relocated regression test")
+playback_test_sources = sorted((ROOT / "tests/unit/playback").rglob("*.kt"))
+check(all("import com.rabie.tv2.features." not in path.read_text(encoding="utf-8") for path in playback_test_sources),
+      "Playback module tests must not rely on app-host feature classes")
 check((ROOT / "tests/unit/core/java/com/rabie/tv2/DiagTest.java").is_file() and
       (ROOT / "tests/unit/core/java/com/rabie/tv2/core/common/diagnostics/DiagPrivacyTest.java").is_file(),
       "Core unit regression tests must live under tests/unit/core")
