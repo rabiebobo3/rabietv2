@@ -26,6 +26,7 @@ internal interface MainSettingsDialogEvents191Scope191Actions {
     fun showKidsPinDialog(enable: kotlin.Boolean): kotlin.Unit
     fun showManageContentDialog(): kotlin.Unit
     fun showUnifiedExitDialog(): kotlin.Unit
+    fun showServerManager(): kotlin.Unit
 }
 
 /** Explicit per-binding dependencies; no Activity, composition root or whole-screen facade. */
@@ -51,4 +52,5 @@ internal class MainSettingsDialogEvents191Scope191(
     internal fun showKidsPinDialog(enable: kotlin.Boolean): kotlin.Unit = actions.showKidsPinDialog(enable = enable)
     internal fun showManageContentDialog(): kotlin.Unit = actions.showManageContentDialog()
     internal fun showUnifiedExitDialog(): kotlin.Unit = actions.showUnifiedExitDialog()
+    internal fun showServerManager(): kotlin.Unit = actions.showServerManager()
 }

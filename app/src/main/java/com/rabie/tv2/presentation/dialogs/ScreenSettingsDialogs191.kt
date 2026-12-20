@@ -15,6 +15,7 @@ interface SettingsDialogEvents191 {
     val isCasting: Boolean
     val kidsPin: String
     fun select(which: Int)
+    fun openServerManager()
     fun setKidsMode(enable: Boolean)
     fun reloadData()
     fun beforeShow(dialog: AlertDialog)
@@ -28,7 +29,7 @@ var vn126: String = ""
 try { vn126 = context.packageManager.getPackageInfo(context.packageName, 0).versionName } catch (eV126: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eV126) }
 var sd: AlertDialog = PremiumDialogBuilder152(context)
 .setTitle("⚙️ الإعدادات — Rabie Pro · v" + vn126)
-.setItems(arrayOf<String>(      "🎬 أقسام الواجهة الرئيسية"      ,      "🗂️ إدارة المحتوى"      ,       "📁 الأقسام المخفية"      ,       "🖼️ تغيير الخلفية"      , kidsText,       "📺 كروم كاست: "       + ((if (events.isCasting)     "متصل"     else     "غير متصل"    )),       "🚪 خروج من التطبيق"      , "📥 تنزيلاتي", "⬇ تحميل الفيلم / الحلقة الحالية"), { dialog, which -> events.select(which) 
+.setItems(arrayOf<String>(      "🎬 أقسام الواجهة الرئيسية"      ,      "🗂️ إدارة المحتوى"      ,       "📁 الأقسام المخفية"      ,       "🖼️ تغيير الخلفية"      , kidsText,       "📺 كروم كاست: "       + ((if (events.isCasting)     "متصل"     else     "غير متصل"    )),       "🚪 خروج من التطبيق"      , "📥 تنزيلاتي", "⬇ تحميل الفيلم / الحلقة الحالية", "🖥️ إدارة السيرفرات"), { dialog, which -> if (which == 9) events.openServerManager() else events.select(which)
 }).create(); events.beforeShow(sd); sd.show();
 }
 
