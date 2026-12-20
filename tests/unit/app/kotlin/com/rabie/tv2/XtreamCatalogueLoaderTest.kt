@@ -52,11 +52,17 @@ class XtreamCatalogueLoaderTest {
         assertEquals("liveFailed", p.events.last()); assertFalse(p.events.contains("ready:live"))
     }
     @Test fun nonLiveFailuresRetainLegacySilentBehaviour() {
-        val p = Port(); XtreamCatalogueLoader(p).start(); val before = p.events.toList()
-        p.failure["get_vod_categories"]!!("error"); p.failure["get_series_categories"]!!("error")
-        assertEquals(before, p.events)
-        p.success["get_series_categories"]!!("cats"); val after = p.events.toList()
-        p.failure["get_series"]!!("error"); assertEquals(after, p.events)
+        val failedCategories = Port(); XtreamCatalogueLoader(failedCategories).start()
+        val before = failedCategories.events.toList()
+        failedCategories.failure["get_vod_categories"]!!("error")
+        failedCategories.failure["get_series_categories"]!!("error")
+        assertEquals(before, failedCategories.events)
+
+        val failedEntries = Port(); XtreamCatalogueLoader(failedEntries).start()
+        failedEntries.success["get_series_categories"]!!("cats")
+        val after = failedEntries.events.toList()
+        failedEntries.failure["get_series"]!!("error")
+        assertEquals(after, failedEntries.events)
     }
     @Test fun liveFirstDoesNotStartVodUntilLiveHasBeenParsed() {
         val p=Port();XtreamCatalogueLoader(p).start(liveFirst=true)

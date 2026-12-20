@@ -204,11 +204,14 @@ jobs:
                       if failure is not None:
                           detail = (failure.get('message') or '').strip()
                           trace = (failure.text or '').strip().splitlines()
-                          failures.append(f"{case.get('classname')}#{case.get('name')}: {detail}" + chr(10) + chr(10).join(trace[:12]))
+                          failures.append(f"{case.get('classname')}#{case.get('name')}: {detail}" + chr(10) + chr(10).join(trace[:20]))
               except Exception as error:
                   failures.append(f'Unable to parse {report}: {error}')
           if failures:
-              excerpt = (chr(10) * 2).join(failures)
+              for failure in failures:
+                  detail = failure.replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A')
+                  print(f'::warning title=JUnit testcase failure::{detail[:4500]}')
+              excerpt = f'{len(failures)} test case failure details are listed above.'
           else:
               try:
                   lines = log_path.read_text(errors='replace').splitlines()

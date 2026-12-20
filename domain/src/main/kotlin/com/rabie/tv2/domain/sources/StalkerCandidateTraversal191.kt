@@ -15,7 +15,8 @@ class StalkerCandidateTraversal191 {
         request: (String, (String) -> Unit, (String?) -> Unit) -> Unit,
         accept: (String) -> Boolean,
         onAccepted: () -> Unit,
-        onExhausted: () -> Unit
+        onExhausted: () -> Unit,
+        onAcceptedFailure: (Exception) -> Boolean = { false }
     ) {
         if (startIndex < 0) throw IndexOutOfBoundsException("startIndex: $startIndex")
         val urls = candidates ?: emptyList()
@@ -44,7 +45,16 @@ class StalkerCandidateTraversal191 {
                     val accepted = accept(response)
                     if (!isCurrent() || terminal.get()) return@request
                     if (accepted) {
-                        if (terminal.compareAndSet(false, true)) onAccepted()
+                        try {
+                            onAccepted()
+                        } catch (error: Exception) {
+                            if (onAcceptedFailure(error)) {
+                                if (isCurrent() && !terminal.get()) attempt(index + 1)
+                                return@request
+                            }
+                            throw error
+                        }
+                        terminal.compareAndSet(false, true)
                     } else {
                         attempt(index + 1)
                     }

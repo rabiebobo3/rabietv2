@@ -93,9 +93,12 @@ class StalkerEpisodesRepository<T : ChannelRecord>(
                 candidates = urls,
                 startIndex = index,
                 request = { url, success, error -> transport.get(url, success, error) },
-                accept = process,
+                accept = { response -> try { process(response) } catch (_: Exception) { false } },
                 onAccepted = onLoaded,
-                onExhausted = onExhausted
+                onExhausted = onExhausted,
+                // The frozen episode handler catches both parse/mapping and immediate UI
+                // completion exceptions, then advances to the next candidate.
+                onAcceptedFailure = { true }
             )
         }
 
