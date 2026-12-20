@@ -123,7 +123,22 @@ jobs:
         id: debug_build
         run: |
           set -o pipefail
-          ./gradlew -PciStandalone=true :app:assembleDebug --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$RUNNER_TEMP/gradle-debug-build.log"
+          : > "$RUNNER_TEMP/gradle-debug-build.log"
+          for attempt in 1 2 3; do
+            attempt_log="$RUNNER_TEMP/gradle-debug-build-attempt-$attempt.log"
+            set +e
+            ./gradlew -PciStandalone=true :app:assembleDebug --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$attempt_log"
+            build_status=${PIPESTATUS[0]}
+            set -e
+            cat "$attempt_log" >> "$RUNNER_TEMP/gradle-debug-build.log"
+            if [ "$build_status" -eq 0 ]; then exit 0; fi
+            if [ "$attempt" -lt 3 ] && grep -Eqi 'Could not resolve|Could not find|Could not parse POM|UnknownHostException|Connect timed out|status code 50[0-9]' "$attempt_log"; then
+              echo "Gradle dependency resolution failed transiently; retrying ($attempt/3)."
+              sleep $((attempt * 15))
+            else
+              exit "$build_status"
+            fi
+          done
 
       # Preserve a short, actionable error excerpt in the check annotations when Gradle fails.
       # This helps diagnose CI failures even when the Actions log archive is temporarily unavailable.
