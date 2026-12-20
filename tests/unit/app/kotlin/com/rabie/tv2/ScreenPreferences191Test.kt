@@ -37,7 +37,8 @@ class ScreenPreferences191Test {
                 override fun load(): MutableList<String> =
                     listCodec.decode(preferences.getString("servers_list", "[]") ?: "[]") ?: arrayListOf()
                 override fun save(servers: List<String>) {
-                    preferences.edit().putString("servers_list", listCodec.encode(servers)).apply()
+                    val encoded = listCodec.encode(servers)
+                    preferences.edit().putString("servers_list", encoded).apply()
                 }
             }
         }) { events.add("codec"); codecFactory() }
