@@ -34,7 +34,7 @@ jobs:
         if: env.GOOGLE_SERVICES_JSON == ''
         run: cp app/google-services.json.example app/google-services.json
 
-      - name: Create non-production Firebase config for the standalone test package
+      - name: Require Firebase config registered for the standalone test app
         run: |
           mkdir -p app/src/debug
           python3 - <<'PY'
@@ -42,26 +42,28 @@ jobs:
           import os
           from pathlib import Path
 
-          ci_config = os.environ.get('GOOGLE_SERVICES_CI_JSON', '')
-          app_config = os.environ.get('GOOGLE_SERVICES_JSON', '')
-          if ci_config:
-              config = json.loads(ci_config)
-              source = 'CI app Firebase secret'
-          elif app_config:
-              # Reuse the existing production app's Firebase project config when the
-              # dedicated CI config is absent; only the package selector is adapted.
-              config = json.loads(app_config)
-              source = 'existing app Firebase secret'
-          else:
-              config = json.loads(Path('app/google-services.json.example').read_text())
-              source = 'non-production example'
+          raw_config = os.environ.get('GOOGLE_SERVICES_CI_JSON', '')
+          if not raw_config:
+              raise SystemExit(
+                  'Missing GOOGLE_SERVICES_CI_JSON. Refusing to publish a standalone APK '
+                  'that is not connected to the Firebase project.'
+              )
+          config = json.loads(raw_config)
           clients = config.get('client', [])
-          if not clients:
-              raise SystemExit('Firebase config has no Android client')
-          for client in clients:
-              client.setdefault('client_info', {}).setdefault('android_client_info', {})['package_name'] = 'com.rabie.tv2.ci'
-          Path('app/src/debug/google-services.json').write_text(json.dumps(config, indent=2) + '\n')
-          print(f'Firebase config source for standalone debug package: {source}')
+          matching = [
+              client for client in clients
+              if client.get('client_info', {}).get('android_client_info', {}).get('package_name')
+              == 'com.rabie.tv2.ci'
+          ]
+          if not matching:
+              raise SystemExit(
+                  'Firebase config must include a registered Android app for com.rabie.tv2.ci'
+              )
+          project_id = config.get('project_info', {}).get('project_id', '')
+          if not project_id or project_id.startswith('YOUR_'):
+              raise SystemExit('Firebase config has no valid project id')
+          Path('app/src/debug/google-services.json').write_text(raw_config.rstrip() + '\n')
+          print('Using Firebase config for the registered standalone test app.')
           PY
 
       - uses: actions/setup-java@v6
