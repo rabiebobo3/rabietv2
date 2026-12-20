@@ -1,5 +1,8 @@
 package com.rabie.tv2.di.composition.main
 
+import com.rabie.tv2.features.search.setupSearch
+import com.rabie.tv2.features.search.startVoiceSearch
+
 import com.rabie.tv2.features.cast.binding.MainCastScope191Actions
 import com.rabie.tv2.features.dlna.binding.MainDlnaScope191Actions
 import com.rabie.tv2.features.catalogue.binding.MainBrowseProjection191Scope191Actions

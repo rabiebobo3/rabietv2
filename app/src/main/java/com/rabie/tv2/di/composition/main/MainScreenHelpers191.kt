@@ -1,4 +1,6 @@
 package com.rabie.tv2.di.composition.main
+
+import com.rabie.tv2.features.search.createChannelNameCleaner191
 import com.rabie.tv2.features.main.navigation.*
 import com.rabie.tv2.features.favorites.*
 

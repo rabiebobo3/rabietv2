@@ -1,4 +1,4 @@
-package com.rabie.tv2.core.lifecycle
+package com.rabie.tv2.core.common.ui
 import com.rabie.tv2.data.sources.stalker.StalkerResponseDecoder
 import com.rabie.tv2.domain.model.ChannelKind191
 import com.rabie.tv2.domain.model.ChannelRecord

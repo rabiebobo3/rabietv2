@@ -184,11 +184,11 @@ core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java	core / common
 core/src/main/java/com/rabie/tv2/core/common/memory/MemoryManager.kt	core / common
 core/src/main/java/com/rabie/tv2/core/common/ui/BindingCache191.kt	core / common
 core/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt	core / common
+core/src/main/java/com/rabie/tv2/core/common/ui/ScreenRecordUtilities191.kt	core / common
 core/src/main/java/com/rabie/tv2/core/common/ui/ScreenViewUtilities191.kt	core / common
 core/src/main/java/com/rabie/tv2/core/common/ui/tasks/MainUiTasks191.kt	core / common
 core/src/main/java/com/rabie/tv2/core/lifecycle/AndroidActivityHost191.kt	core / lifecycle
 core/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHost191.kt	core / lifecycle
-core/src/main/java/com/rabie/tv2/core/lifecycle/ScreenRecordUtilities191.kt	core / lifecycle
 core/src/main/java/com/rabie/tv2/core/network/BoundedHurlStack135.java	core / network
 core/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt	core / settings
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateArchive.java	core / settings

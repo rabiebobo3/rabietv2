@@ -54,7 +54,7 @@ import com.rabie.tv2.domain.sources.SourceCancellation191
 import com.rabie.tv2.presentation.dialogs.ScreenNavigationDialogs191
 import com.rabie.tv2.features.favorites.saveFavs
 import com.rabie.tv2.features.favorites.saveWatchHistory
-import com.rabie.tv2.features.main.navigation.createChannelNameCleaner191
+import com.rabie.tv2.features.search.createChannelNameCleaner191
 import com.rabie.tv2.features.main.navigation.returnToHome
 
 /** Private composition root. It constructs capabilities, but is never a feature dependency. */

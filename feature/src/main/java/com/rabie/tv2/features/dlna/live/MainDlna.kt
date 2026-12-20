@@ -1,6 +1,7 @@
 package com.rabie.tv2.features.dlna.live
 
 import com.rabie.tv2.features.dlna.binding.MainDlnaScope191
+import com.rabie.tv2.core.settings.SettingsFeatureAccess191
 
 import android.content.DialogInterface;
 import android.os.*;

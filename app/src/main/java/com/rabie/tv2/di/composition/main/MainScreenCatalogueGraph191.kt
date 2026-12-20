@@ -1,5 +1,7 @@
 package com.rabie.tv2.di.composition.main
 
+import com.rabie.tv2.features.search.cleanAllNames
+
 import com.rabie.tv2.features.sources.binding.MainUltimate187MoviePlaybackScope191Actions
 import com.rabie.tv2.features.sources.binding.SourceLoadAdapter191Scope191Actions
 import com.rabie.tv2.features.sources.binding.MainM3uScope191Actions

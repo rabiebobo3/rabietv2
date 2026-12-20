@@ -1,5 +1,7 @@
 package com.rabie.tv2.di.composition.main
 
+import com.rabie.tv2.features.search.cleanAllNames
+
 import com.rabie.tv2.features.catalogue.binding.MainOrderScope191Actions
 import com.rabie.tv2.features.catalogue.binding.MainSmartCacheScope191Actions
 import com.rabie.tv2.features.catalogue.binding.MainCatalogueSession158Scope191Actions
