@@ -67,8 +67,11 @@ android {
     sourceSets {
         main {
             // The APK remains the Android host; implementation ownership is separated by top-level source areas.
-            java.srcDirs = ['src/main/java', '../feature/src/main/java', '../playback/src/main/java']
-            java.exclude '**/playback/session/**'
+            java.srcDirs = ['src/main/java', '../feature/src/main/java',
+                '../playback/src/main/java/com/rabie/tv2/playback/commands',
+                '../playback/src/main/java/com/rabie/tv2/playback/engine',
+                '../playback/src/main/java/com/rabie/tv2/playback/recovery',
+                '../playback/src/main/java/com/rabie/tv2/playback/watchdog']
             manifest.srcFile 'src/main/AndroidManifest.xml'
             res.srcDirs = ['tv/res']
         }
