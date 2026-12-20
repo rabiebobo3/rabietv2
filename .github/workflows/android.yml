@@ -269,8 +269,37 @@ jobs:
             **/build/test-results/**
           if-no-files-found: ignore
 
+      - name: Report Android Lint findings
+        if: steps.lint.outcome == 'failure'
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import xml.etree.ElementTree as ET
+
+          reports = list(pathlib.Path('.').glob('**/build/reports/lint-results-*.xml'))
+          findings = []
+          for report in reports:
+              try:
+                  root = ET.parse(report).getroot()
+                  for issue in root.iter('issue'):
+                      location = issue.find('location')
+                      file_name = location.get('file', '') if location is not None else ''
+                      line = location.get('line', '') if location is not None else ''
+                      findings.append(f"{report}: {issue.get('severity', '?')} {issue.get('id', '?')} {file_name}:{line} {issue.get('message', '')}")
+              except Exception as error:
+                  findings.append(f'Unable to parse {report}: {error}')
+          if not findings:
+              for report in pathlib.Path('.').glob('**/build/reports/lint-results-*.txt'):
+                  findings.extend(report.read_text(errors='replace').splitlines()[-100:])
+          if not findings:
+              findings = ['Lint failed but no XML or text report was produced.']
+          for finding in findings[:80]:
+              message = finding.replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A')
+              print(f'::warning title=Android Lint finding::{message[:3500]}')
+          PY
+
       - name: Fail job if lint failed
         if: steps.lint.outcome == 'failure'
         run: |
-          echo "::error::Android Lint failed. See the lint-report artifact. The job is intentionally marked failed."
+          echo "::error::Android Lint failed. See the lint-report artifact and findings above. The job is intentionally marked failed."
           exit 1
