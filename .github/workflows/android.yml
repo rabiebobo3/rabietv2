@@ -110,23 +110,33 @@ jobs:
         run: |
           python3 - "$RUNNER_TEMP/gradle-unit-tests.log" <<'PY'
           import pathlib
-          import re
           import sys
+          import xml.etree.ElementTree as ET
 
-          log = pathlib.Path(sys.argv[1]).read_text(errors="replace").splitlines()
-          diagnostics = [line for line in log if re.search(
-              r"(^e: |error:|FAILURE:|What went wrong|Execution failed|> Task .* FAILED|Could not|FAILED|Exception|AssertionError|NoSuchMethodError|Caused by:)",
-              line,
-              re.IGNORECASE,
-          )]
-          excerpt = "\n".join([
-              "--- test/build diagnostics ---",
-              *diagnostics[-100:],
-              "--- final Gradle output ---",
-              *log[-20:],
-          ])
-          excerpt = excerpt.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-          print(f"::error title=Unit test failure excerpt::{excerpt[:50000]}")
+          failures = []
+          for report in pathlib.Path('.').glob('**/build/test-results/**/*.xml'):
+              try:
+                  root = ET.parse(report).getroot()
+              except ET.ParseError:
+                  continue
+              for case in root.iter('testcase'):
+                  for issue in list(case.findall('failure')) + list(case.findall('error')):
+                      detail = issue.get('message') or ''.join(issue.itertext()).splitlines()[0:1]
+                      if isinstance(detail, list):
+                          detail = ' '.join(detail)
+                      failures.append((case.get('classname', '?'), case.get('name', '?'), str(detail)))
+
+          log = pathlib.Path(sys.argv[1]).read_text(errors='replace').splitlines()
+          excerpt_lines = [f'Failed test cases: {len(failures)}']
+          for classname, name, detail in failures[:10]:
+              excerpt_lines.append(f'{classname} > {name}: {detail[:240]}')
+          if not failures:
+              excerpt_lines.extend(line for line in log if any(
+                  marker in line for marker in ('FAILURE:', 'What went wrong', 'Execution failed', '> Task ')
+              )[-20:])
+          excerpt = '\n'.join(excerpt_lines)
+          excerpt = excerpt.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print(f'::error title=Unit test failure summary::{excerpt[:3500]}')
           PY
 
       # Release مع R8: موقّع بمفتاح CI المؤقت (ليس مفتاحك الأصلي)
