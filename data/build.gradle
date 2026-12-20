@@ -11,13 +11,18 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = '17' }
-    sourceSets.main.java.srcDirs = ['src/main/java']
+    sourceSets {
+        main.java.srcDirs = ['src/main/java']
+        test.java.srcDirs = ['../tests/unit/data/java', '../tests/unit/data/kotlin']
+    }
+    testOptions { unitTests.returnDefaultValues = true }
     lint { abortOnError true; htmlReport true; xmlReport true; textReport true }
 }
 dependencies {
     implementation project(':domain')
     implementation 'com.android.volley:volley:1.2.1'
     implementation 'com.google.code.gson:gson:2.10.1'
+    testImplementation 'junit:junit:4.13.2'
 }
 // There is deliberately NO :app project dependency or UI/Firebase/player dependency here.
 tasks.register('verifyDataModuleDependencies') {

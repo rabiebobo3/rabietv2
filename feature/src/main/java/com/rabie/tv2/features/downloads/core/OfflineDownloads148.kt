@@ -8,31 +8,31 @@ import android.widget.*;
 import java.io.File;
 import java.util.concurrent.Executors;
 import com.rabie.tv2.features.downloads.ui.OfflineLibraryActivity148
+import com.rabie.tv2.features.downloads.core.OfflineDownloadRecord148
 import com.rabie.tv2.domain.downloads.OfflineDownloadLifecycle191
 import com.rabie.tv2.domain.downloads.OfflineDownloadOperationOwner191
 import com.rabie.tv2.domain.downloads.OfflineDownloadSnapshot191
 import com.rabie.tv2.domain.downloads.OfflinePolicy148
 
 object OfflineDownloads148 {
-    data class Record(val id: Long, val key: String, val title: String, val filename: String, val kind: String)
     private val executor=Executors.newSingleThreadExecutor()
     private val recordStore = OfflineRecordStore148()
     private fun gateway(context: Context) = OfflineDownloadManagerGateway148(context.applicationContext)
     private val operationOwner = OfflineDownloadOperationOwner191()
     private fun lifecycle(context: Context) = OfflineDownloadLifecycle191(gateway(context), operationOwner)
-    @Synchronized fun records(c: Context): List<Record> = recordStore.read(c.applicationContext)
-    @Synchronized private fun save(c: Context, list: List<Record>) = recordStore.write(c.applicationContext, list)
+    @Synchronized fun records(c: Context): List<OfflineDownloadRecord148> = recordStore.read(c.applicationContext)
+    @Synchronized private fun save(c: Context, list: List<OfflineDownloadRecord148>) = recordStore.write(c.applicationContext, list)
     fun directory(c: Context): File {
         val base=c.getExternalFilesDir(Environment.DIRECTORY_MOVIES)?:throw java.io.IOException("مساحة التنزيل غير متاحة")
         val dir=File(base,"offline148");if(!dir.isDirectory && !dir.mkdirs()) throw java.io.IOException("تعذر إنشاء مجلد التنزيل")
         return dir
     }
-    fun file(c: Context, record: Record): File {
+    fun file(c: Context, record: OfflineDownloadRecord148): File {
         val root=directory(c).canonicalFile;val file=File(root,record.filename).canonicalFile
         require(file.parentFile==root) {"Invalid local path"};return file
     }
-    fun states(c: Context, list: List<Record>): Map<Long,OfflineDownloadSnapshot191> = lifecycle(c).snapshots(list.map { it.id })
-    fun remove(c: Context,r: Record) {
+    fun states(c: Context, list: List<OfflineDownloadRecord148>): Map<Long,OfflineDownloadSnapshot191> = lifecycle(c).snapshots(list.map { it.id })
+    fun remove(c: Context,r: OfflineDownloadRecord148) {
         lifecycle(c).cancel(r.key)
         lifecycle(c).delete(r.id)
         file(c,r).delete();save(c,records(c).filter{it.id!=r.id});recordStore.clearPosition(c.applicationContext, r.id)
@@ -67,7 +67,7 @@ object OfflineDownloads148 {
                 val id = lifecycle(app).enqueue(token, url, title, filename, safeHeaders)
                 queuedId = id
                 val committed = operationOwner.whileOwned(token) {
-                    save(app, records(app) + Record(id,key,title.take(240),filename,kind))
+                    save(app, records(app) + OfflineDownloadRecord148(id,key,title.take(240),filename,kind))
                 }
                 if (committed == null) throw java.io.IOException("تم إلغاء عملية التنزيل")
                 queuedId=null

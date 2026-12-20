@@ -6,7 +6,7 @@ import android.content.Context;
 import android.widget.Toast;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.memory.*
-import com.rabie.tv2.features.catalogue.store.CatalogueSession158
+import com.rabie.tv2.domain.catalogue.CatalogueSession158
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.domain.account.*

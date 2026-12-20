@@ -7,7 +7,7 @@ import java.io.ByteArrayInputStream;
 import java.nio.file.Files;
 import org.junit.Assert.*;
 import org.junit.Test;
-import com.rabie.tv2.features.catalogue.store.CatalogueStore145
+import com.rabie.tv2.data.repositories.catalogue.CatalogueStore145
 import com.rabie.tv2.features.login.*
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.data.sources.stalker.*

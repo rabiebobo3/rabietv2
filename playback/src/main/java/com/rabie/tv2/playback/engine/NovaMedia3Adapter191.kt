@@ -18,7 +18,7 @@ import com.google.android.gms.cast.framework.*;
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import java.io.*;
 import java.util.*;
-import com.rabie.tv2.features.cast.live.LiveCastHandoff160
+import com.rabie.tv2.domain.cast.LiveCastSourcePolicy191
 import com.rabie.tv2.features.cast.ui.*
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.main.ui.*
@@ -135,7 +135,7 @@ if (c == null || playbackResources191.exoPlayer == null) return
 // Chromecast LIVE only: the portal has already resolved u. Do not open the
 // same provider stream in ExoPlayer merely to immediately stop it for Cast.
 val session167 = activeCast167()
-if (LiveCastHandoff160.canHandoff(getT(c) == "live", session167 != null, session167 != null, u)) {
+if (LiveCastSourcePolicy191.canHandoff(getT(c) == "live", session167 != null, session167 != null, u)) {
     playOnCast(u, c.n, c.l, true, u)
     showLoading(false)
     return

@@ -1,12 +1,9 @@
-package com.rabie.tv2.features.guide;
+package com.rabie.tv2.domain.guide;
 
 import java.text.Normalizer;
 import java.text.ParsePosition;
 import java.text.SimpleDateFormat;
 import java.util.*;
-import com.rabie.tv2.core.storage.*;
-import com.rabie.tv2.domain.sources.*;
-import com.rabie.tv2.features.sources.m3u.*;
 
 /** Match presentation policy only. No player, portal, credentials or networking. */
 public final class MatchPolicy153 {

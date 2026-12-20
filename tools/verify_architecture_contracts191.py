@@ -112,6 +112,30 @@ for source in domain_sources:
     if forbidden_domain.search(text):
         errors.append(f"Domain has a forbidden framework/outer-layer import: {source.relative_to(ROOT)}")
 
+# Framework-free feature policies and their regression tests move with their real Domain owner.
+domain_feature_owners = (
+    "domain/src/main/java/com/rabie/tv2/domain/guide/MatchPolicy153.java",
+    "domain/src/main/java/com/rabie/tv2/domain/catalogue/CatalogueSession158.java",
+    "domain/src/main/java/com/rabie/tv2/domain/sources/CloudServerCsvParser191.kt",
+    "domain/src/main/java/com/rabie/tv2/domain/cast/CastProxySessionOwner191.kt",
+)
+for path in domain_feature_owners:
+    check((ROOT / path).is_file(), f"Domain-owned feature policy missing: {path}")
+for path in (
+    "tests/unit/domain/java/com/rabie/tv2/domain/guide/MatchPolicy153Test.java",
+    "tests/unit/domain/java/com/rabie/tv2/domain/catalogue/CatalogueSession158Test.java",
+    "tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/CloudServerCsvParser191Test.kt",
+    "tests/unit/domain/kotlin/com/rabie/tv2/domain/cast/CastProxySessionOwner191Test.kt",
+):
+    check((ROOT / path).is_file(), f"Domain policy regression test missing from its owner: {path}")
+for path in (
+    "feature/src/main/java/com/rabie/tv2/features/guide/MatchPolicy153.java",
+    "feature/src/main/java/com/rabie/tv2/features/catalogue/store/CatalogueSession158.java",
+    "feature/src/main/java/com/rabie/tv2/features/sources/servers/CloudServerCsvParser191.kt",
+    "feature/src/main/java/com/rabie/tv2/features/cast/service/CastProxySessionOwner191.kt",
+):
+    check(not (ROOT / path).exists(), f"Duplicate Domain policy remains in shared feature source: {path}")
+
 # Android minSdk is 23; java.util.function is not available until API 24 without core-library desugaring.
 all_production_sources = [
     p for root in ("app/src/main", "core/src/main", "data/src/main", "domain/src/main", "feature/src/main", "playback/src/main")
@@ -133,6 +157,14 @@ for source in data_sources:
     text = source.read_text(encoding="utf-8", errors="replace")
     if forbidden_data.search(text):
         errors.append(f"Data imports App/UI/backend/player implementation: {source.relative_to(ROOT)}")
+
+check((ROOT / "data/src/main/java/com/rabie/tv2/data/repositories/catalogue/CatalogueStore145.java").is_file(),
+      "streaming catalogue persistence implementation must be Data-owned")
+check(not (ROOT / "feature/src/main/java/com/rabie/tv2/features/catalogue/store/CatalogueStore145.java").exists(),
+      "duplicate catalogue persistence must not remain in shared feature sources")
+check((ROOT / "tests/unit/data/java/com/rabie/tv2/data/repositories/catalogue/CatalogueStore145Test.java").is_file() and
+      "../tests/unit/data/java" in read("data/build.gradle"),
+      "catalogue persistence regressions must run in the Data module")
 
 # 4b) Data implementations may be referenced only by explicit App composition adapters.
 composition_root = ROOT / "app/src/main/java/com/rabie/tv2/di/composition"
@@ -201,6 +233,11 @@ check((ROOT / "feature/favorites/src/main/java/com/rabie/tv2/features/favorites/
 check((ROOT / "feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadManagerGateway148.kt").is_file() and
       (ROOT / "feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadPreflight148.kt").is_file(),
       "downloads platform adapters must be owned by the downloads feature module")
+check((ROOT / "feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineRecordStore148.kt").is_file() and
+      (ROOT / "tests/unit/features/downloads/kotlin/com/rabie/tv2/features/downloads/core/OfflineRecordStore148Test.kt").is_file(),
+      "offline record persistence and its Robolectric tests must be owned by downloads")
+check("robolectric:robolectric:4.12.2" in read("feature/downloads/build.gradle"),
+      "downloads persistence tests must run with Android SharedPreferences semantics")
 check(not (feature_root / "downloads/core/OfflineDownloadManagerGateway148.kt").exists() and
       not (feature_root / "downloads/core/OfflineDownloadPreflight148.kt").exists(),
       "downloads platform adapters must not remain in the legacy feature source set")

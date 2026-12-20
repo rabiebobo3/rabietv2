@@ -24,7 +24,7 @@ checks['DLNA SOAP transport has no presentation or storage imports'] = not any(x
 checks['DLNA SOAP transport has permanent close state'] = all(x in control_text for x in ('private boolean closed;', 'public void close()', 'if (closed || commandRevision.get() != ticket) return -1;'))
 session = ROOT / 'feature/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt'
 checks['DLNA feature session permanently closes its transport'] = 'control.close()' in session.read_text(encoding='utf-8')
-proxy_owner = ROOT / 'feature/src/main/java/com/rabie/tv2/features/cast/service/CastProxySessionOwner191.kt'
+proxy_owner = ROOT / 'domain/src/main/java/com/rabie/tv2/domain/cast/CastProxySessionOwner191.kt'
 checks['Cast proxy request owner has no Main or account dependency'] = not any(x.startswith(('com.rabie.tv2.features.main.', 'com.rabie.tv2.domain.account.')) for x in imports(proxy_owner))
 for name, ok in checks.items():
     print(('PASS' if ok else 'FAIL') + ': ' + name)

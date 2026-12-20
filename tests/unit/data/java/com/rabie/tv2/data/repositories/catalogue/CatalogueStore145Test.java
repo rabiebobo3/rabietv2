@@ -1,10 +1,10 @@
-package com.rabie.tv2;
+package com.rabie.tv2.data.repositories.catalogue;
 import org.junit.Test;
 import static org.junit.Assert.*;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import com.rabie.tv2.features.catalogue.store.CatalogueStore145;
+
 import com.rabie.tv2.features.login.*;
 import com.rabie.tv2.core.storage.*;
 

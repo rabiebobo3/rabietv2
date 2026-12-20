@@ -1,7 +1,7 @@
-package com.rabie.tv2;
+package com.rabie.tv2.domain.guide;
 import org.junit.Test;
 import static org.junit.Assert.*;
-import com.rabie.tv2.features.guide.MatchPolicy153;
+
 public class MatchPolicy153Test {
  @Test public void onlyFive365Leagues(){int[] ids={7,11,17,35,572};for(int i=0;i<ids.length;i++)assertEquals(MatchPolicy153.LEAGUES[i],MatchPolicy153.league365(ids[i]));}
  @Test public void rejectsSameNamedForeignLeagues(){for(int id:new int[]{560,42,25,623,627,12,-1})assertEquals("",MatchPolicy153.league365(id));}

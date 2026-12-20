@@ -1,9 +1,9 @@
-package com.rabie.tv2.features.cast.service
+package com.rabie.tv2.domain.cast
 
 import java.util.concurrent.atomic.AtomicInteger
 
 /** Owns the process-wide Cast proxy request generation and its one-shot readiness callback. */
-internal class CastProxySessionOwner191 {
+class CastProxySessionOwner191 {
     private val generation = AtomicInteger(0)
     @Volatile private var ready: ((String?, String?) -> Unit)? = null
     @Volatile var active: Boolean = false

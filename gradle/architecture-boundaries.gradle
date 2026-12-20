@@ -299,11 +299,12 @@ tasks.register('verifyFeatureSessionOwnership') {
             def text = source(path)
             if (text.contains('.smallPV.setPlayer(') || text.contains('.fullPV.setPlayer(')) throw new GradleException('PlayerView binding bypasses SurfaceCoordinator191: ' + path)
         }
-        ['tests/unit/app/kotlin/com/rabie/tv2/SourceFeatureSession191Test.kt',
+        ['tests/unit/data/java/com/rabie/tv2/data/repositories/catalogue/CatalogueStore145Test.java',
+         'tests/unit/app/kotlin/com/rabie/tv2/SourceFeatureSession191Test.kt',
          'tests/unit/app/kotlin/com/rabie/tv2/CatalogueFeatureSession191Test.kt',
          'tests/unit/playback/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt',
          'tests/unit/app/kotlin/com/rabie/tv2/CastFeatureSession191Test.kt',
-         'tests/unit/app/kotlin/com/rabie/tv2/CastProxySessionOwner191Test.kt',
+         'tests/unit/domain/kotlin/com/rabie/tv2/domain/cast/CastProxySessionOwner191Test.kt',
          'tests/unit/app/kotlin/com/rabie/tv2/DlnaFeatureSession191Test.kt',
          'tests/unit/app/kotlin/com/rabie/tv2/DlnaServiceSessionOwner191Test.kt',
          'tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/PlaybackPlayerOwner191Test.kt',

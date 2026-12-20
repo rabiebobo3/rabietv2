@@ -1,4 +1,4 @@
-package com.rabie.tv2.features.sources.servers
+package com.rabie.tv2.domain.sources
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

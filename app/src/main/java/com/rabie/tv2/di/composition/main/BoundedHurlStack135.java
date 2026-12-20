@@ -7,7 +7,7 @@ import com.android.volley.toolbox.HurlStack;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
-import com.rabie.tv2.features.catalogue.store.CatalogueStore145;
+import com.rabie.tv2.data.repositories.catalogue.CatalogueStore145;
 import com.rabie.tv2.features.main.runtime.*;
 import com.rabie.tv2.data.sources.CatalogueStringRequest;
 

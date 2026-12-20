@@ -10,12 +10,16 @@ LIFECYCLE = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/downloads/Offlin
 LIFECYCLE_TEST = ROOT / "tests/unit/domain/kotlin/com/rabie/tv2/domain/downloads/OfflineDownloadLifecycle191Test.kt"
 ADAPTER_TEST = ROOT / "tests/unit/features/downloads/kotlin/com/rabie/tv2/features/downloads/core/OfflineDownloadManagerAdapter148Test.kt"
 manager = (BASE / "OfflineDownloads148.kt").read_text()
-store = (BASE / "OfflineRecordStore148.kt").read_text()
+STORE = ROOT / "feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineRecordStore148.kt"
+STORE_TEST = ROOT / "tests/unit/features/downloads/kotlin/com/rabie/tv2/features/downloads/core/OfflineRecordStore148Test.kt"
+store = STORE.read_text()
 gateway = (MODULE / "OfflineDownloadManagerGateway148.kt").read_text()
 preflight = (MODULE / "OfflineDownloadPreflight148.kt").read_text()
 checks = {
     "orchestrator delegates persistence": "recordStore.read" in manager and "recordStore.write" in manager,
     "orchestrator does not encode JSON persistence": "JSONArray" not in manager and "JSONObject" not in manager,
+    "record persistence and public row model are owned by downloads module": STORE.exists() and "data class OfflineDownloadRecord148" in store and not (BASE / "OfflineRecordStore148.kt").exists(),
+    "record store regression tests execute with downloads module": STORE_TEST.exists() and "OfflineRecordStore148Test" in STORE_TEST.read_text(),
     "record store owns legacy preference key": '"offline148"' in store and '"items"' in store,
     "DownloadManager isolated in data adapter": "DownloadManager." not in manager and "DownloadManager." in gateway,
     "domain lifecycle has no Android dependency": LIFECYCLE.exists() and "interface OfflineDownloadPlatform191" in LIFECYCLE.read_text() and "android." not in LIFECYCLE.read_text(),

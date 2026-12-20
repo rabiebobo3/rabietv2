@@ -1,8 +1,8 @@
-package com.rabie.tv2.features.sources.servers
+package com.rabie.tv2.domain.sources
 
 /** Pure CSV decoding for cloud-server rows; contains no Android or UI dependencies. */
-internal object CloudServerCsvParser191 {
-    internal data class Row(val name: String, val type: String, val host: String, val mac: String)
+object CloudServerCsvParser191 {
+    data class Row(val name: String, val type: String, val host: String, val mac: String)
 
     fun parse(input: String): List<Row> {
         if (input.isBlank()) return emptyList()

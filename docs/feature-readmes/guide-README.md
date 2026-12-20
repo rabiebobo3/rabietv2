@@ -1,6 +1,6 @@
 # features/guide — الدليل (المباريات والصلاة)
 
-- `MatchPolicy153.java` — سياسة المباريات
+- `MatchPolicy153` مملوكة الآن لوحدة Domain واختباراتها معها.
 - `PremiumMatchRow152.kt` — صف عرض المباراة (عرض فقط)
 - `PrayerManager.kt` — مواقيت الصلاة
 

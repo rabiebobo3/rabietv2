@@ -1,7 +1,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-parser = ROOT / 'feature/src/main/java/com/rabie/tv2/features/sources/servers/CloudServerCsvParser191.kt'
+parser = ROOT / 'domain/src/main/java/com/rabie/tv2/domain/sources/CloudServerCsvParser191.kt'
 ui = ROOT / 'feature/src/main/java/com/rabie/tv2/features/sources/servers/MainServerAccountAndCloud191.kt'
 p = parser.read_text()
 u = ui.read_text()

@@ -1,12 +1,10 @@
-package com.rabie.tv2.features.catalogue.store;
+package com.rabie.tv2.data.repositories.catalogue;
 
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
-import com.rabie.tv2.core.common.memory.*;
-import com.rabie.tv2.core.common.diagnostics.Diag;
 
 /** Original implementation: streamed download -> validated private snapshot. No provider URLs in filenames. */
 public final class CatalogueStore145 {
@@ -56,7 +54,7 @@ public final class CatalogueStore145 {
             // Numeric, credential-free measurements for local diagnosis.
             try (PrintWriter out = new PrintWriter(new OutputStreamWriter(new FileOutputStream(new File(directory, "last-metrics.txt")), StandardCharsets.UTF_8))) {
                 out.println("engine=145 bytes=" + bytes + " download_validate_ms=" + ((System.nanoTime()-start)/1000000));
-            } catch (IOException ignored) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(ignored); }
+            } catch (IOException ignored) { /* Metrics are best-effort and must not fail a successful catalogue commit. */ }
             return target;
         } finally { temp.delete(); }
     }

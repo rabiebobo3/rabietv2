@@ -34,11 +34,27 @@ def main():
     }
     packages = sorted(set(package_counts) | feature_module_dirs)
     rows = []
+    domain_feature_owners = {
+        "cast": ["domain/src/main/java/com/rabie/tv2/domain/cast/CastProxySessionOwner191.kt"],
+        "catalogue": ["domain/src/main/java/com/rabie/tv2/domain/catalogue/CatalogueSession158.java"],
+        "guide": ["domain/src/main/java/com/rabie/tv2/domain/guide/MatchPolicy153.java"],
+        "sources": ["domain/src/main/java/com/rabie/tv2/domain/sources/CloudServerCsvParser191.kt"],
+    }
+    data_feature_owners = {
+        "catalogue": ["data/src/main/java/com/rabie/tv2/data/repositories/catalogue/CatalogueStore145.java"],
+    }
     for package in packages:
         count = package_counts[package]
+        domain_count = sum((ROOT / path).is_file() for path in domain_feature_owners.get(package, []))
+        data_count = sum((ROOT / path).is_file() for path in data_feature_owners.get(package, []))
         module = f":feature:{package}" if package in feature_module_dirs else "—"
         if package == "main":
             status = "App-host composition; lives in app source"
+        elif package in domain_feature_owners and domain_count:
+            extra_data = f"; {data_count} persistence owner(s) extracted to :data" if data_count else ""
+            status = f"{domain_count} pure policy/parser/session owner(s) extracted to :domain{extra_data}; {count} screen/Android adapters remain shared"
+        elif data_count:
+            status = f"{data_count} persistence owner(s) extracted to :data; {count} screen/Android adapters remain shared"
         elif package in feature_module_dirs and count:
             module_count = len(sources(ROOT / "feature" / package / "src/main"))
             status = f"Partial extraction only: {count} remain in App source; module owns {module_count}"
@@ -82,13 +98,15 @@ def main():
         "",
         f"- App source tree (includes the relocated `features/main` composition): **{len(app_files)}** files.",
         f"- Feature implementation still in shared `feature/src/main/java/.../features`: **{len(shared_feature_files)}** files.",
+        f"- Framework-free feature policies moved under Domain ownership with colocated tests: **{sum((ROOT / path).is_file() for paths in domain_feature_owners.values() for path in paths)}** files.",
+        f"- Feature persistence implementations moved under Data ownership with colocated tests: **{sum((ROOT / path).is_file() for paths in data_feature_owners.values() for path in paths)}** files.",
         f"- Other non-feature sources still under `feature/src/main/java/com/rabie/tv2`: **{len(nonfeature_shared)}** files.",
         f"- Main-screen composition provider references: **{len(binding_names)}**.",
         f"- Lexical dependency graph rows: **{graph_rows}** (evidence only, not compiler-resolved edges).",
         "",
         "## Feature-package to module coverage",
         "",
-        "| Package | Shared App-source files | Module | Current state |",
+        "| Feature package | Shared-source files | Gradle owner | Current state |",
         "|---|---:|---|---|",
     ]
     for package, count, module, status in rows:

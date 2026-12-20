@@ -30,7 +30,8 @@ RabieTV2/
 | `playback/session` | `playback/src/main/java/com/rabie/tv2/playback/session`، ملكية `:playback` الفعلية واختباراتها في `tests/unit/playback` |
 | Playback Android effects/adapters | `playback/src/main/java/com/rabie/tv2/playback/{engine,commands,watchdog,recovery}` تُستهلك من app-host source set، وتُستثنى جلسات Playback التي يملكها الموديول |
 | `feature/live`, `movies`, `series` | لكل منها `*CatalogueFeature191` فعلي يملك قسم الكتالوج، ويجمع `CatalogueContentDispatch191` التوجيه من دون نسخ حالة المتجر؛ parsing والتحميل الخاص بالمزود يبقيان داخل source adapters |
-| `feature/player`, `favorites`, `search`, `downloads` | `feature/.../features/{player,favorites,search,downloads}`؛ سجل المشاهدة أصبح منطق Domain مستقلًا، وربط المكتبة الشخصية باقٍ في ميزة favorites |
+| `feature/cast`, `catalogue`, `guide`, `sources` | سياسات Cast والجلسة، سياسة المباراة، محلل CSV، وتخزين الكتالوج موزعة فعلياً على `:domain`/`:data` مع اختبارات كل مالك؛ تبقى واجهات الشاشة وخدمات Android في المصدر المضيف المشترك مؤقتاً |
+| `feature/player`, `favorites`, `search`, `downloads` | `feature/.../features/{player,favorites,search,downloads}`؛ سجل المشاهدة أصبح منطق Domain مستقلًا، وربط المكتبة الشخصية باقٍ في ميزة favorites؛ ما زال جزء من التنفيذ غير معزول كوحدات Gradle مكتملة |
 | `tests/unit`, `integration`, `architecture` | اختبارات موزعة بحسب مالكها في `core`, `playback`, `features/*`, `domain`, و`app`، مع اختبارات تكامل وArchitecture مركزية |
 
 ## اتجاه الاعتماد وحدود التغيير

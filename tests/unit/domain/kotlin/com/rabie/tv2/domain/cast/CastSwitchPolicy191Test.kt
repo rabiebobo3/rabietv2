@@ -28,5 +28,7 @@ class CastSwitchPolicy191Test {
         assertEquals(CastSwitchPolicy191.Outcome.PLAYING, policy.observe(3, "ch-3", true, false, 5000L))
         assertEquals(CastSwitchPolicy191.Outcome.PAUSED, policy.observe(3, "ch-3", false, true, 6000L))
         assertEquals(CastSwitchPolicy191.Outcome.TIMED_OUT, policy.observe(3, "other", false, false, 21000L))
+        assertEquals(CastSwitchPolicy191.Outcome.STALE, policy.observe(4, "ch-3", true, false, 21000L))
+        assertEquals(CastSwitchPolicy191.Outcome.WAITING, policy.observe(3, "ch-3", false, false, 20000L))
     }
 }

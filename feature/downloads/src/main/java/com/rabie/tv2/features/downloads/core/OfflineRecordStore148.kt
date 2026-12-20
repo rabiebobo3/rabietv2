@@ -4,19 +4,22 @@ import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** Owns the persisted offline-library index; it deliberately knows nothing about downloads or UI. */
-internal class OfflineRecordStore148 {
+/** Persisted row value is shared with the App host without exposing screen or Activity state. */
+data class OfflineDownloadRecord148(val id: Long, val key: String, val title: String, val filename: String, val kind: String)
+
+/** Owns the persisted offline-library index; it deliberately knows nothing about download orchestration or UI. */
+class OfflineRecordStore148 {
     private fun preferences(context: Context) =
         context.getSharedPreferences("offline148", Context.MODE_PRIVATE)
 
     @Synchronized
-    fun read(context: Context): List<OfflineDownloads148.Record> = try {
+    fun read(context: Context): List<OfflineDownloadRecord148> = try {
         val array = JSONArray(preferences(context).getString("items", "[]"))
         buildList {
             for (index in 0 until array.length()) {
                 val item = array.getJSONObject(index)
                 add(
-                    OfflineDownloads148.Record(
+                    OfflineDownloadRecord148(
                         item.getLong("id"), item.getString("key"), item.getString("title"),
                         item.getString("filename"), item.optString("kind")
                     )
@@ -28,7 +31,7 @@ internal class OfflineRecordStore148 {
     }
 
     @Synchronized
-    fun write(context: Context, records: List<OfflineDownloads148.Record>) {
+    fun write(context: Context, records: List<OfflineDownloadRecord148>) {
         val array = JSONArray()
         records.forEach { record ->
             array.put(

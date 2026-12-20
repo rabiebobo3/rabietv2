@@ -6,7 +6,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.ui.PremiumDialogBuilder152
-import com.rabie.tv2.features.guide.MatchPolicy153
+import com.rabie.tv2.domain.guide.MatchPolicy153
 import com.rabie.tv2.features.guide.PrayerManager
 import com.rabie.tv2.features.guide.PremiumMatchRow152
 import com.rabie.tv2.features.main.runtime.*

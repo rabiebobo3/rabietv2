@@ -1,7 +1,7 @@
-package com.rabie.tv2;
+package com.rabie.tv2.domain.catalogue;
 import org.junit.Test;
 import static org.junit.Assert.*;
-import com.rabie.tv2.features.catalogue.store.CatalogueSession158;
+
 public class CatalogueSession158Test {
  @Test public void readySessionReusesCatalogue(){assertEquals(CatalogueSession158.Action.REUSE,CatalogueSession158.action(true,true,false));}
  @Test public void missingTokenRenewsSessionOnly(){assertEquals(CatalogueSession158.Action.RENEW_SESSION,CatalogueSession158.action(false,true,false));}

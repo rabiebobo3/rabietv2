@@ -1,11 +1,10 @@
-package com.rabie.tv2
+package com.rabie.tv2.domain.cast
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import com.rabie.tv2.domain.account.*
-import com.rabie.tv2.features.cast.service.CastProxySessionOwner191
+
 
 class CastProxySessionOwner191Test {
     @Test fun newerRequestOwnsTheOnlyReadinessCallback() {

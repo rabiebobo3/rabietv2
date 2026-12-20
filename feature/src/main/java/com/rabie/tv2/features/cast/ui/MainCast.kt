@@ -23,10 +23,9 @@ import java.util.*;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.core.common.ui.PremiumDialogBuilder152
-import com.rabie.tv2.features.cast.live.CastSwitch167
+import com.rabie.tv2.domain.cast.CastSwitchPolicy191
+import com.rabie.tv2.domain.cast.LiveCastSourcePolicy191
 import com.rabie.tv2.features.cast.live.LiveCast142
-import com.rabie.tv2.features.cast.live.LiveCastHandoff160
-import com.rabie.tv2.features.cast.live.LiveCastSource159
 import com.rabie.tv2.features.cast.service.CastProxyService143
 import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
@@ -56,7 +55,7 @@ internal fun MainCastScope191.activeCast167(): CastSession? = try {
 
 /** Confirms that the new item, not the previous channel, is reported by the receiver. */
 internal fun MainCastScope191.observeCastSwitch167(request: Int, session: CastSession, expected: String) {
-    val gate = CastSwitch167(request, expected, android.os.SystemClock.elapsedRealtime())
+    val gate = CastSwitchPolicy191(request, expected, android.os.SystemClock.elapsedRealtime())
     val poll = object : Runnable {
         override fun run() {
             if (!sourceRequests191.generations.isProxyCastCurrent(request) || isFinishing || isDestroyed) return
@@ -66,20 +65,20 @@ internal fun MainCastScope191.observeCastSwitch167(request: Int, session: CastSe
             val observed = client.mediaInfo?.contentId ?: ""
             val state = gate.observe(request, observed, client.isPlaying, client.isPaused, android.os.SystemClock.elapsedRealtime())
             when (state) {
-                CastSwitch167.Outcome.PLAYING -> {
+                CastSwitchPolicy191.Outcome.PLAYING -> {
                     getSharedPreferences("cast_proxy_diagnostics", android.content.Context.MODE_PRIVATE).edit().putString("last_switch", "NEW_CONTENT_PLAYING").apply()
                 }
-                CastSwitch167.Outcome.PAUSED -> {
+                CastSwitchPolicy191.Outcome.PAUSED -> {
                     getSharedPreferences("cast_proxy_diagnostics", android.content.Context.MODE_PRIVATE).edit().putString("last_switch", "NEW_CONTENT_PAUSED").apply()
                 }
-                CastSwitch167.Outcome.TIMED_OUT -> {
+                CastSwitchPolicy191.Outcome.TIMED_OUT -> {
                     getSharedPreferences("cast_proxy_diagnostics", android.content.Context.MODE_PRIVATE).edit().putString("last_switch", "NEW_CONTENT_NOT_CONFIRMED_20S").apply()
                     PremiumDialogBuilder152(this@observeCastSwitch167)
                         .setTitle("لم يتأكد تبديل محتوى Cast")
                         .setMessage("قُبل طلب التحميل، لكن الجهاز لم يؤكد تشغيل العنصر الجديد خلال 20 ثانية. لم يفصل التطبيق جلسة Cast. التشخيص: NEW_CONTENT_NOT_CONFIRMED_20S")
                         .setPositiveButton("إغلاق", null).show()
                 }
-                CastSwitch167.Outcome.WAITING -> {
+                CastSwitchPolicy191.Outcome.WAITING -> {
                     try { client.requestStatus() } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
                     uiTasks191.handler.postDelayed(this, 1000L)
                 }
@@ -121,7 +120,7 @@ internal fun MainCastScope191.playOnCast(streamUrl: String, title: String, logo:
     val request = sourceRequests191.generations.issueProxyCast()
     val playingUri143 = try { playbackResources191.exoPlayer?.currentMediaItem?.localConfiguration?.uri?.toString() ?: "" } catch (e: Exception) { "" }
     val legacySource143 = if (recoverySession191.rescuePlaybackKey135.isNotEmpty() && playingUri143 == recoverySession191.rescuePlaybackUrl135) playingUri143 else streamUrl
-    val source143 = LiveCastSource159.select(isLive, legacySource143, if (isLive && LiveCastHandoff160.canHandoff(true, true, true, resolvedLive160)) resolvedLive160 else playingUri143)
+    val source143 = LiveCastSourcePolicy191.select(isLive, legacySource143, if (isLive && LiveCastSourcePolicy191.canHandoff(true, true, true, resolvedLive160)) resolvedLive160 else playingUri143)
     val headers = HashMap<String, String>()
     headers["User-Agent"] = "Mozilla/5.0"
     headers["Accept"] = "*/*"

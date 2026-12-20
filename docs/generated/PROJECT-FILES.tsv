@@ -246,13 +246,9 @@ feature/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt	fe
 feature/src/main/java/com/rabie/tv2/core/storage/FirebaseValues191.kt	feature / host-adapters
 feature/src/main/java/com/rabie/tv2/features/cast/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/cast/binding/MainCastScope191.kt	feature / cast
-feature/src/main/java/com/rabie/tv2/features/cast/live/CastSwitch167.java	feature / cast
 feature/src/main/java/com/rabie/tv2/features/cast/live/LiveCast142.kt	feature / cast
-feature/src/main/java/com/rabie/tv2/features/cast/live/LiveCastHandoff160.java	feature / cast
-feature/src/main/java/com/rabie/tv2/features/cast/live/LiveCastSource159.java	feature / cast
 feature/src/main/java/com/rabie/tv2/features/cast/service/CastOptionsProvider.kt	feature / cast
 feature/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt	feature / cast
-feature/src/main/java/com/rabie/tv2/features/cast/service/CastProxySessionOwner191.kt	feature / cast
 feature/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt	feature / cast
 feature/src/main/java/com/rabie/tv2/features/cast/ui/CastSessionOwner191.kt	feature / cast
 feature/src/main/java/com/rabie/tv2/features/cast/ui/MainCast.kt	feature / cast
@@ -270,8 +266,6 @@ feature/src/main/java/com/rabie/tv2/features/catalogue/screen/MainRefresh.kt	fea
 feature/src/main/java/com/rabie/tv2/features/catalogue/screen/MainSmartCache.kt	feature / catalogue
 feature/src/main/java/com/rabie/tv2/features/catalogue/screen/RefreshView156.kt	feature / catalogue
 feature/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt	feature / catalogue
-feature/src/main/java/com/rabie/tv2/features/catalogue/store/CatalogueSession158.java	feature / catalogue
-feature/src/main/java/com/rabie/tv2/features/catalogue/store/CatalogueStore145.java	feature / catalogue
 feature/src/main/java/com/rabie/tv2/features/dlna/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/dlna/binding/MainDlnaScope191.kt	feature / dlna
 feature/src/main/java/com/rabie/tv2/features/dlna/binding/MainMediaHttp187Scope191.kt	feature / dlna
@@ -300,7 +294,6 @@ feature/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.
 feature/src/main/java/com/rabie/tv2/features/downloads/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/downloads/binding/MainDownloadsScope191.kt	feature / downloads
 feature/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloads148.kt	feature / downloads
-feature/src/main/java/com/rabie/tv2/features/downloads/core/OfflineRecordStore148.kt	feature / downloads
 feature/src/main/java/com/rabie/tv2/features/downloads/ui/MainDownloads.kt	feature / downloads
 feature/src/main/java/com/rabie/tv2/features/downloads/ui/OfflineLibraryActivity148.kt	feature / downloads
 feature/src/main/java/com/rabie/tv2/features/downloads/ui/OfflineLibraryPresentation191.kt	feature / downloads
@@ -312,7 +305,6 @@ feature/src/main/java/com/rabie/tv2/features/favorites/PersonalLibraryCompositio
 feature/src/main/java/com/rabie/tv2/features/favorites/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/favorites/binding/MainPersonalLibrary191Scope191.kt	feature / favorites
 feature/src/main/java/com/rabie/tv2/features/favorites/binding/PersonalLibraryComposition191Scope191.kt	feature / favorites
-feature/src/main/java/com/rabie/tv2/features/guide/MatchPolicy153.java	feature / guide
 feature/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt	feature / guide
 feature/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt	feature / guide
 feature/src/main/java/com/rabie/tv2/features/guide/README.md	feature resources/configuration
@@ -387,7 +379,6 @@ feature/src/main/java/com/rabie/tv2/features/sources/binding/XtreamDataPort191.k
 feature/src/main/java/com/rabie/tv2/features/sources/binding/XtreamEpisodePort191.kt	feature / sources
 feature/src/main/java/com/rabie/tv2/features/sources/binding/XtreamRequestPort191.kt	feature / sources
 feature/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt	feature / sources
-feature/src/main/java/com/rabie/tv2/features/sources/servers/CloudServerCsvParser191.kt	feature / sources
 feature/src/main/java/com/rabie/tv2/features/sources/servers/HttpServerReachabilityProbe191.kt	feature / sources
 feature/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverBackup191.kt	feature / sources
 feature/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt	feature / sources
@@ -419,6 +410,7 @@ feature/movies/src/main/kotlin/com/rabie/tv2/features/movies/MoviesCatalogueFeat
 feature/series/src/main/kotlin/com/rabie/tv2/features/series/SeriesCatalogueFeature191.kt	feature / series
 feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadManagerGateway148.kt	feature / downloads
 feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadPreflight148.kt	feature / downloads
+feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineRecordStore148.kt	feature / downloads
 feature/favorites/src/main/java/com/rabie/tv2/features/favorites/storage/PersonalLibraryPreferences191.kt	feature / favorites
 feature/search/src/main/kotlin/com/rabie/tv2/features/search/SearchFeatureCoordinator191.kt	feature / search
 playback/src/main/java/com/rabie/tv2/playback/commands/PlaybackStartAdapter191.kt	playback / commands
@@ -441,6 +433,7 @@ data/src/main/java/com/rabie/tv2/compat/catalogue/CatalogueStringRequest135.java
 data/src/main/java/com/rabie/tv2/data/database/WatchHistoryDatabase191.kt	data / database
 data/src/main/java/com/rabie/tv2/data/repositories/CrossSourceSearch191.kt	data / repositories
 data/src/main/java/com/rabie/tv2/data/repositories/StoredServerRepository.kt	data / repositories
+data/src/main/java/com/rabie/tv2/data/repositories/catalogue/CatalogueStore145.java	data / repositories
 data/src/main/java/com/rabie/tv2/data/repositories/catalogue/FileSmartCacheRepository.kt	data / repositories
 data/src/main/java/com/rabie/tv2/data/repositories/catalogue/GsonSmartCacheCodec.kt	data / repositories
 data/src/main/java/com/rabie/tv2/data/repositories/catalogue/StoredOrderRepository.kt	data / repositories
@@ -491,17 +484,21 @@ data/src/main/java/com/rabie/tv2/portal/PortalPlaybackRuntime.kt	data / shared
 data/src/main/java/com/rabie/tv2/portal/PortalRecoveryGate.kt	data / shared
 data/src/main/java/com/rabie/tv2/portal/PortalSession.kt	data / shared
 data/src/main/java/com/rabie/tv2/portal/UltimateMediaResolver.kt	data / shared
+domain/src/main/java/com/rabie/tv2/domain/cast/CastProxySessionOwner191.kt	domain / cast
 domain/src/main/java/com/rabie/tv2/domain/cast/CastSwitchPolicy191.java	domain / cast
 domain/src/main/java/com/rabie/tv2/domain/cast/LiveCastSourcePolicy191.java	domain / cast
+domain/src/main/java/com/rabie/tv2/domain/catalogue/CatalogueSession158.java	domain / catalogue
 domain/src/main/java/com/rabie/tv2/domain/catalogue/OrderPolicy.java	domain / catalogue
 domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaControlPolicy191.java	domain / dlna
 domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaEndpointPolicy191.java	domain / dlna
 domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaRelayHeaderPolicy191.java	domain / dlna
 domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaSoapPolicy191.java	domain / dlna
 domain/src/main/java/com/rabie/tv2/domain/dlna/MovieXmlPolicy191.java	domain / dlna
+domain/src/main/java/com/rabie/tv2/domain/guide/MatchPolicy153.java	domain / guide
 domain/src/main/java/com/rabie/tv2/domain/search/ChannelNameCleaner191.kt	domain / search
 domain/src/main/java/com/rabie/tv2/domain/sources/BooleanSupplier191.java	domain / sources
 domain/src/main/java/com/rabie/tv2/domain/sources/Callback191.java	domain / sources
+domain/src/main/java/com/rabie/tv2/domain/sources/CloudServerCsvParser191.kt	domain / sources
 domain/src/main/java/com/rabie/tv2/domain/sources/RequestGenerations191.java	domain / sources
 domain/src/main/java/com/rabie/tv2/domain/sources/ServerReachabilityProbe191.kt	domain / sources
 domain/src/main/java/com/rabie/tv2/domain/sources/SourceCancellation191.java	domain / sources
