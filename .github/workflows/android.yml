@@ -298,9 +298,15 @@ jobs:
               findings = ['Lint failed but no XML or text report was produced.']
           log = pathlib.Path(__import__('os').environ.get('RUNNER_TEMP', '/tmp')) / 'gradle-lint.log'
           if log.is_file():
-              tail = chr(10).join(log.read_text(errors='replace').splitlines()[-100:])
-              tail = tail.replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A')
-              print(f'::warning title=Gradle Lint task output::{tail[:12000]}')
+              lines = log.read_text(errors='replace').splitlines()
+              needles = ('What went wrong', 'Execution failed', 'FAILED', 'Lint found', 'error:', 'Errors:')
+              indexes = [i for i, line in enumerate(lines) if any(needle.lower() in line.lower() for needle in needles)]
+              selected = []
+              for index in indexes[-20:]:
+                  selected.extend(lines[max(0, index - 2):min(len(lines), index + 5)])
+              excerpt = chr(10).join(dict.fromkeys(selected) if selected else lines[-100:])
+              excerpt = excerpt.replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A')
+              print(f'::warning title=Gradle Lint task output::{excerpt[:12000]}')
           for finding in findings[:80]:
               message = finding.replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A')
               print(f'::warning title=Android Lint finding::{message[:3500]}')
