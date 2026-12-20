@@ -2,8 +2,8 @@ package com.rabie.tv2
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
-import com.rabie.tv2.data.sources.XtreamCatalogueContent191;
-import com.rabie.tv2.data.sources.XtreamCatalogueParser;
+import com.rabie.tv2.data.sources.xtream.XtreamCatalogueContent191;
+import com.rabie.tv2.data.sources.xtream.XtreamCatalogueParser;
 import com.rabie.tv2.domain.catalogue.CatalogueStore191;
 import com.rabie.tv2.domain.model.ChannelRecord;
 import com.rabie.tv2.domain.sources.XtreamSessionState191;
@@ -12,6 +12,7 @@ import org.junit.Test;
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.data.sources.*
+import com.rabie.tv2.data.sources.xtream.*
 class XtreamCatalogueContent191Test {
     private class Frozen(val xtreamSessionState191: XtreamSessionState191,
         val store: CatalogueStore191<ChannelRecord>, val elements:(String?)->Sequence<JsonElement>,
@@ -23,7 +24,7 @@ class XtreamCatalogueContent191Test {
         val isKidsMode=true
         fun isAdultContent(item:ChannelRecord)=!predicate(item)
 private fun xtreamCatalogueParser() =
-    com.rabie.tv2.data.sources.XtreamCatalogueParser(
+    com.rabie.tv2.data.sources.xtream.XtreamCatalogueParser(
         createEntry = { ChannelRecord() }, elements = { elements(it) }, encode = { it }
     )
 

@@ -1,6 +1,6 @@
 package com.rabie.tv2
 
-import com.rabie.tv2.data.sources.XtreamApiClient;
+import com.rabie.tv2.data.sources.xtream.XtreamApiClient;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
 import java.io.File;
 import org.junit.Assert.*;

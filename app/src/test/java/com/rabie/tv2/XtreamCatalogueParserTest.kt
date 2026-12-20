@@ -1,7 +1,7 @@
 package com.rabie.tv2
 
 import com.google.gson.Gson;
-import com.rabie.tv2.data.sources.XtreamCatalogueParser;
+import com.rabie.tv2.data.sources.xtream.XtreamCatalogueParser;
 import org.junit.Assert.*;
 import org.junit.Test;
 import com.rabie.tv2.features.main.ui.*

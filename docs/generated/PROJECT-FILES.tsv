@@ -457,11 +457,11 @@ data/src/main/java/com/rabie/tv2/data/sources/StalkerTokenDecoder.kt	data / sour
 data/src/main/java/com/rabie/tv2/data/sources/StoredServerRepository.kt	data / sources
 data/src/main/java/com/rabie/tv2/data/sources/VolleyCatalogueTransport.kt	data / sources
 data/src/main/java/com/rabie/tv2/data/sources/VolleyStalkerTransport.kt	data / sources
-data/src/main/java/com/rabie/tv2/data/sources/XtreamApiClient.kt	data / sources
-data/src/main/java/com/rabie/tv2/data/sources/XtreamCatalogueContent191.kt	data / sources
-data/src/main/java/com/rabie/tv2/data/sources/XtreamCatalogueParser.kt	data / sources
-data/src/main/java/com/rabie/tv2/data/sources/XtreamEpisodeParser.kt	data / sources
-data/src/main/java/com/rabie/tv2/data/sources/XtreamSource191.kt	data / sources
+data/src/main/java/com/rabie/tv2/data/sources/xtream/XtreamApiClient.kt	data / xtream
+data/src/main/java/com/rabie/tv2/data/sources/xtream/XtreamCatalogueContent191.kt	data / xtream
+data/src/main/java/com/rabie/tv2/data/sources/xtream/XtreamCatalogueParser.kt	data / xtream
+data/src/main/java/com/rabie/tv2/data/sources/xtream/XtreamEpisodeParser.kt	data / xtream
+data/src/main/java/com/rabie/tv2/data/sources/xtream/XtreamSource191.kt	data / xtream
 data/src/main/java/com/rabie/tv2/data/storage/GsonListCodec.kt	data / storage
 data/src/main/java/com/rabie/tv2/data/storage/JsonStringListCodec.kt	data / storage
 data/src/main/java/com/rabie/tv2/data/storage/PreferencesTextStore.kt	data / storage

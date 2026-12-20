@@ -1,7 +1,7 @@
 package com.rabie.tv2
 
-import com.rabie.tv2.data.sources.XtreamApiClient;
-import com.rabie.tv2.data.sources.XtreamSource191;
+import com.rabie.tv2.data.sources.xtream.XtreamApiClient;
+import com.rabie.tv2.data.sources.xtream.XtreamSource191;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
 import com.rabie.tv2.domain.sources.XtreamApiAddress;
 import com.rabie.tv2.domain.sources.XtreamSessionState191;

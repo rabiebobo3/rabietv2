@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-parser = (ROOT / 'data/src/main/java/com/rabie/tv2/data/sources/XtreamEpisodeParser.kt').read_text()
+parser = (ROOT / 'data/src/main/java/com/rabie/tv2/data/sources/xtream/XtreamEpisodeParser.kt').read_text()
 coordinator = (ROOT / 'domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/XtreamSeriesInfoCoordinator191.kt').read_text()
 parser_test = (ROOT / 'app/src/test/java/com/rabie/tv2/XtreamEpisodeParserTest.kt').read_text()
 coord_test = (ROOT / 'domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/XtreamSeriesInfoCoordinator191Test.kt').read_text()

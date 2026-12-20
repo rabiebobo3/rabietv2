@@ -1,4 +1,4 @@
-package com.rabie.tv2.data.sources
+package com.rabie.tv2.data.sources.xtream
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;

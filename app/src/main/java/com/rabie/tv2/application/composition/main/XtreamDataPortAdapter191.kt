@@ -11,6 +11,7 @@ import com.rabie.tv2.domain.sources.CancellableTextRequestTransport
 import com.rabie.tv2.features.sources.binding.*
 import com.rabie.tv2.features.sources.xtream.CatalogueJson135
 import com.rabie.tv2.data.sources.*
+import com.rabie.tv2.data.sources.xtream.*
 
 /** Compatibility facade; protocol workflows are implemented by independent collaborators. */
 internal class XtreamDataPortAdapter191 : XtreamDataPort191 {

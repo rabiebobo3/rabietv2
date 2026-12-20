@@ -1,4 +1,4 @@
-package com.rabie.tv2.data.sources
+package com.rabie.tv2.data.sources.xtream
 
 import com.rabie.tv2.domain.catalogue.CatalogueStore191;
 import com.rabie.tv2.domain.model.ChannelRecord;

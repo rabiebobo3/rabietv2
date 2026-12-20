@@ -2,13 +2,14 @@ package com.rabie.tv2
 
 import com.rabie.tv2.data.sources.CatalogueStringRequest;
 import com.rabie.tv2.data.sources.StalkerPageRepository;
-import com.rabie.tv2.data.sources.XtreamCatalogueParser;
+import com.rabie.tv2.data.sources.xtream.XtreamCatalogueParser;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
 import java.io.File;
 import org.junit.Assert.*;
 import org.junit.Test;
 import com.rabie.tv2.compat.catalogue.CatalogueStringRequest135
 import com.rabie.tv2.data.sources.*
+import com.rabie.tv2.data.sources.xtream.*
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.sources.XtreamApiAddress
 import com.rabie.tv2.features.main.runtime.*
