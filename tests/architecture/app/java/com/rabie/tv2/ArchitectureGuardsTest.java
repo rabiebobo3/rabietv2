@@ -54,7 +54,29 @@ public class ArchitectureGuardsTest {
         return null;
     }
 
-    private static File appJava() { return root("../feature/src/main/java", "feature/src/main/java", "src/main/java", "app/src/main/java"); }
+    private static List<File> productionJavaRoots() {
+        List<File> roots = new ArrayList<>();
+        for (String candidate : new String[] {"../app/src/main/java", "../feature/src/main/java", "app/src/main/java", "feature/src/main/java", "src/main/java"}) {
+            File dir = new File(candidate);
+            if (dir.isDirectory() && !roots.contains(dir)) roots.add(dir);
+        }
+        if (roots.isEmpty()) return Arrays.asList(root("../feature/src/main/java", "feature/src/main/java", "src/main/java", "app/src/main/java"));
+        return roots;
+    }
+
+    private static List<File> allProductionSources() {
+        List<File> out = new ArrayList<>();
+        for (File dir : productionJavaRoots()) out.addAll(sources(dir));
+        return out;
+    }
+
+    private static File sourceFile(String relative) {
+        for (File dir : productionJavaRoots()) {
+            File candidate = new File(dir, "com/rabie/tv2/" + relative);
+            if (candidate.isFile()) return candidate;
+        }
+        return new File(productionJavaRoots().get(0), "com/rabie/tv2/" + relative);
+    }
 
     private static List<File> sources(File dir) {
         List<File> out = new ArrayList<>();
@@ -72,7 +94,7 @@ public class ArchitectureGuardsTest {
     }
 
     private static File mainActivityFile() {
-        File f = new File(appJava(), "com/rabie/tv2/features/main/MainActivity.kt");
+        File f = sourceFile("features/main/MainActivity.kt");
         assertTrue("MainActivity.kt غير موجود في " + f, f.isFile());
         return f;
     }
@@ -181,7 +203,7 @@ public class ArchitectureGuardsTest {
         Set<String> allowed = new HashSet<>(Arrays.asList(KNOWN_SHADOWED_EXTENSIONS));
         Pattern ext = Pattern.compile("fun\\s+MainActivity\\.(\\w+)\\s*\\(");
         List<String> shadowed = new ArrayList<>();
-        for (File f : sources(appJava())) {
+        for (File f : allProductionSources()) {
             if (!f.getName().endsWith(".kt")) continue;
             Matcher x = ext.matcher(read(f));
             while (x.find()) {
@@ -204,7 +226,7 @@ public class ArchitectureGuardsTest {
             "features/dlna/movie/MovieDlnaRuntime191.kt",
             "playback/engine/Media3Preparation191.kt"}) {
             File owner = path.startsWith("features/")
-                    ? new File(appJava(), "com/rabie/tv2/" + path)
+                    ? sourceFile(path)
                     : new File("playback/src/main/java/com/rabie/tv2/playback/engine/Media3Preparation191.kt");
             if (!owner.isFile()) owner = new File("../playback/src/main/java/com/rabie/tv2/playback/engine/Media3Preparation191.kt");
             String source = read(owner);
@@ -217,8 +239,10 @@ public class ArchitectureGuardsTest {
     }
     @Test public void productionModelsMustNotDependOnScreenNestedTypes() throws Exception {
         java.util.List<File> files = new java.util.ArrayList<>();
-        try (java.util.stream.Stream<java.nio.file.Path> paths = java.nio.file.Files.walk(appJava().toPath())) {
-            paths.filter(java.nio.file.Files::isRegularFile).filter(p -> p.toString().endsWith(".kt") || p.toString().endsWith(".java")).forEach(p -> files.add(p.toFile()));
+        for (File root : productionJavaRoots()) {
+            try (java.util.stream.Stream<java.nio.file.Path> paths = java.nio.file.Files.walk(root.toPath())) {
+                paths.filter(java.nio.file.Files::isRegularFile).filter(p -> p.toString().endsWith(".kt") || p.toString().endsWith(".java")).forEach(p -> files.add(p.toFile()));
+            }
         }
         for (File file : files) {
             String text = read(file);
