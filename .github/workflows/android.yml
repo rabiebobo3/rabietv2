@@ -42,10 +42,16 @@ jobs:
           import os
           from pathlib import Path
 
-          raw_config = os.environ.get('GOOGLE_SERVICES_CI_JSON', '')
-          if raw_config:
-              config = json.loads(raw_config)
-              source = 'repository secret'
+          ci_config = os.environ.get('GOOGLE_SERVICES_CI_JSON', '')
+          app_config = os.environ.get('GOOGLE_SERVICES_JSON', '')
+          if ci_config:
+              config = json.loads(ci_config)
+              source = 'CI app Firebase secret'
+          elif app_config:
+              # Reuse the existing production app's Firebase project config when the
+              # dedicated CI config is absent; only the package selector is adapted.
+              config = json.loads(app_config)
+              source = 'existing app Firebase secret'
           else:
               config = json.loads(Path('app/google-services.json.example').read_text())
               source = 'non-production example'
