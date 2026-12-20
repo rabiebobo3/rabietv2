@@ -205,17 +205,23 @@ jobs:
                           detail = ' '.join(detail)
                       failures.append((case.get('classname', '?'), case.get('name', '?'), str(detail)))
 
-          log = pathlib.Path(sys.argv[1]).read_text(errors='replace').splitlines()
+          log_path = pathlib.Path(sys.argv[1])
+          try:
+              log = log_path.read_text(errors='replace').splitlines()
+          except OSError as error:
+              log = [f'Unable to read Gradle unit-test log at {log_path}: {error}']
           excerpt_lines = [f'Failed test cases: {len(failures)}']
           for classname, name, detail in failures[:10]:
               excerpt_lines.append(f'{classname} > {name}: {detail[:240]}')
           if not failures:
               excerpt_lines.extend(line for line in log if any(
-                  marker in line for marker in ('FAILURE:', 'What went wrong', 'Execution failed', '> Task ')
-              )[-20:])
+                  marker in line for marker in ('FAILURE:', 'What went wrong', 'Execution failed', '> Task ', 'e: ')
+              )[-25:])
+              if len(excerpt_lines) == 1:
+                  excerpt_lines.extend(log[-60:])
           excerpt = '\n'.join(excerpt_lines)
           excerpt = excerpt.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
-          print(f'::error title=Unit test failure summary::{excerpt[:3500]}')
+          print(f'::warning title=Unit test failure summary::{excerpt[:3500]}')
           PY
 
       # Release مع R8: موقّع بمفتاح CI المؤقت (ليس مفتاحك الأصلي)
