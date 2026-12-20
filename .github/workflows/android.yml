@@ -226,7 +226,25 @@ jobs:
 
       # Release مع R8: موقّع بمفتاح CI المؤقت (ليس مفتاحك الأصلي)
       - name: Build release APK (R8 + mapping)
-        run: ./gradlew :app:assembleRelease --stacktrace -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m"
+        id: release_build
+        run: |
+          set -o pipefail
+          ./gradlew :app:assembleRelease --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$RUNNER_TEMP/gradle-release.log"
+
+      - name: Report release build failure excerpt
+        if: ${{ failure() && steps.release_build.outcome == 'failure' }}
+        run: |
+          python3 - "$RUNNER_TEMP/gradle-release.log" <<'PY'
+          import pathlib
+          import sys
+
+          lines = pathlib.Path(sys.argv[1]).read_text(errors='replace').splitlines()
+          markers = ('FAILURE:', 'What went wrong', 'Execution failed', 'R8', 'Missing class', 'MissingClasses', 'ERROR', '> Task ', 'Caused by:')
+          selected = [line for line in lines if any(marker in line for marker in markers)]
+          excerpt = chr(10).join(selected[-60:] if selected else lines[-100:])
+          excerpt = excerpt.replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A')
+          print(f'::error title=Release/R8 build failure excerpt::{excerpt[:24000]}')
+          PY
 
       # Lint بـ continue-on-error فقط ليُرفع تقريره والمخرجات؛ الخطوة الأخيرة تُفشل الـ job إن فشل Lint، فلا يُعدّ البناء ناجحًا مع Lint فاشل
       - name: Android Lint (debug)
