@@ -9,5 +9,6 @@ import com.rabie.tv2.core.storage.PersonalLibraryPreferences191
 
 internal fun PersonalLibraryComposition191Scope191.libraryPreferences191() = com.rabie.tv2.core.storage.PersonalLibraryPreferences191(
     personalLibrary191, { screenPreferences191.settingsPref }, { getSharedPreferences("p", MODE_PRIVATE) },
-    object : TypeToken<List<ChannelRecord>>() {}.type
+    object : TypeToken<List<ChannelRecord>>() {}.type,
+    watchHistoryPersistence191()
 )

@@ -6,8 +6,8 @@ app/src/main/java/com/rabie/tv2/application/CrashReportPresentation191.kt	app / 
 app/src/main/java/com/rabie/tv2/application/MyFirebaseMessagingService.kt	app / application
 app/src/main/java/com/rabie/tv2/castproxy/CastRelay143.java	app / castproxy
 app/src/main/java/com/rabie/tv2/castproxy/TsWindow143.java	app / castproxy
-app/src/main/java/com/rabie/tv2/compat/catalogue/CatalogueStringRequest135.java	app / compat
 app/src/main/java/com/rabie/tv2/compat/catalogue/OrderPolicy156.java	app / compat
+app/src/main/java/com/rabie/tv2/di/composition/main/BoundedHurlStack135.java	app / di
 app/src/main/java/com/rabie/tv2/di/composition/main/MainFeatureSessions191.kt	app / di
 app/src/main/java/com/rabie/tv2/di/composition/main/MainPlaybackEngineBindings191.kt	app / di
 app/src/main/java/com/rabie/tv2/di/composition/main/MainPlaybackRecoveryBindings191.kt	app / di
@@ -187,9 +187,9 @@ core/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt	core 
 core/src/main/java/com/rabie/tv2/core/common/ui/ScreenRecordUtilities191.kt	core / common
 core/src/main/java/com/rabie/tv2/core/common/ui/ScreenViewUtilities191.kt	core / common
 core/src/main/java/com/rabie/tv2/core/common/ui/tasks/MainUiTasks191.kt	core / common
+core/src/main/java/com/rabie/tv2/core/database/README.md	core resources/configuration
 core/src/main/java/com/rabie/tv2/core/lifecycle/AndroidActivityHost191.kt	core / lifecycle
 core/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHost191.kt	core / lifecycle
-core/src/main/java/com/rabie/tv2/core/network/BoundedHurlStack135.java	core / network
 core/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt	core / settings
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateArchive.java	core / settings
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateIdentityPolicy.java	core / settings
@@ -282,6 +282,7 @@ feature/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt	feature 
 feature/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt	feature / home
 feature/src/main/java/com/rabie/tv2/features/home/HomeRows191.kt	feature / home
 feature/src/main/java/com/rabie/tv2/features/home/README.md	feature resources/configuration
+feature/src/main/java/com/rabie/tv2/features/live/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt	feature / login
 feature/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt	feature / login
 feature/src/main/java/com/rabie/tv2/features/login/LoginAuthProviders191.kt	feature / login
@@ -332,6 +333,7 @@ feature/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiWidgets191.kt	
 feature/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiZap191.kt	feature / main
 feature/src/main/java/com/rabie/tv2/features/main/util/MainStatics.kt	feature / main
 feature/src/main/java/com/rabie/tv2/features/main/util/MainUtils.kt	feature / main
+feature/src/main/java/com/rabie/tv2/features/movies/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/player/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/player/binding/MainFreezeGuard191Scope191.kt	feature / player
 feature/src/main/java/com/rabie/tv2/features/player/binding/MainHeartbeat191Scope191.kt	feature / player
@@ -357,6 +359,7 @@ feature/src/main/java/com/rabie/tv2/features/player/player/MainPlayer/MainPlayer
 feature/src/main/java/com/rabie/tv2/features/player/player/MainQualityTools.kt	feature / player
 feature/src/main/java/com/rabie/tv2/features/search/MainSearch.kt	feature / search
 feature/src/main/java/com/rabie/tv2/features/search/binding/MainSearchScope191.kt	feature / search
+feature/src/main/java/com/rabie/tv2/features/series/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/sources/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt	feature / sources
 feature/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt	feature / sources
@@ -426,6 +429,8 @@ playback/src/main/java/com/rabie/tv2/playback/session/PlaybackSessionAccess191.k
 playback/src/main/java/com/rabie/tv2/playback/watchdog/MainFreezeGuard191.kt	playback / watchdog
 playback/src/main/java/com/rabie/tv2/playback/watchdog/MainHeartbeat191.kt	playback / watchdog
 data/src/main/AndroidManifest.xml	data resources/configuration
+data/src/main/java/com/rabie/tv2/compat/catalogue/CatalogueStringRequest135.java	data / shared
+data/src/main/java/com/rabie/tv2/data/database/WatchHistoryDatabase191.kt	data / database
 data/src/main/java/com/rabie/tv2/data/repositories/CrossSourceSearch191.kt	data / repositories
 data/src/main/java/com/rabie/tv2/data/repositories/StoredServerRepository.kt	data / repositories
 data/src/main/java/com/rabie/tv2/data/repositories/catalogue/FileSmartCacheRepository.kt	data / repositories
@@ -487,6 +492,7 @@ domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaRelayHeaderPolicy191.java	dom
 domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaSoapPolicy191.java	domain / dlna
 domain/src/main/java/com/rabie/tv2/domain/dlna/MovieXmlPolicy191.java	domain / dlna
 domain/src/main/java/com/rabie/tv2/domain/search/ChannelNameCleaner191.kt	domain / search
+domain/src/main/java/com/rabie/tv2/domain/sources/BooleanSupplier191.java	domain / sources
 domain/src/main/java/com/rabie/tv2/domain/sources/Callback191.java	domain / sources
 domain/src/main/java/com/rabie/tv2/domain/sources/RequestGenerations191.java	domain / sources
 domain/src/main/java/com/rabie/tv2/domain/sources/ServerReachabilityProbe191.kt	domain / sources
@@ -539,6 +545,8 @@ domain/src/main/kotlin/com/rabie/tv2/domain/favorites/MapDefaults.kt	domain / fa
 domain/src/main/kotlin/com/rabie/tv2/domain/favorites/PersonalLibrary191.kt	domain / favorites
 domain/src/main/kotlin/com/rabie/tv2/domain/guide/MatchRowFormatter191.kt	domain / guide
 domain/src/main/kotlin/com/rabie/tv2/domain/guide/PrayerTimes191.kt	domain / guide
+domain/src/main/kotlin/com/rabie/tv2/domain/history/WatchHistory191.kt	domain / history
+domain/src/main/kotlin/com/rabie/tv2/domain/history/WatchHistoryPersistence191.kt	domain / history
 domain/src/main/kotlin/com/rabie/tv2/domain/home/HomeRowsPolicy191.kt	domain / home
 domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelKind191.kt	domain / model
 domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt	domain / model

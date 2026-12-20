@@ -1,6 +1,5 @@
 package com.rabie.tv2.domain.sources;
 
-import java.util.function.BooleanSupplier;
 
 /**
  * Domain owner of the terminal lifecycle of ONE Stalker all-live-channel fetch.
@@ -28,7 +27,7 @@ public final class StalkerLiveCatalogueLoad191 {
     }
 
     public static void run(
-            BooleanSupplier current,
+            BooleanSupplier191 current,
             Dispatch dispatch,
             Decoder decoder,
             Callback191<Exception> onDecodeFailure,

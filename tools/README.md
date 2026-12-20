@@ -12,7 +12,7 @@ bash tools/verify_r5_integrated_source.sh   # يشغّل جرد المشروع +
 | الأداة | الغرض |
 |---|---|
 | `audit_project.py` | يجرد كل ملفات `app/data/domain` الإنتاجية ويفشل عند ملف بلا مالك أو استيراد ممنوع بين الموديولات. |
-| `verify_architecture_contracts191.py` | 39 تحققاً ثابتاً لهوية الإصدار 191، اتجاه Gradle modules، عزل Domain/Data، منافذ M3U/Xtream/Stalker، ملاك الجلسات، وقائمة التسعة legacy Data references خارج Composition. |
+| `verify_architecture_contracts191.py` | حراسات ثابتة لهوية الإصدار 191، اتجاه Gradle modules، عزل Domain/Data، منافذ M3U/Xtream/Stalker، ملاك الجلسات، والستة مراجع Data القديمة المتبقية خارج Composition. |
 | `r5_architecture_inventory.py` | جرد معماري للقراءة فقط لتخطيط الترحيل. |
 | `r5_feature_dependency_graph.py` | رسم اعتماديات الميزات (مخرجاته في `docs/generated/`). |
 | `feature_coupling.py`، `measure_main_activity.py` | قياسات اقتران الميزات وحجم `MainActivity`. |

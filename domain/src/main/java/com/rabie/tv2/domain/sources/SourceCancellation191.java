@@ -1,6 +1,5 @@
 package com.rabie.tv2.domain.sources;
 
-import java.util.function.Consumer;
 import com.rabie.tv2.domain.account.*;
 /**
  * Ordered fan-out run when the active source changes. It owns the ORDER and the failure policy; the
@@ -26,7 +25,7 @@ public final class SourceCancellation191 {
     private final RequestGenerations191 generations;
     private final Runnable cancelRequestQueues;
     private final Runnable cancelPlaylist;
-    private final Consumer<Exception> swallowed;
+    private final Callback191<Exception> swallowed;
 
     public SourceCancellation191(
             Runnable revokeActivation,
@@ -36,7 +35,7 @@ public final class SourceCancellation191 {
             RequestGenerations191 generations,
             Runnable cancelRequestQueues,
             Runnable cancelPlaylist,
-            Consumer<Exception> swallowed) {
+            Callback191<Exception> swallowed) {
         this.revokeActivation = revokeActivation;
         this.invalidateSearch = invalidateSearch;
         this.cancelDlnaCommand = cancelDlnaCommand;

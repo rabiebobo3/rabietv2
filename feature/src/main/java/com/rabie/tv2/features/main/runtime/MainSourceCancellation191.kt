@@ -4,6 +4,7 @@ import com.rabie.tv2.features.sources.binding.MainSourceCancellation191Scope191
 
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.domain.sources.SourceCancellation191
+import com.rabie.tv2.domain.sources.Callback191
 
 /**
  * Production wiring of the source-switch cancellation coordinator.
@@ -20,7 +21,7 @@ internal fun MainSourceCancellation191Scope191.createSourceCancellation191() = S
     sourceRequests191.generations,
     Runnable { sourceRequests191.cancelTagged() },
     Runnable { sourceRequests191.playlist.cancelCurrent() },
-    java.util.function.Consumer<Exception> { error -> Diag.swallowed(error) }
+    Callback191<Exception> { error -> Diag.swallowed(error) }
 )
 
 /** Entry point used by source switching, failover, lifecycle and refresh. */

@@ -2,7 +2,6 @@ package com.rabie.tv2.domain.sources;
 
 import java.util.Collections;
 import java.util.Objects;
-import java.util.function.BooleanSupplier;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -38,7 +37,7 @@ public final class SourceRequestCoordinator191 {
     public static final class RequestLease {
         private final int ticket;
         private final Protocol protocol;
-        private final BooleanSupplier generationCurrent;
+        private final BooleanSupplier191 generationCurrent;
         private final Runnable onRetired;
         /** Serializes callback delivery with protocol-session invalidation. */
         private final Object deliveryLock;
@@ -50,7 +49,7 @@ public final class SourceRequestCoordinator191 {
         /** A transport request has one terminal outcome even if a buggy transport calls back twice. */
         private final AtomicBoolean terminalDelivery = new AtomicBoolean(false);
 
-        private RequestLease(int ticket, Protocol protocol, BooleanSupplier generationCurrent,
+        private RequestLease(int ticket, Protocol protocol, BooleanSupplier191 generationCurrent,
                              Runnable onRetired, Object deliveryLock) {
             this.ticket = ticket;
             this.protocol = protocol;
@@ -113,7 +112,7 @@ public final class SourceRequestCoordinator191 {
         Objects.requireNonNull(protocol, "protocol");
         synchronized (protocolLock(protocol)) {
             final int ticket;
-            final BooleanSupplier current;
+            final BooleanSupplier191 current;
             switch (protocol) {
                 case XTREAM:
                     ticket = generations.getXtreamRequest();
@@ -153,7 +152,7 @@ public final class SourceRequestCoordinator191 {
     public PlaylistRequestOwner191 playlists() { return playlists; }
 
     /** Issues and registers one M3U request as a single domain operation. */
-    public PlaylistRequestOwner191.Request beginM3uPlaylist(BooleanSupplier sourceLease) {
+    public PlaylistRequestOwner191.Request beginM3uPlaylist(BooleanSupplier191 sourceLease) {
         Objects.requireNonNull(sourceLease, "sourceLease");
         int ticket = generations.issueM3uPlaylist();
         return playlists.begin(ticket, generations::getM3uPlaylist, sourceLease::getAsBoolean);

@@ -47,6 +47,7 @@ import com.rabie.tv2.core.common.concurrency.CoalescingTask
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.storage.ScreenPreferences191
 import com.rabie.tv2.data.storage.GsonListCodec
+import com.rabie.tv2.data.database.WatchHistoryDatabase191
 import com.rabie.tv2.domain.account.*
 import com.rabie.tv2.domain.playback.HeartbeatTaskOwner191
 import com.rabie.tv2.domain.sources.LiveLinkFlight
@@ -189,6 +190,10 @@ internal val castOwner191 get() = castFeatureSession191.sdk
 internal val screenPreferences191 = com.rabie.tv2.core.storage.ScreenPreferences191<ServerRecord> {
     com.rabie.tv2.data.storage.GsonListCodec<ServerRecord>(object : TypeToken<List<ServerRecord>>() {}.type)
 }
+private val watchHistoryDatabase191Owner = lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+    WatchHistoryDatabase191(applicationContext, screenPreferences191.settingsPref)
+}
+internal val watchHistoryDatabase191 by watchHistoryDatabase191Owner
 
 
 // Stable per-Activity holders: pending191 callbacks must observe resets on the SAME objects.
@@ -223,6 +228,10 @@ internal val cacheSaveCoordinator by lazy {
     fun start(superCall: () -> Unit) = screenLifecycle191.start(superCall)
     fun resume(superCall: () -> Unit) = screenLifecycle191.resume(superCall)
     fun destroy(superCall: () -> Unit) {
-        featureSessions191.close(); screenViews191.closeLists(); screenLifecycle191.destroy(superCall)
+        try {
+            featureSessions191.close(); screenViews191.closeLists(); screenLifecycle191.destroy(superCall)
+        } finally {
+            if (watchHistoryDatabase191Owner.isInitialized()) watchHistoryDatabase191Owner.value.close()
+        }
     }
 }

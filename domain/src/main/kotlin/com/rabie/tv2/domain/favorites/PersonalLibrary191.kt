@@ -1,6 +1,7 @@
 package com.rabie.tv2.domain.favorites
 
-import com.rabie.tv2.domain.model.ChannelRecord;
+import com.rabie.tv2.domain.model.ChannelRecord
+import com.rabie.tv2.domain.history.WatchHistory191
 /** Screen-scoped personal library, independent of Activity, Android and serialization.
  * Legacy identity/copy/dedup/100-entry behavior is intentional; persistence happens after mutation.
  */
@@ -11,11 +12,14 @@ class PersonalLibrary191<T : ChannelRecord>(
     private val now: () -> Long = System::currentTimeMillis
 ) {
     var favList: MutableList<T> = ArrayList()
-    var watchHistory: MutableList<T> = ArrayList()
+    private val historyOwner = WatchHistory191(create, saveWatchHistory, now)
+    var watchHistory: MutableList<T>
+        get() = historyOwner.items
+        set(value) { historyOwner.items = value }
     var deletedItems: MutableList<T> = ArrayList()
     var deletedGroups: MutableList<String> = ArrayList()
 
-fun addToWatchHistory(c: T) { if (c == null || c.u == null) return; for (i in (watchHistory.size-1) downTo 0) if (watchHistory.get(i).u != null && watchHistory.get(i).u.equals(c.u)) watchHistory.removeAt(i); var copy: T = create(); copy.n = c.n; copy.u = c.u; copy.g = c.g; copy.l = c.l; copy.id = c.id; copy.pid = c.pid; copy.isF = c.isF; copy.streamType = c.streamType; copy.streamId = c.streamId; copy.desc = c.desc; copy.rating = c.rating; copy.year = c.year; copy.movieId = c.movieId; copy.seasonId = c.seasonId; copy.cmd = c.cmd; copy.watchedAt = now(); watchHistory.add(0, copy); if (watchHistory.size > 100) watchHistory = ArrayList(watchHistory.subList(0, 100)); saveWatchHistory(); }
+    fun addToWatchHistory(c: T) = historyOwner.record(c)
 
 fun favKey(c: T): String { if (c == null) return       ""      ; if (c.id != null && !c.id.isEmpty()) return c.id; if (c.u != null && !c.u.isEmpty()) return       "u:"       + c.u; if (c.n != null) return       "n:"       + c.n; return       ""      ; }
 

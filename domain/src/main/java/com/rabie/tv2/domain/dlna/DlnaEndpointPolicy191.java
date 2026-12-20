@@ -3,7 +3,7 @@ package com.rabie.tv2.domain.dlna;
 import java.io.StringReader;
 import java.net.URI;
 import java.util.Locale;
-import java.util.function.Consumer;
+import com.rabie.tv2.domain.sources.Callback191;
 import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -75,7 +75,7 @@ public final class DlnaEndpointPolicy191 {
                 && ("http".equalsIgnoreCase(u.getScheme()) || "https".equalsIgnoreCase(u.getScheme()));
     }
 
-    public static Endpoint parse(String xml, String description, Consumer<Exception> onError) {
+    public static Endpoint parse(String xml, String description, Callback191<Exception> onError) {
         if (xml == null || xml.length() > 262144) return null;
         String upper = xml.toUpperCase(Locale.ROOT);
         if (upper.contains("<!DOCTYPE") || upper.contains("<!ENTITY")) return null;

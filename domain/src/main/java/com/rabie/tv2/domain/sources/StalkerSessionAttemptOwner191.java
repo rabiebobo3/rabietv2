@@ -1,7 +1,6 @@
 package com.rabie.tv2.domain.sources;
 
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.function.BooleanSupplier;
 
 /**
  * Owns the identity of one Stalker bootstrap/reconnect sequence.
@@ -28,7 +27,7 @@ public final class StalkerSessionAttemptOwner191 {
     }
 
     /** Compose the attempt ticket with the existing source/server lease. */
-    public BooleanSupplier lease(long ticket, BooleanSupplier sourceCurrent) {
+    public BooleanSupplier191 lease(long ticket, BooleanSupplier191 sourceCurrent) {
         if (sourceCurrent == null) throw new NullPointerException("sourceCurrent");
         return () -> isCurrent(ticket) && sourceCurrent.getAsBoolean();
     }

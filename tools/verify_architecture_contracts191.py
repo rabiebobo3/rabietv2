@@ -73,6 +73,15 @@ for source in domain_sources:
     if forbidden_domain.search(text):
         errors.append(f"Domain has a forbidden framework/outer-layer import: {source.relative_to(ROOT)}")
 
+# Android minSdk is 23; java.util.function is not available until API 24 without core-library desugaring.
+all_production_sources = [
+    p for root in ("app/src/main", "core/src/main", "data/src/main", "domain/src/main", "feature/src/main", "playback/src/main")
+    for p in sources_under(root)
+]
+for source in all_production_sources:
+    if re.search(r"(?m)^\s*import\s+java\.util\.function\.", source.read_text(encoding="utf-8", errors="replace")):
+        errors.append(f"API-24 java.util.function import in minSdk-23 production source: {source.relative_to(ROOT)}")
+
 # 4) Data may adapt platforms and providers, but cannot import App/features/UI/player/firebase.
 data_sources = sources_under("data/src/main")
 check(bool(data_sources), "Data production source set must not be empty")
@@ -89,15 +98,12 @@ for source in data_sources:
 # 4b) Existing Data references outside Composition are explicitly inventoried migration debt.
 composition_root = ROOT / "app/src/main/java/com/rabie/tv2/di/composition"
 legacy_data_reference_allowlist = {
-    "app/src/main/java/com/rabie/tv2/compat/catalogue/CatalogueStringRequest135.java",
-    "core/src/main/java/com/rabie/tv2/core/network/BoundedHurlStack135.java",
     "core/src/main/java/com/rabie/tv2/core/storage/ScreenPreferences191.kt",
     "core/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt",
-    "core/src/main/java/com/rabie/tv2/core/lifecycle/ScreenRecordUtilities191.kt",
+    "core/src/main/java/com/rabie/tv2/core/common/ui/ScreenRecordUtilities191.kt",
     "feature/src/main/java/com/rabie/tv2/features/home/HomeChrome191.kt",
     "playback/src/main/java/com/rabie/tv2/playback/engine/NovaSourceAdapter191.kt",
     "playback/src/main/java/com/rabie/tv2/playback/session/MainNovaSession191.kt",
-    "app/src/main/java/com/rabie/tv2/presentation/catalogue/StalkerScreenState191.kt",
 }
 actual_legacy_data_references: set[str] = set()
 source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "feature/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
@@ -112,8 +118,8 @@ for root in source_roots:
 check(actual_legacy_data_references == legacy_data_reference_allowlist,
       "non-composition Data references changed; migrate them through ports or update the explicit debt inventory: "
       f"expected={sorted(legacy_data_reference_allowlist)} actual={sorted(actual_legacy_data_references)}")
-check(len(actual_legacy_data_references) == 9,
-      "the current documented Data migration debt must remain exactly nine source files")
+check(len(actual_legacy_data_references) == 6,
+      "the remaining documented Data migration debt must remain exactly six source files")
 
 # 5) Provider workflows consume ports; their implementation adapters stay at the composition edge.
 protocol_roots = (
@@ -132,11 +138,13 @@ for source in protocol_sources:
 feature_root = ROOT / "feature/src/main/java/com/rabie/tv2/features"
 required_features = {
     "main", "home", "login", "updates", "guide", "sources", "catalogue",
-    "player", "cast", "dlna", "downloads", "favorites", "search",
+    "live", "movies", "series", "player", "cast", "dlna", "downloads", "favorites", "search",
 }
 actual_features = {p.name for p in feature_root.iterdir() if p.is_dir()} if feature_root.exists() else set()
 check(actual_features == required_features,
       f"feature ownership roots changed: expected={sorted(required_features)} actual={sorted(actual_features)}")
+for name in ("live", "movies", "series"):
+    check((feature_root / name / "README.md").is_file(), f"missing shared-catalogue ownership note: {name}")
 composition = sources_under("app/src/main/java/com/rabie/tv2/di/composition/main")
 check(len(composition) >= 15, "Main screen composition graph must remain split into focused providers")
 check((ROOT / "tools/main-screen-scope-inventory191.txt").is_file(),
@@ -170,6 +178,13 @@ required_paths = (
     "feature/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt",
     "feature/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt",
     "feature/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/history/WatchHistory191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/history/WatchHistoryPersistence191.kt",
+    "domain/src/main/java/com/rabie/tv2/domain/sources/BooleanSupplier191.java",
+    "data/src/main/java/com/rabie/tv2/data/database/WatchHistoryDatabase191.kt",
+    "tests/unit/domain/kotlin/com/rabie/tv2/domain/history/WatchHistory191Test.kt",
+    "tests/unit/app/kotlin/com/rabie/tv2/data/database/WatchHistoryDatabase191Test.kt",
+    "core/src/main/java/com/rabie/tv2/core/database/README.md",
 )
 for path in required_paths:
     check((ROOT / path).is_file(), f"critical architecture owner missing: {path}")

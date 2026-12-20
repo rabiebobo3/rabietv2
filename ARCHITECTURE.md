@@ -15,7 +15,7 @@
 | `data` | الشبكة، فك الاستجابات، التخزين، تحويل بيانات المزوّد | `domain` |
 | `app` | الشاشات وجسور Android ودورة الحياة | `domain`, `data` |
 
-يمنع `gradle/architecture-boundaries.gradle` أن يستورد `data` أي شيء من `app`، ويمنع `domain` من الاعتماد على Android، ويمنع بروتوكولات M3U/Xtream/Stalker من تجاوز منافذها إلى Data. بقيت تسعة ملفات legacy خارج Composition ذات اعتماد Data مباشر؛ قائمة الانتقال الدقيقة في [خطة الهيكلة](docs/architecture/REORGANIZATION-MASTER-191-AR.md)، ولا يُدّعى اكتمال فصلها بعد.
+يمنع `gradle/architecture-boundaries.gradle` أن يستورد `data` أي شيء من `app`، ويمنع `domain` من الاعتماد على Android، ويمنع بروتوكولات M3U/Xtream/Stalker من تجاوز منافذها إلى Data. بقيت ستة ملفات legacy خارج Composition ذات اعتماد Data مباشر؛ قائمة الانتقال الدقيقة في [خطة الهيكلة](docs/architecture/REORGANIZATION-MASTER-191-AR.md)، ولا يُدّعى اكتمال فصلها بعد.
 
 ## تنظيم `app` (حسب الميزة)
 - `application/` — Composition Root لتجميع ميزات التطبيق (`composition/main/`)، CrashGuard، شاشة الأعطال، خدمة Firebase
@@ -91,7 +91,10 @@ This increment does not complete feature decoupling: the measured main↔playbac
 ## تحقق الهوية والحدود في نسخة المصدر الحالية
 
 - عدّاد دفعات التنظيم الظاهر في الإعدادات منفصل عن إصدار Android؛ آلية رفعه في [STRUCTURE-VERSIONING.md](docs/architecture/STRUCTURE-VERSIONING.md). النسخة الحالية تعرض `الهيكلة 3`.
-- دفعة الهيكلة 3 فصلت ملفات المصدر إلى جذور `app/`, `core/`, `domain/`, `data/`, `playback/`, `feature/`, و`tests/` مع إبقاء وحدات Gradle الحالية `:app`, `:data`, و`:domain`. راجع [خريطة الهيكلة 3](docs/architecture/STRUCTURE-MAP-3.md) و[دليل عدّاد الهيكلة](docs/architecture/STRUCTURE-VERSIONING.md). المكونات غير الموجودة بعد (قاعدة بيانات مستقلة، History Domain منفصل، وفصل Movies/Series عن الكتالوج المشترك) موضحة بوضوح ولم تُنشأ مجلدات فارغة لها. لم يتغير سلوك التطبيق أو إعداد Firebase.
+- دفعة الهيكلة 3 فصلت ملفات المصدر إلى جذور `app/`, `core/`, `domain/`, `data/`, `playback/`, `feature/`, و`tests/` مع إبقاء وحدات Gradle الحالية `:app`, `:data`, و`:domain`. انظر [خريطة الهيكلة 3](docs/architecture/STRUCTURE-MAP-3.md) و[خريطة الاستكمال الحالية](docs/architecture/STRUCTURE-MAP-4-AR.md).
+- فُصل سجل المشاهدة إلى `domain/history`، وأصبح تخزينه SQLite في `data/database` مع ترحيل لمرة واحدة من مفتاح SharedPreferences القديم وكتابة مرآتية للتوافق مع الرجوع. بقية التخزين ما زالت ملفات وتفضيلات؛ لا توجد قاعدة عامة ولا موديول Gradle مستقل باسم `core`.
+- أضيفت جذور ملكية موثقة لـ`live`, `movies`, `series`، لكن واجهة الكتالوج/التصفح وتدفق المصدر ما زالت مشتركة؛ هذه ليست ادعاءً باستقلال الميزات كـGradle modules. نُقل منطقها المتداخل فقط بعد توفير عقود مستقلة واختبارات تمنع تكرار الحالة.
+- لم يتغير `applicationId` أو إعداد Firebase. لم يتوفر JDK في هذه البيئة؛ لذلك لم يُشغّل بناء Android أو اختبارات Gradle بعد هذه التعديلات.
 - `applicationId` مثبت على `com.rabie.tv2`، مع `versionCode=191` و`versionName=10.9-mac148-complete-191`.
 - `tools/verify_architecture_contracts191.py` يتحقق من اتجاه الموديولات وعزل Domain/Data ومسارات بروتوكولات المصادر والهوية ووجود ملاك الجلسات الأساسية.
 - مهمة Gradle `verifyProductionIdentity191` تمنع البناء عند اختلاف هوية الإصدار، ومهمة `verifySourceProtocolDataBoundary191` تمنع بروتوكولات M3U/Xtream/Stalker من تجاوز Ports إلى Data مباشرة.

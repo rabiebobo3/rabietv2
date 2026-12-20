@@ -1,4 +1,6 @@
-# Structure map — organization pass 3
+# Structure map — organization pass 3 (historical snapshot)
+
+> This is the pass-3 snapshot. For the current history/database and content-feature ownership, use [STRUCTURE-MAP-4-AR.md](STRUCTURE-MAP-4-AR.md). The Gradle module boundary remains unchanged.
 
 This pass places production ownership at the repository root while preserving the existing Gradle project boundary (`:app`, `:data`, `:domain`). It changes source locations and internal package ownership; it does not alter playback, login, storage keys, Firebase configuration, or the production application identity.
 

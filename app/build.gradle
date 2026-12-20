@@ -26,7 +26,7 @@ android {
         versionName "10.9-mac148-complete-191"
         // User-visible structural release counter; increment only when shipping a structure pass.
         buildConfigField 'int', 'STRUCTURE_REVISION', '3'
-        buildConfigField 'String', 'TMDB_API_KEY', "\"${tmdbKey}\"" 
+        buildConfigField 'String', 'TMDB_API_KEY', "\"${tmdbKey}\""
         manifestPlaceholders = [appLabel: 'Rabie23 Compare']
     }
     signingConfigs {

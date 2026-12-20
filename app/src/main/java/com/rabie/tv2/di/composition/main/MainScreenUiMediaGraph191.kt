@@ -138,6 +138,7 @@ internal fun MainScreenComposition191.provideBinding_PersonalLibraryComposition1
         { personalLibrary191 },
         { screenPreferences191 },
         object : PersonalLibraryComposition191Scope191Actions {
+            override fun watchHistoryPersistence191(): com.rabie.tv2.domain.history.WatchHistoryPersistence191<com.rabie.tv2.domain.model.ChannelRecord> = watchHistoryDatabase191
         }
     )
     }
