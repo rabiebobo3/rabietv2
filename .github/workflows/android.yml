@@ -210,18 +210,20 @@ jobs:
           if failures:
               for failure in failures:
                   detail = failure.replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A')
-                  print(f'::warning title=JUnit testcase failure::{detail[:4500]}')
+                  print(f'::warning title=JUnit testcase failure::{detail[:3500]}')
               excerpt = f'{len(failures)} test case failure details are listed above.'
           else:
               try:
                   lines = log_path.read_text(errors='replace').splitlines()
               except Exception as error:
                   lines = [f'Unable to read Gradle unit-test log at {log_path}: {error}']
-              markers = ('FAILURE:', 'What went wrong', 'Execution failed', '> Task ', 'e: ', 'FAILED', 'failed')
-              selected = [line for line in lines if any(marker in line for marker in markers)]
-              excerpt = chr(10).join(selected[-30:] if selected else lines[-60:])
+              failure_markers = ('FAILURE:', 'What went wrong', 'Execution failed for task', 'e: ', ' error:', ' FAILED', 'Caused by:')
+              diagnostic = [line for line in lines if any(marker in line for marker in failure_markers)]
+              fallback = [line for line in lines if any(marker in line for marker in ('> Task ', 'failed', 'FAILED'))]
+              selected = diagnostic[-24:] if diagnostic else (fallback[-12:] if fallback else lines[-40:])
+              excerpt = chr(10).join(selected)
           excerpt = excerpt.replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A')
-          print(f'::warning title=Unit test failure summary::{excerpt[:14000]}')
+          print(f'::warning title=Unit test failure summary::{excerpt[:3500]}')
           PY
 
       # Release مع R8: موقّع بمفتاح CI المؤقت (ليس مفتاحك الأصلي)
