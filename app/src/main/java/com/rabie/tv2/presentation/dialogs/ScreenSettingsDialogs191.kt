@@ -27,7 +27,7 @@ var kidsText: String = (if (events.isKidsMode)     "👶 إلغاء وضع ال�
 var vn126: String = ""
 try { vn126 = context.packageManager.getPackageInfo(context.packageName, 0).versionName } catch (eV126: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eV126) }
 var sd: AlertDialog = PremiumDialogBuilder152(context)
-.setTitle("⚙️ الإعدادات — Rabie Pro · v" + vn126)
+.setTitle("⚙️ الإعدادات — Rabie Pro · v" + vn126 + " · الهيكلة " + com.rabie.tv2.BuildConfig.STRUCTURE_REVISION)
 .setItems(arrayOf<String>(      "🎬 أقسام الواجهة الرئيسية"      ,      "🗂️ إدارة المحتوى"      ,       "📁 الأقسام المخفية"      ,       "🖼️ تغيير الخلفية"      , kidsText,       "📺 كروم كاست: "       + ((if (events.isCasting)     "متصل"     else     "غير متصل"    )),       "🚪 خروج من التطبيق"      , "📥 تنزيلاتي", "⬇ تحميل الفيلم / الحلقة الحالية"), { dialog, which -> events.select(which) 
 }).create(); events.beforeShow(sd); sd.show();
 }
