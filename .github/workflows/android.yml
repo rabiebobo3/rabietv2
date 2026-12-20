@@ -22,7 +22,7 @@ jobs:
       # اختياري: محتوى app/google-services.json كسر (Secret) إن لم يكن الملف ضمن المستودع
       GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Restore google-services.json from secret (only when the secret is set)
         if: env.GOOGLE_SERVICES_JSON != ''
@@ -32,17 +32,17 @@ jobs:
         if: env.GOOGLE_SERVICES_JSON == ''
         run: cp app/google-services.json.example app/google-services.json
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4.0.4
 
       - name: Install SDK 34
         run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Make gradlew executable
         run: chmod +x gradlew
@@ -64,7 +64,7 @@ jobs:
         run: ./gradlew :app:assembleDebug --stacktrace -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m"
 
       - name: Upload debug APK for device testing
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: RabieTV2-debug-CI-SIGNED-not-an-update
           path: app/build/outputs/apk/debug/*.apk
@@ -85,7 +85,7 @@ jobs:
 
       - name: Upload release APK and R8 mapping
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: RabieTV2-release-CI-SIGNED-not-an-update
           path: |
@@ -97,7 +97,7 @@ jobs:
 
       - name: Upload lint report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lint-report
           path: |
@@ -110,7 +110,7 @@ jobs:
 
       - name: Upload test reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-reports
           path: |
