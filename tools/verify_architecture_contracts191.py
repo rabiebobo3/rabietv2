@@ -68,6 +68,10 @@ check("project(':playback')" in app_gradle and "../playback/src/main/java" in ap
 for test in ("MainRecoverySession191Test.kt", "PlaybackResources191Test.kt", "PlaybackFeatureSession191Test.kt"):
     check((ROOT / f"tests/unit/playback/kotlin/com/rabie/tv2/{test}").is_file(),
           f"Playback module regression test missing: {test}")
+playback_boundaries = read("gradle/architecture-boundaries.gradle")
+check("tests/unit/playback/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt" in playback_boundaries and
+      "tests/unit/app/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt" not in playback_boundaries,
+      "Gradle playback ownership guard must track the relocated regression test")
 check((ROOT / "tests/unit/core/java/com/rabie/tv2/DiagTest.java").is_file() and
       (ROOT / "tests/unit/core/java/com/rabie/tv2/core/common/diagnostics/DiagPrivacyTest.java").is_file(),
       "Core unit regression tests must live under tests/unit/core")

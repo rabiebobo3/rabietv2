@@ -293,7 +293,7 @@ tasks.register('verifyFeatureSessionOwnership') {
         }
         ['tests/unit/app/kotlin/com/rabie/tv2/SourceFeatureSession191Test.kt',
          'tests/unit/app/kotlin/com/rabie/tv2/CatalogueFeatureSession191Test.kt',
-         'tests/unit/app/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt',
+         'tests/unit/playback/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt',
          'tests/unit/app/kotlin/com/rabie/tv2/CastFeatureSession191Test.kt',
          'tests/unit/app/kotlin/com/rabie/tv2/CastProxySessionOwner191Test.kt',
          'tests/unit/app/kotlin/com/rabie/tv2/DlnaFeatureSession191Test.kt',
