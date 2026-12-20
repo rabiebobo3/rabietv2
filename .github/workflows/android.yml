@@ -61,7 +61,25 @@ jobs:
       # Build and upload the requested test APK before broader checks, so it remains available
       # even when a later test, R8, or lint task fails.
       - name: Build debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m"
+        id: debug_build
+        run: |
+          set -o pipefail
+          ./gradlew :app:assembleDebug --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$RUNNER_TEMP/gradle-debug-build.log"
+
+      # Preserve a short, actionable error excerpt in the check annotations when Gradle fails.
+      # This helps diagnose CI failures even when the Actions log archive is temporarily unavailable.
+      - name: Report debug build failure excerpt
+        if: steps.debug_build.outcome == 'failure'
+        run: |
+          python3 - "$RUNNER_TEMP/gradle-debug-build.log" <<'PY'
+          import pathlib
+          import sys
+
+          log = pathlib.Path(sys.argv[1]).read_text(errors="replace").splitlines()
+          excerpt = "\n".join(log[-60:])
+          excerpt = excerpt.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+          print(f"::error title=Gradle debug build failure excerpt::{excerpt[:50000]}")
+          PY
 
       - name: Upload debug APK for device testing
         uses: actions/upload-artifact@v7
