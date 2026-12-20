@@ -2,8 +2,8 @@
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 runner = (ROOT / 'domain/src/main/kotlin/com/rabie/tv2/domain/sources/M3uRemoteDownloadRunner191.kt').read_text()
-m3u = (ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt').read_text()
-test = (ROOT / 'domain/src/test/kotlin/com/rabie/tv2/domain/sources/M3uRemoteDownloadRunner191Test.kt').read_text()
+m3u = (ROOT / 'feature/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt').read_text()
+test = (ROOT / 'tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/M3uRemoteDownloadRunner191Test.kt').read_text()
 checks = {
     'runner remains Android-free': 'android.' not in runner and 'Activity' not in runner,
     'worker and callback scheduling are injected': 'executeWorker:' in runner and 'dispatchCallback:' in runner,

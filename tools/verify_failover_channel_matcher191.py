@@ -3,9 +3,9 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-domain = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/sources/FailoverChannelMatcher191.kt"
-test = ROOT / "domain/src/test/kotlin/com/rabie/tv2/domain/sources/FailoverChannelMatcher191Test.kt"
-adapter = ROOT / "app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt"
+domain = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/failover/FailoverChannelMatcher191.kt"
+test = ROOT / "tests/unit/domain/kotlin/com/rabie/tv2/domain/failover/FailoverChannelMatcher191Test.kt"
+adapter = ROOT / "feature/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt"
 source = domain.read_text()
 tests = test.read_text()
 app = adapter.read_text()

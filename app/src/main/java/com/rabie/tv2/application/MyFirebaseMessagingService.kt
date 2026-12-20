@@ -13,7 +13,7 @@ import androidx.core.content.ContextCompat;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 import com.rabie.tv2.features.login.LoginActivity
-import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.core.common.diagnostics.Diag
 
 class MyFirebaseMessagingService : FirebaseMessagingService() {
  public override fun onMessageReceived(msg: RemoteMessage) {
@@ -21,7 +21,7 @@ try {
 var title: String = (msg.getNotification()?.getTitle() ?:     "Rabie Pro"    )
 var body: String? = (msg.getNotification()?.getBody() ?: ((if (msg.getData().containsKey(      "body"      )) msg.getData().get(      "body"      ) else     "رسالة جديدة"    )))
 show(title, body);
-} catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
+} catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
 }
 
  public override fun onNewToken(token: String) { }
@@ -46,6 +46,6 @@ var b: NotificationCompat.Builder = NotificationCompat.Builder(this, chId)
 .setAutoCancel(true)
 .setContentIntent(pi);
 nm.notify(System.currentTimeMillis().toInt(), b.build());
-} catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
+} catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
 }
 }

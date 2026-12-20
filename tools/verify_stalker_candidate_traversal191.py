@@ -2,9 +2,9 @@
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 domain = root / 'domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerCandidateTraversal191.kt'
-tree = root / 'data/src/main/java/com/rabie/tv2/data/sources/StalkerSeriesTreeRepository.kt'
-episodes = root / 'data/src/main/java/com/rabie/tv2/data/sources/StalkerEpisodesRepository.kt'
-test = root / 'domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerCandidateTraversal191Test.kt'
+tree = root / 'data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerSeriesTreeRepository.kt'
+episodes = root / 'data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerEpisodesRepository.kt'
+test = root / 'tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerCandidateTraversal191Test.kt'
 d = domain.read_text(); t = tree.read_text(); e = episodes.read_text(); q = test.read_text()
 checks = {
     'candidate traversal is Domain-owned and Android-free': domain.exists() and 'android.' not in d and 'androidx.' not in d,

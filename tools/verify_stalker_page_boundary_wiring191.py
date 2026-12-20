@@ -2,8 +2,8 @@
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 domain = root / 'domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPageBoundary.kt'
-data = root / 'data/src/main/java/com/rabie/tv2/data/sources/StalkerPageRepository.kt'
-test = root / 'domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerPageBoundary191Test.kt'
+data = root / 'data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerPageRepository.kt'
+test = root / 'tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerPageBoundary191Test.kt'
 d = domain.read_text(); a = data.read_text(); t = test.read_text()
 checks = {
     'page boundary remains Android-free': 'android.' not in d and 'androidx.' not in d,

@@ -2,8 +2,8 @@
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 domain = root / 'domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCandidates.kt'
-app = root / 'app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt'
-test = root / 'domain/src/test/kotlin/com/rabie/tv2/StalkerCatalogueRequestPolicy191Test.kt'
+app = root / 'feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt'
+test = root / 'tests/unit/domain/kotlin/com/rabie/tv2/StalkerCatalogueRequestPolicy191Test.kt'
 d = domain.read_text(); a = app.read_text(); t = test.read_text()
 checks = {
     'catalogue URL policy is Android-free': not any(x in d for x in ('android.', 'androidx.')),

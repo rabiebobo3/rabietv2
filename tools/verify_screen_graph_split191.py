@@ -3,7 +3,7 @@
 from pathlib import Path
 import re
 ROOT = Path(__file__).resolve().parents[1]
-base = ROOT / 'app/src/main/java/com/rabie/tv2/application/composition/main'
+base = ROOT / 'app/src/main/java/com/rabie/tv2/di/composition/main'
 files = sorted(base.glob('MainScreen*Graph191.kt'))
 providers = {}
 for path in files:

@@ -76,7 +76,7 @@ Added six Domain JUnit regression tests and a static architecture guard. Targete
 
 ## Downloads — policy ownership continuation 04
 
-`OfflinePolicy148` has been moved from the Android app feature package into the pure Kotlin/JVM Domain module. All production callers now depend on `com.rabie.tv2.domain.offline.OfflinePolicy148`; the full regression test class has moved into the Domain test source set. HTTP connection execution remains in the Android-facing preflight adapter, while DownloadManager and persistence remain behind their existing adapters. The 10-check offline boundary guard, targeted Kotlin compilation, and a 7-case executable runtime harness passed. This completes only the shared download-policy boundary; the Downloads feature is not yet fully independent, and Gradle/JUnit/Android integration remains unverified.
+`OfflinePolicy148` has been moved from the Android app feature package into the pure Kotlin/JVM Domain module. All production callers now depend on `com.rabie.tv2.domain.downloads.OfflinePolicy148`; the full regression test class has moved into the Domain test source set. HTTP connection execution remains in the Android-facing preflight adapter, while DownloadManager and persistence remain behind their existing adapters. The 10-check offline boundary guard, targeted Kotlin compilation, and a 7-case executable runtime harness passed. This completes only the shared download-policy boundary; the Downloads feature is not yet fully independent, and Gradle/JUnit/Android integration remains unverified.
 
 ## Downloads lifecycle continuation 05
 
@@ -568,7 +568,7 @@ The production Xtream catalogue loader now admits one start per loader instance 
 
 
 ## Continuation 105 — Structural consolidation & accurate architecture inventory
-- [x] Cleaned dead cross-layer imports from `app/src/main/java/com/rabie/tv2/features/main/util/MainUtils.kt` (removed unused `android.os.*`, `android.view.*`, `android.widget.*`, `androidx.media3.*`, `androidx.recyclerview.*`, `com.android.volley.*`, `com.google.android.gms.cast.*`, `java.io.*`, `MainActivity`, and `core.storage.*` imports).
+- [x] Cleaned dead cross-layer imports from `feature/src/main/java/com/rabie/tv2/features/main/util/MainUtils.kt` (removed unused `android.os.*`, `android.view.*`, `android.widget.*`, `androidx.media3.*`, `androidx.recyclerview.*`, `com.android.volley.*`, `com.google.android.gms.cast.*`, `java.io.*`, `MainActivity`, and `core.storage.*` imports).
 - [x] Generated `docs/ARCHITECTURE-STATUS-191.md` with exact module counts (`app`: 288, `data`: 52, `domain`: 132, `domain/test`: 122, `app/test`: 119), `domain` package breakdown, and remaining `features.main` cross-feature import inventory (207 total imports).
 - [x] Project organization audit PASS (`611` production files/resources assigned; 0 unknown owners); all `93/93` `tools/verify_*.py` architecture guards pass.
 - [ ] NOT performed in this session: Gradle/Kotlin/JUnit compilation, Android build, Robolectric, Lint, R8/Release, signing/APK and physical-device validation (no Android SDK, Kotlin compiler, Gradle distribution or network in the sandbox).

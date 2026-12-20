@@ -4,7 +4,7 @@ import android.content.Intent
 import android.view.KeyEvent
 
 import android.os.Bundle
-import com.rabie.tv2.core.ui.AndroidActivityHost191
+import com.rabie.tv2.core.lifecycle.AndroidActivityHost191
 
 /** Framework entry point only; presentation and feature state are not exposed. */
 class CrashReportActivity : android.app.Activity() {

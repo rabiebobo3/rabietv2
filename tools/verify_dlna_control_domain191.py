@@ -1,7 +1,7 @@
 from pathlib import Path
-app = Path('app/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControl161.java').read_text()
+app = Path('feature/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControl161.java').read_text()
 dom = Path('domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaControlPolicy191.java').read_text()
-test = Path('domain/src/test/kotlin/com/rabie/tv2/domain/dlna/DlnaControlPolicy191Test.kt').read_text()
+test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/dlna/DlnaControlPolicy191Test.kt').read_text()
 checks = {
     'app delegates faultCode, response and classify to Domain': all(c in app for c in ('DlnaControlPolicy191.faultCode(', 'DlnaControlPolicy191.parseFault(', 'DlnaControlPolicy191.classify(')),
     'app has no unused storage/sources/presentation imports': all(x not in app for x in ('com.rabie.tv2.core.storage', 'com.rabie.tv2.domain.sources', 'com.rabie.tv2.presentation.adapters')),

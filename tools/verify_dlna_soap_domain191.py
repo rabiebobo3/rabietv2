@@ -1,7 +1,7 @@
 from pathlib import Path
-app = Path('app/src/main/java/com/rabie/tv2/features/dlna/control/DlnaSoap163.java').read_text()
+app = Path('feature/src/main/java/com/rabie/tv2/features/dlna/control/DlnaSoap163.java').read_text()
 dom = Path('domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaSoapPolicy191.java').read_text()
-test = Path('domain/src/test/kotlin/com/rabie/tv2/domain/dlna/DlnaSoapPolicy191Test.kt').read_text()
+test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/dlna/DlnaSoapPolicy191Test.kt').read_text()
 checks = {
     'app delegates action/metadata/setUri/simple to Domain': all(c in app for c in ('DlnaSoapPolicy191.action(', 'DlnaSoapPolicy191.metadata(', 'DlnaSoapPolicy191.setUri(', 'DlnaSoapPolicy191.simple(')),
     'app has no XML/Transformer imports': 'DocumentBuilderFactory' not in app and 'TransformerFactory' not in app,

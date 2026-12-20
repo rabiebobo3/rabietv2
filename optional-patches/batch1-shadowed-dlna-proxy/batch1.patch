@@ -1,9 +1,9 @@
---- a/app/src/main/java/com/rabie/tv2/features/dlna/live/MainDlna.kt
-+++ b/app/src/main/java/com/rabie/tv2/features/dlna/live/MainDlna.kt
+--- a/feature/src/main/java/com/rabie/tv2/features/dlna/live/MainDlna.kt
++++ b/feature/src/main/java/com/rabie/tv2/features/dlna/live/MainDlna.kt
 @@ -75,26 +75,6 @@
- internal fun MainActivity.dlnaSaveLast(nm: String, absOrBase: String, ctrlPart: String, svc: String) { try { settingsPref.edit().putString("dlna_last_name", nm).putString("dlna_last_abs", absOrBase + ctrlPart).putString("dlna_last_svc", svc).apply() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) } }
- internal fun MainActivity.dlnaQuickConnect() { try { var abs: String = settingsPref.getString("dlna_last_abs", "") ?: ""; var nm: String = settingsPref.getString("dlna_last_name", "") ?: ""; if (abs.isEmpty()) { Toast.makeText(this, "لا يوجد جهاز محفوظ — ابحث أو أدخل IP مرة واحدة", Toast.LENGTH_SHORT).show(); return }; if (!isInit_currentCh || currentCh.u.isEmpty()) { Toast.makeText(this, "شغّل قناة أولاً", Toast.LENGTH_SHORT).show(); return }; dlnaLastSvc = (settingsPref.getString("dlna_last_svc", "") ?: ""); Toast.makeText(this, "⭐ اتصال بـ: " + (if (nm.isEmpty()) "جهازك المحفوظ" else nm), Toast.LENGTH_SHORT).show(); dlnaSend(abs, currentCh.u, currentCh.n) } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) } }
- internal fun MainActivity.dlnaLanIp(): String { try { var e: java.util.Enumeration<java.net.NetworkInterface> = java.net.NetworkInterface.getNetworkInterfaces(); while (e.hasMoreElements()) { var nif: java.net.NetworkInterface = e.nextElement(); var ae: java.util.Enumeration<java.net.InetAddress> = nif.getInetAddresses(); while (ae.hasMoreElements()) { var ad: java.net.InetAddress = ae.nextElement(); if (!ad.isLoopbackAddress() && (ad is java.net.Inet4Address)) { var st: String = ad.getHostAddress(); if (st.startsWith("192.168.") || st.startsWith("10.") || st.startsWith("172.")) return st } } } } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }; return "" }
+ internal fun MainActivity.dlnaSaveLast(nm: String, absOrBase: String, ctrlPart: String, svc: String) { try { settingsPref.edit().putString("dlna_last_name", nm).putString("dlna_last_abs", absOrBase + ctrlPart).putString("dlna_last_svc", svc).apply() } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) } }
+ internal fun MainActivity.dlnaQuickConnect() { try { var abs: String = settingsPref.getString("dlna_last_abs", "") ?: ""; var nm: String = settingsPref.getString("dlna_last_name", "") ?: ""; if (abs.isEmpty()) { Toast.makeText(this, "لا يوجد جهاز محفوظ — ابحث أو أدخل IP مرة واحدة", Toast.LENGTH_SHORT).show(); return }; if (!isInit_currentCh || currentCh.u.isEmpty()) { Toast.makeText(this, "شغّل قناة أولاً", Toast.LENGTH_SHORT).show(); return }; dlnaLastSvc = (settingsPref.getString("dlna_last_svc", "") ?: ""); Toast.makeText(this, "⭐ اتصال بـ: " + (if (nm.isEmpty()) "جهازك المحفوظ" else nm), Toast.LENGTH_SHORT).show(); dlnaSend(abs, currentCh.u, currentCh.n) } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) } }
+ internal fun MainActivity.dlnaLanIp(): String { try { var e: java.util.Enumeration<java.net.NetworkInterface> = java.net.NetworkInterface.getNetworkInterfaces(); while (e.hasMoreElements()) { var nif: java.net.NetworkInterface = e.nextElement(); var ae: java.util.Enumeration<java.net.InetAddress> = nif.getInetAddresses(); while (ae.hasMoreElements()) { var ad: java.net.InetAddress = ae.nextElement(); if (!ad.isLoopbackAddress() && (ad is java.net.Inet4Address)) { var st: String = ad.getHostAddress(); if (st.startsWith("192.168.") || st.startsWith("10.") || st.startsWith("172.")) return st } } } } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }; return "" }
 -@Synchronized internal fun MainActivity.dlnaStartProxy(): Int {
 -    val existing = DlnaCastService.proxySrv
 -    if (existing != null && !existing.isClosed && DlnaCastService.proxyPort > 0) {
@@ -18,7 +18,7 @@
 -        Thread {
 -            try { while (!socket.isClosed) {
 -                val client = socket.accept()
--                Thread { try { dlnaServe(client) } finally { try { client.close() } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) } } }.start()
+-                Thread { try { dlnaServe(client) } finally { try { client.close() } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) } } }.start()
 -            } } catch (e: Exception) { if (!socket.isClosed) android.util.Log.w("RabieDLNA", "Proxy accept failed", e) }
 -        }.start()
 -        return dlnaProxyPort
@@ -27,8 +27,8 @@
  
  internal fun MainActivity.dlnaServe(cl: java.net.Socket) { try { cl.setSoTimeout(8000); var ins: java.io.InputStream = cl.getInputStream(); var head: ByteArray = ByteArray(4096); var hl: Int = 0; var b: Int = 0
  while (hl < head.size) { var r: Int = ins.read(); if (r < 0) break; head[hl] = r.toByte(); hl++; if (hl >= 4 && String(head, hl - 4, 4).equals("\r\n\r\n")) break }
---- a/app/src/test/java/com/rabie/tv2/ArchitectureGuardsTest.java
-+++ b/app/src/test/java/com/rabie/tv2/ArchitectureGuardsTest.java
+--- a/tests/architecture/app/java/com/rabie/tv2/ArchitectureGuardsTest.java
++++ b/tests/architecture/app/java/com/rabie/tv2/ArchitectureGuardsTest.java
 @@ -28,7 +28,7 @@
              "Ch", "Server", "XtreamCallback", "ServerItem", "RefreshView156",
              "FullSideAdapter", "GroupAdapter", "ItemAdapter", "ManageAdapter", "ServerAdapter"));

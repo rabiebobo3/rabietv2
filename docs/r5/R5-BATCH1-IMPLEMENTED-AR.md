@@ -20,9 +20,9 @@
 
 كما نُقلت ملاك موارد التشغيل `MainNovaSession191` و`MainRecoverySession191` و`MainPlaybackResources191` معاً إلى `features/playback/session`، و`MainUiTasks191` إلى `core/ui/tasks`، و`MainViewBindings191` إلى `presentation/screen`.
 
-ونُقل جذر التركيب وأربعة ملفات graph/helpers من `features/main/composition` إلى `application/composition/main`، وأصبحت حزمته `com.rabie.tv2.application.composition.main`. صار `MainActivity` يعتمد عليه من خلال import صريح، وأصبح موضع Composition Root يعكس دوره كتجميع للتطبيق لا كتنفيذ تابع لميزة Main.
+ونُقل جذر التركيب وأربعة ملفات graph/helpers من `features/main/composition` إلى `application/composition/main`، وأصبحت حزمته `com.rabie.tv2.di.composition.main`. صار `MainActivity` يعتمد عليه من خلال import صريح، وأصبح موضع Composition Root يعكس دوره كتجميع للتطبيق لا كتنفيذ تابع لميزة Main.
 
-كما نُقلت سياسات `LiveRecovery151` و`LiveFailureBudget136` إلى `domain/playback` لأنها منطق تشغيل مستقل لا يحتاج Android، ونُقلت اختبارات هاتين السياستين إلى `domain/src/test`. أصبحت `MainRecoverySession191` تعتمد على سياسات Domain مباشرة. بقيت أسماء الأصناف وسلوك السياسات كما هي.
+كما نُقلت سياسات `LiveRecovery151` و`LiveFailureBudget136` إلى `domain/playback` لأنها منطق تشغيل مستقل لا يحتاج Android، ونُقلت اختبارات هاتين السياستين إلى `tests/unit/domain`. أصبحت `MainRecoverySession191` تعتمد على سياسات Domain مباشرة. بقيت أسماء الأصناف وسلوك السياسات كما هي.
 
 ## لماذا هذا تغيير معماري؟
 
@@ -33,7 +33,7 @@
 ## حراس واختبارات تم تحديثها
 
 - `gradle/architecture-boundaries.gradle`: يتحقق الآن من وجود 54 عقداً داخل `features/*/binding` ومن تطابق package مع مجلد الميزة.
-- `app/src/test/java/com/rabie/tv2/FeatureBoundaries191Test.java`: يبحث عن العقود في مواقعها الجديدة ويثبت أن كل عقد يملك Actions صريحة ولا يعتمد على Activity أو Composition Root أو عقد Binding آخر.
+- `tests/architecture/app/java/com/rabie/tv2/FeatureBoundaries191Test.java`: يبحث عن العقود في مواقعها الجديدة ويثبت أن كل عقد يملك Actions صريحة ولا يعتمد على Activity أو Composition Root أو عقد Binding آخر.
 - `tools/verify_playback_surface_owner191.py` و`tools/verify_playback_player_owner191.py`: تم تحديث مسارات العقود ومالك جلسة Nova.
 - `tools/verify_feature_binding_ownership_r5.py`: يثبت عدد العقود وحزمها وملكيتها وعدم اعتمادها على Composition أو Binding آخر.
 - `tools/r5_feature_dependency_graph.py`: يولد خريطة رمزية تقريبية على مستوى ملفات المصدر؛ بعد النقل اختفت حواف `feature:sources → feature:main` و`feature:playback → feature:main` في هذا التحليل، وأصبحت روابط التجميع من `application` إلى الميزات المالكة. لا يعد ذلك إثباتاً مترجمياً نهائياً.

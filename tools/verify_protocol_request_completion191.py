@@ -4,9 +4,9 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 source = (root / 'domain/src/main/java/com/rabie/tv2/domain/sources/SourceRequestCoordinator191.java').read_text()
-test = (root / 'domain/src/test/java/com/rabie/tv2/domain/sources/SourceRequestCoordinator191Test.java').read_text()
-xtream = (root / 'app/src/main/java/com/rabie/tv2/application/composition/main/XtreamDataPortAdapter191.kt').read_text()
-stalker = (root / 'app/src/main/java/com/rabie/tv2/application/composition/main/StalkerHttpTransportAdapter191.kt').read_text()
+test = (root / 'tests/unit/domain/java/com/rabie/tv2/domain/sources/SourceRequestCoordinator191Test.java').read_text()
+xtream = (root / 'app/src/main/java/com/rabie/tv2/di/composition/main/XtreamDataPortAdapter191.kt').read_text()
+stalker = (root / 'app/src/main/java/com/rabie/tv2/di/composition/main/StalkerHttpTransportAdapter191.kt').read_text()
 checks = {
     'request lease distinguishes invalidation from normal completion': 'private boolean invalidated;' in source,
     'late cancellation is invoked only after invalidation': 'cancelNow = invalidated;' in source,

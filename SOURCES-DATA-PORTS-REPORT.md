@@ -10,12 +10,12 @@ The original archive was not modified.
 ## Actual changes
 
 ### Feature-facing ports
-- `app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamDataPort191.kt`
-- `app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerDataPort191.kt`
+- `feature/src/main/java/com/rabie/tv2/features/sources/binding/XtreamDataPort191.kt`
+- `feature/src/main/java/com/rabie/tv2/features/sources/binding/StalkerDataPort191.kt`
 
 ### Composition adapters
-- `app/src/main/java/com/rabie/tv2/application/composition/main/XtreamDataPortAdapter191.kt`
-- `app/src/main/java/com/rabie/tv2/application/composition/main/StalkerDataPortAdapter191.kt`
+- `app/src/main/java/com/rabie/tv2/di/composition/main/XtreamDataPortAdapter191.kt`
+- `app/src/main/java/com/rabie/tv2/di/composition/main/StalkerDataPortAdapter191.kt`
 
 ### Xtream
 `MainXtream.kt` no longer imports or constructs Data implementations directly. The composition adapter now wires `XtreamSource191`, `VolleyCatalogueTransport`, `XtreamCatalogueContent191`, `XtreamCatalogueParser`, and `XtreamEpisodeParser`.

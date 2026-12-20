@@ -9,8 +9,8 @@ Run harness:
 ```sh
 kotlinc -jvm-target 17 \
   domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackCommandOwner191.kt \
-  domain/src/main/kotlin/com/rabie/tv2/domain/playback/FailoverPlaybackAdapter191.kt \
-  domain/src/main/kotlin/com/rabie/tv2/domain/sources/FailoverReadinessPoller.kt \
+  domain/src/main/kotlin/com/rabie/tv2/domain/failover/FailoverPlaybackAdapter191.kt \
+  domain/src/main/kotlin/com/rabie/tv2/domain/failover/FailoverReadinessPoller.kt \
   docs/evidence/continuation-58-failover-atomic-delivery/FailoverAtomicDelivery58Harness.kt \
   -include-runtime -d /tmp/rabie58-failover-harness.jar
 java -jar /tmp/rabie58-failover-harness.jar

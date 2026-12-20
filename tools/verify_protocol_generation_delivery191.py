@@ -3,8 +3,8 @@
 (Rewritten in continuation 82: the previous text assertions referred to an older adapter shape.)"""
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
-xtream = (root/'app/src/main/java/com/rabie/tv2/application/composition/main/XtreamDataPortAdapter191.kt').read_text()
-stalker = (root/'app/src/main/java/com/rabie/tv2/application/composition/main/StalkerHttpTransportAdapter191.kt').read_text()
+xtream = (root/'app/src/main/java/com/rabie/tv2/di/composition/main/XtreamDataPortAdapter191.kt').read_text()
+stalker = (root/'app/src/main/java/com/rabie/tv2/di/composition/main/StalkerHttpTransportAdapter191.kt').read_text()
 coord = (root/'domain/src/main/java/com/rabie/tv2/domain/sources/SourceRequestCoordinator191.java').read_text()
 checks = {
  'coordinator exposes captureRequest(Protocol)': 'public RequestLease captureRequest(Protocol protocol)' in coord,

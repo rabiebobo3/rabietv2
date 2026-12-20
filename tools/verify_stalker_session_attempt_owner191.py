@@ -1,9 +1,9 @@
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 owner = (root / 'domain/src/main/java/com/rabie/tv2/domain/sources/StalkerSessionAttemptOwner191.java').read_text()
-requests = (root / 'app/src/main/java/com/rabie/tv2/features/sources/servers/SourceRequests191.kt').read_text()
-session = (root / 'app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSession.kt').read_text()
-tests = (root / 'domain/src/test/java/com/rabie/tv2/domain/sources/StalkerSessionAttemptOwner191Test.java').read_text()
+requests = (root / 'feature/src/main/java/com/rabie/tv2/features/sources/servers/SourceRequests191.kt').read_text()
+session = (root / 'feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSession.kt').read_text()
+tests = (root / 'tests/unit/domain/java/com/rabie/tv2/domain/sources/StalkerSessionAttemptOwner191Test.java').read_text()
 checks = {
     'monotonic session attempt generation': 'AtomicLong' in owner and 'generation.incrementAndGet()' in owner and 'synchronized (deliveryLock) { return generation.incrementAndGet(); }' in owner and 'synchronized (deliveryLock) { return generation.incrementAndGet(); }' in owner,
     'atomic callback delivery gate': 'synchronized (deliveryLock)' in owner and 'if (!isCurrent(ticket)) return false' in owner,

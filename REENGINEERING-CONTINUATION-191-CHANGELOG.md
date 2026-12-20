@@ -7,9 +7,9 @@
 
 ## Production changes in this continuation
 
-1. Added `domain/src/main/kotlin/com/rabie/tv2/domain/sources/FailoverChannelMatcher191.kt` as a pure Domain policy.
+1. Added `domain/src/main/kotlin/com/rabie/tv2/domain/failover/FailoverChannelMatcher191.kt` as a pure Domain policy.
 2. Replaced the inline matching loops in `MainFailoverExecution191.replayOnFailover` with a call to the Domain matcher. The synchronized snapshot and downstream playback behavior remain in the Android-facing adapter.
-3. Added five unit test cases in `domain/src/test/kotlin/com/rabie/tv2/domain/sources/FailoverChannelMatcher191Test.kt`.
+3. Added five unit test cases in `tests/unit/domain/kotlin/com/rabie/tv2/domain/failover/FailoverChannelMatcher191Test.kt`.
 4. Added `tools/verify_failover_channel_matcher191.py` and included it in `tools/verify_r5_integrated_source.sh`.
 5. Updated progress and delivery reports to distinguish completed work from remaining architecture scope.
 
@@ -48,7 +48,7 @@ This is an incremental source continuation, not the final comprehensive reengine
 
 ## Downloads policy extraction — continuation 04
 
-- Moved `OfflinePolicy148` from the Android feature package into `domain/.../offline/OfflinePolicy148.kt` (`com.rabie.tv2.domain.offline`). The pure policy now has explicit Domain ownership rather than being an app-layer helper shared by DownloadManager orchestration and UI presentation.
+- Moved `OfflinePolicy148` from the Android feature package into `domain/.../offline/OfflinePolicy148.kt` (`com.rabie.tv2.domain.downloads`). The pure policy now has explicit Domain ownership rather than being an app-layer helper shared by DownloadManager orchestration and UI presentation.
 - Updated the production preflight, download orchestration, library presentation, player presentation, and downloads UI callers to import the Domain policy. The Android HTTP probe remains in `OfflineDownloadPreflight148`; DownloadManager, storage, and UI responsibilities remain in their existing adapters.
 - Moved the complete `OfflinePolicy148Test` regression suite into the Domain JVM test source set. Existing policy method names, validation rules, MIME/signature recognition, SHA-256 key generation, reserve-space calculation, and Arabic error messages were preserved.
 - Expanded `verify_offline_feature_boundaries191.py` to enforce Domain ownership, production import migration, test ownership, and the existing DownloadManager/HTTP/persistence boundaries.
@@ -417,47 +417,47 @@ Added `StalkerCategoryKind191`; one shared page-request lifecycle for Movies and
 
 
 ## Continuation 84
-- Fixed missing `import android.net.Uri` in `app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt`.
-- Added `domain/src/main/java/com/rabie/tv2/domain/sources/StalkerCategoryLoad191.java` and `domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerCategoryLoad191Test.kt`.
+- Fixed missing `import android.net.Uri` in `feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt`.
+- Added `domain/src/main/java/com/rabie/tv2/domain/sources/StalkerCategoryLoad191.java` and `tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerCategoryLoad191Test.kt`.
 - Updated `MainStalkerCatalogue.loadStalkerCategories191` to bind `sourceActivationLease` and delegate terminal lifecycle to `StalkerCategoryLoad191.run`.
 - Updated `tools/verify_stalker_category_callback_ownership191.py` (15/15 checks pass).
 
 
 ## Continuation 85
-- Added `domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaEndpointPolicy191.java` and `domain/src/test/kotlin/com/rabie/tv2/domain/dlna/DlnaEndpointPolicy191Test.kt`.
+- Added `domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaEndpointPolicy191.java` and `tests/unit/domain/kotlin/com/rabie/tv2/domain/dlna/DlnaEndpointPolicy191Test.kt`.
 - Delegated `DlnaEndpoint162.java` to `DlnaEndpointPolicy191` and removed unused cross-feature imports.
 - Added `tools/verify_dlna_endpoint_domain191.py`.
 
 ## Continuation 86
-- Added `domain/src/main/java/com/rabie/tv2/domain/cast/LiveCastSourcePolicy191.java` and `domain/src/test/kotlin/com/rabie/tv2/domain/cast/LiveCastSourcePolicy191Test.kt`.
+- Added `domain/src/main/java/com/rabie/tv2/domain/cast/LiveCastSourcePolicy191.java` and `tests/unit/domain/kotlin/com/rabie/tv2/domain/cast/LiveCastSourcePolicy191Test.kt`.
 - Delegated `LiveCastSource159.java` to `LiveCastSourcePolicy191` and removed unused `features.main.runtime.*` import.
 - Added `tools/verify_cast_source_domain191.py`.
 
 
 ## Continuation 87
-- Added `domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaSoapPolicy191.java` and `domain/src/test/kotlin/com/rabie/tv2/domain/dlna/DlnaSoapPolicy191Test.kt`.
+- Added `domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaSoapPolicy191.java` and `tests/unit/domain/kotlin/com/rabie/tv2/domain/dlna/DlnaSoapPolicy191Test.kt`.
 - Delegated `DlnaSoap163.java` to `DlnaSoapPolicy191` and removed unused `core.storage.*` and `domain.sources.*` imports.
 - Added `tools/verify_dlna_soap_domain191.py`.
 
 ## Continuation 88
-- Added `domain/src/main/kotlin/com/rabie/tv2/domain/offline/OfflinePreflightPolicy191.kt` and `domain/src/test/kotlin/com/rabie/tv2/domain/offline/OfflinePreflightPolicy191Test.kt`.
+- Added `domain/src/main/kotlin/com/rabie/tv2/domain/downloads/OfflinePreflightPolicy191.kt` and `tests/unit/domain/kotlin/com/rabie/tv2/domain/downloads/OfflinePreflightPolicy191Test.kt`.
 - Delegated `OfflineDownloadPreflight148.kt` header sanitization and content-length resolution to `OfflinePreflightPolicy191`.
 - Added `tools/verify_offline_preflight_domain191.py`.
 
 
 ## Continuation 89
-- Added `domain/src/main/java/com/rabie/tv2/domain/cast/CastSwitchPolicy191.java` and `domain/src/test/kotlin/com/rabie/tv2/domain/cast/CastSwitchPolicy191Test.kt`.
+- Added `domain/src/main/java/com/rabie/tv2/domain/cast/CastSwitchPolicy191.java` and `tests/unit/domain/kotlin/com/rabie/tv2/domain/cast/CastSwitchPolicy191Test.kt`.
 - Delegated `CastSwitch167.java` to `CastSwitchPolicy191` and removed unused `features.main.runtime.*` import.
 - Added `tools/verify_cast_switch_domain191.py`.
 
 ## Continuation 90
-- Added `domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaControlPolicy191.java` and `domain/src/test/kotlin/com/rabie/tv2/domain/dlna/DlnaControlPolicy191Test.kt`.
+- Added `domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaControlPolicy191.java` and `tests/unit/domain/kotlin/com/rabie/tv2/domain/dlna/DlnaControlPolicy191Test.kt`.
 - Delegated `DlnaControl161.java` fault/exception classification to `DlnaControlPolicy191` and removed unused cross-layer imports.
 - Added `tools/verify_dlna_control_domain191.py`.
 
 
 ## Continuation 91
-- Added `domain/src/main/java/com/rabie/tv2/domain/dlna/MovieXmlPolicy191.java` and `domain/src/test/kotlin/com/rabie/tv2/domain/dlna/MovieXmlPolicy191Test.kt`.
+- Added `domain/src/main/java/com/rabie/tv2/domain/dlna/MovieXmlPolicy191.java` and `tests/unit/domain/kotlin/com/rabie/tv2/domain/dlna/MovieXmlPolicy191Test.kt`.
 - Delegated `MovieXml174.java` and `MovieRelay174.java` (`features`, `contentType`, `mime`, `extension`) to `MovieXmlPolicy191`.
 - Added `tools/verify_dlna_movie_xml_domain191.py`.
 
@@ -481,7 +481,7 @@ Added `StalkerCategoryKind191`; one shared page-request lifecycle for Movies and
 
 
 ## Continuation 95
-- Added `domain/src/main/kotlin/com/rabie/tv2/domain/library/HomePicksPolicy191.kt` and `HomePicksPolicy191Test.kt`.
+- Added `domain/src/main/kotlin/com/rabie/tv2/domain/favorites/HomePicksPolicy191.kt` and `HomePicksPolicy191Test.kt`.
 - Delegated `HomePicksPreferences191.kt` to `HomePicksPolicy191` and removed unused `features.main.runtime.*` import.
 - Added `tools/verify_home_picks_domain191.py`.
 
@@ -515,13 +515,13 @@ Added `StalkerCategoryKind191`; one shared page-request lifecycle for Movies and
 
 
 ## Continuation 101
-- Added `domain/src/main/kotlin/com/rabie/tv2/domain/offline/OfflinePlaybackFormat191.kt` and `OfflinePlaybackFormat191Test.kt`.
+- Added `domain/src/main/kotlin/com/rabie/tv2/domain/downloads/OfflinePlaybackFormat191.kt` and `OfflinePlaybackFormat191Test.kt`.
 - Delegated `OfflinePlayerPresentation191.kt` time formatting and seek progress to `OfflinePlaybackFormat191` and removed unused `features.main.runtime.*` import.
 - Added `tools/verify_offline_playback_format_domain191.py`.
 
 
 ## Continuation 102
-- Added `domain/src/main/kotlin/com/rabie/tv2/domain/offline/OfflineLibraryStatusFormatter191.kt` and `OfflineLibraryStatusFormatter191Test.kt`.
+- Added `domain/src/main/kotlin/com/rabie/tv2/domain/downloads/OfflineLibraryStatusFormatter191.kt` and `OfflineLibraryStatusFormatter191Test.kt`.
 - Delegated `OfflineLibraryPresentation191.kt` download status formatting and progress percentage calculation to `OfflineLibraryStatusFormatter191` and removed unused `features.main.runtime.*` import.
 - Added `tools/verify_offline_library_status_domain191.py`.
 

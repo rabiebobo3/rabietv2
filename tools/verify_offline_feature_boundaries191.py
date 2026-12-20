@@ -2,12 +2,12 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "app/src/main/java/com/rabie/tv2/features/offline/core"
-DOMAIN_POLICY = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/offline/OfflinePolicy148.kt"
-DOMAIN_TEST = ROOT / "domain/src/test/kotlin/com/rabie/tv2/domain/offline/OfflinePolicy148Test.kt"
-LIFECYCLE = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/offline/OfflineDownloadLifecycle191.kt"
-LIFECYCLE_TEST = ROOT / "domain/src/test/kotlin/com/rabie/tv2/domain/offline/OfflineDownloadLifecycle191Test.kt"
-ADAPTER_TEST = ROOT / "app/src/test/kotlin/com/rabie/tv2/features/offline/core/OfflineDownloadManagerAdapter148Test.kt"
+BASE = ROOT / "feature/src/main/java/com/rabie/tv2/features/downloads/core"
+DOMAIN_POLICY = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/downloads/OfflinePolicy148.kt"
+DOMAIN_TEST = ROOT / "tests/unit/domain/kotlin/com/rabie/tv2/domain/downloads/OfflinePolicy148Test.kt"
+LIFECYCLE = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/downloads/OfflineDownloadLifecycle191.kt"
+LIFECYCLE_TEST = ROOT / "tests/unit/domain/kotlin/com/rabie/tv2/domain/downloads/OfflineDownloadLifecycle191Test.kt"
+ADAPTER_TEST = ROOT / "tests/unit/app/kotlin/com/rabie/tv2/features/downloads/core/OfflineDownloadManagerAdapter148Test.kt"
 manager = (BASE / "OfflineDownloads148.kt").read_text()
 store = (BASE / "OfflineRecordStore148.kt").read_text()
 gateway = (BASE / "OfflineDownloadManagerGateway148.kt").read_text()
@@ -24,9 +24,9 @@ checks = {
     "domain lifecycle regression tests exist": LIFECYCLE_TEST.exists() and "invalidatedOperationCannotCommitAfterRemoval" in LIFECYCLE_TEST.read_text(),
     "adapter mapping contract tests exist": ADAPTER_TEST.exists() and "mapsPlatformFailureReasonsIntoDomainCategories" in ADAPTER_TEST.read_text(),
     "HTTP connection isolated in preflight": "HttpURLConnection" not in manager and "HttpURLConnection" in preflight,
-    "header allowlist and CRLF rejection retained in domain": "OfflinePreflightPolicy191.safeHeaders" in preflight and (lambda p: "allowedHeaders" in p and "contains('\\r')" in p and "contains('\\n')" in p)((ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/offline/OfflinePreflightPolicy191.kt").read_text()),
-    "download policy owned by pure domain module": DOMAIN_POLICY.exists() and "package com.rabie.tv2.domain.offline" in DOMAIN_POLICY.read_text() and not (BASE / "OfflinePolicy148.kt").exists(),
-    "all production callers use domain policy": all("com.rabie.tv2.features.offline.core.OfflinePolicy148" not in p.read_text() for p in (ROOT / "app/src/main").rglob("*.kt")),
+    "header allowlist and CRLF rejection retained in domain": "OfflinePreflightPolicy191.safeHeaders" in preflight and (lambda p: "allowedHeaders" in p and "contains('\\r')" in p and "contains('\\n')" in p)((ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/downloads/OfflinePreflightPolicy191.kt").read_text()),
+    "download policy owned by pure domain module": DOMAIN_POLICY.exists() and "package com.rabie.tv2.domain.downloads" in DOMAIN_POLICY.read_text() and not (BASE / "OfflinePolicy148.kt").exists(),
+    "all production callers use domain policy": all("com.rabie.tv2.features.downloads.core.OfflinePolicy148" not in p.read_text() for p in (ROOT / "app/src/main").rglob("*.kt")),
     "policy tests moved with domain rules": DOMAIN_TEST.exists() and "class OfflinePolicy148Test" in DOMAIN_TEST.read_text(),
     "legacy public facade preserved": "fun enqueue(" in manager and "fun records(" in manager and "fun states(" in manager,
 }

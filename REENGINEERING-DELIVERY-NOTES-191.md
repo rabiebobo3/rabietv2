@@ -3,8 +3,8 @@
 This ZIP is a source-only continuation snapshot, not a completed comprehensive reengineering.
 
 ## This continuation's production edits
-- `app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerLiveGroups.kt`: removed stale imports of Main navigation/UI implementations.
-- `app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerLiveGroupsScope191.kt`: removed stale imports of Main navigation/UI implementations. UI operations remain explicit scoped actions.
+- `feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerLiveGroups.kt`: removed stale imports of Main navigation/UI implementations.
+- `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerLiveGroupsScope191.kt`: removed stale imports of Main navigation/UI implementations. UI operations remain explicit scoped actions.
 
 ## Guard added
 - `tools/verify_stalker_live_groups_boundary191.py`

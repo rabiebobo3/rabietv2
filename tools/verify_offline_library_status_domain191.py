@@ -1,7 +1,7 @@
 from pathlib import Path
-app = Path('app/src/main/java/com/rabie/tv2/features/offline/ui/OfflineLibraryPresentation191.kt').read_text()
-dom = Path('domain/src/main/kotlin/com/rabie/tv2/domain/offline/OfflineLibraryStatusFormatter191.kt').read_text()
-test = Path('domain/src/test/kotlin/com/rabie/tv2/domain/offline/OfflineLibraryStatusFormatter191Test.kt').read_text()
+app = Path('feature/src/main/java/com/rabie/tv2/features/downloads/ui/OfflineLibraryPresentation191.kt').read_text()
+dom = Path('domain/src/main/kotlin/com/rabie/tv2/domain/downloads/OfflineLibraryStatusFormatter191.kt').read_text()
+test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/downloads/OfflineLibraryStatusFormatter191Test.kt').read_text()
 checks = {
     'app delegates formatStatus and progressPercent to Domain': 'OfflineLibraryStatusFormatter191.formatStatus(' in app and 'OfflineLibraryStatusFormatter191.progressPercent(' in app,
     'app has no unused features.main.runtime import': 'com.rabie.tv2.features.main.runtime' not in app,

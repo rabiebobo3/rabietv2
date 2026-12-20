@@ -1,5 +1,5 @@
 import com.rabie.tv2.domain.model.ChannelRecord
-import com.rabie.tv2.domain.sources.FailoverChannelMatcher191
+import com.rabie.tv2.domain.failover.FailoverChannelMatcher191
 fun c(n:String,g:String="Live",deleted:Boolean=false)=ChannelRecord().also{it.n=n;it.g=g;it.pid="root";it.isDeleted=deleted}
 fun main(){
  val partial=c("Sports Extra"); val exact=c("Sports")

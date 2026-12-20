@@ -87,26 +87,28 @@ for source in data_sources:
         errors.append(f"Data imports App/UI/backend/player implementation: {source.relative_to(ROOT)}")
 
 # 4b) Existing Data references outside Composition are explicitly inventoried migration debt.
-composition_root = ROOT / "app/src/main/java/com/rabie/tv2/application/composition"
+composition_root = ROOT / "app/src/main/java/com/rabie/tv2/di/composition"
 legacy_data_reference_allowlist = {
-    "compat/catalogue/CatalogueStringRequest135.java",
-    "core/network/BoundedHurlStack135.java",
-    "core/storage/ScreenPreferences191.kt",
-    "core/storage/SettingsFeatureAccess191.kt",
-    "core/ui/ScreenRecordUtilities191.kt",
-    "features/home/HomeChrome191.kt",
-    "features/playback/player/NovaSourceAdapter191.kt",
-    "features/playback/session/MainNovaSession191.kt",
-    "presentation/catalogue/StalkerScreenState191.kt",
+    "app/src/main/java/com/rabie/tv2/compat/catalogue/CatalogueStringRequest135.java",
+    "core/src/main/java/com/rabie/tv2/core/network/BoundedHurlStack135.java",
+    "core/src/main/java/com/rabie/tv2/core/storage/ScreenPreferences191.kt",
+    "core/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt",
+    "core/src/main/java/com/rabie/tv2/core/lifecycle/ScreenRecordUtilities191.kt",
+    "feature/src/main/java/com/rabie/tv2/features/home/HomeChrome191.kt",
+    "playback/src/main/java/com/rabie/tv2/playback/engine/NovaSourceAdapter191.kt",
+    "playback/src/main/java/com/rabie/tv2/playback/session/MainNovaSession191.kt",
+    "app/src/main/java/com/rabie/tv2/presentation/catalogue/StalkerScreenState191.kt",
 }
 actual_legacy_data_references: set[str] = set()
-for source in sources_under("app/src/main/java/com/rabie/tv2"):
-    rel = source.relative_to(ROOT / "app/src/main/java/com/rabie/tv2").as_posix()
-    if source.is_relative_to(composition_root):
-        continue
-    body = source.read_text(encoding="utf-8", errors="replace")
-    if "com.rabie.tv2.data." in body:
-        actual_legacy_data_references.add(rel)
+source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "feature/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
+for root in source_roots:
+    for source in sources_under(root):
+        rel = source.relative_to(ROOT).as_posix()
+        if source.is_relative_to(composition_root):
+            continue
+        body = source.read_text(encoding="utf-8", errors="replace")
+        if "com.rabie.tv2.data." in body:
+            actual_legacy_data_references.add(rel)
 check(actual_legacy_data_references == legacy_data_reference_allowlist,
       "non-composition Data references changed; migrate them through ports or update the explicit debt inventory: "
       f"expected={sorted(legacy_data_reference_allowlist)} actual={sorted(actual_legacy_data_references)}")
@@ -115,9 +117,9 @@ check(len(actual_legacy_data_references) == 9,
 
 # 5) Provider workflows consume ports; their implementation adapters stay at the composition edge.
 protocol_roots = (
-    "app/src/main/java/com/rabie/tv2/features/sources/m3u",
-    "app/src/main/java/com/rabie/tv2/features/sources/xtream",
-    "app/src/main/java/com/rabie/tv2/features/sources/stalker",
+    "feature/src/main/java/com/rabie/tv2/features/sources/m3u",
+    "feature/src/main/java/com/rabie/tv2/features/sources/xtream",
+    "feature/src/main/java/com/rabie/tv2/features/sources/stalker",
 )
 protocol_sources = [p for root in protocol_roots for p in sources_under(root)]
 check(bool(protocol_sources), "M3U/Xtream/Stalker production source roots must exist")
@@ -127,15 +129,15 @@ for source in protocol_sources:
         errors.append(f"Source protocol implementation reaches Data directly: {source.relative_to(ROOT)}")
 
 # 6) Required feature ownership roots and screen composition structure.
-feature_root = ROOT / "app/src/main/java/com/rabie/tv2/features"
+feature_root = ROOT / "feature/src/main/java/com/rabie/tv2/features"
 required_features = {
     "main", "home", "login", "updates", "guide", "sources", "catalogue",
-    "playback", "cast", "dlna", "offline", "library",
+    "player", "cast", "dlna", "downloads", "favorites", "search",
 }
 actual_features = {p.name for p in feature_root.iterdir() if p.is_dir()} if feature_root.exists() else set()
 check(actual_features == required_features,
       f"feature ownership roots changed: expected={sorted(required_features)} actual={sorted(actual_features)}")
-composition = sources_under("app/src/main/java/com/rabie/tv2/application/composition/main")
+composition = sources_under("app/src/main/java/com/rabie/tv2/di/composition/main")
 check(len(composition) >= 15, "Main screen composition graph must remain split into focused providers")
 check((ROOT / "tools/main-screen-scope-inventory191.txt").is_file(),
       "screen capability inventory must remain available")
@@ -146,7 +148,7 @@ for name in (
     "StalkerHttpTransportAdapter191.kt", "StalkerCatalogueDataAdapter191.kt",
     "StalkerSeriesDataAdapter191.kt", "StalkerSessionDecoderAdapter191.kt",
 ):
-    check((ROOT / "app/src/main/java/com/rabie/tv2/application/composition/main" / name).is_file(),
+    check((ROOT / "app/src/main/java/com/rabie/tv2/di/composition/main" / name).is_file(),
           f"missing composition-bound adapter: {name}")
 
 # 8) Manifest and signing safeguards remain explicit; secrets are not shipped in source.
@@ -163,11 +165,11 @@ required_paths = (
     "domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackPlayerOwner191.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/playback/SurfaceCoordinator191.kt",
     "domain/src/main/java/com/rabie/tv2/domain/sources/SourceRequestCoordinator191.java",
-    "app/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt",
-    "app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
-    "app/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt",
-    "app/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt",
-    "app/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt",
+    "playback/src/main/java/com/rabie/tv2/playback/session/PlaybackFeatureSession191.kt",
+    "feature/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
+    "feature/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt",
+    "feature/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt",
+    "feature/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt",
 )
 for path in required_paths:
     check((ROOT / path).is_file(), f"critical architecture owner missing: {path}")

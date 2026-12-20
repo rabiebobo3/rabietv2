@@ -1,4 +1,4 @@
-import com.rabie.tv2.domain.playback.FailoverPlaybackAdapter191
+import com.rabie.tv2.domain.failover.FailoverPlaybackAdapter191
 import com.rabie.tv2.domain.playback.PlaybackCommandOwner191
 
 fun main() {

@@ -2,7 +2,7 @@
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 source = (root / 'domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerContentCoordinator.kt').read_text()
-tests = (root / 'domain/src/test/kotlin/com/rabie/tv2/StalkerContentCoordinatorTest.kt').read_text()
+tests = (root / 'tests/unit/domain/kotlin/com/rabie/tv2/StalkerContentCoordinatorTest.kt').read_text()
 checks = {
     'domain coordinator provides atomic one-shot continuation': 'AtomicBoolean(false)' in source and 'delivered.compareAndSet(false, true)' in source,
     'foreground genre callback is one-shot': 'port.genres(base, once {' in source,

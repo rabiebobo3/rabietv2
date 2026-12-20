@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
-recovery = (root/'app/src/main/java/com/rabie/tv2/features/playback/player/NovaRecoveryAdapter191.kt').read_text()
-scope = (root/'app/src/main/java/com/rabie/tv2/features/playback/binding/NovaRecoveryAdapter191Scope191.kt').read_text()
-composition = (root/'app/src/main/java/com/rabie/tv2/application/composition/main/MainPlaybackEngineBindings191.kt').read_text()
-session = (root/'app/src/main/java/com/rabie/tv2/features/playback/session/MainNovaSession191.kt').read_text()
-owner = (root/'domain/src/main/kotlin/com/rabie/tv2/domain/playback/RecoveryAttemptOwner191.kt').read_text()
-test = (root/'domain/src/test/kotlin/com/rabie/tv2/domain/playback/RecoveryAttemptOwner191Test.kt').read_text()
+recovery = (root/'playback/src/main/java/com/rabie/tv2/playback/recovery/NovaRecoveryAdapter191.kt').read_text()
+scope = (root/'feature/src/main/java/com/rabie/tv2/features/player/binding/NovaRecoveryAdapter191Scope191.kt').read_text()
+composition = (root/'app/src/main/java/com/rabie/tv2/di/composition/main/MainPlaybackEngineBindings191.kt').read_text()
+session = (root/'playback/src/main/java/com/rabie/tv2/playback/session/MainNovaSession191.kt').read_text()
+owner = (root/'domain/src/main/kotlin/com/rabie/tv2/domain/recovery/RecoveryAttemptOwner191.kt').read_text()
+test = (root/'tests/unit/domain/kotlin/com/rabie/tv2/domain/recovery/RecoveryAttemptOwner191Test.kt').read_text()
 checks = {
  'Nova recovery scope receives screen Playback command owner': 'provide_playbackCommands191' in scope and 'playbackCommands191: PlaybackCommandOwner191' in scope,
  'composition injects the shared playback command owner': '{ playbackCommands191 }' in composition,

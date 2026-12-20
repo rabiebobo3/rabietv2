@@ -1,7 +1,7 @@
 # features/main — تركيب الشاشة الرئيسية ودورة حياتها
 
 - `MainActivity.kt`: مدخل Android فقط، دون حالة الميزات أو API ميزات عامة.
-- `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt` (جذر التطبيق، خارج ميزة Main): جذر حقن خاص بالشاشة؛ ينشئ المالكين ويربط العقود، ولا يُمرر للميزات.
+- `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt` (جذر التطبيق، خارج ميزة Main): جذر حقن خاص بالشاشة؛ ينشئ المالكين ويربط العقود، ولا يُمرر للميزات.
 - `runtime/`: روابط الإقلاع والإدخال ودورة الحياة والريموت وموارد الشاشة. لكل ملف ربط مستقبل مستقل وليس Activity.
 - `ui/`: روابط العرض والأسطح والحوارات وأحداث المحولات.
 - `navigation/`: روابط التنقل والبحث وإسقاط التصفح.

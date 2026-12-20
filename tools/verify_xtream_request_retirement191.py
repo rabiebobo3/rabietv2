@@ -2,7 +2,7 @@
 """Verify Xtream terminal request leases retire on stale callbacks and setup failures."""
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
-source = (root / 'app/src/main/java/com/rabie/tv2/application/composition/main/XtreamDataPortAdapter191.kt').read_text()
+source = (root / 'app/src/main/java/com/rabie/tv2/di/composition/main/XtreamDataPortAdapter191.kt').read_text()
 checks = {
     'stale success callback retires its lease': '{ body ->\n                            if (sourceStillCurrent()) success(body) else sourceLease.complete()' in source,
     'stale error callback retires its lease': '{ error ->\n                            if (sourceStillCurrent()) failure(error) else sourceLease.complete()' in source,

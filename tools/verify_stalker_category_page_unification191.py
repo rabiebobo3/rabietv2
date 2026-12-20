@@ -1,7 +1,7 @@
 from pathlib import Path
-app = Path('app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt').read_text()
+app = Path('feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt').read_text()
 kind = Path('domain/src/main/java/com/rabie/tv2/domain/sources/StalkerCategoryKind191.java').read_text()
-test = Path('domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerCategoryKind191Test.kt').read_text()
+test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerCategoryKind191Test.kt').read_text()
 s = app.index('private fun MainStalkerCatalogueScope191.loadStalkerCategoryPage191')
 e = app.index('/** Adapt the existing191 counters', s)
 body = app[s:e]

@@ -1,10 +1,10 @@
 from pathlib import Path
-app = Path('app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt').read_text()
+app = Path('feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt').read_text()
 start = app.index('private fun MainStalkerCatalogueScope191.loadStalkerCategories191')
 end = app.index('\ninternal fun MainStalkerCatalogueScope191.loadStalkerMoviesInCategory', start)
 body = app[start:end]
 dom = Path('domain/src/main/java/com/rabie/tv2/domain/sources/StalkerCategoryLoad191.java').read_text()
-test = Path('domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerCategoryLoad191Test.kt').read_text()
+test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerCategoryLoad191Test.kt').read_text()
 checks = {
     'shared category request helper': 'loadStalkerCategories191(' in app,
     'app delegates terminal lifecycle to Domain owner': 'StalkerCategoryLoad191.run(' in body,

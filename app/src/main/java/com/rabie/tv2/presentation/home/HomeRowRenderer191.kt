@@ -6,8 +6,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import com.bumptech.glide.Glide;
 import com.rabie.tv2.R;
-import com.rabie.tv2.core.memory.*
-import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.core.common.memory.*
+import com.rabie.tv2.core.common.diagnostics.Diag
 
 /** Renders rows without disk, source selection, navigation or Activity ownership. */
 class HomeRowRenderer191(private val context: Context, private val onSelect: (String, String) -> Unit) {
@@ -30,11 +30,11 @@ var tv: TextView = TextView(context); tv.setText(name); tv.setTextColor(0xFFE8D8
 card.addView(tv)
 var fmode: String = mode; var fname: String = name
 card.setOnClickListener { onSelect(fmode, fname) }
-card.setOnFocusChangeListener({ vv, has -> try { vv.animate().scaleX((if (has) 1.05f else 1f)).scaleY((if (has) 1.05f else 1f)).setDuration(140).start(); } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) } })
+card.setOnFocusChangeListener({ vv, has -> try { vv.animate().scaleX((if (has) 1.05f else 1f)).scaleY((if (has) 1.05f else 1f)).setDuration(140).start(); } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) } })
 row.addView(card)
 }
 scr.addView(row)
 box.addView(scr)
-} catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
+} catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
 }
 }

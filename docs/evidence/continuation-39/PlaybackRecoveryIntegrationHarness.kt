@@ -1,6 +1,6 @@
 import com.rabie.tv2.domain.playback.PlaybackCommandOwner191
 import com.rabie.tv2.domain.playback.PlaybackRecovery191
-import com.rabie.tv2.domain.playback.LiveRecoveryWindow191
+import com.rabie.tv2.domain.recovery.LiveRecoveryWindow191
 fun main() {
  val commands=PlaybackCommandOwner191()
  commands.beginSwitch("live-a")

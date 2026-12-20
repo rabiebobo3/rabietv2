@@ -7,6 +7,11 @@ java {
 tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
     kotlinOptions.jvmTarget = '17'
 }
+sourceSets {
+    test.java.srcDirs = ['../tests/unit/domain/java', '../tests/unit/domain/kotlin']
+}
+kotlin.sourceSets.test.kotlin.srcDirs = ['../tests/unit/domain/kotlin', '../tests/unit/domain/java']
+
 dependencies { testImplementation 'junit:junit:4.13.2' }
 
 // Domain is intentionally Kotlin/JDK-only. Keep tests out of this production boundary.

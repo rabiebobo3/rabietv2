@@ -1,8 +1,8 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-parser = ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/servers/CloudServerCsvParser191.kt'
-ui = ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/servers/MainServerAccountAndCloud191.kt'
+parser = ROOT / 'feature/src/main/java/com/rabie/tv2/features/sources/servers/CloudServerCsvParser191.kt'
+ui = ROOT / 'feature/src/main/java/com/rabie/tv2/features/sources/servers/MainServerAccountAndCloud191.kt'
 p = parser.read_text()
 u = ui.read_text()
 for forbidden in ('android.', 'androidx.', 'com.android.volley', 'MainActivity'):

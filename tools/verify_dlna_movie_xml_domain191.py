@@ -1,8 +1,8 @@
 from pathlib import Path
-xml = Path('app/src/main/java/com/rabie/tv2/features/dlna/movie/MovieXml174.java').read_text()
-relay = Path('app/src/main/java/com/rabie/tv2/features/dlna/movie/MovieRelay174.java').read_text()
+xml = Path('feature/src/main/java/com/rabie/tv2/features/dlna/movie/MovieXml174.java').read_text()
+relay = Path('feature/src/main/java/com/rabie/tv2/features/dlna/movie/MovieRelay174.java').read_text()
 dom = Path('domain/src/main/java/com/rabie/tv2/domain/dlna/MovieXmlPolicy191.java').read_text()
-test = Path('domain/src/test/kotlin/com/rabie/tv2/domain/dlna/MovieXmlPolicy191Test.kt').read_text()
+test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/dlna/MovieXmlPolicy191Test.kt').read_text()
 checks = {
     'MovieXml174 delegates soap and metadata to Domain': 'MovieXmlPolicy191.soap(' in xml and 'MovieXmlPolicy191.metadata(' in xml,
     'MovieXml174 has no unused core.storage import': 'com.rabie.tv2.core.storage' not in xml,

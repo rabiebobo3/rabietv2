@@ -5,9 +5,9 @@
 - Scope: generation ownership of delayed lifecycle reprepare callbacks.
 - Production files changed:
   - `domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackCommandOwner191.kt`
-  - `app/src/main/java/com/rabie/tv2/features/main/runtime/MainLifecycle191.kt`
+  - `feature/src/main/java/com/rabie/tv2/features/main/runtime/MainLifecycle191.kt`
 - Test changed:
-  - `domain/src/test/kotlin/com/rabie/tv2/domain/playback/PlaybackCommandOwner191Test.kt`
+  - `tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/PlaybackCommandOwner191Test.kt`
 - Added evidence:
   - `docs/evidence/continuation-51-playback-resume-lease/`
 - Added technical report: `docs/PLAYBACK-RESUME-GENERATION-GUARD-CONTINUATION-51.md`

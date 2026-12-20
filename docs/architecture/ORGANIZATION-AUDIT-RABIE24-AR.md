@@ -27,14 +27,14 @@
 | الموديول | `src/main` | `src/test` | ملاحظات |
 |---|---:|---:|---|
 | `domain` | 132 | 122 | 115 `.kt` في `kotlin/` + 15 `.java` و2 `.kt` في `java/` |
-| `data` | 52 | **0** (غير موجود) | اختبارات `data` لا تزال تعيش داخل `app/src/test` |
+| `data` | 52 | **0** (غير موجود) | اختبارات `data` لا تزال تعيش داخل `tests/unit/app` |
 | `app` | 288 | 119 | 110 اختبار مسطّح في `com.rabie.tv2` |
 
 ## 4. الديون الهيكلية المتبقية (تحتاج بيئة Android SDK / Gradle / IDE)
 
 لم تُنفّذ هذه التعديلات داخل هذه الدفعة حتى لا تنكسر مراجع Kotlin/Java أو Gradle أو الاختبارات في غياب Android SDK:
 
-1. **إنشاء `data/src/test` ونقل اختبارات طبقة البيانات** من `app/src/test` مع إضافة `testImplementation` في `data/build.gradle`.
-2. **تنظيم الاختبارات المسطّحة في `app/src/test/com/rabie/tv2` (110 ملف)** إلى حزم فرعية مطابقة للميزات، وفصل ملفات المرجعية القديمة `Legacy*` (**22 ملفًا** في المشروع).
+1. **إنشاء `data/src/test` ونقل اختبارات طبقة البيانات** من `tests/unit/app` مع إضافة `testImplementation` في `data/build.gradle`.
+2. **تنظيم الاختبارات المسطّحة في `tests/unit/app/com/rabie/tv2` (110 ملف)** إلى حزم فرعية مطابقة للميزات، وفصل ملفات المرجعية القديمة `Legacy*` (**22 ملفًا** في المشروع).
 3. **إزالة اللواحق الرقمية من أسماء الملفات** (`340 / 472` ملف إنتاج يحتوي رقمًا من 2–4 أرقام، و`136` ملفًا في `app/main` يبدأ بـ `Main`).
 4. **توحيد لغة المصدر في `domain`**: نقل ملفي Kotlin الموجودين داخل `domain/src/main/java` (`ServerReachabilityProbe191.kt` المرتبط بـ `tools/verify_failover_probe_boundary191.py`، و`ChannelNameCleaner191.kt`) إلى `domain/src/main/kotlin` مع تحديث سكريبت التحقق.

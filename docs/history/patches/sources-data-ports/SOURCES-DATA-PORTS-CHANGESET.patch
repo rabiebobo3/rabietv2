@@ -1,10 +1,10 @@
---- a/app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt
-+++ b/app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt
+--- a/app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt
++++ b/app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt
 @@ -13,6 +13,7 @@
  import com.rabie.tv2.features.sources.binding.MainUltimate187CatalogueScope191Actions
  import com.rabie.tv2.features.sources.binding.MainPortalComposition191Scope191Actions
  import com.rabie.tv2.features.sources.binding.MainXtreamScope191Actions
-+import com.rabie.tv2.application.composition.main.XtreamDataPortAdapter191
++import com.rabie.tv2.di.composition.main.XtreamDataPortAdapter191
  import com.rabie.tv2.features.sources.binding.MainStalkerCatalogueScope191Actions
  import com.rabie.tv2.features.sources.binding.MainSourceComposition191Scope191Actions
  import com.rabie.tv2.features.sources.binding.MainStalkerLiveGroupsScope191Actions
@@ -49,9 +49,9 @@
              override fun failoverNext(reason: kotlin.String): kotlin.Unit = binding_MainFailover.failoverNext(reason = reason)
              override fun findChById(id: kotlin.String): com.rabie.tv2.domain.model.ChannelRecord? = binding_MainNavigation.findChById(id = id)
 --- /dev/null
-+++ b/app/src/main/java/com/rabie/tv2/application/composition/main/StalkerDataPortAdapter191.kt
++++ b/app/src/main/java/com/rabie/tv2/di/composition/main/StalkerDataPortAdapter191.kt
 @@ -0,0 +1,47 @@
-+package com.rabie.tv2.application.composition.main
++package com.rabie.tv2.di.composition.main
 +
 +import com.android.volley.RequestQueue
 +import com.rabie.tv2.data.sources.*
@@ -99,9 +99,9 @@
 +    override fun episodeHeaders(baseHeaders: Map<String, String>, token: String, cookie: String, basePath: String): Map<String, String> = VolleyStalkerTransport.episodeHeaders191(baseHeaders, token, cookie, basePath)
 +}
 --- /dev/null
-+++ b/app/src/main/java/com/rabie/tv2/application/composition/main/XtreamDataPortAdapter191.kt
++++ b/app/src/main/java/com/rabie/tv2/di/composition/main/XtreamDataPortAdapter191.kt
 @@ -0,0 +1,71 @@
-+package com.rabie.tv2.application.composition.main
++package com.rabie.tv2.di.composition.main
 +
 +import android.net.Uri
 +import com.rabie.tv2.SourceRequests191
@@ -172,8 +172,8 @@
 +        )
 +    }
 +}
---- a/app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerCatalogueScope191.kt
-+++ b/app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerCatalogueScope191.kt
+--- a/feature/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerCatalogueScope191.kt
++++ b/feature/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerCatalogueScope191.kt
 @@ -7,6 +7,7 @@
  /** Only actions required by MainStalkerCatalogue.kt. */
  @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
@@ -190,8 +190,8 @@
      internal fun bumpCatLoading(): kotlin.Unit = actions.bumpCatLoading()
      internal fun extractStalkerUrl(cmd: kotlin.String, base: kotlin.String, streamId: kotlin.String): kotlin.String = actions.extractStalkerUrl(cmd = cmd, base = base, streamId = streamId)
      internal fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean = actions.isAdultContent(c = c)
---- a/app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerLiveGroupsScope191.kt
-+++ b/app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerLiveGroupsScope191.kt
+--- a/feature/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerLiveGroupsScope191.kt
++++ b/feature/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerLiveGroupsScope191.kt
 @@ -8,6 +8,7 @@
  /** Only actions required by MainStalkerLiveGroups.kt. */
  @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
@@ -203,13 +203,13 @@
 @@ -27,6 +28,7 @@
      internal val sourceRequests191: com.rabie.tv2.SourceRequests191 get() = provide_sourceRequests191()
      internal val stalkerSessionState: com.rabie.tv2.domain.sources.StalkerSessionState191 get() = provide_stalkerSessionState()
-     internal val uiTasks191: com.rabie.tv2.core.ui.tasks.MainUiTasks191 get() = provide_uiTasks191()
+     internal val uiTasks191: com.rabie.tv2.core.common.ui.tasks.MainUiTasks191 get() = provide_uiTasks191()
 +    internal fun stalkerDataPort191(): StalkerDataPort191 = actions.stalkerDataPort191()
      internal fun clearLinkCache(): kotlin.Unit = actions.clearLinkCache()
      internal fun renderGallery(pid: kotlin.String): kotlin.Unit = actions.renderGallery(pid = pid)
      internal fun showLoading(show: kotlin.Boolean): kotlin.Unit = actions.showLoading(show = show)
---- a/app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerSeriesScope191.kt
-+++ b/app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerSeriesScope191.kt
+--- a/feature/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerSeriesScope191.kt
++++ b/feature/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerSeriesScope191.kt
 @@ -7,6 +7,7 @@
  /** Only actions required by MainStalkerSeries.kt. */
  @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
@@ -226,8 +226,8 @@
      internal fun databaseSnapshot136(): kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord> = actions.databaseSnapshot136()
      internal fun findChById(id: kotlin.String): com.rabie.tv2.domain.model.ChannelRecord? = actions.findChById(id = id)
      internal fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean = actions.isAdultContent(c = c)
---- a/app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerSessionScope191.kt
-+++ b/app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerSessionScope191.kt
+--- a/feature/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerSessionScope191.kt
++++ b/feature/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerSessionScope191.kt
 @@ -9,6 +9,7 @@
  /** Only actions required by MainStalkerSession.kt. */
  @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
@@ -239,13 +239,13 @@
 @@ -51,6 +52,7 @@
      internal val stalkerScreen191: com.rabie.tv2.presentation.catalogue.StalkerScreenState191 get() = provide_stalkerScreen191()
      internal val stalkerSessionState: com.rabie.tv2.domain.sources.StalkerSessionState191 get() = provide_stalkerSessionState()
-     internal val uiTasks191: com.rabie.tv2.core.ui.tasks.MainUiTasks191 get() = provide_uiTasks191()
+     internal val uiTasks191: com.rabie.tv2.core.common.ui.tasks.MainUiTasks191 get() = provide_uiTasks191()
 +    internal fun stalkerDataPort191(): StalkerDataPort191 = actions.stalkerDataPort191()
      internal fun catalogueSnapshot136(map: kotlin.collections.Map<kotlin.String, kotlin.collections.MutableList<com.rabie.tv2.domain.model.ChannelRecord>>): kotlin.collections.Map<kotlin.String, kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord>> = actions.catalogueSnapshot136(map = map)
      internal fun cleanAllNames(): kotlin.Unit = actions.cleanAllNames()
      internal fun clearLinkCache(): kotlin.Unit = actions.clearLinkCache()
---- a/app/src/main/java/com/rabie/tv2/features/sources/binding/MainXtreamScope191.kt
-+++ b/app/src/main/java/com/rabie/tv2/features/sources/binding/MainXtreamScope191.kt
+--- a/feature/src/main/java/com/rabie/tv2/features/sources/binding/MainXtreamScope191.kt
++++ b/feature/src/main/java/com/rabie/tv2/features/sources/binding/MainXtreamScope191.kt
 @@ -8,6 +8,7 @@
  /** Only actions required by MainXtream.kt. */
  @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
@@ -263,7 +263,7 @@
      internal fun failoverNext(reason: kotlin.String): kotlin.Unit = actions.failoverNext(reason = reason)
      internal fun findChById(id: kotlin.String): com.rabie.tv2.domain.model.ChannelRecord? = actions.findChById(id = id)
 --- /dev/null
-+++ b/app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerDataPort191.kt
++++ b/feature/src/main/java/com/rabie/tv2/features/sources/binding/StalkerDataPort191.kt
 @@ -0,0 +1,31 @@
 +package com.rabie.tv2.features.sources.binding
 +
@@ -297,7 +297,7 @@
 +    fun episodeHeaders(baseHeaders: Map<String, String>, token: String, cookie: String, basePath: String): Map<String, String>
 +}
 --- /dev/null
-+++ b/app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamDataPort191.kt
++++ b/feature/src/main/java/com/rabie/tv2/features/sources/binding/XtreamDataPort191.kt
 @@ -0,0 +1,36 @@
 +package com.rabie.tv2.features.sources.binding
 +
@@ -335,8 +335,8 @@
 +        emit: (ChannelRecord) -> Unit
 +    )
 +}
---- a/app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt
-+++ b/app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt
+--- a/feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt
++++ b/feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt
 @@ -8,8 +8,6 @@
  import androidx.media3.common.*;
  import androidx.media3.exoplayer.*;
@@ -350,10 +350,10 @@
  
  // Responsibility group: MainStalkerCatalogue.kt — declarations moved verbatim; compatibility package retained.
  
--internal fun MainStalkerCatalogueScope191.fetchStalkerGenres(basePath: String, onComplete: Runnable) { var url: String = basePath +       "/server/load.php?type=itv&action=get_genres&JsHttpRequest=1-xml"      ; legacyStalkerText191().get(url, success@{ response ->  com.rabie.tv2.data.sources.StalkerCategoryRepository.decodeResponse(response, com.rabie.tv2.data.sources.StalkerCategoryRepository.Kind.LIVE) { catalogueStore191.stalkerGenres }; onComplete.run(); }, { error ->  onComplete.run() }) }
+-internal fun MainStalkerCatalogueScope191.fetchStalkerGenres(basePath: String, onComplete: Runnable) { var url: String = basePath +       "/server/load.php?type=itv&action=get_genres&JsHttpRequest=1-xml"      ; legacyStalkerText191().get(url, success@{ response ->  com.rabie.tv2.data.sources.stalker.StalkerCategoryRepository.decodeResponse(response, com.rabie.tv2.data.sources.stalker.StalkerCategoryRepository.Kind.LIVE) { catalogueStore191.stalkerGenres }; onComplete.run(); }, { error ->  onComplete.run() }) }
 +internal fun MainStalkerCatalogueScope191.fetchStalkerGenres(basePath: String, onComplete: Runnable) { var url: String = basePath +       "/server/load.php?type=itv&action=get_genres&JsHttpRequest=1-xml"      ; legacyStalkerText191().get(url, success@{ response ->  stalkerDataPort191().decodeCategories(response, "live", { true }) { catalogueStore191.stalkerGenres }; onComplete.run(); }, { error ->  onComplete.run() }) }
  
--internal fun MainStalkerCatalogueScope191.fetchStalkerLive(basePath: String, onComplete: Runnable) { val current = sourceActivationLease(sourceRuntime191.activeServerId); var url: String = basePath +       "/server/load.php?type=itv&action=get_all_channels&JsHttpRequest=1-xml"      ; var req: StringRequest = object : CatalogueStringRequest135(Request.Method.GET, url, Response.Listener<String> { response -> if (!current()) return@Listener; try { com.rabie.tv2.data.sources.StalkerLiveRepository.decode191(
+-internal fun MainStalkerCatalogueScope191.fetchStalkerLive(basePath: String, onComplete: Runnable) { val current = sourceActivationLease(sourceRuntime191.activeServerId); var url: String = basePath +       "/server/load.php?type=itv&action=get_all_channels&JsHttpRequest=1-xml"      ; var req: StringRequest = object : CatalogueStringRequest135(Request.Method.GET, url, Response.Listener<String> { response -> if (!current()) return@Listener; try { com.rabie.tv2.data.sources.stalker.StalkerLiveRepository.decode191(
 -        response, basePath, genres = { catalogueStore191.stalkerGenres }, createEntry = { Ch() },
 -        resolveUrl = { cmd, base, id -> extractStalkerUrl(cmd, base, id) },
 -        nextOrder = { catalogueStore191.database.size },
@@ -362,7 +362,7 @@
 -            synchronized(catalogueStore191.database) { catalogueStore191.database.add(ch) }
 -            synchronized(catalogueStore191.live) { catalogueStore191.live.getOrPut(ch.g) { java.util.Collections.synchronizedList(ArrayList<Ch>()) }.add(ch) }
 -        }
--    ) } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) } finally { onComplete.run(); } }, Response.ErrorListener { error -> if (current()) onComplete.run() }) {override fun getHeaders(): Map<String, String> { var h: MutableMap<String, String> = HashMap(stalkerSessionState.headers); h.put(      "Cookie"      , stalkerSessionState.cookie); return h; } }; req.setTag(sourceRequests191.requestTag); req.setRetryPolicy(DefaultRetryPolicy(12000, 2, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT)); sourceRequests191.requestQueue.add(req); }
+-    ) } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) } finally { onComplete.run(); } }, Response.ErrorListener { error -> if (current()) onComplete.run() }) {override fun getHeaders(): Map<String, String> { var h: MutableMap<String, String> = HashMap(stalkerSessionState.headers); h.put(      "Cookie"      , stalkerSessionState.cookie); return h; } }; req.setTag(sourceRequests191.requestTag); req.setRetryPolicy(DefaultRetryPolicy(12000, 2, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT)); sourceRequests191.requestQueue.add(req); }
 +internal fun MainStalkerCatalogueScope191.fetchStalkerLive(basePath: String, onComplete: Runnable) {
 +    val current = sourceActivationLease(sourceRuntime191.activeServerId)
 +    val url = basePath + "/server/load.php?type=itv&action=get_all_channels&JsHttpRequest=1-xml"
@@ -386,17 +386,17 @@
 +                    }
 +                )
 +            } catch (e: Exception) {
-+                com.rabie.tv2.core.diagnostics.Diag.swallowed(e)
++                com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e)
 +            } finally { onComplete.run() }
 +        },
 +        { if (current()) onComplete.run() }
 +    )
 +}
  
--internal fun MainStalkerCatalogueScope191.loadStalkerMovieCategories(basePath: String?, onComplete: Runnable) { var url: String = basePath +       "/server/load.php?type=vod&action=get_categories&JsHttpRequest=1-xml"      ; legacyStalkerText191().get(url, success@{ response ->  com.rabie.tv2.data.sources.StalkerCategoryRepository.decodeResponse(response, com.rabie.tv2.data.sources.StalkerCategoryRepository.Kind.MOVIE) { catalogueStore191.stalkerMovieCategories }; onComplete.run(); }, { error ->  onComplete.run() }) }
+-internal fun MainStalkerCatalogueScope191.loadStalkerMovieCategories(basePath: String?, onComplete: Runnable) { var url: String = basePath +       "/server/load.php?type=vod&action=get_categories&JsHttpRequest=1-xml"      ; legacyStalkerText191().get(url, success@{ response ->  com.rabie.tv2.data.sources.stalker.StalkerCategoryRepository.decodeResponse(response, com.rabie.tv2.data.sources.stalker.StalkerCategoryRepository.Kind.MOVIE) { catalogueStore191.stalkerMovieCategories }; onComplete.run(); }, { error ->  onComplete.run() }) }
 +internal fun MainStalkerCatalogueScope191.loadStalkerMovieCategories(basePath: String?, onComplete: Runnable) { var url: String = basePath +       "/server/load.php?type=vod&action=get_categories&JsHttpRequest=1-xml"      ; legacyStalkerText191().get(url, success@{ response ->  stalkerDataPort191().decodeCategories(response, "movie", { true }) { catalogueStore191.stalkerMovieCategories }; onComplete.run(); }, { error ->  onComplete.run() }) }
  
--internal fun MainStalkerCatalogueScope191.loadStalkerSeriesCategories(basePath: String?, onComplete: Runnable) { var url: String = basePath +       "/server/load.php?type=series&action=get_categories&JsHttpRequest=1-xml"      ; legacyStalkerText191().get(url, success@{ response ->  com.rabie.tv2.data.sources.StalkerCategoryRepository.decodeResponse(response, com.rabie.tv2.data.sources.StalkerCategoryRepository.Kind.SERIES) { catalogueStore191.stalkerSeriesCategories }; onComplete.run(); }, { error ->  onComplete.run() }) }
+-internal fun MainStalkerCatalogueScope191.loadStalkerSeriesCategories(basePath: String?, onComplete: Runnable) { var url: String = basePath +       "/server/load.php?type=series&action=get_categories&JsHttpRequest=1-xml"      ; legacyStalkerText191().get(url, success@{ response ->  com.rabie.tv2.data.sources.stalker.StalkerCategoryRepository.decodeResponse(response, com.rabie.tv2.data.sources.stalker.StalkerCategoryRepository.Kind.SERIES) { catalogueStore191.stalkerSeriesCategories }; onComplete.run(); }, { error ->  onComplete.run() }) }
 +internal fun MainStalkerCatalogueScope191.loadStalkerSeriesCategories(basePath: String?, onComplete: Runnable) { var url: String = basePath +       "/server/load.php?type=series&action=get_categories&JsHttpRequest=1-xml"      ; legacyStalkerText191().get(url, success@{ response ->  stalkerDataPort191().decodeCategories(response, "series", { true }) { catalogueStore191.stalkerSeriesCategories }; onComplete.run(); }, { error ->  onComplete.run() }) }
  
  internal fun MainStalkerCatalogueScope191.loadStalkerMoviesInCategory(categoryId: String, categoryName: String) { if (stalkerSessionState.token == null || stalkerSessionState.token.isEmpty()) { Toast.makeText(this,       "\ud83d\udd04 \u062c\u0627\u0631\u064a \u062a\u062c\u062f\u064a\u062f \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0628\u0627\u0644\u0633\u064a\u0631\u0641\u0631..."      , Toast.LENGTH_SHORT).show(); navigationState191.forceReload = true; loadData(); return; }; stalkerScreen191.movies.reset191(); startCatLoading(      "\ud83c\udfac \u062c\u0627\u0631\u064a \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0623\u0641\u0644\u0627\u0645..."      ); pumpStalkerMovies(categoryId, categoryName); }
@@ -405,10 +405,10 @@
  internal fun MainStalkerCatalogueScope191.maybeFinishStalkerMovies(categoryId: String, categoryName: String) =
      legacyCategoryPages191(true, categoryId, categoryName).finishIfReady()
  
--internal fun MainStalkerCatalogueScope191.loadStalkerMoviesPage(categoryId: String, categoryName: String, page: Int) { val source = sourceActivationLease(sourceRuntime191.activeServerId); val pageLease = stalkerScreen191.movies.lease(); val current = { source() && pageLease() }; var url: String = stalkerSessionState.basePath +       "/server/load.php?type=vod&action=get_ordered_list&genre="       + categoryId +       "&p="       + page +       "&JsHttpRequest=1-xml"      ; com.rabie.tv2.data.sources.StalkerPageRepository.loadPage191(
+-internal fun MainStalkerCatalogueScope191.loadStalkerMoviesPage(categoryId: String, categoryName: String, page: Int) { val source = sourceActivationLease(sourceRuntime191.activeServerId); val pageLease = stalkerScreen191.movies.lease(); val current = { source() && pageLease() }; var url: String = stalkerSessionState.basePath +       "/server/load.php?type=vod&action=get_ordered_list&genre="       + categoryId +       "&p="       + page +       "&JsHttpRequest=1-xml"      ; com.rabie.tv2.data.sources.stalker.StalkerPageRepository.loadPage191(
 +internal fun MainStalkerCatalogueScope191.loadStalkerMoviesPage(categoryId: String, categoryName: String, page: Int) { val source = sourceActivationLease(sourceRuntime191.activeServerId); val pageLease = stalkerScreen191.movies.lease(); val current = { source() && pageLease() }; var url: String = stalkerSessionState.basePath +       "/server/load.php?type=vod&action=get_ordered_list&genre="       + categoryId +       "&p="       + page +       "&JsHttpRequest=1-xml"      ; stalkerDataPort191().loadPage191(
          url, com.rabie.tv2.domain.sources.ScopedTextTransport191(legacyStalkerText191(), current),
--        accept = accept@{ item -> var ch: Ch = com.rabie.tv2.data.sources.StalkerPageRepository.mapMovie191(item, categoryName) { Ch() }; com.rabie.tv2.data.sources.StalkerPageRepository.accept191(
+-        accept = accept@{ item -> var ch: Ch = com.rabie.tv2.data.sources.stalker.StalkerPageRepository.mapMovie191(item, categoryName) { Ch() }; com.rabie.tv2.data.sources.stalker.StalkerPageRepository.accept191(
 +        accept = accept@{ item -> var ch: Ch = stalkerDataPort191().mapMovie191(item, categoryName) { Ch() }; stalkerDataPort191().accept191(
              ch, database = { catalogueStore191.database }, groups = { catalogueStore191.movie },
              allow = { entry -> !(navigationState191.isKidsMode && isAdultContent(entry)) }
@@ -417,16 +417,16 @@
  internal fun MainStalkerCatalogueScope191.maybeFinishStalkerSeries(categoryId: String, categoryName: String) =
      legacyCategoryPages191(false, categoryId, categoryName).finishIfReady()
  
--internal fun MainStalkerCatalogueScope191.loadStalkerSeriesPage(categoryId: String, categoryName: String, page: Int) { val source = sourceActivationLease(sourceRuntime191.activeServerId); val pageLease = stalkerScreen191.series.lease(); val current = { source() && pageLease() }; var url: String = stalkerSessionState.basePath +       "/server/load.php?type=series&action=get_ordered_list&genre="       + categoryId +       "&p="       + page +       "&JsHttpRequest=1-xml"      ; com.rabie.tv2.data.sources.StalkerPageRepository.loadPage191(
+-internal fun MainStalkerCatalogueScope191.loadStalkerSeriesPage(categoryId: String, categoryName: String, page: Int) { val source = sourceActivationLease(sourceRuntime191.activeServerId); val pageLease = stalkerScreen191.series.lease(); val current = { source() && pageLease() }; var url: String = stalkerSessionState.basePath +       "/server/load.php?type=series&action=get_ordered_list&genre="       + categoryId +       "&p="       + page +       "&JsHttpRequest=1-xml"      ; com.rabie.tv2.data.sources.stalker.StalkerPageRepository.loadPage191(
 +internal fun MainStalkerCatalogueScope191.loadStalkerSeriesPage(categoryId: String, categoryName: String, page: Int) { val source = sourceActivationLease(sourceRuntime191.activeServerId); val pageLease = stalkerScreen191.series.lease(); val current = { source() && pageLease() }; var url: String = stalkerSessionState.basePath +       "/server/load.php?type=series&action=get_ordered_list&genre="       + categoryId +       "&p="       + page +       "&JsHttpRequest=1-xml"      ; stalkerDataPort191().loadPage191(
          url, com.rabie.tv2.domain.sources.ScopedTextTransport191(legacyStalkerText191(), current),
--        accept = accept@{ item -> var sCh: Ch = com.rabie.tv2.data.sources.StalkerPageRepository.mapSeries191(item, categoryId, categoryName) { Ch() }; com.rabie.tv2.data.sources.StalkerPageRepository.accept191(
+-        accept = accept@{ item -> var sCh: Ch = com.rabie.tv2.data.sources.stalker.StalkerPageRepository.mapSeries191(item, categoryId, categoryName) { Ch() }; com.rabie.tv2.data.sources.stalker.StalkerPageRepository.accept191(
 +        accept = accept@{ item -> var sCh: Ch = stalkerDataPort191().mapSeries191(item, categoryId, categoryName) { Ch() }; stalkerDataPort191().accept191(
              sCh, database = { catalogueStore191.database }, groups = { catalogueStore191.series },
              allow = { entry -> !(navigationState191.isKidsMode && isAdultContent(entry)) }
          ) },
---- a/app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerLiveGroups.kt
-+++ b/app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerLiveGroups.kt
+--- a/feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerLiveGroups.kt
++++ b/feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerLiveGroups.kt
 @@ -2,7 +2,6 @@
  
  import com.rabie.tv2.features.sources.binding.MainStalkerLiveGroupsScope191
@@ -451,13 +451,13 @@
 -    StalkerSessionCoordinator(port, { StalkerTokenDecoder.read(it) }, valid).handshake(api, stalkerSessionState.mac, 0)
 +    StalkerSessionCoordinator(port, { stalkerDataPort191().token(it) }, valid).handshake(api, stalkerSessionState.mac, 0)
  }
---- a/app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt
-+++ b/app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt
+--- a/feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt
++++ b/feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt
 @@ -38,7 +38,7 @@
              legacyStalkerText191().get(url, onSuccess, onError)
          }
      }
--    com.rabie.tv2.data.sources.StalkerSeriesTreeRepository(transport).load(
+-    com.rabie.tv2.data.sources.stalker.StalkerSeriesTreeRepository(transport).load(
 +    stalkerDataPort191().loadSeriesTree(transport, 
          urls, index,
          process = { items, done ->
@@ -466,7 +466,7 @@
  }
  
  internal fun MainStalkerSeriesScope191.processStalkerSeriesItems(items: JSONArray, seriesId: String, parentId: String, genreName: String, coverImage: String, seriesName: String, onDone: Runnable): Int =
--    com.rabie.tv2.data.sources.StalkerSeriesProcessor<Ch>(
+-    com.rabie.tv2.data.sources.stalker.StalkerSeriesProcessor<Ch>(
 +    stalkerDataPort191().processSeries(
 +        items,
          resolveFolder = { id, name, number, explicit, index ->
@@ -484,7 +484,7 @@
  
  internal fun MainStalkerSeriesScope191.findOrCreateStalkerSeasonFolder(seriesId: String, parentId: String, genre: String,
      cover: String, itemId: String, name: String, seasonNumber: String, explicitSeasonId: String, index: Int): Ch =
--    com.rabie.tv2.data.sources.StalkerSeasonFolderMapper { Ch() }.resolve(
+-    com.rabie.tv2.data.sources.stalker.StalkerSeasonFolderMapper { Ch() }.resolve(
 +    stalkerDataPort191().resolveSeason({ Ch() }, 
          seriesId, parentId, genre, cover, itemId, name, seasonNumber, explicitSeasonId, index,
          find = { findChById(it) },
@@ -493,14 +493,14 @@
      )
  
  internal fun MainStalkerSeriesScope191.addStalkerEpisodesFromArray(arr: JSONArray, seriesId: String, parentFolderId: String, genre: String, cover: String, seasonId: String): Int =
--    com.rabie.tv2.data.sources.StalkerSeriesProcessor.addEpisodes(arr) { item, index ->
+-    com.rabie.tv2.data.sources.stalker.StalkerSeriesProcessor.addEpisodes(arr) { item, index ->
 +    stalkerDataPort191().addEpisodes(arr) { item, index ->
          createStalkerEpisode(item, seriesId, parentFolderId, genre, cover, seasonId, index)
      }
  
  internal fun MainStalkerSeriesScope191.createStalkerEpisode(item: JSONObject, seriesId: String, parentFolderId: String,
      genre: String, cover: String, seasonId: String, index: Int): Boolean =
--    com.rabie.tv2.data.sources.StalkerEpisodeMapper { Ch() }.add(
+-    com.rabie.tv2.data.sources.stalker.StalkerEpisodeMapper { Ch() }.add(
 +    stalkerDataPort191().addEpisode({ Ch() }, 
          item, seriesId, parentFolderId, genre, cover, seasonId, index,
          exists = { findChById(it) != null },
@@ -509,10 +509,10 @@
              legacyEpisodeText191().get(url, onSuccess, onError)
          }
      }
--    com.rabie.tv2.data.sources.StalkerEpisodesRepository.loadCandidates191(
+-    com.rabie.tv2.data.sources.stalker.StalkerEpisodesRepository.loadCandidates191(
 +    stalkerDataPort191().loadEpisodeCandidates(
          urls, index, transport,
--        process = process@{ response -> var data: JSONArray? = com.rabie.tv2.data.sources.StalkerEpisodesRepository.decodeSeasonRows191(response); if (data == null) { return@process false; }; val foundSeason = com.rabie.tv2.data.sources.StalkerEpisodesRepository.mapSeasonRows191(
+-        process = process@{ response -> var data: JSONArray? = com.rabie.tv2.data.sources.stalker.StalkerEpisodesRepository.decodeSeasonRows191(response); if (data == null) { return@process false; }; val foundSeason = com.rabie.tv2.data.sources.stalker.StalkerEpisodesRepository.mapSeasonRows191(
 +        process = process@{ response -> var data: JSONArray? = stalkerDataPort191().decodeSeasonRows(response); if (data == null) { return@process false; }; val foundSeason = stalkerDataPort191().mapSeasonRows(
                  data, seriesId, seasonId, parentFolderId, genre, cover,
                  sameSeason = { wanted, id, sid, number -> isSameMacPortalSeason(wanted, id, sid, number) },
@@ -521,33 +521,33 @@
  
  /** Response parsing belongs to data; keep the191 call contract and exact decoder. */
  internal fun MainStalkerSeriesScope191.extractStalkerArray(response: String): JSONArray? =
--    com.rabie.tv2.data.sources.StalkerResponseDecoder.extractStalkerArray(response)
+-    com.rabie.tv2.data.sources.stalker.StalkerResponseDecoder.extractStalkerArray(response)
 +    stalkerDataPort191().extractArray(response)
  
  internal fun MainStalkerSeriesScope191.extractStalkerUrl(cmd: String, base: String, streamId: String): String =
--    com.rabie.tv2.data.sources.StalkerResponseDecoder.extractStalkerUrl(cmd, base, streamId)
+-    com.rabie.tv2.data.sources.stalker.StalkerResponseDecoder.extractStalkerUrl(cmd, base, streamId)
 +    stalkerDataPort191().extractUrl(cmd, base, streamId)
  
  
  /** Preserve episode-specific191 headers; do not reuse the lighter category header policy. */
  private fun MainStalkerSeriesScope191.legacyEpisodeText191(): com.rabie.tv2.domain.sources.TextRequestTransport =
--    com.rabie.tv2.domain.sources.ScopedTextTransport191(com.rabie.tv2.data.sources.VolleyStalkerTransport(
+-    com.rabie.tv2.domain.sources.ScopedTextTransport191(com.rabie.tv2.data.sources.stalker.VolleyStalkerTransport(
 +    com.rabie.tv2.domain.sources.ScopedTextTransport191(stalkerDataPort191().transport(
          sourceRequests191.requestQueue, sourceRequests191.requestTag, 300000,
 -        headers = {
--            com.rabie.tv2.data.sources.VolleyStalkerTransport.episodeHeaders191(
+-            com.rabie.tv2.data.sources.stalker.VolleyStalkerTransport.episodeHeaders191(
 -                stalkerSessionState.headers, stalkerSessionState.token, stalkerSessionState.cookie, stalkerSessionState.basePath
 -            )
 -        }
 +        headers = { stalkerDataPort191().episodeHeaders(stalkerSessionState.headers, stalkerSessionState.token, stalkerSessionState.cookie, stalkerSessionState.basePath) }
      ), sourceActivationLease(sourceRuntime191.activeServerId))
---- a/app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSession.kt
-+++ b/app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSession.kt
+--- a/feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSession.kt
++++ b/feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSession.kt
 @@ -12,7 +12,7 @@
  /** One existing data transport, configured exactly like the191 StringRequest blocks.
   * Headers are read at request use, not captured as a stale session snapshot. */
  internal fun MainStalkerSessionScope191.legacyStalkerText191(timeoutMillis: Int = 300000): com.rabie.tv2.domain.sources.TextRequestTransport =
--    com.rabie.tv2.domain.sources.ScopedTextTransport191(com.rabie.tv2.data.sources.VolleyStalkerTransport(
+-    com.rabie.tv2.domain.sources.ScopedTextTransport191(com.rabie.tv2.data.sources.stalker.VolleyStalkerTransport(
 +    com.rabie.tv2.domain.sources.ScopedTextTransport191(stalkerDataPort191().transport(
          sourceRequests191.requestQueue, sourceRequests191.requestTag, timeoutMillis,
          headers = { stalkerSessionState.requestHeaders191() }
@@ -556,13 +556,13 @@
      stalkerSessionState.handshake191(
          base, attempt,
          request = { url, success, error -> legacyStalkerText191(5000).get(url, success) { error() } },
--        readToken = { response -> com.rabie.tv2.data.sources.StalkerTokenDecoder.read(response) },
+-        readToken = { response -> com.rabie.tv2.data.sources.stalker.StalkerTokenDecoder.read(response) },
 +        readToken = { response -> stalkerDataPort191().token(response) },
          requestSession = { url, success, error -> legacyStalkerText191().get(url, success) { error() } },
          finishReconnect = { finishStalkerReconnect() },
          content = { fetchStalkerContent(base, mac) },
---- a/app/src/main/java/com/rabie/tv2/features/sources/xtream/MainXtream.kt
-+++ b/app/src/main/java/com/rabie/tv2/features/sources/xtream/MainXtream.kt
+--- a/feature/src/main/java/com/rabie/tv2/features/sources/xtream/MainXtream.kt
++++ b/feature/src/main/java/com/rabie/tv2/features/sources/xtream/MainXtream.kt
 @@ -1,7 +1,6 @@
  package com.rabie.tv2
  
@@ -696,112 +696,112 @@
 --- a/docs/generated/PROJECT-FILES.tsv
 +++ b/docs/generated/PROJECT-FILES.tsv
 @@ -9,6 +9,8 @@
- app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenPlaybackGraph191.kt	app application / composition/main
- app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt	app application / composition/main
- app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenUiGraph191.kt	app application / composition/main
-+app/src/main/java/com/rabie/tv2/application/composition/main/StalkerDataPortAdapter191.kt	app application / composition/main
-+app/src/main/java/com/rabie/tv2/application/composition/main/XtreamDataPortAdapter191.kt	app application / composition/main
+ app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenPlaybackGraph191.kt	app application / composition/main
+ app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt	app application / composition/main
+ app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiGraph191.kt	app application / composition/main
++app/src/main/java/com/rabie/tv2/di/composition/main/StalkerDataPortAdapter191.kt	app application / composition/main
++app/src/main/java/com/rabie/tv2/di/composition/main/XtreamDataPortAdapter191.kt	app application / composition/main
  app/src/main/java/com/rabie/tv2/castproxy/CastRelay143.java	app castproxy / shared
  app/src/main/java/com/rabie/tv2/castproxy/TsWindow143.java	app castproxy / shared
  app/src/main/java/com/rabie/tv2/compat/catalogue/CatalogueStringRequest135.java	app compat / catalogue
 @@ -225,6 +227,8 @@
- app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt	app feature / sources / binding
- app/src/main/java/com/rabie/tv2/features/sources/binding/MainXtreamScope191.kt	app feature / sources / binding
- app/src/main/java/com/rabie/tv2/features/sources/binding/SourceLoadAdapter191Scope191.kt	app feature / sources / binding
-+app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerDataPort191.kt	app feature / sources / binding
-+app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamDataPort191.kt	app feature / sources / binding
- app/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt	app feature / sources / m3u
- app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverBackup191.kt	app feature / sources / servers/MainFailover
- app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt	app feature / sources / servers/MainFailover
+ feature/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt	app feature / sources / binding
+ feature/src/main/java/com/rabie/tv2/features/sources/binding/MainXtreamScope191.kt	app feature / sources / binding
+ feature/src/main/java/com/rabie/tv2/features/sources/binding/SourceLoadAdapter191Scope191.kt	app feature / sources / binding
++feature/src/main/java/com/rabie/tv2/features/sources/binding/StalkerDataPort191.kt	app feature / sources / binding
++feature/src/main/java/com/rabie/tv2/features/sources/binding/XtreamDataPort191.kt	app feature / sources / binding
+ feature/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt	app feature / sources / m3u
+ feature/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverBackup191.kt	app feature / sources / servers/MainFailover
+ feature/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt	app feature / sources / servers/MainFailover
 --- a/docs/generated/R5-FEATURE-DEPENDENCY-GRAPH.csv
 +++ b/docs/generated/R5-FEATURE-DEPENDENCY-GRAPH.csv
 @@ -15,14 +15,14 @@
- application,data,10,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt,GsonSmartCacheCodec,data/src/main/java/com/rabie/tv2/data/catalogue/GsonSmartCacheCodec.kt
- application,data,10,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt,SessionKey,data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt
- application,data,10,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt,HttpPlaylistDownloader,data/src/main/java/com/rabie/tv2/data/sources/HttpPlaylistDownloader.kt
--application,domain,144,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
--application,domain,144,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt,ServerRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ServerRecord.kt
--application,domain,144,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt,HeartbeatTaskOwner191,domain/src/main/kotlin/com/rabie/tv2/domain/playback/HeartbeatTaskOwner191.kt
--application,domain,144,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt,SourceCancellation191,domain/src/main/java/com/rabie/tv2/domain/sources/SourceCancellation191.java
--application,domain,144,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt,LiveLinkFlight,domain/src/main/kotlin/com/rabie/tv2/domain/sources/LiveLinkFlight.kt
--application,domain,144,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenHelpers191.kt,FreezeGuard191,domain/src/main/kotlin/com/rabie/tv2/domain/playback/FreezeGuard191.kt
--application,domain,144,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenHelpers191.kt,Heartbeat191,domain/src/main/kotlin/com/rabie/tv2/domain/playback/Heartbeat191.kt
--application,domain,144,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenHelpers191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
-+application,domain,200,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
-+application,domain,200,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt,ServerRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ServerRecord.kt
-+application,domain,200,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt,HeartbeatTaskOwner191,domain/src/main/kotlin/com/rabie/tv2/domain/playback/HeartbeatTaskOwner191.kt
-+application,domain,200,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt,SourceCancellation191,domain/src/main/java/com/rabie/tv2/domain/sources/SourceCancellation191.java
-+application,domain,200,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt,LiveLinkFlight,domain/src/main/kotlin/com/rabie/tv2/domain/sources/LiveLinkFlight.kt
-+application,domain,200,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenHelpers191.kt,FreezeGuard191,domain/src/main/kotlin/com/rabie/tv2/domain/playback/FreezeGuard191.kt
-+application,domain,200,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenHelpers191.kt,Heartbeat191,domain/src/main/kotlin/com/rabie/tv2/domain/playback/Heartbeat191.kt
-+application,domain,200,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenHelpers191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
- application,feature:cast,6,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt,CastFeatureSession191,app/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt
- application,feature:cast,6,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenUiGraph191.kt,MainCastScope191Actions,app/src/main/java/com/rabie/tv2/features/cast/binding/MainCastScope191.kt
- application,feature:cast,6,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenUiGraph191.kt,MainCastScope191,app/src/main/java/com/rabie/tv2/features/cast/binding/MainCastScope191.kt
+ application,data,10,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt,GsonSmartCacheCodec,data/src/main/java/com/rabie/tv2/data/repositories/catalogue/GsonSmartCacheCodec.kt
+ application,data,10,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt,SessionKey,data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt
+ application,data,10,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt,HttpPlaylistDownloader,data/src/main/java/com/rabie/tv2/data/sources/m3u/HttpPlaylistDownloader.kt
+-application,domain,144,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
+-application,domain,144,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt,ServerRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ServerRecord.kt
+-application,domain,144,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt,HeartbeatTaskOwner191,domain/src/main/kotlin/com/rabie/tv2/domain/playback/HeartbeatTaskOwner191.kt
+-application,domain,144,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt,SourceCancellation191,domain/src/main/java/com/rabie/tv2/domain/sources/SourceCancellation191.java
+-application,domain,144,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt,LiveLinkFlight,domain/src/main/kotlin/com/rabie/tv2/domain/sources/LiveLinkFlight.kt
+-application,domain,144,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenHelpers191.kt,FreezeGuard191,domain/src/main/kotlin/com/rabie/tv2/domain/playback/FreezeGuard191.kt
+-application,domain,144,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenHelpers191.kt,Heartbeat191,domain/src/main/kotlin/com/rabie/tv2/domain/playback/Heartbeat191.kt
+-application,domain,144,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenHelpers191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
++application,domain,200,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
++application,domain,200,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt,ServerRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ServerRecord.kt
++application,domain,200,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt,HeartbeatTaskOwner191,domain/src/main/kotlin/com/rabie/tv2/domain/playback/HeartbeatTaskOwner191.kt
++application,domain,200,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt,SourceCancellation191,domain/src/main/java/com/rabie/tv2/domain/sources/SourceCancellation191.java
++application,domain,200,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt,LiveLinkFlight,domain/src/main/kotlin/com/rabie/tv2/domain/sources/LiveLinkFlight.kt
++application,domain,200,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenHelpers191.kt,FreezeGuard191,domain/src/main/kotlin/com/rabie/tv2/domain/playback/FreezeGuard191.kt
++application,domain,200,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenHelpers191.kt,Heartbeat191,domain/src/main/kotlin/com/rabie/tv2/domain/playback/Heartbeat191.kt
++application,domain,200,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenHelpers191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
+ application,feature:cast,6,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt,CastFeatureSession191,feature/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt
+ application,feature:cast,6,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiGraph191.kt,MainCastScope191Actions,feature/src/main/java/com/rabie/tv2/features/cast/binding/MainCastScope191.kt
+ application,feature:cast,6,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiGraph191.kt,MainCastScope191,feature/src/main/java/com/rabie/tv2/features/cast/binding/MainCastScope191.kt
 @@ -64,14 +64,14 @@
- application,feature:playback,57,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenPlaybackGraph191.kt,NovaSourceAdapter191Scope191Actions,app/src/main/java/com/rabie/tv2/features/playback/binding/NovaSourceAdapter191Scope191.kt
- application,feature:playback,57,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenPlaybackGraph191.kt,MainFreezeGuard191Scope191Actions,app/src/main/java/com/rabie/tv2/features/playback/binding/MainFreezeGuard191Scope191.kt
- application,feature:playback,57,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenPlaybackGraph191.kt,MainPlayerScope191Actions,app/src/main/java/com/rabie/tv2/features/playback/binding/MainPlayerScope191.kt
--application,feature:sources,78,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt,SourceFeatureSession191,app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt
--application,feature:sources,78,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenPlaybackGraph191.kt,Ultimate187Host,app/src/main/java/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt
--application,feature:sources,78,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt,MainUltimate187MoviePlaybackScope191Actions,app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt
--application,feature:sources,78,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt,SourceLoadAdapter191Scope191Actions,app/src/main/java/com/rabie/tv2/features/sources/binding/SourceLoadAdapter191Scope191.kt
--application,feature:sources,78,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt,MainM3uScope191Actions,app/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt
--application,feature:sources,78,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt,MainServersScope191Actions,app/src/main/java/com/rabie/tv2/features/sources/binding/MainServersScope191.kt
--application,feature:sources,78,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt,MainStalkerScope191Actions,app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerScope191.kt
--application,feature:sources,78,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt,MainUltimate187CatalogueScope191Actions,app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187CatalogueScope191.kt
-+application,feature:sources,91,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt,SourceFeatureSession191,app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt
-+application,feature:sources,91,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenPlaybackGraph191.kt,Ultimate187Host,app/src/main/java/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt
-+application,feature:sources,91,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt,MainUltimate187MoviePlaybackScope191Actions,app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt
-+application,feature:sources,91,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt,SourceLoadAdapter191Scope191Actions,app/src/main/java/com/rabie/tv2/features/sources/binding/SourceLoadAdapter191Scope191.kt
-+application,feature:sources,91,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt,MainM3uScope191Actions,app/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt
-+application,feature:sources,91,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt,MainServersScope191Actions,app/src/main/java/com/rabie/tv2/features/sources/binding/MainServersScope191.kt
-+application,feature:sources,91,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt,MainStalkerScope191Actions,app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerScope191.kt
-+application,feature:sources,91,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt,MainUltimate187CatalogueScope191Actions,app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187CatalogueScope191.kt
- application,presentation,16,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt,MainViewBindings191,app/src/main/java/com/rabie/tv2/presentation/screen/MainViewBindings191.kt
- application,presentation,16,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt,ScreenNavigationDialogs191,app/src/main/java/com/rabie/tv2/presentation/dialogs/ScreenNavigationDialogs191.kt
- application,presentation,16,app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt,CatalogueServerAdapter191,app/src/main/java/com/rabie/tv2/presentation/adapters/CatalogueServerAdapter191.kt
+ application,feature:playback,57,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenPlaybackGraph191.kt,NovaSourceAdapter191Scope191Actions,feature/src/main/java/com/rabie/tv2/features/player/binding/NovaSourceAdapter191Scope191.kt
+ application,feature:playback,57,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenPlaybackGraph191.kt,MainFreezeGuard191Scope191Actions,feature/src/main/java/com/rabie/tv2/features/player/binding/MainFreezeGuard191Scope191.kt
+ application,feature:playback,57,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenPlaybackGraph191.kt,MainPlayerScope191Actions,feature/src/main/java/com/rabie/tv2/features/player/binding/MainPlayerScope191.kt
+-application,feature:sources,78,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt,SourceFeatureSession191,feature/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt
+-application,feature:sources,78,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenPlaybackGraph191.kt,Ultimate187Host,feature/src/main/java/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt
+-application,feature:sources,78,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt,MainUltimate187MoviePlaybackScope191Actions,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt
+-application,feature:sources,78,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt,SourceLoadAdapter191Scope191Actions,feature/src/main/java/com/rabie/tv2/features/sources/binding/SourceLoadAdapter191Scope191.kt
+-application,feature:sources,78,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt,MainM3uScope191Actions,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt
+-application,feature:sources,78,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt,MainServersScope191Actions,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainServersScope191.kt
+-application,feature:sources,78,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt,MainStalkerScope191Actions,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerScope191.kt
+-application,feature:sources,78,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt,MainUltimate187CatalogueScope191Actions,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187CatalogueScope191.kt
++application,feature:sources,91,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt,SourceFeatureSession191,feature/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt
++application,feature:sources,91,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenPlaybackGraph191.kt,Ultimate187Host,feature/src/main/java/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt
++application,feature:sources,91,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt,MainUltimate187MoviePlaybackScope191Actions,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt
++application,feature:sources,91,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt,SourceLoadAdapter191Scope191Actions,feature/src/main/java/com/rabie/tv2/features/sources/binding/SourceLoadAdapter191Scope191.kt
++application,feature:sources,91,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt,MainM3uScope191Actions,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt
++application,feature:sources,91,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt,MainServersScope191Actions,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainServersScope191.kt
++application,feature:sources,91,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt,MainStalkerScope191Actions,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerScope191.kt
++application,feature:sources,91,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt,MainUltimate187CatalogueScope191Actions,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187CatalogueScope191.kt
+ application,presentation,16,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt,MainViewBindings191,app/src/main/java/com/rabie/tv2/presentation/screen/MainViewBindings191.kt
+ application,presentation,16,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt,ScreenNavigationDialogs191,app/src/main/java/com/rabie/tv2/presentation/dialogs/ScreenNavigationDialogs191.kt
+ application,presentation,16,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt,CatalogueServerAdapter191,app/src/main/java/com/rabie/tv2/presentation/adapters/CatalogueServerAdapter191.kt
 @@ -318,7 +318,6 @@
- feature:playback,presentation,26,app/src/main/java/com/rabie/tv2/features/playback/binding/MainPlayerScope191.kt,CatalogueScreenState,app/src/main/java/com/rabie/tv2/presentation/catalogue/CatalogueScreenState.kt
- feature:playback,presentation,26,app/src/main/java/com/rabie/tv2/features/playback/binding/MainPlayerScope191.kt,ScreenNavigationState191,app/src/main/java/com/rabie/tv2/presentation/catalogue/ScreenNavigationState191.kt
- feature:playback,presentation,26,app/src/main/java/com/rabie/tv2/features/playback/binding/MainQualityToolsScope191.kt,CatalogueScreenState,app/src/main/java/com/rabie/tv2/presentation/catalogue/CatalogueScreenState.kt
--feature:sources,compat,1,app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt,CatalogueStringRequest135,app/src/main/java/com/rabie/tv2/compat/catalogue/CatalogueStringRequest135.java
- feature:sources,core,138,app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,MainUiTasks191,app/src/main/java/com/rabie/tv2/core/ui/tasks/MainUiTasks191.kt
- feature:sources,core,138,app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,NovaSessionAccess191,app/src/main/java/com/rabie/tv2/core/playback/PlaybackSessionAccess191.kt
- feature:sources,core,138,app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,RecoverySessionAccess191,app/src/main/java/com/rabie/tv2/core/playback/PlaybackSessionAccess191.kt
+ feature:playback,presentation,26,feature/src/main/java/com/rabie/tv2/features/player/binding/MainPlayerScope191.kt,CatalogueScreenState,app/src/main/java/com/rabie/tv2/presentation/catalogue/CatalogueScreenState.kt
+ feature:playback,presentation,26,feature/src/main/java/com/rabie/tv2/features/player/binding/MainPlayerScope191.kt,ScreenNavigationState191,app/src/main/java/com/rabie/tv2/presentation/catalogue/ScreenNavigationState191.kt
+ feature:playback,presentation,26,feature/src/main/java/com/rabie/tv2/features/player/binding/MainQualityToolsScope191.kt,CatalogueScreenState,app/src/main/java/com/rabie/tv2/presentation/catalogue/CatalogueScreenState.kt
+-feature:sources,compat,1,feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt,CatalogueStringRequest135,app/src/main/java/com/rabie/tv2/compat/catalogue/CatalogueStringRequest135.java
+ feature:sources,core,138,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,MainUiTasks191,core/src/main/java/com/rabie/tv2/core/common/ui/tasks/MainUiTasks191.kt
+ feature:sources,core,138,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,NovaSessionAccess191,playback/src/main/java/com/rabie/tv2/playback/PlaybackSessionAccess191.kt
+ feature:sources,core,138,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,RecoverySessionAccess191,playback/src/main/java/com/rabie/tv2/playback/PlaybackSessionAccess191.kt
 @@ -327,22 +326,16 @@
- feature:sources,core,138,app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,PlaybackResourcesAccess191,app/src/main/java/com/rabie/tv2/core/playback/PlaybackResourcesAccess191.kt
- feature:sources,core,138,app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,ScreenPreferences191,app/src/main/java/com/rabie/tv2/core/storage/ScreenPreferences191.kt
- feature:sources,core,138,app/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt,AndroidBindingContext191,app/src/main/java/com/rabie/tv2/core/ui/AndroidScreenHost191.kt
--feature:sources,data,36,app/src/main/java/com/rabie/tv2/features/sources/binding/MainPortalComposition191Scope191.kt,SessionKey,data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt
--feature:sources,data,36,app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt,SessionKey,data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt
--feature:sources,data,36,app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt,StalkerCategoryRepository,data/src/main/java/com/rabie/tv2/data/sources/StalkerCategoryRepository.kt
--feature:sources,data,36,app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt,StalkerLiveRepository,data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveRepository.kt
--feature:sources,data,36,app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt,StalkerPageRepository,data/src/main/java/com/rabie/tv2/data/sources/StalkerPageRepository.kt
--feature:sources,data,36,app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt,StalkerSeriesTreeRepository,data/src/main/java/com/rabie/tv2/data/sources/StalkerSeriesTreeRepository.kt
--feature:sources,data,36,app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt,StalkerSeriesProcessor,data/src/main/java/com/rabie/tv2/data/sources/StalkerSeriesProcessor.kt
--feature:sources,data,36,app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt,StalkerSeasonFolderMapper,data/src/main/java/com/rabie/tv2/data/sources/StalkerSeasonFolderMapper.kt
--feature:sources,domain,295,app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,ServerRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ServerRecord.kt
--feature:sources,domain,295,app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
--feature:sources,domain,295,app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,CatalogueRefreshState191,domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191.kt
--feature:sources,domain,295,app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,CatalogueStore191,domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueStore191.kt
--feature:sources,domain,295,app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,SourceRuntime191,domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceRuntime191.kt
--feature:sources,domain,295,app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,StalkerSessionState191,domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSessionCoordinator.kt
--feature:sources,domain,295,app/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt,SourceLoadCoordinator191,domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceLoadCoordinator191.kt
--feature:sources,domain,295,app/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
-+feature:sources,data,4,app/src/main/java/com/rabie/tv2/features/sources/binding/MainPortalComposition191Scope191.kt,SessionKey,data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt
-+feature:sources,data,4,app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt,SessionKey,data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt
-+feature:sources,domain,343,app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,ServerRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ServerRecord.kt
-+feature:sources,domain,343,app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
-+feature:sources,domain,343,app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,CatalogueRefreshState191,domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191.kt
-+feature:sources,domain,343,app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,CatalogueStore191,domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueStore191.kt
-+feature:sources,domain,343,app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,SourceRuntime191,domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceRuntime191.kt
-+feature:sources,domain,343,app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,StalkerSessionState191,domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSessionCoordinator.kt
-+feature:sources,domain,343,app/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt,SourceLoadCoordinator191,domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceLoadCoordinator191.kt
-+feature:sources,domain,343,app/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
- feature:sources,feature:dlna,2,app/src/main/java/com/rabie/tv2/features/sources/binding/MainSourceCancellation191Scope191.kt,DlnaControlTransport191,app/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControlTransport191.java
- feature:sources,feature:login,1,app/src/main/java/com/rabie/tv2/features/sources/servers/MainServers.kt,LoginActivity,app/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt
- feature:sources,presentation,36,app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,MainViewBindings191,app/src/main/java/com/rabie/tv2/presentation/screen/MainViewBindings191.kt
+ feature:sources,core,138,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,PlaybackResourcesAccess191,playback/src/main/java/com/rabie/tv2/playback/PlaybackResourcesAccess191.kt
+ feature:sources,core,138,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,ScreenPreferences191,core/src/main/java/com/rabie/tv2/core/storage/ScreenPreferences191.kt
+ feature:sources,core,138,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt,AndroidBindingContext191,core/src/main/java/com/rabie/tv2/core/common/ui/AndroidScreenHost191.kt
+-feature:sources,data,36,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainPortalComposition191Scope191.kt,SessionKey,data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt
+-feature:sources,data,36,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt,SessionKey,data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt
+-feature:sources,data,36,feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt,StalkerCategoryRepository,data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerCategoryRepository.kt
+-feature:sources,data,36,feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt,StalkerLiveRepository,data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerLiveRepository.kt
+-feature:sources,data,36,feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt,StalkerPageRepository,data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerPageRepository.kt
+-feature:sources,data,36,feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt,StalkerSeriesTreeRepository,data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerSeriesTreeRepository.kt
+-feature:sources,data,36,feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt,StalkerSeriesProcessor,data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerSeriesProcessor.kt
+-feature:sources,data,36,feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt,StalkerSeasonFolderMapper,data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerSeasonFolderMapper.kt
+-feature:sources,domain,295,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,ServerRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ServerRecord.kt
+-feature:sources,domain,295,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
+-feature:sources,domain,295,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,CatalogueRefreshState191,domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191.kt
+-feature:sources,domain,295,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,CatalogueStore191,domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueStore191.kt
+-feature:sources,domain,295,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,SourceRuntime191,domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceRuntime191.kt
+-feature:sources,domain,295,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,StalkerSessionState191,domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSessionCoordinator.kt
+-feature:sources,domain,295,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt,SourceLoadCoordinator191,domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceLoadCoordinator191.kt
+-feature:sources,domain,295,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
++feature:sources,data,4,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainPortalComposition191Scope191.kt,SessionKey,data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt
++feature:sources,data,4,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt,SessionKey,data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt
++feature:sources,domain,343,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,ServerRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ServerRecord.kt
++feature:sources,domain,343,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
++feature:sources,domain,343,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,CatalogueRefreshState191,domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191.kt
++feature:sources,domain,343,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,CatalogueStore191,domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueStore191.kt
++feature:sources,domain,343,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,SourceRuntime191,domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceRuntime191.kt
++feature:sources,domain,343,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,StalkerSessionState191,domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSessionCoordinator.kt
++feature:sources,domain,343,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt,SourceLoadCoordinator191,domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceLoadCoordinator191.kt
++feature:sources,domain,343,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
+ feature:sources,feature:dlna,2,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainSourceCancellation191Scope191.kt,DlnaControlTransport191,feature/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControlTransport191.java
+ feature:sources,feature:login,1,feature/src/main/java/com/rabie/tv2/features/sources/servers/MainServers.kt,LoginActivity,feature/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt
+ feature:sources,presentation,36,feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt,MainViewBindings191,app/src/main/java/com/rabie/tv2/presentation/screen/MainViewBindings191.kt
 --- a/docs/generated/R5-FEATURE-DEPENDENCY-GRAPH.md
 +++ b/docs/generated/R5-FEATURE-DEPENDENCY-GRAPH.md
 @@ -4,26 +4,26 @@
@@ -864,89 +864,89 @@
  
 -### `feature:sources` → `domain` (295)
 +### `feature:sources` → `domain` (343)
- - `app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt` references `ServerRecord`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/model/ServerRecord.kt`
- - `app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt` references `ChannelRecord`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt`
- - `app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt` references `CatalogueRefreshState191`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191.kt`
+ - `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt` references `ServerRecord`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/model/ServerRecord.kt`
+ - `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt` references `ChannelRecord`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt`
+ - `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt` references `CatalogueRefreshState191`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191.kt`
 @@ -166,7 +165,7 @@
- - `app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainCatalogueSession158Scope191.kt` references `SourceRuntime191`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceRuntime191.kt`
- - `app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainCatalogueSession158Scope191.kt` references `ServerRecord`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/model/ServerRecord.kt`
+ - `feature/src/main/java/com/rabie/tv2/features/catalogue/binding/MainCatalogueSession158Scope191.kt` references `SourceRuntime191`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceRuntime191.kt`
+ - `feature/src/main/java/com/rabie/tv2/features/catalogue/binding/MainCatalogueSession158Scope191.kt` references `ServerRecord`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/model/ServerRecord.kt`
  
 -### `application` → `domain` (144)
 +### `application` → `domain` (200)
- - `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt` references `ChannelRecord`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt`
- - `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt` references `ServerRecord`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/model/ServerRecord.kt`
- - `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt` references `HeartbeatTaskOwner191`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/playback/HeartbeatTaskOwner191.kt`
+ - `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt` references `ChannelRecord`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt`
+ - `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt` references `ServerRecord`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/model/ServerRecord.kt`
+ - `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt` references `HeartbeatTaskOwner191`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/playback/HeartbeatTaskOwner191.kt`
 @@ -196,6 +195,16 @@
- - `data/src/main/java/com/rabie/tv2/data/catalogue/StoredOrderRepository.kt` references `OrderRepository`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/OrderRepository.kt`
- - `data/src/main/java/com/rabie/tv2/data/catalogue/StoredOrderRepository.kt` references `ListCodec`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/storage/TextStore.kt`
+ - `data/src/main/java/com/rabie/tv2/data/repositories/catalogue/StoredOrderRepository.kt` references `OrderRepository`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/OrderRepository.kt`
+ - `data/src/main/java/com/rabie/tv2/data/repositories/catalogue/StoredOrderRepository.kt` references `ListCodec`, declared in `domain/src/main/kotlin/com/rabie/tv2/domain/storage/TextStore.kt`
  
 +### `application` → `feature:sources` (91)
-+- `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt` references `SourceFeatureSession191`, declared in `app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt`
-+- `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenPlaybackGraph191.kt` references `Ultimate187Host`, declared in `app/src/main/java/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt`
-+- `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt` references `MainUltimate187MoviePlaybackScope191Actions`, declared in `app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt`
-+- `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt` references `SourceLoadAdapter191Scope191Actions`, declared in `app/src/main/java/com/rabie/tv2/features/sources/binding/SourceLoadAdapter191Scope191.kt`
-+- `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt` references `MainM3uScope191Actions`, declared in `app/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt`
-+- `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt` references `MainServersScope191Actions`, declared in `app/src/main/java/com/rabie/tv2/features/sources/binding/MainServersScope191.kt`
-+- `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt` references `MainStalkerScope191Actions`, declared in `app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerScope191.kt`
-+- `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt` references `MainUltimate187CatalogueScope191Actions`, declared in `app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187CatalogueScope191.kt`
++- `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt` references `SourceFeatureSession191`, declared in `feature/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt`
++- `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenPlaybackGraph191.kt` references `Ultimate187Host`, declared in `feature/src/main/java/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt`
++- `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt` references `MainUltimate187MoviePlaybackScope191Actions`, declared in `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt`
++- `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt` references `SourceLoadAdapter191Scope191Actions`, declared in `feature/src/main/java/com/rabie/tv2/features/sources/binding/SourceLoadAdapter191Scope191.kt`
++- `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt` references `MainM3uScope191Actions`, declared in `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt`
++- `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt` references `MainServersScope191Actions`, declared in `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainServersScope191.kt`
++- `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt` references `MainStalkerScope191Actions`, declared in `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerScope191.kt`
++- `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt` references `MainUltimate187CatalogueScope191Actions`, declared in `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187CatalogueScope191.kt`
 +
  ### `feature:main` → `presentation` (83)
- - `app/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterComposition191Scope191.kt` references `GroupRowEvents191`, declared in `app/src/main/java/com/rabie/tv2/presentation/adapters/RowEvents191.kt`
- - `app/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterComposition191Scope191.kt` references `ItemRowEvents191`, declared in `app/src/main/java/com/rabie/tv2/presentation/adapters/RowEvents191.kt`
+ - `feature/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterComposition191Scope191.kt` references `GroupRowEvents191`, declared in `app/src/main/java/com/rabie/tv2/presentation/adapters/RowEvents191.kt`
+ - `feature/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterComposition191Scope191.kt` references `ItemRowEvents191`, declared in `app/src/main/java/com/rabie/tv2/presentation/adapters/RowEvents191.kt`
 @@ -206,16 +215,6 @@
- - `app/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterEvents191Scope191.kt` references `CatalogueScreenState`, declared in `app/src/main/java/com/rabie/tv2/presentation/catalogue/CatalogueScreenState.kt`
- - `app/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterEvents191Scope191.kt` references `ScreenNavigationState191`, declared in `app/src/main/java/com/rabie/tv2/presentation/catalogue/ScreenNavigationState191.kt`
+ - `feature/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterEvents191Scope191.kt` references `CatalogueScreenState`, declared in `app/src/main/java/com/rabie/tv2/presentation/catalogue/CatalogueScreenState.kt`
+ - `feature/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterEvents191Scope191.kt` references `ScreenNavigationState191`, declared in `app/src/main/java/com/rabie/tv2/presentation/catalogue/ScreenNavigationState191.kt`
  
 -### `application` → `feature:sources` (78)
--- `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt` references `SourceFeatureSession191`, declared in `app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt`
--- `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenPlaybackGraph191.kt` references `Ultimate187Host`, declared in `app/src/main/java/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt`
--- `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt` references `MainUltimate187MoviePlaybackScope191Actions`, declared in `app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt`
--- `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt` references `SourceLoadAdapter191Scope191Actions`, declared in `app/src/main/java/com/rabie/tv2/features/sources/binding/SourceLoadAdapter191Scope191.kt`
--- `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt` references `MainM3uScope191Actions`, declared in `app/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt`
--- `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt` references `MainServersScope191Actions`, declared in `app/src/main/java/com/rabie/tv2/features/sources/binding/MainServersScope191.kt`
--- `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt` references `MainStalkerScope191Actions`, declared in `app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerScope191.kt`
--- `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt` references `MainUltimate187CatalogueScope191Actions`, declared in `app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187CatalogueScope191.kt`
+-- `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt` references `SourceFeatureSession191`, declared in `feature/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt`
+-- `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenPlaybackGraph191.kt` references `Ultimate187Host`, declared in `feature/src/main/java/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt`
+-- `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt` references `MainUltimate187MoviePlaybackScope191Actions`, declared in `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt`
+-- `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt` references `SourceLoadAdapter191Scope191Actions`, declared in `feature/src/main/java/com/rabie/tv2/features/sources/binding/SourceLoadAdapter191Scope191.kt`
+-- `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt` references `MainM3uScope191Actions`, declared in `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainM3uScope191.kt`
+-- `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt` references `MainServersScope191Actions`, declared in `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainServersScope191.kt`
+-- `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt` references `MainStalkerScope191Actions`, declared in `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerScope191.kt`
+-- `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt` references `MainUltimate187CatalogueScope191Actions`, declared in `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187CatalogueScope191.kt`
 -
  ### `application` → `feature:main` (70)
- - `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenPlaybackGraph191.kt` references `MainSurfaceScope191Actions`, declared in `app/src/main/java/com/rabie/tv2/features/main/binding/MainSurfaceScope191.kt`
- - `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenPlaybackGraph191.kt` references `MainSurfaceCoordinator191Scope191Actions`, declared in `app/src/main/java/com/rabie/tv2/features/main/binding/MainSurfaceCoordinator191Scope191.kt`
+ - `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenPlaybackGraph191.kt` references `MainSurfaceScope191Actions`, declared in `feature/src/main/java/com/rabie/tv2/features/main/binding/MainSurfaceScope191.kt`
+ - `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenPlaybackGraph191.kt` references `MainSurfaceCoordinator191Scope191Actions`, declared in `feature/src/main/java/com/rabie/tv2/features/main/binding/MainSurfaceCoordinator191Scope191.kt`
 @@ -302,16 +301,6 @@
- - `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt` references `MainOrderScope191`, declared in `app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainOrderScope191.kt`
- - `app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourcesGraph191.kt` references `MainRefreshScope191`, declared in `app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainRefreshScope191.kt`
+ - `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt` references `MainOrderScope191`, declared in `feature/src/main/java/com/rabie/tv2/features/catalogue/binding/MainOrderScope191.kt`
+ - `app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourcesGraph191.kt` references `MainRefreshScope191`, declared in `feature/src/main/java/com/rabie/tv2/features/catalogue/binding/MainRefreshScope191.kt`
  
 -### `feature:sources` → `data` (36)
--- `app/src/main/java/com/rabie/tv2/features/sources/binding/MainPortalComposition191Scope191.kt` references `SessionKey`, declared in `data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt`
--- `app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt` references `SessionKey`, declared in `data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt`
--- `app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt` references `StalkerCategoryRepository`, declared in `data/src/main/java/com/rabie/tv2/data/sources/StalkerCategoryRepository.kt`
--- `app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt` references `StalkerLiveRepository`, declared in `data/src/main/java/com/rabie/tv2/data/sources/StalkerLiveRepository.kt`
--- `app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt` references `StalkerPageRepository`, declared in `data/src/main/java/com/rabie/tv2/data/sources/StalkerPageRepository.kt`
--- `app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt` references `StalkerSeriesTreeRepository`, declared in `data/src/main/java/com/rabie/tv2/data/sources/StalkerSeriesTreeRepository.kt`
--- `app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt` references `StalkerSeriesProcessor`, declared in `data/src/main/java/com/rabie/tv2/data/sources/StalkerSeriesProcessor.kt`
--- `app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt` references `StalkerSeasonFolderMapper`, declared in `data/src/main/java/com/rabie/tv2/data/sources/StalkerSeasonFolderMapper.kt`
+-- `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainPortalComposition191Scope191.kt` references `SessionKey`, declared in `data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt`
+-- `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt` references `SessionKey`, declared in `data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt`
+-- `feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt` references `StalkerCategoryRepository`, declared in `data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerCategoryRepository.kt`
+-- `feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt` references `StalkerLiveRepository`, declared in `data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerLiveRepository.kt`
+-- `feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt` references `StalkerPageRepository`, declared in `data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerPageRepository.kt`
+-- `feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt` references `StalkerSeriesTreeRepository`, declared in `data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerSeriesTreeRepository.kt`
+-- `feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt` references `StalkerSeriesProcessor`, declared in `data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerSeriesProcessor.kt`
+-- `feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt` references `StalkerSeasonFolderMapper`, declared in `data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerSeasonFolderMapper.kt`
 -
  ### `feature:sources` → `presentation` (36)
- - `app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt` references `MainViewBindings191`, declared in `app/src/main/java/com/rabie/tv2/presentation/screen/MainViewBindings191.kt`
- - `app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt` references `ScreenNavigationState191`, declared in `app/src/main/java/com/rabie/tv2/presentation/catalogue/ScreenNavigationState191.kt`
+ - `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt` references `MainViewBindings191`, declared in `app/src/main/java/com/rabie/tv2/presentation/screen/MainViewBindings191.kt`
+ - `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt` references `ScreenNavigationState191`, declared in `app/src/main/java/com/rabie/tv2/presentation/catalogue/ScreenNavigationState191.kt`
 @@ -558,6 +547,10 @@
- - `app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt` references `LoginUpdateState191`, declared in `app/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt`
- - `app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt` references `LoginUpdateBinding191`, declared in `app/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt`
+ - `feature/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt` references `LoginUpdateState191`, declared in `feature/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt`
+ - `feature/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt` references `LoginUpdateBinding191`, declared in `feature/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt`
  
 +### `feature:sources` → `data` (4)
-+- `app/src/main/java/com/rabie/tv2/features/sources/binding/MainPortalComposition191Scope191.kt` references `SessionKey`, declared in `data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt`
-+- `app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt` references `SessionKey`, declared in `data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt`
++- `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainPortalComposition191Scope191.kt` references `SessionKey`, declared in `data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt`
++- `feature/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt` references `SessionKey`, declared in `data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt`
 +
  ### `feature:cast` → `feature:sources` (3)
- - `app/src/main/java/com/rabie/tv2/features/cast/binding/MainCastScope191.kt` references `SourceRequests191`, declared in `app/src/main/java/com/rabie/tv2/features/sources/servers/SourceRequests191.kt`
+ - `feature/src/main/java/com/rabie/tv2/features/cast/binding/MainCastScope191.kt` references `SourceRequests191`, declared in `feature/src/main/java/com/rabie/tv2/features/sources/servers/SourceRequests191.kt`
  
 @@ -656,8 +649,5 @@
  ### `feature:playback` → `feature:guide` (1)
- - `app/src/main/java/com/rabie/tv2/features/playback/smart/MainHeartbeat191.kt` references `PrayerManager`, declared in `app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt`
+ - `playback/src/main/java/com/rabie/tv2/playback/watchdog/MainHeartbeat191.kt` references `PrayerManager`, declared in `feature/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt`
  
 -### `feature:sources` → `compat` (1)
--- `app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt` references `CatalogueStringRequest135`, declared in `app/src/main/java/com/rabie/tv2/compat/catalogue/CatalogueStringRequest135.java`
+-- `feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt` references `CatalogueStringRequest135`, declared in `app/src/main/java/com/rabie/tv2/compat/catalogue/CatalogueStringRequest135.java`
 -
  ### `feature:sources` → `feature:login` (1)
- - `app/src/main/java/com/rabie/tv2/features/sources/servers/MainServers.kt` references `LoginActivity`, declared in `app/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt`
+ - `feature/src/main/java/com/rabie/tv2/features/sources/servers/MainServers.kt` references `LoginActivity`, declared in `feature/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt`
 --- /dev/null
 +++ b/tools/verify_sources_data_ports191.py
 @@ -0,0 +1,29 @@
@@ -955,8 +955,8 @@
 +from pathlib import Path
 +import sys
 +root = Path(__file__).resolve().parents[1]
-+feature = root / "app/src/main/java/com/rabie/tv2/features/sources"
-+composition = root / "app/src/main/java/com/rabie/tv2/application/composition/main"
++feature = root / "feature/src/main/java/com/rabie/tv2/features/sources"
++composition = root / "app/src/main/java/com/rabie/tv2/di/composition/main"
 +errors = []
 +for provider in ("xtream", "stalker"):
 +    base = feature / provider

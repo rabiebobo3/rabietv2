@@ -1,7 +1,7 @@
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 source=(root/'domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/XtreamCatalogueLoader.kt').read_text()
-tests=(root/'domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/XtreamCatalogueValidityTest.kt').read_text()
+tests=(root/'tests/unit/domain/kotlin/com/rabie/tv2/domain/catalogue/XtreamCatalogueValidityTest.kt').read_text()
 checks={
  'loader instance admits one start': 'started.compareAndSet(false, true)' in source,
  'each request has atomic terminal gate': 'val terminal = AtomicBoolean(false)' in source,

@@ -1,10 +1,10 @@
 from pathlib import Path
-app = Path('app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt').read_text()
+app = Path('feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt').read_text()
 start = app.index('internal fun MainStalkerCatalogueScope191.fetchStalkerLive')
 end = app.index('\ninternal fun MainStalkerCatalogueScope191.loadStalkerMovieCategories', start)
 body = app[start:end]
 dom = Path('domain/src/main/java/com/rabie/tv2/domain/sources/StalkerLiveCatalogueLoad191.java').read_text()
-test = Path('domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerLiveCatalogueLoad191Test.kt').read_text()
+test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerLiveCatalogueLoad191Test.kt').read_text()
 checks = {
     'app delegates terminal lifecycle to Domain owner': 'StalkerLiveCatalogueLoad191.run(' in body,
     'app no longer owns a local terminal gate': 'StalkerRequestCallbackOwner191()' not in body and 'terminal.claim' not in body,

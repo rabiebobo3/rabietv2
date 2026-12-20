@@ -6,9 +6,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.regex.*;
-import com.rabie.tv2.core.memory.*;
+import com.rabie.tv2.core.common.memory.*;
 import com.rabie.tv2.features.dlna.live.*;
-import com.rabie.tv2.core.diagnostics.Diag;
+import com.rabie.tv2.core.common.diagnostics.Diag;
 import com.rabie.tv2.core.storage.*;
 import com.rabie.tv2.domain.sources.*;
 
@@ -35,7 +35,7 @@ public final class CastRelay143 implements Closeable {
  public boolean start()throws Exception{
   URL u=new URL(source);if(!u.getProtocol().equals("http")&&!u.getProtocol().equals("https"))throw new IOException("Unsupported URL");
   server=new ServerSocket();server.bind(new InetSocketAddress("0.0.0.0",0));running=true;
-  Thread accept=new Thread(()->{while(running){try{Socket client=server.accept();clients.add(client);try{workers.execute(()->{try{serve(client);}catch (Exception ignored) { com.rabie.tv2.core.diagnostics.Diag.swallowed(ignored); }finally{clients.remove(client);try{client.close();}catch (Exception ignored) { com.rabie.tv2.core.diagnostics.Diag.swallowed(ignored); }}});}catch(RejectedExecutionException e){clients.remove(client);client.close();}}catch(IOException e){break;}}},"CastRelay-accept");accept.setDaemon(true);accept.start();
+  Thread accept=new Thread(()->{while(running){try{Socket client=server.accept();clients.add(client);try{workers.execute(()->{try{serve(client);}catch (Exception ignored) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(ignored); }finally{clients.remove(client);try{client.close();}catch (Exception ignored) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(ignored); }}});}catch(RejectedExecutionException e){clients.remove(client);client.close();}}catch(IOException e){break;}}},"CastRelay-accept");accept.setDaemon(true);accept.start();
   if(!live){mode=3;return true;}
   Thread reader=new Thread(()->readLive(),"CastRelay-source");reader.setDaemon(true);reader.start();
   long end=System.currentTimeMillis()+35000;
@@ -130,5 +130,5 @@ public final class CastRelay143 implements Closeable {
  private static String fileMime(String u){String path;try{path=new URL(u).getPath().toLowerCase(Locale.US);}catch(Exception e){path="";}if(path.endsWith(".m3u8"))return "application/x-mpegURL";if(path.endsWith(".ts"))return "video/mp2t";if(path.endsWith(".webm"))return "video/webm";if(path.endsWith(".mkv"))return "video/x-matroska";return "video/mp4";}
  private static StringBuilder base(int status,String type){return new StringBuilder("HTTP/1.1 ").append(status).append(status==200?" OK":status==206?" Partial Content":" Response").append("\r\nContent-Type: ").append(type.replace("\r","").replace("\n","")).append("\r\nAccess-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: GET, HEAD, OPTIONS\r\nAccess-Control-Allow-Headers: Range, Content-Type, Accept-Encoding\r\nAccess-Control-Expose-Headers: Content-Length, Content-Range, Accept-Ranges\r\nCache-Control: no-store\r\nConnection: close\r\n");}
  private static void respond(OutputStream out,int code,String type,byte[] data,boolean head)throws IOException{out.write(base(code,type).append("Content-Length: ").append(data.length).append("\r\n\r\n").toString().getBytes(StandardCharsets.US_ASCII));if(!head)out.write(data);out.flush();}
- @Override public void close(){running=false;ts.close();try{if(server!=null)server.close();}catch (Exception ignored) { com.rabie.tv2.core.diagnostics.Diag.swallowed(ignored); }synchronized(clients){for(Socket s:clients)try{s.close();}catch (Exception ignored) { com.rabie.tv2.core.diagnostics.Diag.swallowed(ignored); }clients.clear();}synchronized(upstreams){for(HttpURLConnection c:upstreams)c.disconnect();upstreams.clear();}workers.shutdownNow();routes.clear();}
+ @Override public void close(){running=false;ts.close();try{if(server!=null)server.close();}catch (Exception ignored) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(ignored); }synchronized(clients){for(Socket s:clients)try{s.close();}catch (Exception ignored) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(ignored); }clients.clear();}synchronized(upstreams){for(HttpURLConnection c:upstreams)c.disconnect();upstreams.clear();}workers.shutdownNow();routes.clear();}
 }

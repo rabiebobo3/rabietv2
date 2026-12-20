@@ -3,11 +3,11 @@ package com.rabie.tv2.presentation.dialogs
 import android.content.Context;
 import android.widget.*;
 import androidx.appcompat.app.AlertDialog;
-import com.rabie.tv2.core.ui.PremiumDialogBuilder152;
+import com.rabie.tv2.core.common.ui.PremiumDialogBuilder152;
 import com.rabie.tv2.R;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.features.main.runtime.*
-import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.storage.*
 
 interface SettingsDialogEvents191 {
@@ -25,7 +25,7 @@ class ScreenSettingsDialogs191(private val context: Context, private val events:
 fun showMenu() {
 var kidsText: String = (if (events.isKidsMode)     "👶 إلغاء وضع الأطفال"     else     "👶 تفعيل وضع الأطفال"    )
 var vn126: String = ""
-try { vn126 = context.packageManager.getPackageInfo(context.packageName, 0).versionName } catch (eV126: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(eV126) }
+try { vn126 = context.packageManager.getPackageInfo(context.packageName, 0).versionName } catch (eV126: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eV126) }
 var sd: AlertDialog = PremiumDialogBuilder152(context)
 .setTitle("⚙️ الإعدادات — Rabie Pro · v" + vn126 + " · الهيكلة " + com.rabie.tv2.BuildConfig.STRUCTURE_REVISION)
 .setItems(arrayOf<String>(      "🎬 أقسام الواجهة الرئيسية"      ,      "🗂️ إدارة المحتوى"      ,       "📁 الأقسام المخفية"      ,       "🖼️ تغيير الخلفية"      , kidsText,       "📺 كروم كاست: "       + ((if (events.isCasting)     "متصل"     else     "غير متصل"    )),       "🚪 خروج من التطبيق"      , "📥 تنزيلاتي", "⬇ تحميل الفيلم / الحلقة الحالية"), { dialog, which -> events.select(which) 
@@ -58,6 +58,6 @@ Toast.makeText(context,(if (events.isKidsMode)     "👶 تم تفعيل وضع 
 events.reloadData();
 } else Toast.makeText(context,       "❌ PIN خطأ"      , Toast.LENGTH_SHORT).show();
 }).setNegativeButton(      "إلغاء"      , null).show();
-} catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
+} catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
 }
 }

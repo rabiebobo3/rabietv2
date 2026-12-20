@@ -232,21 +232,21 @@ tasks.register('verifyFeatureSessionOwnership') {
             tokens.each { token -> if (!text.contains(token)) throw new GradleException(path + ' missing ownership contract: ' + token) }
             text
         }
-        def composition = source('app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt')
-        requireAll('app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt', [
+        def composition = source('app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt')
+        requireAll('feature/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt', [
             'val requests = SourceRequests191()', 'val stalker = StalkerSessionState191()',
             'val xtream = XtreamSessionState191()', 'val verification = ServerVerification191()',
             'val runtime = SourceRuntime191<ServerRecord>'
         ])
-        requireAll('app/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt', [
+        requireAll('feature/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt', [
             'val store = CatalogueStore191', 'val screen = CatalogueScreenState',
             'val navigation = ScreenNavigationState191()', 'val refresh = CatalogueRefreshState191()',
             'val stalkerScreen = StalkerScreenState191()', 'val search = SearchSession191',
             'val personalLibrary = PersonalLibrary191'
         ])
-        def catalogue = source('app/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt')
+        def catalogue = source('feature/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt')
         if (catalogue.contains('StalkerSessionState191')) throw new GradleException('Stalker protocol session state belongs to Sources, not Catalogue')
-        requireAll('app/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt', [
+        requireAll('playback/src/main/java/com/rabie/tv2/playback/session/PlaybackFeatureSession191.kt', [
             'val session = PlaybackSession191<androidx.media3.exoplayer.ExoPlayer>()',
             'get() = session.commands', 'get() = session.players',
             'val nova = MainNovaSession191(playerOwner)',
@@ -260,12 +260,12 @@ tasks.register('verifyFeatureSessionOwnership') {
             'class PlaybackPlayerOwner191<P : Any>', 'fun promotePending(', 'fun takePending()', 'fun takeActive()'
         ])
         if (playerOwner =~ /(?m)^\s*import\s+(android|androidx)\./) throw new GradleException('Domain player owner must remain platform independent')
-        requireAll('app/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt', ['val sdk = CastSessionOwner191()', 'fun close()'])
-        requireAll('app/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt', ['val control = DlnaControlTransport191', 'val discovery = DlnaDiscovery191', 'control.close()', 'discovery.close()'])
-        requireAll('app/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControlTransport191.java', [
+        requireAll('feature/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt', ['val sdk = CastSessionOwner191()', 'fun close()'])
+        requireAll('feature/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt', ['val control = DlnaControlTransport191', 'val discovery = DlnaDiscovery191', 'control.close()', 'discovery.close()'])
+        requireAll('feature/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControlTransport191.java', [
             'public void close()', 'closed = true;', 'commandRevision.incrementAndGet();', 'disconnectActiveLocked();'
         ])
-        def sessions = requireAll('app/src/main/java/com/rabie/tv2/application/composition/main/MainFeatureSessions191.kt', [
+        def sessions = requireAll('app/src/main/java/com/rabie/tv2/di/composition/main/MainFeatureSessions191.kt', [
             'class MainFeatureSessions191(', 'val catalogue = CatalogueFeatureSession191(',
             'val playback = PlaybackFeatureSession191()', 'val dlna = DlnaFeatureSession191(',
             'val cast = CastFeatureSession191()', 'val sources = SourceFeatureSession191(',
@@ -280,23 +280,23 @@ tasks.register('verifyFeatureSessionOwnership') {
         def surface = requireAll('domain/src/main/kotlin/com/rabie/tv2/domain/playback/SurfaceCoordinator191.kt', [
             'fun detachBothViews()', 'fun bindCurrentView(', 'fun bindSpecificView('
         ])
-        ['app/src/main/java/com/rabie/tv2/features/playback/player/NovaMedia3Adapter191.kt',
-         'app/src/main/java/com/rabie/tv2/features/playback/player/PlaybackStartAdapter191.kt',
-         'app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverBackup191.kt'].each { path ->
+        ['playback/src/main/java/com/rabie/tv2/playback/engine/NovaMedia3Adapter191.kt',
+         'playback/src/main/java/com/rabie/tv2/playback/commands/PlaybackStartAdapter191.kt',
+         'feature/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverBackup191.kt'].each { path ->
             def text = source(path)
             if (text.contains('.smallPV.setPlayer(') || text.contains('.fullPV.setPlayer(')) throw new GradleException('PlayerView binding bypasses SurfaceCoordinator191: ' + path)
         }
-        ['app/src/test/java/com/rabie/tv2/SourceFeatureSession191Test.kt',
-         'app/src/test/java/com/rabie/tv2/CatalogueFeatureSession191Test.kt',
-         'app/src/test/java/com/rabie/tv2/PlaybackFeatureSession191Test.kt',
-         'app/src/test/java/com/rabie/tv2/CastFeatureSession191Test.kt',
-         'app/src/test/java/com/rabie/tv2/CastProxySessionOwner191Test.kt',
-         'app/src/test/java/com/rabie/tv2/DlnaFeatureSession191Test.kt',
-         'app/src/test/java/com/rabie/tv2/DlnaServiceSessionOwner191Test.kt',
-         'domain/src/test/kotlin/com/rabie/tv2/domain/playback/PlaybackPlayerOwner191Test.kt',
-         'domain/src/test/kotlin/com/rabie/tv2/domain/playback/SurfaceCoordinator191Test.kt',
-         'domain/src/test/kotlin/com/rabie/tv2/domain/sources/SourceLoadPlanner191Test.kt',
-         'domain/src/test/kotlin/com/rabie/tv2/domain/sources/SourceLoadDispatcher191Test.kt'].each { path ->
+        ['tests/unit/app/kotlin/com/rabie/tv2/SourceFeatureSession191Test.kt',
+         'tests/unit/app/kotlin/com/rabie/tv2/CatalogueFeatureSession191Test.kt',
+         'tests/unit/app/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt',
+         'tests/unit/app/kotlin/com/rabie/tv2/CastFeatureSession191Test.kt',
+         'tests/unit/app/kotlin/com/rabie/tv2/CastProxySessionOwner191Test.kt',
+         'tests/unit/app/kotlin/com/rabie/tv2/DlnaFeatureSession191Test.kt',
+         'tests/unit/app/kotlin/com/rabie/tv2/DlnaServiceSessionOwner191Test.kt',
+         'tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/PlaybackPlayerOwner191Test.kt',
+         'tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/SurfaceCoordinator191Test.kt',
+         'tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/SourceLoadPlanner191Test.kt',
+         'tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/SourceLoadDispatcher191Test.kt'].each { path ->
             if (!new File(base, path).isFile()) throw new GradleException('Missing feature session ownership test: ' + path)
         }
         logger.lifecycle('Feature session ownership: Sources/Catalogue/Playback/Cast/DLNA + SurfaceCoordinator PASS')
@@ -380,7 +380,7 @@ tasks.register('verifyM3uDataBoundary191') {
         def base = file('src/main/java/com/rabie/tv2')
         def m3u = new File(base, 'features/sources/m3u/MainM3u.kt').getText('UTF-8')
         def scope = new File(base, 'features/sources/binding/MainM3uScope191.kt').getText('UTF-8')
-        def downloader = rootProject.file('data/src/main/java/com/rabie/tv2/data/sources/HttpPlaylistDownloader.kt').getText('UTF-8')
+        def downloader = rootProject.file('data/src/main/java/com/rabie/tv2/data/sources/m3u/HttpPlaylistDownloader.kt').getText('UTF-8')
         def contract = rootProject.file('domain/src/main/kotlin/com/rabie/tv2/domain/sources/CancellablePlaylistDownloader191.kt').getText('UTF-8')
         if (m3u.contains('data.sources.HttpPlaylistDownloader')) throw new GradleException('M3U feature constructs the Data downloader directly')
         if (!scope.contains('CancellablePlaylistDownloader191')) throw new GradleException('M3U binding lacks cancellable Domain downloader contract')

@@ -1,7 +1,7 @@
 from pathlib import Path
-app = Path('app/src/main/java/com/rabie/tv2/features/offline/core/OfflineDownloadPreflight148.kt').read_text()
-dom = Path('domain/src/main/kotlin/com/rabie/tv2/domain/offline/OfflinePreflightPolicy191.kt').read_text()
-test = Path('domain/src/test/kotlin/com/rabie/tv2/domain/offline/OfflinePreflightPolicy191Test.kt').read_text()
+app = Path('feature/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadPreflight148.kt').read_text()
+dom = Path('domain/src/main/kotlin/com/rabie/tv2/domain/downloads/OfflinePreflightPolicy191.kt').read_text()
+test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/downloads/OfflinePreflightPolicy191Test.kt').read_text()
 checks = {
     'app delegates safeHeaders to Domain policy': 'OfflinePreflightPolicy191.safeHeaders(headers)' in app,
     'app delegates expectedBytes to Domain policy': 'OfflinePreflightPolicy191.expectedBytes(' in app,

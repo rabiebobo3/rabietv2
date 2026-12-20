@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
-feature = (root/'app/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt').read_text()
-session = (root/'app/src/main/java/com/rabie/tv2/features/playback/session/MainRecoverySession191.kt').read_text()
+feature = (root/'playback/src/main/java/com/rabie/tv2/playback/session/PlaybackFeatureSession191.kt').read_text()
+session = (root/'playback/src/main/java/com/rabie/tv2/playback/session/MainRecoverySession191.kt').read_text()
 owner = (root/'domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackCommandOwner191.kt').read_text()
 domain_session = (root/'domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackSession191.kt').read_text()
-recovery = (root/'app/src/main/java/com/rabie/tv2/features/playback/recovery/MainLiveRecovery.kt').read_text()
-window = (root/'domain/src/main/kotlin/com/rabie/tv2/domain/playback/LiveRecoveryWindow191.kt').read_text()
-recovery_session = (root/'app/src/main/java/com/rabie/tv2/features/playback/session/MainRecoverySession191.kt').read_text()
-test = (root/'domain/src/test/kotlin/com/rabie/tv2/domain/playback/PlaybackSession191Test.kt').read_text()
+recovery = (root/'playback/src/main/java/com/rabie/tv2/playback/recovery/MainLiveRecovery.kt').read_text()
+window = (root/'domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveRecoveryWindow191.kt').read_text()
+recovery_session = (root/'playback/src/main/java/com/rabie/tv2/playback/session/MainRecoverySession191.kt').read_text()
+test = (root/'tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/PlaybackSession191Test.kt').read_text()
 checks = {
  'recovery policy shares playback command owner': 'MainRecoverySession191(commands)' in feature and 'PlaybackRecovery191(commands)' in session,
  'atomic generation delivery is implemented in Domain': 'fun deliverIfGeneration(expectedGeneration: Long' in owner and 'commands.deliverIfGeneration(attempt.generation)' in domain_session and 'attempt.token == activeToken' in domain_session,
@@ -22,7 +22,7 @@ checks = {
  'production watchdog delegates decision to Domain policy': 'liveRecoveryWindow135.record(key, now)' in recovery and 'Decision.REQUEST_RESCUE' in recovery and 'Decision.COOLDOWN' in recovery,
  'watchdog recovery history is source-specific': 'sourceRuntime191.activeServerId + "|" + playbackResources191.currentCh.id' in recovery,
  'old UI-owned watchdog counters removed': all(x not in recovery_session for x in ['recoveryKey135', 'recoveryEvents135', 'recoveryLast135']),
- 'window regression tests cover cooldown, rescue, expiry, channel reset': all(x in (root/'domain/src/test/kotlin/com/rabie/tv2/domain/playback/LiveRecoveryWindow191Test.kt').read_text() for x in ['enforcesSevenSecondCooldown', 'requestsRescueOnThirdAcceptedEvent', 'expiresEventsOutsideWindow', 'resetClearsCooldown']),
+ 'window regression tests cover cooldown, rescue, expiry, channel reset': all(x in (root/'tests/unit/domain/kotlin/com/rabie/tv2/domain/recovery/LiveRecoveryWindow191Test.kt').read_text() for x in ['enforcesSevenSecondCooldown', 'requestsRescueOnThirdAcceptedEvent', 'expiresEventsOutsideWindow', 'resetClearsCooldown']),
  'generation, atomic stale delivery and concurrency tests added': all(x in test for x in ['recoveryLeaseIsInvalidatedByNewPlaybackCommand', 'recoveryDeliveryIsAtomicAndRejectsStaleGeneration', 'concurrentRecoveryAttemptsHaveUniqueNumbersWithinGeneration', 'newerRecoveryAttemptSupersedesEarlierDelayedWorkWithinSamePlaybackGeneration', 'recoveryResetInvalidatesPreviouslyIssuedAttemptToken']),
 }
 for name, ok in checks.items(): print(('PASS' if ok else 'FAIL') + ': ' + name)

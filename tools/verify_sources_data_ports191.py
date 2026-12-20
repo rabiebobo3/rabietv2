@@ -3,8 +3,8 @@
 from pathlib import Path
 import sys
 root = Path(__file__).resolve().parents[1]
-feature = root / "app/src/main/java/com/rabie/tv2/features/sources"
-composition = root / "app/src/main/java/com/rabie/tv2/application/composition/main"
+feature = root / "feature/src/main/java/com/rabie/tv2/features/sources"
+composition = root / "app/src/main/java/com/rabie/tv2/di/composition/main"
 errors = []
 for provider in ("xtream", "stalker"):
     base = feature / provider

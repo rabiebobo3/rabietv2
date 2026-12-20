@@ -1,6 +1,6 @@
-import com.rabie.tv2.domain.playback.FailoverPlaybackAdapter191
+import com.rabie.tv2.domain.failover.FailoverPlaybackAdapter191
 import com.rabie.tv2.domain.playback.PlaybackCommandOwner191
-import com.rabie.tv2.domain.sources.FailoverReadinessPoller
+import com.rabie.tv2.domain.failover.FailoverReadinessPoller
 
 private class FakePort : FailoverReadinessPoller.Port {
     override var busy = true

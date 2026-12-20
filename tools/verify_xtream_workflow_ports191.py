@@ -2,10 +2,10 @@
 """Static guard for Xtream workflow port segregation (no Gradle/build required)."""
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
-base = root / 'app/src/main/java/com/rabie/tv2'
+base = root / 'feature/src/main/java/com/rabie/tv2'
 binding = base / 'features/sources/binding'
 feature = base / 'features/sources/xtream/MainXtream.kt'
-adapter = base / 'application/composition/main/XtreamDataPortAdapter191.kt'
+adapter = root / 'app/src/main/java/com/rabie/tv2/di/composition/main/XtreamDataPortAdapter191.kt'
 checks = {
     'request contract owns fetch': ('fun fetch(' in (binding/'XtreamRequestPort191.kt').read_text()),
     'catalogue contract owns category and entry parsing': all(x in (binding/'XtreamCataloguePort191.kt').read_text() for x in ('fun categoryResponse(', 'fun entryResponse(')),

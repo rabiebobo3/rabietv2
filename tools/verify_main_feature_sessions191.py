@@ -3,8 +3,8 @@
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 def read(path): return (ROOT / path).read_text(encoding='utf-8')
-owner = read('app/src/main/java/com/rabie/tv2/application/composition/main/MainFeatureSessions191.kt')
-composition = read('app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt')
+owner = read('app/src/main/java/com/rabie/tv2/di/composition/main/MainFeatureSessions191.kt')
+composition = read('app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt')
 checks = {
     'one screen owner constructs all five feature sessions': all(x in owner for x in [
         'CatalogueFeatureSession191(', 'PlaybackFeatureSession191()', 'DlnaFeatureSession191(diagnostics)',

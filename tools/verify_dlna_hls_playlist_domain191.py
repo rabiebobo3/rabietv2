@@ -1,7 +1,7 @@
 from pathlib import Path
-app = Path('app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaLiveStream191.kt').read_text()
+app = Path('feature/src/main/java/com/rabie/tv2/features/dlna/live/DlnaLiveStream191.kt').read_text()
 dom = Path('domain/src/main/kotlin/com/rabie/tv2/domain/dlna/DlnaHlsPlaylistPolicy191.kt').read_text()
-test = Path('domain/src/test/kotlin/com/rabie/tv2/domain/dlna/DlnaHlsPlaylistPolicy191Test.kt').read_text()
+test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/dlna/DlnaHlsPlaylistPolicy191Test.kt').read_text()
 checks = {
     'app delegates variant selection and segment parsing to Domain': 'DlnaHlsPlaylistPolicy191.selectVariant(' in app and 'DlnaHlsPlaylistPolicy191.parseMediaSegments(' in app,
     'app has no unused presentation.adapters import': 'com.rabie.tv2.presentation.adapters' not in app,

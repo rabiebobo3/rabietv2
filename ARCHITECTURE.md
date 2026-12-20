@@ -90,8 +90,8 @@ This increment does not complete feature decoupling: the measured main↔playbac
 
 ## تحقق الهوية والحدود في نسخة المصدر الحالية
 
-- عدّاد دفعات التنظيم الظاهر في الإعدادات منفصل عن إصدار Android؛ آلية رفعه في [STRUCTURE-VERSIONING.md](docs/architecture/STRUCTURE-VERSIONING.md). النسخة الحالية تعرض `الهيكلة 2`.
-- دفعة الهيكلة 2 وضعت Xtream data adapters/parsers تحت `data/sources/xtream` كما في خطتك. تقسيم M3U/Stalker داخل `data` ما زال لاحقًا؛ لا تغيير في سلوك الطلبات أو تنسيق البيانات.
+- عدّاد دفعات التنظيم الظاهر في الإعدادات منفصل عن إصدار Android؛ آلية رفعه في [STRUCTURE-VERSIONING.md](docs/architecture/STRUCTURE-VERSIONING.md). النسخة الحالية تعرض `الهيكلة 3`.
+- دفعة الهيكلة 3 فصلت ملفات المصدر إلى جذور `app/`, `core/`, `domain/`, `data/`, `playback/`, `feature/`, و`tests/` مع إبقاء وحدات Gradle الحالية `:app`, `:data`, و`:domain`. راجع [خريطة الهيكلة 3](docs/architecture/STRUCTURE-MAP-3.md) و[دليل عدّاد الهيكلة](docs/architecture/STRUCTURE-VERSIONING.md). المكونات غير الموجودة بعد (قاعدة بيانات مستقلة، History Domain منفصل، وفصل Movies/Series عن الكتالوج المشترك) موضحة بوضوح ولم تُنشأ مجلدات فارغة لها. لم يتغير سلوك التطبيق أو إعداد Firebase.
 - `applicationId` مثبت على `com.rabie.tv2`، مع `versionCode=191` و`versionName=10.9-mac148-complete-191`.
 - `tools/verify_architecture_contracts191.py` يتحقق من اتجاه الموديولات وعزل Domain/Data ومسارات بروتوكولات المصادر والهوية ووجود ملاك الجلسات الأساسية.
 - مهمة Gradle `verifyProductionIdentity191` تمنع البناء عند اختلاف هوية الإصدار، ومهمة `verifySourceProtocolDataBoundary191` تمنع بروتوكولات M3U/Xtream/Stalker من تجاوز Ports إلى Data مباشرة.

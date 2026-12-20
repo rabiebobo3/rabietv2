@@ -16,8 +16,8 @@
 
 ## الاختبارات
 
-- اختبارات Domain المستقلة: `domain/src/test/kotlin` و`domain/src/test/java`.
-- اختبارات Android والتكامل والواجهات: `app/src/test/java`.
+- اختبارات Domain المستقلة: `tests/unit/domain/kotlin` و`tests/unit/domain/java`.
+- اختبارات Android والتكامل والواجهات: `tests/unit/app/java`.
 - نُقلت 241 حالة اختبار مع الحفاظ على محتواها وبصماتها؛ 101 إلى Domain و140 إلى App. خريطة النقل الكاملة: `docs/generated/TEST-MIGRATION.tsv`، وخريطة Domain: `docs/generated/DOMAIN-TEST-MIGRATION.tsv`.
 
 ## ثوابت الهوية

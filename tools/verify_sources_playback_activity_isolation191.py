@@ -3,7 +3,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / 'app/src/main/java/com/rabie/tv2/features'
+BASE = ROOT / 'feature/src/main/java/com/rabie/tv2/features'
 violations = []
 for feature in ('sources', 'playback'):
     for path in (BASE / feature).rglob('*.kt'):

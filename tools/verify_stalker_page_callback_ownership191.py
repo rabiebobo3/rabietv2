@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
-data = root / 'data/src/main/java/com/rabie/tv2/data/sources/StalkerPageRepository.kt'
-test = root / 'app/src/test/java/com/rabie/tv2/StalkerPageRepositoryTest.kt'
+data = root / 'data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerPageRepository.kt'
+test = root / 'tests/unit/app/kotlin/com/rabie/tv2/StalkerPageRepositoryTest.kt'
 s = data.read_text()
 t = test.read_text()
 checks = {

@@ -1,7 +1,7 @@
 from pathlib import Path
-app = Path('app/src/main/java/com/rabie/tv2/features/cast/live/LiveCastSource159.java').read_text()
+app = Path('feature/src/main/java/com/rabie/tv2/features/cast/live/LiveCastSource159.java').read_text()
 dom = Path('domain/src/main/java/com/rabie/tv2/domain/cast/LiveCastSourcePolicy191.java').read_text()
-test = Path('domain/src/test/kotlin/com/rabie/tv2/domain/cast/LiveCastSourcePolicy191Test.kt').read_text()
+test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/cast/LiveCastSourcePolicy191Test.kt').read_text()
 checks = {
     'app delegates select to Domain policy': 'LiveCastSourcePolicy191.select(' in app,
     'app delegates http check to Domain policy': 'LiveCastSourcePolicy191.http(' in app,

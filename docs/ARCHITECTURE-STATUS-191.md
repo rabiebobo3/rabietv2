@@ -4,8 +4,8 @@
 - `app/src/main/java`: **288** Kotlin/Java production source files
 - `data/src/main`: **52** Kotlin/Java data adapter source files
 - `domain/src/main`: **132** pure-JVM domain source files
-- `domain/src/test`: **122** domain unit/concurrency test files
-- `app/src/test`: **119** app/adapter test files
+- `tests/unit/domain`: **122** domain unit/concurrency test files
+- `tests/unit/app`: **119** app/adapter test files
 - `tools/verify_*.py`: **93** static architecture guard scripts (all passing)
 - `tools/audit_project.py`: **611** production files/resources assigned, 0 unknown owners
 

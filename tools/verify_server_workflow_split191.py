@@ -1,7 +1,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-base = ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/servers'
+base = ROOT / 'feature/src/main/java/com/rabie/tv2/features/sources/servers'
 core = (base / 'MainServers.kt').read_text()
 account_cloud = (base / 'MainServerAccountAndCloud191.kt').read_text()
 management = (base / 'MainServerManagementUi191.kt').read_text()

@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse, collections, csv, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-APP = ROOT / "app/src/main/java/com/rabie/tv2"
+APP_AREAS = [ROOT / f"{area}/src/main/java/com/rabie/tv2" for area in ("app", "core", "feature", "playback")]
 DOMAIN = ROOT / "domain/src/main"
 DATA = ROOT / "data/src/main"
 EXTS = {".kt", ".java"}
@@ -21,11 +21,16 @@ IDENT = re.compile(r"\b[A-Za-z_$][\w$]*\b")
 
 
 def owner(path: pathlib.Path) -> str:
-    rel = path.relative_to(APP).parts
-    if len(rel) >= 2 and rel[0] == "features":
+    area = path.relative_to(ROOT).parts[0]
+    rel = path.relative_to(ROOT / area / "src/main/java/com/rabie/tv2").parts
+    if area == "feature" and len(rel) >= 2 and rel[0] == "features":
         return "feature:" + rel[1]
+    if area == "playback":
+        return "playback"
+    if area == "core":
+        return "core"
     if rel:
-        return rel[0] if rel[0] in {"core", "presentation", "application", "compat", "castproxy"} else "app-root"
+        return rel[0] if rel[0] in {"presentation", "application", "compat", "castproxy", "navigation", "di"} else "app-root"
     return "app-root"
 
 
@@ -57,7 +62,8 @@ def collect(paths):
         raw = p.read_text(encoding="utf-8", errors="replace")
         src = clean_source(raw)
         pkg = (PACKAGE.search(raw).group(1) if PACKAGE.search(raw) else "")
-        records.append((p, raw, src, pkg, owner(p) if APP in p.parents else ("domain" if DOMAIN in p.parents else "data")))
+        area = p.relative_to(ROOT).parts[0]
+        records.append((p, raw, src, pkg, owner(p) if area in {"app", "core", "feature", "playback"} else ("domain" if DOMAIN in p.parents else "data")))
     return records
 
 
@@ -66,7 +72,7 @@ def main():
     ap.add_argument("--out", default="docs/generated/R5-FEATURE-DEPENDENCY-GRAPH.csv")
     ap.add_argument("--summary", default="docs/generated/R5-FEATURE-DEPENDENCY-GRAPH.md")
     args = ap.parse_args()
-    paths = sorted(p for base in (APP, DOMAIN, DATA) if base.exists() for p in base.rglob("*") if p.is_file() and p.suffix in EXTS)
+    paths = sorted(p for base in (*APP_AREAS, DOMAIN, DATA) if base.exists() for p in base.rglob("*") if p.is_file() and p.suffix in EXTS)
     recs = collect(paths)
     declarations = collections.defaultdict(set)
     file_owner = {}
@@ -116,7 +122,7 @@ def main():
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["source_owner", "target_owner", "symbol_reference_count", "evidence_source", "symbol", "declared_in"])
         for (a, b), n in sorted(edges.items()):
             ev = evidence[(a, b)] or [("", "", "")]

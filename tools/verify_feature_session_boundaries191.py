@@ -3,7 +3,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FEATURES = ROOT / 'app/src/main/java/com/rabie/tv2/features'
+FEATURES = ROOT / 'feature/src/main/java/com/rabie/tv2/features'
 # Session owners may depend on their own feature's implementation types, but not on
 # another feature's implementation or the Main compatibility/runtime layer.
 violations = []

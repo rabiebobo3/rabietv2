@@ -25,7 +25,7 @@ android {
         versionCode 191
         versionName "10.9-mac148-complete-191"
         // User-visible structural release counter; increment only when shipping a structure pass.
-        buildConfigField 'int', 'STRUCTURE_REVISION', '2'
+        buildConfigField 'int', 'STRUCTURE_REVISION', '3'
         buildConfigField 'String', 'TMDB_API_KEY', "\"${tmdbKey}\"" 
         manifestPlaceholders = [appLabel: 'Rabie23 Compare']
     }
@@ -66,11 +66,13 @@ android {
     kotlinOptions { jvmTarget = '17' }
     sourceSets {
         main {
-            java.srcDirs = ['src/main/java']
+            // The APK remains the Android host; implementation ownership is separated by top-level source areas.
+            java.srcDirs = ['src/main/java', '../core/src/main/java', '../feature/src/main/java', '../playback/src/main/java']
             manifest.srcFile 'src/main/AndroidManifest.xml'
-            res.srcDirs = ['src/main/res']
+            res.srcDirs = ['tv/res']
         }
-        test.java.srcDirs = ['src/test/java']
+        test.java.srcDirs = ['../tests/unit/app/java', '../tests/unit/app/kotlin', '../tests/architecture/app/java']
+        test.resources.srcDirs = ['../tests/unit/app/resources']
     }
     lint {
         abortOnError true

@@ -1,8 +1,8 @@
 from pathlib import Path
 owner = Path('domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerLiveGroupRefreshOwnership191.kt').read_text()
-tests = Path('domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerLiveGroupRefreshOwnership191Test.kt').read_text()
-scope = Path('app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerLiveGroupsScope191.kt').read_text()
-production = Path('app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerLiveGroups.kt').read_text()
+tests = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerLiveGroupRefreshOwnership191Test.kt').read_text()
+scope = Path('feature/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerLiveGroupsScope191.kt').read_text()
+production = Path('feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerLiveGroups.kt').read_text()
 checks = {
     'atomic generation counter': 'AtomicLong(0L)' in owner and 'incrementAndGet()' in owner,
     'lease validity comparison': 'generation.get() == lease.generation' in owner,

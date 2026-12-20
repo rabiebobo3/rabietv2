@@ -1,7 +1,7 @@
 from pathlib import Path
-app = Path('app/src/main/java/com/rabie/tv2/features/dlna/control/DlnaEndpoint162.java').read_text()
+app = Path('feature/src/main/java/com/rabie/tv2/features/dlna/control/DlnaEndpoint162.java').read_text()
 dom = Path('domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaEndpointPolicy191.java').read_text()
-test = Path('domain/src/test/kotlin/com/rabie/tv2/domain/dlna/DlnaEndpointPolicy191Test.kt').read_text()
+test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/dlna/DlnaEndpointPolicy191Test.kt').read_text()
 checks = {
     'app delegates resolve to Domain policy': 'DlnaEndpointPolicy191.resolve(' in app,
     'app delegates parse to Domain policy': 'DlnaEndpointPolicy191.parse(' in app,

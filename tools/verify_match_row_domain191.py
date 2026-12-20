@@ -1,7 +1,7 @@
 from pathlib import Path
-app = Path('app/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt').read_text()
+app = Path('feature/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt').read_text()
 dom = Path('domain/src/main/kotlin/com/rabie/tv2/domain/guide/MatchRowFormatter191.kt').read_text()
-test = Path('domain/src/test/kotlin/com/rabie/tv2/domain/guide/MatchRowFormatter191Test.kt').read_text()
+test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/guide/MatchRowFormatter191Test.kt').read_text()
 checks = {
     'app delegates splitTeams and formatContentDescription to Domain': 'MatchRowFormatter191.splitTeams(' in app and 'MatchRowFormatter191.formatContentDescription(' in app,
     'app explicitly imports com.rabie.tv2.R': 'import com.rabie.tv2.R' in app,

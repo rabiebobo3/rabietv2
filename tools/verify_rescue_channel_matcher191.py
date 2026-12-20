@@ -1,8 +1,8 @@
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 domain = root / 'domain/src/main/kotlin/com/rabie/tv2/domain/sources/RescueChannelMatcher191.kt'
-test = root / 'domain/src/test/kotlin/com/rabie/tv2/domain/sources/RescueChannelMatcher191Test.kt'
-adapter = root / 'app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverBackup191.kt'
+test = root / 'tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/RescueChannelMatcher191Test.kt'
+adapter = root / 'feature/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverBackup191.kt'
 d = domain.read_text(); t = test.read_text(); a = adapter.read_text()
 checks = {
     'pure domain matcher': 'object RescueChannelMatcher191' in d and 'import android.' not in d and 'import com.google.firebase' not in d,

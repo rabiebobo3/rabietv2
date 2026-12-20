@@ -2,8 +2,8 @@
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 coord = (ROOT / 'domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uLocalImportCoordinator191.kt').read_text()
-test = (ROOT / 'domain/src/test/kotlin/com/rabie/tv2/domain/catalogue/M3uLocalImportCoordinator191Test.kt').read_text()
-main = (ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt').read_text()
+test = (ROOT / 'tests/unit/domain/kotlin/com/rabie/tv2/domain/catalogue/M3uLocalImportCoordinator191Test.kt').read_text()
+main = (ROOT / 'feature/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt').read_text()
 checks = {
     'domain coordinator is platform independent': 'android.' not in coord and 'ContentResolver' not in coord,
     'reader acquisition is expressed as a domain port': 'fun interface M3uLocalReaderProvider191' in coord and 'fun open(): BufferedReader?' in coord,

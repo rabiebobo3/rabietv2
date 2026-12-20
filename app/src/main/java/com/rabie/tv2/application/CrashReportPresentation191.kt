@@ -8,9 +8,9 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import com.rabie.tv2.core.ui.AndroidWindowContext191
-import com.rabie.tv2.core.ui.AndroidWindowHost191
-import com.rabie.tv2.core.diagnostics.Diag
+import com.rabie.tv2.core.common.ui.AndroidWindowContext191
+import com.rabie.tv2.core.common.ui.AndroidWindowHost191
+import com.rabie.tv2.core.common.diagnostics.Diag
 
 /**
  * 📋 شاشة التشخيص — تعمل في عملية ":crash" المنفصلة:
@@ -26,12 +26,12 @@ internal class CrashReportPresentation191(host: AndroidWindowHost191) : AndroidW
         callSuper()
         // قراءة الأثر: من الـ Intent أولاً ثم من الملف
         var t: String? = null
-        try { t = intent.getStringExtra("trace"); } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
+        try { t = intent.getStringExtra("trace"); } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
         if (t == null || t.isEmpty()) {
             try {
                 var f = java.io.File(getFilesDir(), "crash_last.txt")
                 if (f.exists()) t = f.readText()
-            } catch (e: Exception) { com.rabie.tv2.core.diagnostics.Diag.swallowed(e) }
+            } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
         }
         if (t == null || t.isEmpty()) t = "لا يوجد أثر محفوظ"
         var trace: String = t

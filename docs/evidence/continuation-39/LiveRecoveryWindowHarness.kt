@@ -1,4 +1,4 @@
-import com.rabie.tv2.domain.playback.LiveRecoveryWindow191
+import com.rabie.tv2.domain.recovery.LiveRecoveryWindow191
 fun main() {
  val p=LiveRecoveryWindow191()
  check(p.record("a",10000L)==LiveRecoveryWindow191.Decision.RETRY_SOURCE)

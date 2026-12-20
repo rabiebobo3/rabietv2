@@ -2,8 +2,8 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 coordinator = (root/'domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectCoordinator191.kt').read_text()
 state = (root/'domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSessionCoordinator.kt').read_text()
-main = (root/'app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSession.kt').read_text()
-tests = (root/'domain/src/test/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectCoordinator191Test.kt').read_text()
+main = (root/'feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSession.kt').read_text()
+tests = (root/'tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectCoordinator191Test.kt').read_text()
 checks = {
  'reconnect policy extracted to domain coordinator': 'class StalkerReconnectCoordinator191' in coordinator,
  'non-Android port owns required decisions and effects': 'interface Port' in coordinator and 'fun isStalkerServer()' in coordinator and 'fun prepareEndpoint()' in coordinator,

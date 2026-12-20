@@ -6,10 +6,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 BASES = [
-    'app/src/main/java', 'app/src/test/java',
+    'app/src/main/java', 'tests/unit/app/java',
     'data/src/main/java', 'data/src/test/java',
     'domain/src/main/kotlin', 'domain/src/main/java',
-    'domain/src/test/kotlin', 'domain/src/test/java',
+    'tests/unit/domain/kotlin', 'tests/unit/domain/java',
 ]
 errors = []
 classes = {}
@@ -55,7 +55,7 @@ for token in ["namespace 'com.rabie.tv2'", 'applicationId "com.rabie.tv2"', 'ver
         errors.append(f'application identity changed/missing: {token}')
 
 for provider in ('xtream', 'stalker'):
-    base = ROOT / f'app/src/main/java/com/rabie/tv2/features/sources/{provider}'
+    base = ROOT / f'feature/src/main/java/com/rabie/tv2/features/sources/{provider}'
     if not base.exists():
         errors.append(f'missing provider package: {provider}')
         continue

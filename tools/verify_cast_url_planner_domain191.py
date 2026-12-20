@@ -1,7 +1,7 @@
 from pathlib import Path
-app = Path('app/src/main/java/com/rabie/tv2/features/cast/live/LiveCast142.kt').read_text()
+app = Path('feature/src/main/java/com/rabie/tv2/features/cast/live/LiveCast142.kt').read_text()
 dom = Path('domain/src/main/kotlin/com/rabie/tv2/domain/cast/LiveCastUrlPlanner191.kt').read_text()
-test = Path('domain/src/test/kotlin/com/rabie/tv2/domain/cast/LiveCastUrlPlanner191Test.kt').read_text()
+test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/cast/LiveCastUrlPlanner191Test.kt').read_text()
 checks = {
     'app delegates sources to Domain LiveCastUrlPlanner191': 'LiveCastUrlPlanner191.sources(' in app,
     'app has no unused cross-layer imports': all(x not in app for x in ('core.memory', 'features.main.runtime', 'domain.sources', 'presentation.adapters')),

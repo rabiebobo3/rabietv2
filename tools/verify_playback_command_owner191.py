@@ -4,17 +4,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 def read(path): return (ROOT / path).read_text(encoding='utf-8')
 owner = read('domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackCommandOwner191.kt')
-session = read('app/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt')
-composition = read('app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt')
-start = read('app/src/main/java/com/rabie/tv2/features/playback/player/PlaybackStartAdapter191.kt')
-lifecycle = read('app/src/main/java/com/rabie/tv2/features/main/runtime/MainLifecycle191.kt')
-tests = read('domain/src/test/kotlin/com/rabie/tv2/domain/playback/PlaybackCommandOwner191Test.kt')
-stalker_scope = read('app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerScope191.kt')
-stalker_graph = read('app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenStalkerGraph191.kt')
-stalker = read('app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalker.kt')
-failover_scope = read('app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt')
-failover_graph = read('app/src/main/java/com/rabie/tv2/application/composition/main/MainScreenSourceLifecycleGraph191.kt')
-failover = read('app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt')
+session = read('playback/src/main/java/com/rabie/tv2/playback/session/PlaybackFeatureSession191.kt')
+composition = read('app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt')
+start = read('playback/src/main/java/com/rabie/tv2/playback/commands/PlaybackStartAdapter191.kt')
+lifecycle = read('feature/src/main/java/com/rabie/tv2/features/main/runtime/MainLifecycle191.kt')
+tests = read('tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/PlaybackCommandOwner191Test.kt')
+stalker_scope = read('feature/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerScope191.kt')
+stalker_graph = read('app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenStalkerGraph191.kt')
+stalker = read('feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalker.kt')
+failover_scope = read('feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt')
+failover_graph = read('app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourceLifecycleGraph191.kt')
+failover = read('feature/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt')
 checks = {
  'domain owner has no Android or Media3 dependency': 'import android.' not in owner and 'import androidx.' not in owner and 'import com.rabie.tv2.features.main' not in owner,
  'owner issues monotonic generation tickets for switch/play/pause/stop': all(x in owner for x in ['fun beginSwitch(', 'fun beginPlay(', 'fun beginPause(', 'fun beginStop(', 'fun onForeground()', 'generation++']),

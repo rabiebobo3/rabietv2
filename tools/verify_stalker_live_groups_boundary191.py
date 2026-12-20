@@ -5,8 +5,8 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
-    ROOT / "app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerLiveGroups.kt",
-    ROOT / "app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerLiveGroupsScope191.kt",
+    ROOT / "feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerLiveGroups.kt",
+    ROOT / "feature/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerLiveGroupsScope191.kt",
 )
 for path in FILES:
     if not path.is_file():
