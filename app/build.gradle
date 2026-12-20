@@ -11,6 +11,8 @@ def localProps = new Properties()
 def localFile = rootProject.file('local.properties')
 if (localFile.exists()) localFile.withInputStream { localProps.load(it) }
 def tmdbKey = System.getenv('RABIE_TMDB_KEY') ?: localProps.getProperty('TMDB_API_KEY', '')
+// CI-only debug builds use a separate package so testers can install them beside production.
+def ciStandalone = project.findProperty('ciStandalone')?.toString()?.toBoolean() ?: false
 
 android {
     namespace 'com.rabie.tv2'
@@ -23,6 +25,7 @@ android {
         versionCode 191
         versionName "10.9-mac148-complete-191"
         buildConfigField 'String', 'TMDB_API_KEY', "\"${tmdbKey}\"" 
+        manifestPlaceholders = [appLabel: 'Rabie23 Compare']
     }
     signingConfigs {
         production {
@@ -36,7 +39,15 @@ android {
         }
     }
     buildTypes {
-        debug { signingConfig signingConfigs.production; minifyEnabled false }
+        debug {
+            if (ciStandalone) {
+                applicationIdSuffix '.ci'
+                versionNameSuffix '-ci'
+                manifestPlaceholders.appLabel = 'RabieTV2 Test'
+            }
+            signingConfig signingConfigs.production
+            minifyEnabled false
+        }
         release {
             debuggable false
             jniDebuggable false

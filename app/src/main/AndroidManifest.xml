@@ -19,7 +19,7 @@
   <uses-feature android:name="android.hardware.location" android:required="false" />
   <uses-feature android:name="android.hardware.location.gps" android:required="false" />
   <uses-feature android:name="android.hardware.wifi" android:required="false" />
-  <application android:theme="@style/RabieGoldTheme" android:usesCleartextTraffic="false" android:networkSecurityConfig="@xml/network_security_config" android:label="Rabie23 Compare" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:banner="@drawable/app_banner" android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/data_extraction_rules" android:hardwareAccelerated="true" android:largeHeap="true" android:extractNativeLibs="false">
+  <application android:theme="@style/RabieGoldTheme" android:usesCleartextTraffic="false" android:networkSecurityConfig="@xml/network_security_config" android:label="${appLabel}" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:banner="@drawable/app_banner" android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/data_extraction_rules" android:hardwareAccelerated="true" android:largeHeap="true" android:extractNativeLibs="false">
     <service android:name="com.rabie.tv2.features.cast.service.CastProxyService143" android:exported="false" android:foregroundServiceType="mediaPlayback" />
     <service android:name="com.rabie.tv2.features.dlna.live.DlnaCastService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
     <activity android:name="com.rabie.tv2.features.offline.ui.OfflineLibraryActivity148" android:exported="false" android:screenOrientation="landscape" />

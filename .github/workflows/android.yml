@@ -32,6 +32,22 @@ jobs:
         if: env.GOOGLE_SERVICES_JSON == ''
         run: cp app/google-services.json.example app/google-services.json
 
+      - name: Create non-production Firebase config for the standalone test package
+        run: |
+          mkdir -p app/src/debug
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          config = json.loads(Path('app/google-services.json.example').read_text())
+          clients = config.get('client', [])
+          if not clients:
+              raise SystemExit('Example Firebase config has no Android client')
+          for client in clients:
+              client.setdefault('client_info', {}).setdefault('android_client_info', {})['package_name'] = 'com.rabie.tv2.ci'
+          Path('app/src/debug/google-services.json').write_text(json.dumps(config, indent=2) + '\n')
+          PY
+
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -64,7 +80,7 @@ jobs:
         id: debug_build
         run: |
           set -o pipefail
-          ./gradlew :app:assembleDebug --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$RUNNER_TEMP/gradle-debug-build.log"
+          ./gradlew -PciStandalone=true :app:assembleDebug --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$RUNNER_TEMP/gradle-debug-build.log"
 
       # Preserve a short, actionable error excerpt in the check annotations when Gradle fails.
       # This helps diagnose CI failures even when the Actions log archive is temporarily unavailable.
@@ -92,10 +108,15 @@ jobs:
           print(f"::error title=Gradle debug build failure excerpt::{excerpt[:50000]}")
           PY
 
+      - name: Verify debug APK is a standalone package
+        run: |
+          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk \
+            | grep -F "package: name='com.rabie.tv2.ci'"
+
       - name: Upload debug APK for device testing
         uses: actions/upload-artifact@v7
         with:
-          name: RabieTV2-debug-CI-SIGNED-not-an-update
+          name: RabieTV2-debug-CI-standalone
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
@@ -103,7 +124,7 @@ jobs:
         id: unit_tests
         run: |
           set -o pipefail
-          ./gradlew :domain:check :data:check :app:testDebugUnitTest :app:testReleaseUnitTest --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$RUNNER_TEMP/gradle-unit-tests.log"
+          ./gradlew -PciStandalone=true :domain:check :data:check :app:testDebugUnitTest :app:testReleaseUnitTest --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$RUNNER_TEMP/gradle-unit-tests.log"
 
       - name: Report unit test failure excerpt
         if: ${{ failure() && steps.unit_tests.outcome == 'failure' }}

@@ -8,6 +8,7 @@
 # Local Firebase project configuration; supply privately when building
 # (see app/google-services.json.example and the CI step that restores it from a secret).
 app/google-services.json
+app/src/debug/google-services.json
 
 # IDE / OS
 .idea/
