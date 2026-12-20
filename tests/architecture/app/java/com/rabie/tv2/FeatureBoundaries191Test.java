@@ -15,7 +15,17 @@ import com.rabie.tv2.features.sources.m3u.*;
 
 /** Fail-closed source guards plus compiled Kotlin contracts; not a symbolic Kotlin parser. */
 public class FeatureBoundaries191Test {
-    private static final Path ROOT = Path.of("../feature/src/main/java/com/rabie/tv2");
+    private static final Path ROOT = productionRoot();
+    private static Path productionRoot() {
+        for (Path candidate : List.of(
+                Path.of("../feature/src/main/java/com/rabie/tv2"),
+                Path.of("feature/src/main/java/com/rabie/tv2"),
+                Path.of("src/main/java/com/rabie/tv2"),
+                Path.of("app/src/main/java/com/rabie/tv2"))) {
+            if (Files.isDirectory(candidate)) return candidate;
+        }
+        return Path.of("feature/src/main/java/com/rabie/tv2");
+    }
     private static String code(String text) {
         return text.replaceAll("(?s)\"\"\".*?\"\"\"|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|/\\*.*?\\*/|//[^\\r\\n]*", " ");
     }

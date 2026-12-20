@@ -60,16 +60,22 @@ class PlaylistRequestOwner191IntegrationTest {
         }
     }
 
+    private fun productionFile(relative: String): File {
+        val roots = listOf("../feature/src/main/java", "feature/src/main/java", "../app/src/main/java", "app/src/main/java", "src/main/java")
+        return roots.asSequence().map { File(it, "com/rabie/tv2/$relative") }.firstOrNull { it.isFile }
+            ?: File(roots[1], "com/rabie/tv2/$relative")
+    }
+
     @Test fun productionFetchAndSourceCancellationUseTheSameOwner() {
-        val fetch = File("../feature/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt").readText()
-        val activity = File("../feature/src/main/java/com/rabie/tv2/features/main/MainActivity.kt").readText()
+        val fetch = productionFile("features/sources/m3u/MainM3u.kt").readText()
+        val activity = productionFile("features/main/MainActivity.kt").readText()
         assertTrue(fetch.contains("sourceRequests191.coordinator.beginM3uPlaylist"))
         assertTrue(fetch.contains("request.attachCancellation"))
         assertTrue(fetch.contains("request.isCurrent()"))
         assertTrue(fetch.contains("request.complete()"))
-        val wiring = File("../feature/src/main/java/com/rabie/tv2/features/main/runtime/MainSourceCancellation191.kt").readText()
+        val wiring = productionFile("features/main/runtime/MainSourceCancellation191.kt").readText()
         assertFalse(activity.contains("sourceCancellation191 by lazy"))
-        assertTrue(File("../feature/src/main/java/com/rabie/tv2/application/composition/main/MainScreenComposition191.kt").readText().contains("private val sourceCancellation191 by lazy"))
+        assertTrue(productionFile("di/composition/main/MainScreenComposition191.kt").readText().contains("private val sourceCancellation191 by lazy"))
         assertTrue(wiring.contains("SourceCancellation191("))
         assertTrue(wiring.contains("sourceCancellation191.cancel()"))
         assertTrue(wiring.contains("sourceRequests191.playlist.cancelCurrent()"))

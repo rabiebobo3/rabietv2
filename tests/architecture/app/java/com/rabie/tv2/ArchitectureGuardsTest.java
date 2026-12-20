@@ -202,8 +202,12 @@ public class ArchitectureGuardsTest {
             "features/dlna/discovery/DlnaDiscovery191.kt",
             "features/dlna/media/DlnaMediaHttp191.kt",
             "features/dlna/movie/MovieDlnaRuntime191.kt",
-            "features/playback/player/Media3Preparation191.kt"}) {
-            String source = read(new File(appJava(), "com/rabie/tv2/" + path));
+            "playback/engine/Media3Preparation191.kt"}) {
+            File owner = path.startsWith("features/")
+                    ? new File(appJava(), "com/rabie/tv2/" + path)
+                    : new File("playback/src/main/java/com/rabie/tv2/playback/engine/Media3Preparation191.kt");
+            if (!owner.isFile()) owner = new File("../playback/src/main/java/com/rabie/tv2/playback/engine/Media3Preparation191.kt");
+            String source = read(owner);
             assertTrue(path + " depends on Activity", !source.contains("MainActivity"));
         }
         String activity = read(mainActivityFile());

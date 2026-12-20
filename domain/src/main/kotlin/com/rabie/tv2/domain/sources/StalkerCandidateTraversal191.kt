@@ -17,6 +17,7 @@ class StalkerCandidateTraversal191 {
         onAccepted: () -> Unit,
         onExhausted: () -> Unit
     ) {
+        if (startIndex < 0) throw IndexOutOfBoundsException("startIndex: $startIndex")
         val urls = candidates ?: emptyList()
         val terminal = AtomicBoolean(false)
 
@@ -38,7 +39,9 @@ class StalkerCandidateTraversal191 {
             try {
                 request(urls[index], { response ->
                     if (!callbackConsumed.compareAndSet(false, true) || !isCurrent() || terminal.get()) return@request
-                    val accepted = try { accept(response) } catch (_: Exception) { false }
+                    // Response-processing exceptions belong to the callback consumer, not to
+                    // candidate rejection; preserve their original boundary instead of retrying.
+                    val accepted = accept(response)
                     if (!isCurrent() || terminal.get()) return@request
                     if (accepted) {
                         if (terminal.compareAndSet(false, true)) onAccepted()
@@ -57,6 +60,6 @@ class StalkerCandidateTraversal191 {
             }
         }
 
-        attempt(startIndex.coerceAtLeast(0))
+        attempt(startIndex)
     }
 }

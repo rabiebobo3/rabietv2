@@ -14,7 +14,11 @@ import com.rabie.tv2.features.sources.session.SourceFeatureSession191;
 /** Source boundary checks, deliberately not represented as Android lifecycle tests. */
 public class SourceOwnershipArchitecture191Test {
     private String source(String relative) throws Exception {
-        return new String(Files.readAllBytes(Path.of("../feature/src/main/java/com/rabie/tv2/" + relative)), java.nio.charset.StandardCharsets.UTF_8);
+        for (String root : new String[]{"../feature/src/main/java/com/rabie/tv2/", "feature/src/main/java/com/rabie/tv2/", "../app/src/main/java/com/rabie/tv2/", "app/src/main/java/com/rabie/tv2/", "src/main/java/com/rabie/tv2/"}) {
+            Path candidate = Path.of(root + relative);
+            if (Files.isRegularFile(candidate)) return new String(Files.readAllBytes(candidate), java.nio.charset.StandardCharsets.UTF_8);
+        }
+        throw new java.nio.file.NoSuchFileException(relative);
     }
     @Test public void sourceResourceOwnerDoesNotRetainScreen() throws Exception {
         String text = source("features/sources/servers/SourceRequests191.kt");
@@ -27,7 +31,7 @@ public class SourceOwnershipArchitecture191Test {
     @Test public void activityDoesNotReintroduceRequestStorage() throws Exception {
         String text = source("features/main/MainActivity.kt");
         assertFalse(text.contains("val sourceRequests191"));
-        assertTrue(source("application/composition/main/MainScreenComposition191.kt").contains("internal val sourceRequests191 get() = sourceFeatureSession191.requests"));
+        assertTrue(source("di/composition/main/MainScreenComposition191.kt").contains("internal val sourceRequests191 get() = sourceFeatureSession191.requests"));
         assertTrue(source("features/sources/session/SourceFeatureSession191.kt").contains("val requests = SourceRequests191()"));
         for (String field : new String[]{"requestQueue", "portalRequestQueue", "stalkerPageRequestQueue", "requestTag"})
             assertFalse(text.matches("(?s).*\\bvar\\s+" + field + "\\b.*"));

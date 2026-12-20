@@ -37,6 +37,14 @@ public class SourceCancellationWiring191Test {
         fail("app source root not found, cwd=" + new File(".").getAbsolutePath());
         return null;
     }
+    private static File appRoot() {
+        for (String c : new String[] {"app/src/main/java", "src/main/java"}) {
+            File f = new File(c);
+            if (f.isDirectory()) return f;
+        }
+        fail("app source root not found, cwd=" + new File(".").getAbsolutePath());
+        return null;
+    }
     private static String read(File f) throws Exception { return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8); }
     private static void all(File dir, List<File> out) {
         File[] list = dir.listFiles();
@@ -52,9 +60,9 @@ public class SourceCancellationWiring191Test {
 
     @Test public void wiringBindsStepsInTheDocumentedOrder() throws Exception {
         String s = wiring();
-        String[] order = {"invalidateSourceActivation()", "searchSession191.invalidate()", "dlnaControl191.cancelCommand()",
-                "MovieRelay172.cancelCommands()", "MovieRelay174.cancelCommands()", "sourceRequests191.generations,",
-                "sourceRequests191.cancelTagged()", "sourceRequests191.playlist.cancelCurrent()"};
+        String[] order = {"Runnable { invalidateSourceActivation() }", "Runnable { searchSession191.invalidate(); cancelCrossSourceSearch191() }",
+                "Runnable { cancelDlnaCommand() }", "Runnable { cancelMovieRelayCommands() }", "sourceRequests191.generations,",
+                "Runnable { sourceRequests191.cancelTagged() }", "Runnable { sourceRequests191.playlist.cancelCurrent() }"};
         int at = -1;
         for (String step : order) {
             int i = s.indexOf(step);
@@ -72,7 +80,7 @@ public class SourceCancellationWiring191Test {
 
     @Test public void activityUsesTheCoordinatorAndExposesNoMutableCounterForwarders() throws Exception {
         String a = read(new File(appJava(), "com/rabie/tv2/features/main/MainActivity.kt"));
-        String graph = read(new File(appJava(), "com/rabie/tv2/application/composition/main/MainScreenComposition191.kt"));
+        String graph = read(new File(appRoot(), "com/rabie/tv2/di/composition/main/MainScreenComposition191.kt"));
         assertTrue(graph.contains("private val sourceCancellation191 by lazy { createSourceCancellation191() }"));
         assertTrue(graph.contains("internal val sourceRequests191 get() = sourceFeatureSession191.requests"));
         String sourceSession = read(new File(appJava(), "com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt"));

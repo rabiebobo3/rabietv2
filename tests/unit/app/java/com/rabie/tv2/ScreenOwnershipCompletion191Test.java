@@ -21,7 +21,11 @@ import com.rabie.tv2.presentation.catalogue.StalkerScreenState191;
 /** Structural boundary checks; not a substitute for device acceptance. */
 public class ScreenOwnershipCompletion191Test {
     private String read(String name) throws Exception {
-        return new String(Files.readAllBytes(Path.of("../feature/src/main/java/com/rabie/tv2/" + name)), java.nio.charset.StandardCharsets.UTF_8);
+        for (String root : new String[]{"../feature/src/main/java/com/rabie/tv2/", "feature/src/main/java/com/rabie/tv2/", "../app/src/main/java/com/rabie/tv2/", "app/src/main/java/com/rabie/tv2/", "../core/src/main/java/com/rabie/tv2/", "core/src/main/java/com/rabie/tv2/", "../playback/src/main/java/com/rabie/tv2/", "playback/src/main/java/com/rabie/tv2/", "src/main/java/com/rabie/tv2/"}) {
+            Path candidate = Path.of(root + name);
+            if (Files.isRegularFile(candidate)) return new String(Files.readAllBytes(candidate), java.nio.charset.StandardCharsets.UTF_8);
+        }
+        throw new java.nio.file.NoSuchFileException(name);
     }
     @Test public void activityHasNoMutableStorageForwardersOrBusinessFields() throws Exception {
         String activity = read("features/main/MainActivity.kt");
@@ -30,8 +34,15 @@ public class ScreenOwnershipCompletion191Test {
         for (String field : new String[]{"currentItems", "currentCh", "currentMode", "database", "networkCallback169", "serverDialog", "hideOverlayRunnable"})
             assertFalse("State returned to Activity: " + field, activity.matches("(?s).*\\b(?:val|var)\\s+" + field + "\\b.*"));
     }
+    private Path sourceTree() {
+        for (String root : new String[]{"../feature/src/main/java", "feature/src/main/java", "../app/src/main/java", "app/src/main/java", "../core/src/main/java", "core/src/main/java", "../playback/src/main/java", "playback/src/main/java", "src/main/java"}) {
+            Path candidate = Path.of(root);
+            if (Files.isDirectory(candidate)) return candidate;
+        }
+        return Path.of("feature/src/main/java");
+    }
     @Test public void activeAdaptersAreNotNestedActivityTypes() throws Exception {
-        try (var files = Files.walk(Path.of("../feature/src/main/java"))) {
+        try (var files = Files.walk(sourceTree())) {
             for (Path file : files.filter(Files::isRegularFile).toList()) {
                 if (!file.toString().endsWith(".kt") && !file.toString().endsWith(".java")) continue;
                 String source = new String(Files.readAllBytes(file), java.nio.charset.StandardCharsets.UTF_8);
@@ -50,9 +61,9 @@ public class ScreenOwnershipCompletion191Test {
     @Test public void lifecycleClosesOwnedCallbackQueueAndDialogs() throws Exception {
         String lifecycle = read("features/main/runtime/MainLifecycle191.kt");
         assertTrue(lifecycle.contains("screen.uiTasks191.close()"));
-        assertTrue(read("application/composition/main/MainScreenComposition191.kt").contains("serverScreen191.close()"));
+        assertTrue(read("di/composition/main/MainScreenComposition191.kt").contains("serverScreen191.close()"));
         assertTrue(read("features/main/MainActivity.kt").contains("screen.destroy { super.onDestroy() }"));
-        String scope = read("core/ui/tasks/MainUiTasks191.kt");
+        String scope = read("core/common/ui/tasks/MainUiTasks191.kt");
         assertTrue(scope.contains("handler.removeCallbacksAndMessages(null)"));
         assertFalse(scope.contains("MainActivity"));
     }
