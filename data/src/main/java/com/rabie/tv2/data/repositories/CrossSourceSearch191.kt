@@ -37,16 +37,21 @@ class CrossSourceSearch191(
             if (cancelled.compareAndSet(false, true)) stop(active.getAndSet(null))
         }
 
+        private fun closeAsync(input: InputStream) {
+            // Closing a stream concurrently with a pending read can block on some URLConnection
+            // implementations, so cancellation must never perform this close on its caller.
+            Thread({ try { input.close() } catch (_: Exception) { } }, "search-cancel-close").apply {
+                isDaemon = true
+                start()
+            }
+        }
+
         private fun stop(request: ActiveRequest?) {
             if (request == null) return
             // Disconnect first: closing a stream on a thread blocked in readLine() may itself
             // wait for that read on some HttpURLConnection implementations.
             try { request.connection.disconnect() } catch (_: Exception) { }
-            val input = request.input ?: return
-            Thread({ try { input.close() } catch (_: Exception) { } }, "search-cancel-close").apply {
-                isDaemon = true
-                start()
-            }
+            request.input?.let(::closeAsync)
         }
 
         /** Cancels one provider request without invalidating the other providers in this search. */
@@ -74,7 +79,7 @@ class CrossSourceSearch191(
         internal fun attachInput(sourceId: String, connection: HttpURLConnection, input: InputStream): Boolean {
             val request = active.get()
             if (request == null || request.sourceId != sourceId || request.connection !== connection || cancelled.get() || isSourceCancelled(sourceId)) {
-                try { input.close() } catch (_: Exception) { }
+                closeAsync(input)
                 return false
             }
             request.input = input

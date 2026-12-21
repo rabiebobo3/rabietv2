@@ -611,3 +611,9 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Moved the once-per-process splash flag from `MainStatics.kt` into a private Main bootstrap session owner, preserving its prior lifetime and behavior.
 - Removed `MainStatics.kt` after confirming both globals had no other production callers; there are no remaining `KIDS_PIN` or `SESSION_SPLASH_SHOWN` references.
 - Integrated static verification PASS (101 Python audit/guard tools); architecture contracts PASS (187 checks); Gradle graph remains 24 modules / 52 edges / 0 cycles. Gradle/Android CI validation for this increment is pending.
+
+## Continuation 111 — Cancellation during late response-stream registration
+
+- The CI run for continuation 110 found one failure in `CrossSourceSearch191Test.cancellingOneSourceDisconnectsItAndContinuesWithRemainingSources`: a provider cancelled just as its response stream was being registered could synchronously close that stream on the search worker and delay progress to the next provider.
+- Changed rejected/late stream cleanup to use the same daemon close path as active cancellation; cancellation no longer performs a potentially blocking stream close on the worker that must continue to remaining providers.
+- Focused search ownership guard PASS (15 checks), architecture contracts PASS (187 checks), and module graph PASS (24/52/0). Android/Gradle confirmation for this fix is pending CI.
