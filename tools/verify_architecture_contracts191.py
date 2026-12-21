@@ -57,6 +57,7 @@ guide_gradle = read("feature/guide/build.gradle")
 guide_widget = ROOT / "feature/guide/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt"
 check("implementation project(':domain')" in guide_gradle and
       "implementation project(':feature:guide')" in app_gradle and guide_widget.is_file() and
+      "com.rabie.tv2.feature.guide.R.drawable.premium_tile152" in read("app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt") and
       not (ROOT / "app/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt").exists(),
       "Guide presentation owner and its inward Domain dependency must be composed by App")
 check("implementation project(':domain')" in read("data/build.gradle") and

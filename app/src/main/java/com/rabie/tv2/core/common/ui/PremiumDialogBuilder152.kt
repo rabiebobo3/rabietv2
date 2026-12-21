@@ -23,7 +23,7 @@ class PremiumDialogBuilder152(context: Context) : AlertDialog.Builder(context) {
             dialog.listView?.apply {
                 divider = ColorDrawable(0x224E6C9C)
                 dividerHeight = (density * 1).toInt().coerceAtLeast(1)
-                selector = ContextCompat.getDrawable(c, R.drawable.premium_tile152)
+                selector = ContextCompat.getDrawable(c, com.rabie.tv2.feature.guide.R.drawable.premium_tile152)
                 setPadding((12*density).toInt(), (4*density).toInt(), (12*density).toInt(), (4*density).toInt())
             }
             for (which in intArrayOf(AlertDialog.BUTTON_POSITIVE, AlertDialog.BUTTON_NEGATIVE, AlertDialog.BUTTON_NEUTRAL)) {
@@ -31,7 +31,7 @@ class PremiumDialogBuilder152(context: Context) : AlertDialog.Builder(context) {
                     setTextColor(0xFFF5D480.toInt())
                     isAllCaps = false
                     backgroundTintList = null
-                    background = ContextCompat.getDrawable(c, R.drawable.premium_tile152)
+                    background = ContextCompat.getDrawable(c, com.rabie.tv2.feature.guide.R.drawable.premium_tile152)
                     setPadding((16*density).toInt(), (6*density).toInt(), (16*density).toInt(), (6*density).toInt())
                 }
             }
