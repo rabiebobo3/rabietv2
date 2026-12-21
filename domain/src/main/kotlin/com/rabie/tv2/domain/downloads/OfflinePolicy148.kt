@@ -2,6 +2,12 @@ package com.rabie.tv2.domain.downloads
 
 /** Pure rules shared by preflight, library and tests. No player/Cast/rescue dependency. */
 object OfflinePolicy148 {
+    fun canDownload(isFavorite: String, streamType: String, contentType: String, parentId: String): Boolean =
+        isFavorite != "1" && (
+            streamType == "movie" || streamType == "episode" || contentType == "movie" ||
+                (contentType == "series" && parentId != "root")
+        )
+
     fun http(url: String): Boolean = try { val u=java.net.URI(url); (u.scheme.equals("http",true)||u.scheme.equals("https",true)) && !u.host.isNullOrEmpty() } catch (_: Exception) {false}
     fun format(url: String, mime: String, bytes: ByteArray): String {
         val type=mime.lowercase(java.util.Locale.ROOT)

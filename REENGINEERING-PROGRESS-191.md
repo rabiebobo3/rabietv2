@@ -629,4 +629,11 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Added framework-free `HomeMainRequest191` / `HomeMainNavigator191` contracts to `:feature:home` so the Home presentation and row picker no longer import or instantiate `MainActivity`.
 - Moved Activity targeting, legacy intent extras, and `SINGLE_TOP` / `REORDER_TO_FRONT` flags to the Home app composition adapter; preserved the three existing navigation forms (home mode, home action, row auto-search).
 - Added a feature unit test and a 5-check architecture guard. Feature contracts, 187 architecture checks, binding ownership (54 contracts / 8 owners), module graph (24 modules / 52 edges / 0 cycles), and integrated static checks PASS (102 tools).
-- Cross-feature Main imports reduced from 202 to 200 (explicit MainActivity imports: 9 to 7). Android/Gradle tests for this change remain pending CI; local Gradle execution is unavailable because Java is not installed.
+- Cross-feature Main imports reduced from 202 to 200 (explicit MainActivity imports: 9 to 7). CI run `50926014146` passed debug APK, debug+release unit tests, Release/R8, and Android Lint; only existing non-blocking lint warnings were reported.
+
+## Continuation 114 — Offline-download eligibility moved into Domain
+
+- Moved the download eligibility rule (`movie`, `episode`, non-root series, and favorite exclusion) from the Android-facing downloads adapter into `OfflinePolicy148` in Domain.
+- Added regression coverage for each eligibility case and extended the downloads architecture guard to enforce delegation and test presence.
+- Removed the unused direct `MainActivity` import and corrected the stale comment in `MainDownloads.kt`; cross-feature Main imports now total 199 (six explicit).
+- Focused checks pass: offline boundary (20), Home navigation boundary (5), and architecture contracts (187). Integrated static checks must be rerun after the change; Gradle validation remains pending for the next CI run.

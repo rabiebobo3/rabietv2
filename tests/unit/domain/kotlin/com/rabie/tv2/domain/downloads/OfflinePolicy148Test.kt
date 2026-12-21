@@ -17,6 +17,14 @@ class OfflinePolicy148Test {
     @Test fun rejectDash(){rejects(body="<?xml version=\"1.0\"?><MPD/>".toByteArray())}
     @Test fun rejectHtmlAndJson(){rejects(body="<!DOCTYPE html><html>Login</html>".toByteArray());rejects(body="{\"error\":\"expired\"}".toByteArray())}
     @Test fun rejectUnknownOrEmpty(){rejects(body=byteArrayOf());rejects(body="not a video".toByteArray())}
+    @Test fun downloadEligibilityPreservesMovieEpisodeAndSeriesRules(){
+        assertTrue(OfflinePolicy148.canDownload("0", "movie", "movie", "root"))
+        assertTrue(OfflinePolicy148.canDownload("0", "episode", "series", "root"))
+        assertTrue(OfflinePolicy148.canDownload("0", "", "series", "season-1"))
+        assertFalse(OfflinePolicy148.canDownload("0", "", "series", "root"))
+        assertFalse(OfflinePolicy148.canDownload("1", "movie", "movie", "root"))
+        assertFalse(OfflinePolicy148.canDownload("0", "", "live", "root"))
+    }
     @Test fun allowOnlyHttp(){assertTrue(OfflinePolicy148.http("https://example.org/video.mp4"));assertTrue(OfflinePolicy148.http("http://example.org/x"));assertFalse(OfflinePolicy148.http("file:///etc/passwd"));assertFalse(OfflinePolicy148.http("javascript:alert(1)"));assertFalse(OfflinePolicy148.http("http://"))}
     @Test fun accountIdentityPartition(){assertNotEquals(OfflinePolicy148.key("a|movie|1"),OfflinePolicy148.key("b|movie|1"));assertEquals(64,OfflinePolicy148.key("a").length)}
     @Test fun diskSpaceUsesExpectedSizeAndReserve(){assertFalse(OfflinePolicy148.enoughSpace(100_000_000,100_000_000));assertTrue(OfflinePolicy148.enoughSpace(200_000_000,100_000_000))}

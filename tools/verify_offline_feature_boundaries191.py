@@ -32,6 +32,8 @@ checks = {
     "header allowlist and CRLF rejection retained in domain": "OfflinePreflightPolicy191.safeHeaders" in preflight and (lambda p: "allowedHeaders" in p and "contains('\\r')" in p and "contains('\\n')" in p)((ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/downloads/OfflinePreflightPolicy191.kt").read_text()),
     "download policy owned by pure domain module": DOMAIN_POLICY.exists() and "package com.rabie.tv2.domain.downloads" in DOMAIN_POLICY.read_text() and not (BASE / "OfflinePolicy148.kt").exists(),
     "all production callers use domain policy": all("com.rabie.tv2.features.downloads.core.OfflinePolicy148" not in p.read_text() for p in (ROOT / "app/src/main").rglob("*.kt")),
+    "download eligibility rule is owned by Domain": "fun canDownload(isFavorite: String, streamType: String, contentType: String, parentId: String)" in DOMAIN_POLICY.read_text() and "OfflinePolicy148.canDownload(c.isF, c.streamType, getT(c), c.pid)" in (ROOT / "app/src/main/java/com/rabie/tv2/features/downloads/ui/MainDownloads.kt").read_text(),
+    "download eligibility tests cover favorite, movie, episode, series root and child": DOMAIN_TEST.exists() and "downloadEligibilityPreservesMovieEpisodeAndSeriesRules" in DOMAIN_TEST.read_text(),
     "policy tests moved with domain rules": DOMAIN_TEST.exists() and "class OfflinePolicy148Test" in DOMAIN_TEST.read_text(),
     "legacy public facade preserved": "fun enqueue(" in manager and "fun records(" in manager and "fun states(" in manager,
 }

@@ -20,7 +20,6 @@ import org.json.JSONObject;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.ui.*
 import com.rabie.tv2.core.common.ui.PremiumDialogBuilder152
-import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.features.downloads.core.OfflineDownloads148
@@ -29,10 +28,11 @@ import com.rabie.tv2.features.sources.stalker.*
 
 // ═══════════════════════════════════════════════════════════════════
 // MainDownloads.kt — التنزيل للمشاهدة بلا إنترنت (v148)
-// (دوال امتداد على MainActivity: نُقلت حرفياً من MainActivity.kt بلا تغيير في المنطق)
+// Screen adapter delegates stable eligibility and URL checks to Domain policy.
 // ═══════════════════════════════════════════════════════════════════
 
-internal fun MainDownloadsScope191.canDownload148(c: Ch): Boolean = c.isF != "1" && (c.streamType == "movie" || c.streamType == "episode" || getT(c) == "movie" || (getT(c) == "series" && c.pid != "root"))
+internal fun MainDownloadsScope191.canDownload148(c: Ch): Boolean =
+    OfflinePolicy148.canDownload(c.isF, c.streamType, getT(c), c.pid)
 
 internal fun MainDownloadsScope191.askDownload148(c: Ch) {
     if (!canDownload148(c)) { Toast.makeText(this,"التنزيل للأفلام والحلقات فقط؛ افتح المسلسل واختر حلقة",Toast.LENGTH_LONG).show(); return }
