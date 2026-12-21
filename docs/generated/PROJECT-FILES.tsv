@@ -393,6 +393,7 @@ feature/guide/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt	f
 feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191.kt	feature / guide
 feature/guide/src/main/res/drawable/premium_tile152.xml	feature resources/configuration
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191.kt	feature / catalogue
+feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/cache/CatalogueCachePolicy191.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/presentation/CatalogueScreenState.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/presentation/ScreenNavigationState191.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/presentation/StalkerCategoryPages.kt	feature / catalogue
@@ -405,6 +406,7 @@ feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/servers/ServerIte
 feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/session/SourceProtocolFeatureSession191.kt	feature / sources
 feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/StalkerPagingPolicy191.kt	feature / sources
 feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt	feature / sources
+feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/xtream/XtreamCachePolicy191.kt	feature / sources
 feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/live/LiveCast142.kt	feature / cast
 feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt	feature / cast
 feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/ui/CastSessionOwner191.kt	feature / cast

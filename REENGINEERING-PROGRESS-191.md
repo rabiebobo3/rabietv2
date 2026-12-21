@@ -597,3 +597,10 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Preserved existing paging values and dispatch behavior; added a focused policy test and regenerated project/dependency inventories.
 - Verification: integrated static runner PASS (101 Python audit/guard tools); architecture contracts PASS (187 checks); Gradle graph PASS (24 modules, 52 edges, 0 cycles). Main-import analyzer now reports 203 references (down from 210 in the immediately preceding snapshot).
 - Gradle/Android/JUnit execution for this increment is pending CI; static verification does not prove compilation or runtime behavior.
+
+## Continuation 109 — Cache lifetime ownership moved to Catalogue and Sources
+
+- Moved the smart-catalogue, link, live-link, and Xtream request cache lifetimes from `MainStatics.kt` into feature-owned `CatalogueCachePolicy191` and `XtreamCachePolicy191`.
+- Preserved existing values (catalogue 6h, link 2h, live link 5m, Xtream 5m); removed the unused `SMART_CACHE_KEY` global. Production callers now read the owning feature policy objects.
+- Added JVM unit tests for these defaults. Integrated static verification PASS (101 Python audit/guard tools); architecture contracts PASS (187 checks); Gradle graph remains 24 modules / 52 edges / 0 cycles. Project inventory now assigns 641 production files/resources with no unknown owners.
+- Android/Gradle test and build validation for this increment is pending CI.

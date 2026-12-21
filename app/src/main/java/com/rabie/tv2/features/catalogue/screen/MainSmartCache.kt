@@ -25,6 +25,7 @@ import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.domain.account.*
 import com.rabie.tv2.domain.catalogue.SmartCacheRepository
 import com.rabie.tv2.domain.catalogue.SmartCacheSnapshot
+import com.rabie.tv2.features.catalogue.cache.CatalogueCachePolicy191
 import com.rabie.tv2.features.main.util.*
 
 // ═══════════════════════════════════════════════════════════════════
@@ -32,7 +33,7 @@ import com.rabie.tv2.features.main.util.*
 // (دوال امتداد على نطاقات ربط الكتالوج؛ لا تعتمد على Activity مباشرة)
 // ═══════════════════════════════════════════════════════════════════
 
-internal fun MainSmartCacheScope191.getCachedLink(key: String): String? { if (key == null) return null; var u: String = playbackLinkCache191.linkCacheUrl.get(key) ?: ""; var t: Long = playbackLinkCache191.linkCacheTime.get(key) ?: 0L; if (u == null || t == null || u.isEmpty()) return null; if (System.currentTimeMillis() - t > (if (key.startsWith("lv:")) 5 * 60 * 1000L else LINK_CACHE_TTL_MS)) { playbackLinkCache191.linkCacheUrl.remove(key); playbackLinkCache191.linkCacheTime.remove(key); return null; }; return u; }
+internal fun MainSmartCacheScope191.getCachedLink(key: String): String? { if (key == null) return null; var u: String = playbackLinkCache191.linkCacheUrl.get(key) ?: ""; var t: Long = playbackLinkCache191.linkCacheTime.get(key) ?: 0L; if (u == null || t == null || u.isEmpty()) return null; if (System.currentTimeMillis() - t > (if (key.startsWith("lv:")) CatalogueCachePolicy191.LIVE_LINK_TTL_MILLIS else CatalogueCachePolicy191.LINK_CACHE_TTL_MILLIS)) { playbackLinkCache191.linkCacheUrl.remove(key); playbackLinkCache191.linkCacheTime.remove(key); return null; }; return u; }
 
 internal fun MainSmartCacheScope191.putCachedLink(key: String, url: String) { if (key == null || url == null || url!!.isEmpty()) return; playbackLinkCache191.linkCacheUrl.put(key, url!!); playbackLinkCache191.linkCacheTime.put(key, System.currentTimeMillis()); }
 
@@ -45,7 +46,7 @@ private fun MainSmartCacheScope191.smartCacheRepository(): com.rabie.tv2.domain.
 internal fun MainSmartCacheScope191.loadSmartCache(): Boolean =
     com.rabie.tv2.domain.catalogue.SmartCacheRepository.load191(
         fresh = { stalkerIndexFresh9() }, repository = { smartCacheRepository() },
-        serverId = { sourceRuntime191.activeServerId }, ttlMillis = { SMART_CACHE_TTL },
+        serverId = { sourceRuntime191.activeServerId }, ttlMillis = { CatalogueCachePolicy191.SMART_CACHE_TTL_MILLIS },
         onReadError = { addDebug("SmartCache stream error: " + it.message) },
         onOversized = { addDebug("SmartCache: file too large, deleted") },
         restore = { restoredCache ->
@@ -125,12 +126,12 @@ internal fun MainSmartCacheScope191.saveSmartCacheInternal() {
 internal fun MainSmartCacheScope191.isSmartCacheValid(): Boolean =
     com.rabie.tv2.domain.catalogue.SmartCacheRepository.valid191(
         fresh = { stalkerIndexFresh9() }, repository = { smartCacheRepository() },
-        serverId = { sourceRuntime191.activeServerId }, ttlMillis = { SMART_CACHE_TTL }
+        serverId = { sourceRuntime191.activeServerId }, ttlMillis = { CatalogueCachePolicy191.SMART_CACHE_TTL_MILLIS }
     )
 
 private fun MainSmartCacheScope191.stalkerIndexFresh9(): Boolean =
     com.rabie.tv2.domain.catalogue.SmartCacheRepository.indexFresh191(
         isStalker = { isStalkerServer() },
         readTimestamp = { SettingsFeatureAccess191.readLong(screenPreferences191.settingsPref, "stalker_index_time_" + sourceRuntime191.activeServerId, 0L) },
-        nowMillis = { System.currentTimeMillis() }, ttlMillis = { SMART_CACHE_TTL }
+        nowMillis = { System.currentTimeMillis() }, ttlMillis = { CatalogueCachePolicy191.SMART_CACHE_TTL_MILLIS }
     )
