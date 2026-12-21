@@ -18,7 +18,7 @@ class LiveCatalogueFeature191Test {
     }
 
     @Test fun acceptsLiveKindAndRejectsMovieAndSeriesKinds() {
-        val live = ChannelRecord().apply { g = "News" }
+        val live = ChannelRecord().apply { g = "News"; pid = "root" }
         val movie = ChannelRecord().apply { g = "Movies" }
         val series = ChannelRecord().apply { isF = "1" }
 
