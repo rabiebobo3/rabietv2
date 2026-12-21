@@ -69,7 +69,7 @@ public class ScreenOwnershipCompletion191Test {
         assertFalse(scope.contains("MainActivity"));
     }
     @Test public void navigationAndPagingOwnersHaveNoAndroidOrScreenDependency() throws Exception {
-        for (String path : new String[]{"presentation/catalogue/ScreenNavigationState191.kt", "presentation/catalogue/StalkerScreenState191.kt"}) {
+        for (String path : new String[]{"features/catalogue/presentation/ScreenNavigationState191.kt", "features/catalogue/presentation/StalkerScreenState191.kt"}) {
             String source = read(path);
             assertFalse(source.contains("MainActivity"));
             assertFalse(source.contains("import android."));
