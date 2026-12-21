@@ -29,8 +29,8 @@ import com.rabie.tv2.playback.engine.Media3Preparation191
 import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.features.sources.servers.MainFailover.*
 import com.rabie.tv2.features.sources.xtream.*
-import com.rabie.tv2.presentation.catalogue.CatalogueScreenState
-import com.rabie.tv2.presentation.catalogue.ScreenNavigationState191
+import com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState
+import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
 import com.rabie.tv2.features.player.engine.*
 import com.rabie.tv2.playback.session.*
 import com.rabie.tv2.features.player.watchdog.*
@@ -67,9 +67,9 @@ internal interface MainPlayerScope191Actions {
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal class MainPlayerScope191(
     host: AndroidScreenHost191,
-    private val provide_catalogueScreenState: () -> com.rabie.tv2.presentation.catalogue.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord>,
+    private val provide_catalogueScreenState: () -> com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_freezeGuard191: () -> com.rabie.tv2.domain.playback.FreezeGuard191<androidx.media3.exoplayer.ExoPlayer>,
-    private val provide_navigationState191: () -> com.rabie.tv2.presentation.catalogue.ScreenNavigationState191,
+    private val provide_navigationState191: () -> com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191,
     private val provide_novaLinkFlight9: () -> com.rabie.tv2.domain.sources.LiveLinkFlight,
     private val provide_novaSession191: () -> com.rabie.tv2.playback.session.MainNovaSession191,
     private val provide_playbackLinkCache191: () -> com.rabie.tv2.domain.playback.PlaybackLinkCache191<com.rabie.tv2.domain.model.ChannelRecord>,
@@ -83,9 +83,9 @@ internal class MainPlayerScope191(
     private val provide_uiTasks191: () -> com.rabie.tv2.core.common.ui.tasks.MainUiTasks191,
     private val actions: MainPlayerScope191Actions
 ) : AndroidBindingContext191(host) {
-    internal val catalogueScreenState: com.rabie.tv2.presentation.catalogue.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueScreenState()
+    internal val catalogueScreenState: com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueScreenState()
     internal val freezeGuard191: com.rabie.tv2.domain.playback.FreezeGuard191<androidx.media3.exoplayer.ExoPlayer> get() = provide_freezeGuard191()
-    internal val navigationState191: com.rabie.tv2.presentation.catalogue.ScreenNavigationState191 get() = provide_navigationState191()
+    internal val navigationState191: com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191 get() = provide_navigationState191()
     internal val novaLinkFlight9: com.rabie.tv2.domain.sources.LiveLinkFlight get() = provide_novaLinkFlight9()
     internal val novaSession191: com.rabie.tv2.playback.session.MainNovaSession191 get() = provide_novaSession191()
     internal val playbackLinkCache191: com.rabie.tv2.domain.playback.PlaybackLinkCache191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_playbackLinkCache191()

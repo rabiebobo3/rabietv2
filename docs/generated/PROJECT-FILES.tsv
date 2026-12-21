@@ -41,10 +41,7 @@ app/src/main/java/com/rabie/tv2/features/cast/binding/MainCastScope191.kt	app / 
 app/src/main/java/com/rabie/tv2/features/cast/live/LiveCast142.kt	app / host-composition / cast
 app/src/main/java/com/rabie/tv2/features/cast/service/CastOptionsProvider.kt	app / host-composition / cast
 app/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt	app / host-composition / cast
-app/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt	app / host-composition / cast
-app/src/main/java/com/rabie/tv2/features/cast/ui/CastSessionOwner191.kt	app / host-composition / cast
 app/src/main/java/com/rabie/tv2/features/cast/ui/MainCast.kt	app / host-composition / cast
-app/src/main/java/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191.kt	app / host-composition / catalogue
 app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainBrowseProjection191Scope191.kt	app / host-composition / catalogue
 app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainCatalogueSession158Scope191.kt	app / host-composition / catalogue
 app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainNavigationScope191.kt	app / host-composition / catalogue
@@ -56,7 +53,6 @@ app/src/main/java/com/rabie/tv2/features/catalogue/screen/MainOrder.kt	app / hos
 app/src/main/java/com/rabie/tv2/features/catalogue/screen/MainRefresh.kt	app / host-composition / catalogue
 app/src/main/java/com/rabie/tv2/features/catalogue/screen/MainSmartCache.kt	app / host-composition / catalogue
 app/src/main/java/com/rabie/tv2/features/catalogue/screen/RefreshView156.kt	app / host-composition / catalogue
-app/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt	app / host-composition / catalogue
 app/src/main/java/com/rabie/tv2/features/dlna/binding/MainDlnaScope191.kt	app / host-composition / dlna
 app/src/main/java/com/rabie/tv2/features/dlna/binding/MainMediaHttp187Scope191.kt	app / host-composition / dlna
 app/src/main/java/com/rabie/tv2/features/dlna/binding/MainMovieDlna174Scope191.kt	app / host-composition / dlna
@@ -237,11 +233,6 @@ app/src/main/java/com/rabie/tv2/presentation/adapters/CatalogueSideAdapter191.kt
 app/src/main/java/com/rabie/tv2/presentation/adapters/ManageAdapter191.kt	app / presentation
 app/src/main/java/com/rabie/tv2/presentation/adapters/RowEvents191.kt	app / presentation
 app/src/main/java/com/rabie/tv2/presentation/adapters/UiMutationQueue191.kt	app / presentation
-app/src/main/java/com/rabie/tv2/presentation/catalogue/CatalogueScreenState.kt	app / presentation
-app/src/main/java/com/rabie/tv2/presentation/catalogue/ScreenNavigationState191.kt	app / presentation
-app/src/main/java/com/rabie/tv2/presentation/catalogue/StalkerCategoryPages.kt	app / presentation
-app/src/main/java/com/rabie/tv2/presentation/catalogue/StalkerPageWork.kt	app / presentation
-app/src/main/java/com/rabie/tv2/presentation/catalogue/StalkerScreenState191.kt	app / presentation
 app/src/main/java/com/rabie/tv2/presentation/dialogs/ScreenNavigationDialogs191.kt	app / presentation
 app/src/main/java/com/rabie/tv2/presentation/dialogs/ScreenSettingsDialogs191.kt	app / presentation
 app/src/main/java/com/rabie/tv2/presentation/home/HomeRowRenderer191.kt	app / presentation
@@ -407,6 +398,16 @@ feature/src/main/java/com/rabie/tv2/features/updates/README.md	feature resources
 feature/live/src/main/kotlin/com/rabie/tv2/features/live/LiveCatalogueFeature191.kt	feature / live
 feature/movies/src/main/kotlin/com/rabie/tv2/features/movies/MoviesCatalogueFeature191.kt	feature / movies
 feature/series/src/main/kotlin/com/rabie/tv2/features/series/SeriesCatalogueFeature191.kt	feature / series
+feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191.kt	feature / catalogue
+feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/presentation/CatalogueScreenState.kt	feature / catalogue
+feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/presentation/ScreenNavigationState191.kt	feature / catalogue
+feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/presentation/StalkerCategoryPages.kt	feature / catalogue
+feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/presentation/StalkerPageWork.kt	feature / catalogue
+feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/presentation/StalkerScreenState191.kt	feature / catalogue
+feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt	feature / catalogue
+feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/session/SourceProtocolFeatureSession191.kt	feature / sources
+feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt	feature / cast
+feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/ui/CastSessionOwner191.kt	feature / cast
 feature/player/src/main/java/com/rabie/tv2/features/player/session/PlaybackFeatureSession191.kt	feature / player
 feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadManagerGateway148.kt	feature / downloads
 feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadPreflight148.kt	feature / downloads

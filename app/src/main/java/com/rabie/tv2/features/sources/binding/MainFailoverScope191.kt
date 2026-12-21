@@ -26,7 +26,7 @@ import com.rabie.tv2.features.player.player.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
 import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.features.sources.m3u.*
-import com.rabie.tv2.presentation.catalogue.ScreenNavigationState191
+import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
 import com.rabie.tv2.features.player.engine.*
 import com.rabie.tv2.playback.session.*
 import com.rabie.tv2.features.player.watchdog.*
@@ -63,7 +63,7 @@ internal class MainFailoverScope191(
     host: AndroidScreenHost191,
     private val provide_catalogueRefreshState191: () -> com.rabie.tv2.domain.catalogue.CatalogueRefreshState191,
     private val provide_catalogueStore191: () -> com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord>,
-    private val provide_navigationState191: () -> com.rabie.tv2.presentation.catalogue.ScreenNavigationState191,
+    private val provide_navigationState191: () -> com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191,
     private val provide_novaSession191: () -> com.rabie.tv2.playback.session.NovaSessionAccess191,
     private val provide_playbackResources191: () -> com.rabie.tv2.playback.session.PlaybackResourcesAccess191,
     private val provide_playbackCommands191: () -> com.rabie.tv2.domain.playback.PlaybackCommandOwner191,
@@ -77,7 +77,7 @@ internal class MainFailoverScope191(
 ) : AndroidBindingContext191(host) {
     internal val catalogueRefreshState191: com.rabie.tv2.domain.catalogue.CatalogueRefreshState191 get() = provide_catalogueRefreshState191()
     internal val catalogueStore191: com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueStore191()
-    internal val navigationState191: com.rabie.tv2.presentation.catalogue.ScreenNavigationState191 get() = provide_navigationState191()
+    internal val navigationState191: com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191 get() = provide_navigationState191()
     internal val novaSession191: com.rabie.tv2.playback.session.NovaSessionAccess191 get() = provide_novaSession191()
     internal val playbackResources191: com.rabie.tv2.playback.session.PlaybackResourcesAccess191 get() = provide_playbackResources191()
     internal val playbackCommands191: com.rabie.tv2.domain.playback.PlaybackCommandOwner191 get() = provide_playbackCommands191()

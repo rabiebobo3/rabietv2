@@ -21,7 +21,7 @@ import com.rabie.tv2.domain.sources.SourceRuntime191
 import com.rabie.tv2.features.main.ui.MainUi.*
 import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
-import com.rabie.tv2.presentation.catalogue.ScreenNavigationState191
+import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
 
 /** Only actions required by MainLiveRecovery.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
@@ -44,7 +44,7 @@ internal class MainLiveRecoveryScope191(
     private val provide_freezeGuard191: () -> com.rabie.tv2.domain.playback.FreezeGuard191<androidx.media3.exoplayer.ExoPlayer>,
     private val provide_heartbeatCoordinator191: () -> com.rabie.tv2.domain.playback.Heartbeat191<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_heartbeatTaskOwner191: () -> com.rabie.tv2.domain.playback.HeartbeatTaskOwner191,
-    private val provide_navigationState191: () -> com.rabie.tv2.presentation.catalogue.ScreenNavigationState191,
+    private val provide_navigationState191: () -> com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191,
     private val provide_playbackResources191: () -> com.rabie.tv2.playback.session.MainPlaybackResources191,
     private val provide_recoverySession191: () -> com.rabie.tv2.playback.session.MainRecoverySession191,
     private val provide_recoveryWatch191: () -> com.rabie.tv2.domain.screen.LiveWatch191,
@@ -59,7 +59,7 @@ internal class MainLiveRecoveryScope191(
     internal val freezeGuard191: com.rabie.tv2.domain.playback.FreezeGuard191<androidx.media3.exoplayer.ExoPlayer> get() = provide_freezeGuard191()
     internal val heartbeatCoordinator191: com.rabie.tv2.domain.playback.Heartbeat191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_heartbeatCoordinator191()
     internal val heartbeatTaskOwner191: com.rabie.tv2.domain.playback.HeartbeatTaskOwner191 get() = provide_heartbeatTaskOwner191()
-    internal val navigationState191: com.rabie.tv2.presentation.catalogue.ScreenNavigationState191 get() = provide_navigationState191()
+    internal val navigationState191: com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191 get() = provide_navigationState191()
     internal val playbackResources191: com.rabie.tv2.playback.session.MainPlaybackResources191 get() = provide_playbackResources191()
     internal val recoverySession191: com.rabie.tv2.playback.session.MainRecoverySession191 get() = provide_recoverySession191()
     internal val recoveryWatch191: com.rabie.tv2.domain.screen.LiveWatch191 get() = provide_recoveryWatch191()

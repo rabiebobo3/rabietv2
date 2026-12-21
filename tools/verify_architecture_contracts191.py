@@ -339,10 +339,15 @@ check("tests/unit/features/downloads/kotlin" in read("feature/downloads/build.gr
       (ROOT / "tests/unit/features/downloads/kotlin/com/rabie/tv2/features/downloads/core/OfflineDownloadManagerAdapter148Test.kt").is_file() and
       (ROOT / "tests/unit/features/downloads/kotlin/com/rabie/tv2/OfflineDownloadPreflight148Test.kt").is_file(),
       "downloads feature regression tests must execute from the downloads Gradle module")
-check((feature_root / "catalogue/CatalogueContentDispatch191.kt").is_file(),
-      "shared catalogue must dispatch to the live/movie/series feature owners")
-check((ROOT / "tests/unit/app/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191Test.kt").is_file(),
-      "content dispatch must have route regression tests")
+check((ROOT / "feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191.kt").is_file(),
+      "shared catalogue dispatch must be owned by the catalogue feature module")
+check((ROOT / "tests/unit/features/catalogue/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191Test.kt").is_file(),
+      "catalogue module must own content dispatch regression tests")
+check("project(':feature:catalogue')" in app_gradle and
+      "project(':feature:live')" in read("feature/catalogue/build.gradle") and
+      "project(':feature:movies')" in read("feature/catalogue/build.gradle") and
+      "project(':feature:series')" in read("feature/catalogue/build.gradle"),
+      "catalogue feature must compose live/movie/series owners through inward module dependencies")
 check((ROOT / "tests/integration/app/kotlin/com/rabie/tv2/history/WatchHistoryIntegration191Test.kt").is_file(),
       "cross-layer integration test must exist")
 check("../tests/integration/app/kotlin" in app_gradle,
@@ -382,8 +387,9 @@ required_paths = (
     "domain/src/main/java/com/rabie/tv2/domain/sources/SourceRequestCoordinator191.java",
     "feature/player/src/main/java/com/rabie/tv2/features/player/session/PlaybackFeatureSession191.kt",
     "app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
-    "app/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt",
-    "app/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt",
+    "feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/session/SourceProtocolFeatureSession191.kt",
+    "feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt",
+    "feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt",
     "feature/dlna/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/history/WatchHistory191.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/history/WatchHistoryPersistence191.kt",

@@ -1,0 +1,19 @@
+plugins { id 'org.jetbrains.kotlin.jvm' }
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    kotlinOptions.jvmTarget = '17'
+}
+kotlin.sourceSets.test.kotlin.srcDirs = ['../../tests/unit/features/catalogue/kotlin']
+sourceSets.test.java.srcDirs = ['../../tests/unit/features/catalogue/java']
+
+dependencies {
+    implementation project(':domain')
+    implementation project(':feature:live')
+    implementation project(':feature:movies')
+    implementation project(':feature:series')
+    testImplementation 'junit:junit:4.13.2'
+}

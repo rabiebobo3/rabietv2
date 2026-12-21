@@ -25,7 +25,7 @@ import com.rabie.tv2.features.player.player.MainPlayer.*
 import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.features.sources.servers.MainFailover.*
 import com.rabie.tv2.features.sources.xtream.*
-import com.rabie.tv2.presentation.catalogue.ScreenNavigationState191
+import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
 import com.rabie.tv2.features.favorites.loadFavs
 import com.rabie.tv2.features.favorites.loadWatchHistory
 
@@ -74,7 +74,7 @@ internal interface MainBootstrap191Scope191Actions {
 internal class MainBootstrap191Scope191(
     host: AndroidScreenHost191,
     private val provide_catalogueStore191: () -> com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord>,
-    private val provide_navigationState191: () -> com.rabie.tv2.presentation.catalogue.ScreenNavigationState191,
+    private val provide_navigationState191: () -> com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191,
     private val provide_playbackResources191: () -> com.rabie.tv2.playback.session.PlaybackResourcesAccess191,
     private val provide_screenPreferences191: () -> com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord>,
     private val provide_screenViews191: () -> com.rabie.tv2.presentation.screen.MainViewBindings191,
@@ -85,7 +85,7 @@ internal class MainBootstrap191Scope191(
     private val actions: MainBootstrap191Scope191Actions
 ) : AndroidBindingContext191(host) {
     internal val catalogueStore191: com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueStore191()
-    internal val navigationState191: com.rabie.tv2.presentation.catalogue.ScreenNavigationState191 get() = provide_navigationState191()
+    internal val navigationState191: com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191 get() = provide_navigationState191()
     internal val playbackResources191: com.rabie.tv2.playback.session.PlaybackResourcesAccess191 get() = provide_playbackResources191()
     internal val screenPreferences191: com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_screenPreferences191()
     internal val screenViews191: com.rabie.tv2.presentation.screen.MainViewBindings191 get() = provide_screenViews191()

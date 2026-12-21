@@ -20,7 +20,7 @@ import com.rabie.tv2.features.player.player.MainPlayer.*
 import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.features.sources.m3u.*
 import com.rabie.tv2.presentation.adapters.CatalogueServerAdapter191
-import com.rabie.tv2.presentation.catalogue.ScreenNavigationState191
+import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
 
 /** Only actions required by MainServers.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
@@ -43,7 +43,7 @@ internal interface MainServersScope191Actions {
 internal class MainServersScope191(
     host: AndroidScreenHost191,
     private val provide_catalogueStore191: () -> com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord>,
-    private val provide_navigationState191: () -> com.rabie.tv2.presentation.catalogue.ScreenNavigationState191,
+    private val provide_navigationState191: () -> com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191,
     private val provide_playbackResources191: () -> com.rabie.tv2.playback.session.PlaybackResourcesAccess191,
     private val provide_screenPreferences191: () -> com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord>,
     private val provide_serverScreen191: () -> com.rabie.tv2.features.sources.servers.ServerScreenResources191,
@@ -52,7 +52,7 @@ internal class MainServersScope191(
     private val actions: MainServersScope191Actions
 ) : AndroidBindingContext191(host) {
     internal val catalogueStore191: com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueStore191()
-    internal val navigationState191: com.rabie.tv2.presentation.catalogue.ScreenNavigationState191 get() = provide_navigationState191()
+    internal val navigationState191: com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191 get() = provide_navigationState191()
     internal val playbackResources191: com.rabie.tv2.playback.session.PlaybackResourcesAccess191 get() = provide_playbackResources191()
     internal val screenPreferences191: com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_screenPreferences191()
     internal val serverScreen191: com.rabie.tv2.features.sources.servers.ServerScreenResources191 get() = provide_serverScreen191()

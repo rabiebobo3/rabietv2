@@ -12,7 +12,7 @@ import com.rabie.tv2.domain.model.ServerRecord
 import com.rabie.tv2.domain.sources.SourceRuntime191
 import com.rabie.tv2.features.dlna.control.DlnaControlTransport191
 import com.rabie.tv2.features.dlna.discovery.DlnaDiscovery191
-import com.rabie.tv2.presentation.catalogue.CatalogueScreenState
+import com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState
 
 /** Only actions required by MainDlna.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
@@ -26,7 +26,7 @@ internal interface MainDlnaScope191Actions {
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal class MainDlnaScope191(
     host: AndroidScreenHost191,
-    private val provide_catalogueScreenState: () -> com.rabie.tv2.presentation.catalogue.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord>,
+    private val provide_catalogueScreenState: () -> com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_dlnaControl191: () -> com.rabie.tv2.features.dlna.control.DlnaControlTransport191,
     private val provide_dlnaDiscovery191: () -> com.rabie.tv2.features.dlna.discovery.DlnaDiscovery191,
     private val provide_playbackResources191: () -> com.rabie.tv2.playback.session.PlaybackResourcesAccess191,
@@ -35,7 +35,7 @@ internal class MainDlnaScope191(
     private val provide_sourceRuntime191: () -> com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord>,
     private val actions: MainDlnaScope191Actions
 ) : AndroidBindingContext191(host) {
-    internal val catalogueScreenState: com.rabie.tv2.presentation.catalogue.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueScreenState()
+    internal val catalogueScreenState: com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueScreenState()
     internal val dlnaControl191: com.rabie.tv2.features.dlna.control.DlnaControlTransport191 get() = provide_dlnaControl191()
     internal val dlnaDiscovery191: com.rabie.tv2.features.dlna.discovery.DlnaDiscovery191 get() = provide_dlnaDiscovery191()
     internal val playbackResources191: com.rabie.tv2.playback.session.PlaybackResourcesAccess191 get() = provide_playbackResources191()

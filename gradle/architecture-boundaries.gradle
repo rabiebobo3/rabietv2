@@ -67,7 +67,7 @@ tasks.register('verifyProjectOrganization') {
         def featureOwners = ['main', 'home', 'login', 'updates', 'guide', 'sources', 'catalogue', 'player', 'cast', 'dlna', 'search', 'downloads', 'favorites', 'library', 'live', 'movies', 'series']
         def base = file('../app/src/main/java/com/rabie/tv2')
         def entries = rootProject.file('docs/generated/PROJECT-FILES.tsv').readLines('UTF-8').drop(1).collect { it.split('\t')[0] } as Set
-        ['app', 'data', 'domain', 'core', 'feature', 'feature/live', 'feature/movies', 'feature/series', 'feature/downloads', 'feature/favorites', 'feature/search', 'feature/dlna', 'playback'].each { module ->
+        ['app', 'data', 'domain', 'core', 'feature', 'feature/live', 'feature/movies', 'feature/series', 'feature/catalogue', 'feature/sources', 'feature/cast', 'feature/downloads', 'feature/favorites', 'feature/search', 'feature/dlna', 'playback'].each { module ->
             fileTree(rootProject.file(module + '/src/main')).files.each { f ->
                 def path = rootProject.relativePath(f)
                 if (!entries.contains(path)) throw new GradleException('Uninventoried production file: ' + path + '; update tools/audit_project.py inventory')

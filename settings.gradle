@@ -7,5 +7,5 @@ repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
 repositories { google(); mavenCentral() }
 }
 include ':app', ':core', ':data', ':domain', ':playback'
-include ':feature:live', ':feature:movies', ':feature:series', ':feature:player', ':feature:downloads', ':feature:favorites', ':feature:search', ':feature:dlna'
+include ':feature:live', ':feature:movies', ':feature:series', ':feature:catalogue', ':feature:sources', ':feature:cast', ':feature:player', ':feature:downloads', ':feature:favorites', ':feature:search', ':feature:dlna'
 include ':core:network', ':core:lifecycle'

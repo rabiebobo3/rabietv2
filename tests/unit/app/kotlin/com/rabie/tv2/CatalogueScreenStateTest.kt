@@ -1,6 +1,6 @@
 package com.rabie.tv2
 
-import com.rabie.tv2.presentation.catalogue.CatalogueScreenState;
+import com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState;
 import java.util.Stack;
 import org.junit.Assert.*;
 import org.junit.Test;

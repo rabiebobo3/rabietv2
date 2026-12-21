@@ -10,7 +10,7 @@ def imports(path):
     return re.findall(r'^\s*import\s+([\w.*]+)', text, re.M)
 
 dlna = ROOT / 'feature/dlna/src/main/java/com/rabie/tv2/features/dlna/discovery/DlnaDiscovery191.kt'
-cast = ROOT / 'app/src/main/java/com/rabie/tv2/features/cast/ui/CastSessionOwner191.kt'
+cast = ROOT / 'feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/ui/CastSessionOwner191.kt'
 dlna_imports = imports(dlna)
 cast_imports = imports(cast)
 checks['DLNA discovery has no feature-to-feature imports'] = not any(x.startswith('com.rabie.tv2.features.') for x in dlna_imports)

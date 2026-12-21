@@ -15,8 +15,8 @@ import com.rabie.tv2.di.composition.main.MainScreenComposition191;
 import com.rabie.tv2.core.common.ui.tasks.MainUiTasks191;
 import com.rabie.tv2.domain.sources.*;
 import com.rabie.tv2.features.main.runtime.*;
-import com.rabie.tv2.presentation.catalogue.ScreenNavigationState191;
-import com.rabie.tv2.presentation.catalogue.StalkerScreenState191;
+import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191;
+import com.rabie.tv2.features.catalogue.presentation.StalkerScreenState191;
 
 /** Structural boundary checks; not a substitute for device acceptance. */
 public class ScreenOwnershipCompletion191Test {

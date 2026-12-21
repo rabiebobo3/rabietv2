@@ -3,7 +3,7 @@
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 def read(p): return (ROOT / p).read_text(encoding='utf-8')
-owner = read('app/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt')
+owner = read('feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt')
 composition = read('app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt')
 checks = {
  'Cast feature session owns its SDK adapter': 'val sdk = CastSessionOwner191()' in owner and 'fun close() = sdk.close()' in owner,
