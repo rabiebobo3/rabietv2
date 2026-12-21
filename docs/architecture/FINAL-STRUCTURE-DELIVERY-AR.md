@@ -10,7 +10,7 @@
 - الأساس: `:core`, `:core:network`, `:core:lifecycle`
 - المجال والبيانات: `:domain`, `:data`
 - التشغيل: `:playback`
-- الميزات ذات وحدات Gradle: `:feature:live`, `:feature:movies`, `:feature:series`, `:feature:catalogue`, `:feature:sources`, `:feature:cast`, `:feature:player`, `:feature:favorites`, `:feature:search`, `:feature:downloads`, و`:feature:dlna`.
+- الميزات ذات وحدات Gradle: `:feature:live`, `:feature:movies`, `:feature:series`, `:feature:guide`, `:feature:catalogue`, `:feature:sources`, `:feature:cast`, `:feature:player`, `:feature:favorites`, `:feature:search`, `:feature:downloads`, و`:feature:dlna`.
 
 ## ما تغيّر في هذه المتابعة
 
@@ -20,9 +20,10 @@
 4. أُنشئت `:core:lifecycle` لعقود مضيف Android العامة التي تستخدمها طبقة العرض والتركيب. بقيت محولات Activity والـContext المرتبطة مباشرة بمضيف التطبيق في App.
 5. أُنشئت `:core:network` لسياسة تطبيع مهلات الشبكة، وربطت بها أداة فحص الوصول HTTP في Data. لا تنقل هذه السياسة تنفيذ Volley أو بروتوكولات M3U/Xtream/Stalker خارج مالكها في Data.
 6. أُضيف حارس Gradle `verifyFinalModuleLayout191` لمنع رجوع مصدر Playback إلى source set الخاص بـApp، والتحقق من ملكية player/network/lifecycle والاختبارات.
-7. حُدّثت جردات المشروع وحواجز التحقق لتشمل الوحدات الجديدة. جرد المصدر الحالي يعيّن 629 ملف إنتاج/مورد، ولا توجد ملفات إنتاج متبقية في جذر `feature/src/main` القديم.
+7. حُدّثت جردات المشروع وحواجز التحقق لتشمل الوحدات الجديدة. جرد المصدر الحالي يعيّن 630 ملف إنتاج/مورد، ولا توجد ملفات إنتاج متبقية في جذر `feature/src/main` القديم.
 8. نُقلت حالة الفهرس والعرض والـdispatch الخاصة بـCatalogue إلى `:feature:catalogue`، وتُنقل اختبارات dispatch والملكية معه؛ تبقى موائمات Activity وواجهات binding في App.
 9. أُنشئت `:feature:sources` لملكية حالة البروتوكولات وتفعيل المصدر، وأُبقيت طوابير Volley وحوارات Android في موائمات App. ونُقل مالك جلسة Cast SDK وجلسة الميزة إلى `:feature:cast`، مع إبقاء جسور الشاشة والخدمة ضمن App.
+10. أُنشئت `:feature:guide` كمالك Android UI لصفّ مباريات Guide المشترك، ونُقل إليه `PremiumMatchRow152` ومورده؛ يعتمد على Domain للتنسيق فقط، ويُركّبه App دون ربط الميزة بموارد المضيف.
 
 ## حدود المطابقة
 

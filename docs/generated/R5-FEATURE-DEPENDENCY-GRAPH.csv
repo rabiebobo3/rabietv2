@@ -119,15 +119,13 @@ app-host:favorites,playback,3,app/src/main/java/com/rabie/tv2/features/favorites
 app-host:favorites,presentation,3,app/src/main/java/com/rabie/tv2/features/favorites/binding/MainPersonalLibrary191Scope191.kt,MainViewBindings191,app/src/main/java/com/rabie/tv2/presentation/screen/MainViewBindings191.kt
 app-host:guide,core,23,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt,SettingsFeatureAccess191,core/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt
 app-host:guide,core,23,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt,Diag,core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java
-app-host:guide,domain,15,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt,MatchPolicy153,domain/src/main/java/com/rabie/tv2/domain/guide/MatchPolicy153.java
-app-host:guide,domain,15,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt,PrayerTimes191,domain/src/main/kotlin/com/rabie/tv2/domain/guide/PrayerTimes191.kt
-app-host:guide,domain,15,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt,SettingValue191,domain/src/main/kotlin/com/rabie/tv2/domain/settings/SettingsFeatureSession191.kt
-app-host:guide,domain,15,app/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt,MatchRowFormatter191,domain/src/main/kotlin/com/rabie/tv2/domain/guide/MatchRowFormatter191.kt
+app-host:guide,domain,12,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt,MatchPolicy153,domain/src/main/java/com/rabie/tv2/domain/guide/MatchPolicy153.java
+app-host:guide,domain,12,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt,PrayerTimes191,domain/src/main/kotlin/com/rabie/tv2/domain/guide/PrayerTimes191.kt
+app-host:guide,domain,12,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt,SettingValue191,domain/src/main/kotlin/com/rabie/tv2/domain/settings/SettingsFeatureSession191.kt
 app-host:home,app-host:downloads,2,app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt,OfflineDownloads148,app/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloads148.kt
-app-host:home,app-host:guide,44,app/src/main/java/com/rabie/tv2/features/home/HomeChrome191.kt,PrayerManager,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt
-app-host:home,app-host:guide,44,app/src/main/java/com/rabie/tv2/features/home/HomeMatches191.kt,PrayerManager,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt
-app-host:home,app-host:guide,44,app/src/main/java/com/rabie/tv2/features/home/HomeMatches191.kt,PremiumMatchRow152,app/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt
-app-host:home,app-host:guide,44,app/src/main/java/com/rabie/tv2/features/home/HomePrayer191.kt,PrayerManager,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt
+app-host:home,app-host:guide,42,app/src/main/java/com/rabie/tv2/features/home/HomeChrome191.kt,PrayerManager,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt
+app-host:home,app-host:guide,42,app/src/main/java/com/rabie/tv2/features/home/HomeMatches191.kt,PrayerManager,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt
+app-host:home,app-host:guide,42,app/src/main/java/com/rabie/tv2/features/home/HomePrayer191.kt,PrayerManager,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt
 app-host:home,app-host:main,4,app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt,MainActivity,app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt
 app-host:home,app-host:main,4,app/src/main/java/com/rabie/tv2/features/home/HomeRows191.kt,MainActivity,app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt
 app-host:home,app-host:updates,4,app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt,HomeUpdateBinding191,app/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt
@@ -153,6 +151,7 @@ app-host:home,domain,25,app/src/main/java/com/rabie/tv2/features/home/HomeAccoun
 app-host:home,domain,25,app/src/main/java/com/rabie/tv2/features/home/HomeMatches191.kt,MatchPolicy153,domain/src/main/java/com/rabie/tv2/domain/guide/MatchPolicy153.java
 app-host:home,domain,25,app/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt,SettingValue191,domain/src/main/kotlin/com/rabie/tv2/domain/settings/SettingsFeatureSession191.kt
 app-host:home,domain,25,app/src/main/java/com/rabie/tv2/features/home/HomeRows191.kt,HomeRowsPolicy191,domain/src/main/kotlin/com/rabie/tv2/domain/home/HomeRowsPolicy191.kt
+app-host:home,feature:guide,2,app/src/main/java/com/rabie/tv2/features/home/HomeMatches191.kt,PremiumMatchRow152,feature/guide/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt
 app-host:home,navigation,2,app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt,ExitConfirm154,app/src/main/java/com/rabie/tv2/navigation/ExitConfirm154.kt
 app-host:home,presentation,2,app/src/main/java/com/rabie/tv2/features/home/HomeRows191.kt,HomeRowRenderer191,app/src/main/java/com/rabie/tv2/presentation/home/HomeRowRenderer191.kt
 app-host:login,app-host:downloads,2,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,OfflineDownloads148,app/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloads148.kt
@@ -495,6 +494,7 @@ feature:dlna,domain,24,feature/dlna/src/main/java/com/rabie/tv2/features/dlna/co
 feature:dlna,domain,24,feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaSend191.kt,DlnaSendPolicy191,domain/src/main/kotlin/com/rabie/tv2/domain/dlna/DlnaSendPolicy191.kt
 feature:dlna,domain,24,feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaSoap163.java,DlnaSoapPolicy191,domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaSoapPolicy191.java
 feature:dlna,domain,24,feature/dlna/src/main/java/com/rabie/tv2/features/dlna/live/DlnaLiveStream191.kt,DlnaHlsPlaylistPolicy191,domain/src/main/kotlin/com/rabie/tv2/domain/dlna/DlnaHlsPlaylistPolicy191.kt
+feature:guide,domain,3,feature/guide/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt,MatchRowFormatter191,domain/src/main/kotlin/com/rabie/tv2/domain/guide/MatchRowFormatter191.kt
 navigation,app-root,2,app/src/main/java/com/rabie/tv2/navigation/ExitConfirm154.kt,PremiumDialogBuilder152,app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt
 playback,domain,35,playback/src/main/java/com/rabie/tv2/playback/session/MainNovaSession191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
 playback,domain,35,playback/src/main/java/com/rabie/tv2/playback/session/MainNovaSession191.kt,PlaybackPlayerOwner191,domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackPlayerOwner191.kt

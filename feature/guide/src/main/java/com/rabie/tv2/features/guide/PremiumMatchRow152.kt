@@ -6,8 +6,7 @@ import android.graphics.Typeface
 import android.view.Gravity
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.core.content.ContextCompat
-import com.rabie.tv2.R
+import com.rabie.tv2.feature.guide.R
 import com.rabie.tv2.domain.guide.MatchRowFormatter191
 
 /** Presentation only. Receives the existing schedule values without fetching or inventing data. */
@@ -17,7 +16,7 @@ object PremiumMatchRow152 {
         val row = LinearLayout(c).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            background = ContextCompat.getDrawable(c, R.drawable.premium_tile152)
+            background = c.getDrawable(R.drawable.premium_tile152)
             setPadding(dp(c, 12), dp(c, 12), dp(c, 12), dp(c, 12))
             layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(c, 6); bottomMargin = dp(c, 4) }
             minimumHeight = dp(c, 66)

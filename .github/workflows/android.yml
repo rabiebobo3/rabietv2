@@ -182,7 +182,7 @@ jobs:
         id: unit_tests
         run: |
           set -o pipefail
-          ./gradlew -PciStandalone=true :domain:check :core:testDebugUnitTest :core:network:test :core:lifecycle:testDebugUnitTest :data:check :feature:live:check :feature:movies:check :feature:series:check :feature:catalogue:check :feature:sources:check :feature:cast:testDebugUnitTest :feature:player:testDebugUnitTest :feature:dlna:testDebugUnitTest :feature:downloads:testDebugUnitTest :feature:favorites:testDebugUnitTest :feature:search:check :playback:testDebugUnitTest :app:testDebugUnitTest :app:testReleaseUnitTest --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$RUNNER_TEMP/gradle-unit-tests.log"
+          ./gradlew -PciStandalone=true :domain:check :core:testDebugUnitTest :core:network:test :core:lifecycle:testDebugUnitTest :data:check :feature:live:check :feature:movies:check :feature:series:check :feature:guide:check :feature:catalogue:check :feature:sources:check :feature:cast:testDebugUnitTest :feature:player:testDebugUnitTest :feature:dlna:testDebugUnitTest :feature:downloads:testDebugUnitTest :feature:favorites:testDebugUnitTest :feature:search:check :playback:testDebugUnitTest :app:testDebugUnitTest :app:testReleaseUnitTest --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$RUNNER_TEMP/gradle-unit-tests.log"
 
       - name: Report unit test failure excerpt
         if: ${{ failure() && steps.unit_tests.outcome == 'failure' }}

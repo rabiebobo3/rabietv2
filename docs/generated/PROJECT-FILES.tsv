@@ -81,7 +81,6 @@ app/src/main/java/com/rabie/tv2/features/favorites/PersonalLibraryComposition191
 app/src/main/java/com/rabie/tv2/features/favorites/binding/MainPersonalLibrary191Scope191.kt	app / host-composition / favorites
 app/src/main/java/com/rabie/tv2/features/favorites/binding/PersonalLibraryComposition191Scope191.kt	app / host-composition / favorites
 app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt	app / host-composition / guide
-app/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt	app / host-composition / guide
 app/src/main/java/com/rabie/tv2/features/home/HomeAccount191.kt	app / host-composition / home
 app/src/main/java/com/rabie/tv2/features/home/HomeAccountGateway191.kt	app / host-composition / home
 app/src/main/java/com/rabie/tv2/features/home/HomeActivity.kt	app / host-composition / home
@@ -304,7 +303,6 @@ app/tv/res/drawable/premium_focus152.xml	app resources/configuration
 app/tv/res/drawable/premium_gold152.xml	app resources/configuration
 app/tv/res/drawable/premium_input152.xml	app resources/configuration
 app/tv/res/drawable/premium_input_states152.xml	app resources/configuration
-app/tv/res/drawable/premium_tile152.xml	app resources/configuration
 app/tv/res/drawable/r_monochrome154.xml	app resources/configuration
 app/tv/res/drawable/round_btn.xml	app resources/configuration
 app/tv/res/drawable/round_btn_orange.xml	app resources/configuration
@@ -398,6 +396,9 @@ feature/src/main/java/com/rabie/tv2/features/updates/README.md	feature resources
 feature/live/src/main/kotlin/com/rabie/tv2/features/live/LiveCatalogueFeature191.kt	feature / live
 feature/movies/src/main/kotlin/com/rabie/tv2/features/movies/MoviesCatalogueFeature191.kt	feature / movies
 feature/series/src/main/kotlin/com/rabie/tv2/features/series/SeriesCatalogueFeature191.kt	feature / series
+feature/guide/src/main/AndroidManifest.xml	feature resources/configuration
+feature/guide/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt	feature / guide
+feature/guide/src/main/res/drawable/premium_tile152.xml	feature resources/configuration
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/presentation/CatalogueScreenState.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/presentation/ScreenNavigationState191.kt	feature / catalogue
