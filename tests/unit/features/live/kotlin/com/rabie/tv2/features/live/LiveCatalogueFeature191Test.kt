@@ -10,7 +10,7 @@ import org.junit.Test
 class LiveCatalogueFeature191Test {
     @Test fun ownsLivePartitionAndPreservesItsReference() {
         val store = CatalogueStore191<ChannelRecord>()
-        val live = ChannelRecord().apply { g = "Sports" }
+        val live = ChannelRecord().apply { g = "Sports"; pid = "root" }
         store.live["Sport"] = mutableListOf(live)
 
         assertSame(store.live, LiveCatalogueFeature191.groups(store))
