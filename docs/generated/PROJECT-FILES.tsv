@@ -126,7 +126,6 @@ app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiSidePanel191.kt	ap
 app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiSystem191.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiWidgets191.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiZap191.kt	app / host-composition / main
-app/src/main/java/com/rabie/tv2/features/main/util/MainStatics.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/util/MainUtils.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/player/binding/MainFreezeGuard191Scope191.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/player/binding/MainHeartbeat191Scope191.kt	app / host-composition / player
@@ -417,6 +416,7 @@ feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDow
 feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineRecordStore148.kt	feature / downloads
 feature/favorites/src/main/java/com/rabie/tv2/features/favorites/storage/PersonalLibraryPreferences191.kt	feature / favorites
 feature/settings/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt	feature / host-adapters
+feature/settings/src/main/kotlin/com/rabie/tv2/features/settings/KidsModeDefaults191.kt	feature / settings
 feature/search/src/main/kotlin/com/rabie/tv2/features/search/SearchFeatureCoordinator191.kt	feature / search
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControl161.java	feature / dlna
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControlTransport191.java	feature / dlna

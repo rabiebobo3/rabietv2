@@ -46,6 +46,10 @@ import com.rabie.tv2.features.sources.xtream.*
 import com.rabie.tv2.features.favorites.loadFavs
 import com.rabie.tv2.features.favorites.loadWatchHistory
 
+private object MainBootstrapSession191 {
+    var splashShown = false
+}
+
 /** Android startup effects; statement bodies retain their original order and catch boundaries. */
 internal fun MainBootstrap191Scope191.createBootstrap191(): ScreenBootstrap191 {
 val screen = this
@@ -115,7 +119,7 @@ override fun floating() { with(screen) { initFloatingPermanent();
  } }
 override fun remoteFocus() { with(screen) { setupRemoteControl();
  } }
-override fun splash() { with(screen) { if (SESSION_SPLASH_SHOWN || WELCOME_SHOWN) {
+override fun splash() { with(screen) { if (MainBootstrapSession191.splashShown || WELCOME_SHOWN) {
 if (screenViews191.ready_splash) screenViews191.splash.setVisibility(View.GONE);
 if (screenViews191.ready_mainUI) screenViews191.mainUI.setVisibility(View.VISIBLE);
 } else {
@@ -126,7 +130,7 @@ if (!isFinishing && !isDestroyed) {
     screenViews191.splash.animate().alpha(0f).setDuration(180).withEndAction { screenViews191.splash.visibility = View.GONE }.start()
 }
 }
-SESSION_SPLASH_SHOWN = true;
+MainBootstrapSession191.splashShown = true;
 }
  } }
 override fun homeIntent() { with(screen) { handleHomeIntent();

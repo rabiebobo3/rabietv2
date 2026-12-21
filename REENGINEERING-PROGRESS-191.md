@@ -604,3 +604,10 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Preserved existing values (catalogue 6h, link 2h, live link 5m, Xtream 5m); removed the unused `SMART_CACHE_KEY` global. Production callers now read the owning feature policy objects.
 - Added JVM unit tests for these defaults. Integrated static verification PASS (101 Python audit/guard tools); architecture contracts PASS (187 checks); Gradle graph remains 24 modules / 52 edges / 0 cycles. Project inventory now assigns 641 production files/resources with no unknown owners.
 - Android/Gradle test and build validation for this increment is pending CI.
+
+## Continuation 110 — Remove Main's last shared statics
+
+- Moved the legacy Kids Mode default PIN into the Settings feature and added a regression test preserving `1234`.
+- Moved the once-per-process splash flag from `MainStatics.kt` into a private Main bootstrap session owner, preserving its prior lifetime and behavior.
+- Removed `MainStatics.kt` after confirming both globals had no other production callers; there are no remaining `KIDS_PIN` or `SESSION_SPLASH_SHOWN` references.
+- Integrated static verification PASS (101 Python audit/guard tools); architecture contracts PASS (187 checks); Gradle graph remains 24 modules / 52 edges / 0 cycles. Gradle/Android CI validation for this increment is pending.

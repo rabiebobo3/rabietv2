@@ -1,5 +1,5 @@
 package com.rabie.tv2.features.main.ui
-import com.rabie.tv2.features.main.util.KIDS_PIN
+import com.rabie.tv2.features.settings.KidsModeDefaults191
 
 import com.rabie.tv2.features.main.binding.MainSettingsDialogEvents191Scope191
 
@@ -22,7 +22,7 @@ internal fun MainSettingsDialogEvents191Scope191.settingsDialogs191(): ScreenSet
     return ScreenSettingsDialogs191(screen, object : SettingsDialogEvents191 {
         override val isKidsMode get() = screen.navigationState191.isKidsMode
         override val isCasting get() = screen.castOwner191.casting
-        override val kidsPin get() = KIDS_PIN
+        override val kidsPin get() = KidsModeDefaults191.DEFAULT_PIN
         override fun select(which: Int) { with(screen) {
 
 if (which == 0) { try { var ih: android.content.Intent = android.content.Intent(this, com.rabie.tv2.features.home.HomeActivity::class.java); ih.putExtra("open_rows_picker", true); ih.addFlags(android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP); startActivity(ih); } catch (eH: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eH) } }
