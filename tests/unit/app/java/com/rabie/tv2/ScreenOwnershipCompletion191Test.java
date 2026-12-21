@@ -21,7 +21,7 @@ import com.rabie.tv2.features.catalogue.presentation.StalkerScreenState191;
 /** Structural boundary checks; not a substitute for device acceptance. */
 public class ScreenOwnershipCompletion191Test {
     private String read(String name) throws Exception {
-        for (String root : new String[]{"../feature/src/main/java/com/rabie/tv2/", "feature/src/main/java/com/rabie/tv2/", "../app/src/main/java/com/rabie/tv2/", "app/src/main/java/com/rabie/tv2/", "../core/src/main/java/com/rabie/tv2/", "core/src/main/java/com/rabie/tv2/", "../playback/src/main/java/com/rabie/tv2/", "playback/src/main/java/com/rabie/tv2/", "src/main/java/com/rabie/tv2/"}) {
+        for (String root : new String[]{"../feature/src/main/java/com/rabie/tv2/", "feature/src/main/java/com/rabie/tv2/", "../feature/catalogue/src/main/kotlin/com/rabie/tv2/", "feature/catalogue/src/main/kotlin/com/rabie/tv2/", "../app/src/main/java/com/rabie/tv2/", "app/src/main/java/com/rabie/tv2/", "../core/src/main/java/com/rabie/tv2/", "core/src/main/java/com/rabie/tv2/", "../playback/src/main/java/com/rabie/tv2/", "playback/src/main/java/com/rabie/tv2/", "src/main/java/com/rabie/tv2/"}) {
             Path candidate = Path.of(root + name);
             if (Files.isRegularFile(candidate)) return new String(Files.readAllBytes(candidate), java.nio.charset.StandardCharsets.UTF_8);
         }
