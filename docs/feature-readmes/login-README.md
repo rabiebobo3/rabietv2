@@ -2,8 +2,6 @@
 
 - `LoginActivity.kt` — نقطة الدخول
 - `LoginPresentation191.kt` — العرض
-- `LoginAuthController191.kt`، `LoginAuthProviders191.kt` — تدفّق المصادقة ومزوّدوها
-- `LoginPreferences191.kt` — مالك ملف تفضيلات الجلسة الوحيد
-- `LoginNotifications191.kt` — الإشعارات
-
-> ملاحظة: ملفات هذه الميزة تعلن الحزمة `com.rabie.tv2` رغم وجودها في هذا المجلد (انظر `docs/architecture/STRUCTURE-REVIEW-R6-AR.md`، البند 1).
+- `LoginAuthController191.kt`، `LoginAuthProviders191.kt` — تدفّق المصادقة ومزوّدوها (ما يزالان ضمن App لارتباطهما بتكامل Firebase ومضيف التطبيق).
+- `:feature:login` يملك `LoginPreferences191` وملف `fb_session`؛ اختبارات القراءة والحفظ والمسح في الوحدة.
+- Activity والعرض والإشعارات المرتبطة بمضيف Android ما تزال ضمن `:app`.

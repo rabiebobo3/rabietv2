@@ -43,7 +43,7 @@ def audit():
         if area == 'core':
             source_roots.extend(ROOT / 'core' / name / 'src/main' for name in ('network', 'lifecycle'))
         if area == 'feature':
-            source_roots.extend(ROOT / 'feature' / name / 'src/main' for name in ('live', 'movies', 'series', 'guide', 'catalogue', 'sources', 'cast', 'player', 'downloads', 'favorites', 'search', 'dlna'))
+            source_roots.extend(ROOT / 'feature' / name / 'src/main' for name in ('live', 'movies', 'series', 'home', 'login', 'guide', 'catalogue', 'sources', 'cast', 'player', 'downloads', 'favorites', 'search', 'dlna'))
         if area == 'app':
             source_roots.append(ROOT / 'app/tv')
         for source_root in source_roots:

@@ -96,6 +96,8 @@ dependencies {
     implementation project(':feature:live')
     implementation project(':feature:movies')
     implementation project(':feature:series')
+    implementation project(':feature:home')
+    implementation project(':feature:login')
     implementation project(':feature:guide')
     implementation project(':feature:catalogue')
     implementation project(':feature:sources')

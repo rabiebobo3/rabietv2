@@ -34,6 +34,8 @@ cd "$ROOT"
   :feature:live:check \
   :feature:movies:check \
   :feature:series:check \
+  :feature:home:testDebugUnitTest \
+  :feature:login:testDebugUnitTest \
   :feature:guide:check \
   :feature:player:testDebugUnitTest \
   :feature:dlna:testDebugUnitTest \

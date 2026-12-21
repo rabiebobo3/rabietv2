@@ -24,7 +24,6 @@ import com.rabie.tv2.features.home.HomeAccount191
 import com.rabie.tv2.features.home.HomeChrome191
 import com.rabie.tv2.features.home.HomeMatches191
 import com.rabie.tv2.features.home.HomePrayer191
-import com.rabie.tv2.features.home.HomePreferences191
 import com.rabie.tv2.features.home.HomeRows191
 import com.rabie.tv2.features.login.*
 import com.rabie.tv2.features.login.LoginAuthController191
@@ -90,13 +89,7 @@ class AuthUpdateSeparation191Test {
     }
 
     @Test fun homeOwnersAreSeparatedAndPreferPreferencesWallet() {
-        val context = RuntimeEnvironment.getApplication()
-        val wallet = HomePreferences191(context)
-        wallet.clearPicks(); wallet.useDefaultBackground()
-        assertEquals(0, wallet.background())
-        assertTrue(wallet.savedPicks().isEmpty())
-        assertTrue(wallet.summaryFile().name == "home_summary.json")
-        // Owners are distinct classes with a single screen dependency, not one 679-line file.
+        // Home presentation owners are distinct classes with screen-scoped responsibilities, not one 679-line file.
         val owners = listOf(HomeChrome191::class.java, HomePrayer191::class.java, HomeMatches191::class.java, HomeRows191::class.java, HomeAccount191::class.java)
         assertEquals(5, owners.toSet().size)
     }

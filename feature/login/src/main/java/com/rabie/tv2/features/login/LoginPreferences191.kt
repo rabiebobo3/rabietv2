@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 
 /** Single owner of the login/session preference file; the screen never opens it itself. */
-internal class LoginPreferences191(context: Context) {
+class LoginPreferences191(context: Context) {
     val store: SharedPreferences = context.getSharedPreferences("fb_session", Context.MODE_PRIVATE)
     fun hasSession(): Boolean = store.getBoolean("logged_in", false)
     fun username(): String = store.getString("username", "") ?: ""

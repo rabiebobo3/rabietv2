@@ -51,7 +51,7 @@ check('"package_name": "com.rabie.tv2"' in firebase_example,
 
 # 2) Gradle modules and one-way dependency direction.
 settings = read("settings.gradle")
-for module in ("':app'", "':core'", "':core:network'", "':core:lifecycle'", "':data'", "':domain'", "':playback'", "':feature:live'", "':feature:movies'", "':feature:series'", "':feature:guide'", "':feature:player'", "':feature:downloads'", "':feature:favorites'", "':feature:search'", "':feature:dlna'"):
+for module in ("':app'", "':core'", "':core:network'", "':core:lifecycle'", "':data'", "':domain'", "':playback'", "':feature:live'", "':feature:movies'", "':feature:series'", "':feature:home'", "':feature:login'", "':feature:guide'", "':feature:player'", "':feature:downloads'", "':feature:favorites'", "':feature:search'", "':feature:dlna'"):
     check(module in settings, f"required Gradle module missing: {module}")
 guide_gradle = read("feature/guide/build.gradle")
 guide_widget = ROOT / "feature/guide/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt"
@@ -60,6 +60,20 @@ check("implementation project(':domain')" in guide_gradle and
       "com.rabie.tv2.feature.guide.R.drawable.premium_tile152" in read("app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt") and
       not (ROOT / "app/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt").exists(),
       "Guide presentation owner and its inward Domain dependency must be composed by App")
+home_owner = ROOT / "feature/home/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt"
+login_owner = ROOT / "feature/login/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt"
+check("implementation project(':feature:home')" in app_gradle and
+      "implementation project(':core')" in read("feature/home/build.gradle") and
+      "implementation project(':domain')" in read("feature/home/build.gradle") and
+      "tests/unit/features/home/kotlin" in read("feature/home/build.gradle") and home_owner.is_file() and
+      (ROOT / "tests/unit/features/home/kotlin/com/rabie/tv2/features/home/HomePreferences191Test.kt").is_file() and
+      not (ROOT / "app/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt").exists(),
+      "Home preferences and account snapshot must be owned/tested in :feature:home")
+check("implementation project(':feature:login')" in app_gradle and
+      "tests/unit/features/login/kotlin" in read("feature/login/build.gradle") and login_owner.is_file() and
+      (ROOT / "tests/unit/features/login/kotlin/com/rabie/tv2/features/login/LoginPreferences191Test.kt").is_file() and
+      not (ROOT / "app/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt").exists(),
+      "Login session preferences must be owned/tested in :feature:login")
 check("implementation project(':domain')" in read("data/build.gradle") and
       "implementation project(':core:network')" in read("data/build.gradle"),
       "Data must depend inward on Domain and the shared Core Network policy")
@@ -169,7 +183,7 @@ for path in (
 
 # Android minSdk is 23; java.util.function is not available until API 24 without core-library desugaring.
 all_production_sources = [
-    p for root in ("app/src/main", "core/src/main", "core/network/src/main", "core/lifecycle/src/main", "data/src/main", "domain/src/main", "feature/src/main", "feature/guide/src/main", "feature/player/src/main", "feature/dlna/src/main", "playback/src/main")
+    p for root in ("app/src/main", "core/src/main", "core/network/src/main", "core/lifecycle/src/main", "data/src/main", "domain/src/main", "feature/src/main", "feature/home/src/main", "feature/login/src/main", "feature/guide/src/main", "feature/player/src/main", "feature/dlna/src/main", "playback/src/main")
     for p in sources_under(root)
 ]
 for source in all_production_sources:
@@ -259,7 +273,7 @@ app_adapter_allowlist = {
     "app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
 }
 actual_data_references: set[str] = set()
-source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "core/network/src/main/kotlin/com/rabie/tv2", "core/lifecycle/src/main/java/com/rabie/tv2", "feature/guide/src/main/java/com/rabie/tv2", "feature/player/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
+source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "core/network/src/main/kotlin/com/rabie/tv2", "core/lifecycle/src/main/java/com/rabie/tv2", "feature/guide/src/main/java/com/rabie/tv2", "feature/home/src/main/java/com/rabie/tv2", "feature/login/src/main/java/com/rabie/tv2", "feature/player/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
 for root in source_roots:
     for source in sources_under(root):
         rel = source.relative_to(ROOT).as_posix()

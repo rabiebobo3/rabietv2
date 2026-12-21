@@ -88,14 +88,12 @@ app/src/main/java/com/rabie/tv2/features/home/HomeBackgroundAccess191.kt	app / h
 app/src/main/java/com/rabie/tv2/features/home/HomeChrome191.kt	app / host-composition / home
 app/src/main/java/com/rabie/tv2/features/home/HomeMatches191.kt	app / host-composition / home
 app/src/main/java/com/rabie/tv2/features/home/HomePrayer191.kt	app / host-composition / home
-app/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt	app / host-composition / home
 app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt	app / host-composition / home
 app/src/main/java/com/rabie/tv2/features/home/HomeRows191.kt	app / host-composition / home
 app/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/login/LoginAuthProviders191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/login/LoginNotifications191.kt	app / host-composition / login
-app/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/README.md	app resources/configuration
@@ -396,6 +394,10 @@ feature/src/main/java/com/rabie/tv2/features/updates/README.md	feature resources
 feature/live/src/main/kotlin/com/rabie/tv2/features/live/LiveCatalogueFeature191.kt	feature / live
 feature/movies/src/main/kotlin/com/rabie/tv2/features/movies/MoviesCatalogueFeature191.kt	feature / movies
 feature/series/src/main/kotlin/com/rabie/tv2/features/series/SeriesCatalogueFeature191.kt	feature / series
+feature/home/src/main/AndroidManifest.xml	feature resources/configuration
+feature/home/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt	feature / home
+feature/login/src/main/AndroidManifest.xml	feature resources/configuration
+feature/login/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt	feature / login
 feature/guide/src/main/AndroidManifest.xml	feature resources/configuration
 feature/guide/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt	feature / guide
 feature/guide/src/main/res/drawable/premium_tile152.xml	feature resources/configuration
