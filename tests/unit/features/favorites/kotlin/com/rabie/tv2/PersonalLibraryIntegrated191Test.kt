@@ -4,6 +4,7 @@ import android.content.SharedPreferences;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.rabie.tv2.features.favorites.storage.PersonalLibraryPreferences191;
+import com.rabie.tv2.data.repositories.favorites.SharedPreferencesPersonalLibraryStore191;
 import com.rabie.tv2.domain.favorites.PersonalLibrary191;
 import com.rabie.tv2.domain.model.ChannelRecord;
 import java.lang.reflect.Proxy;
@@ -48,7 +49,7 @@ class PersonalLibraryIntegrated191Test {
   val library=PersonalLibrary191({ChannelRecord()},{repo.saveFavs()},{repo.saveWatchHistory()},{123456789L})
   val oldSettings=MemoryPreferences191();val oldFav=MemoryPreferences191()
   val old=FrozenPersonalLibrary191(oldSettings.pref,oldFav.pref)
-  init { repo=PersonalLibraryPreferences191(library,{settings.pref},{fav.pref},object:TypeToken<List<ChannelRecord>>(){}.type) }
+  init { repo=PersonalLibraryPreferences191(library, SharedPreferencesPersonalLibraryStore191({settings.pref},{fav.pref},object:TypeToken<List<ChannelRecord>>(){}.type)) }
   fun check() {
    assertEquals(json191(old.favList),json191(library.favList));assertEquals(json191(old.watchHistory),json191(library.watchHistory));assertEquals(json191(old.deletedItems),json191(library.deletedItems));assertEquals(old.deletedGroups,library.deletedGroups)
    assertEquals(oldSettings.values,settings.values);assertEquals(oldFav.values,fav.values);assertEquals(oldSettings.events,settings.events);assertEquals(oldFav.events,fav.events)
@@ -83,6 +84,14 @@ class PersonalLibraryIntegrated191Test {
    assertEquals(outcome191{when(which){0->r.old.loadFavs();1->r.old.loadWatchHistory();else->r.old.loadDeletedItems()}},outcome191{when(which){0->r.repo.loadFavs();1->r.repo.loadWatchHistory();else->r.repo.loadDeletedItems()}});r.check()
   }
  }
+ @Test fun explicitNullPreferenceValuesRetainLegacyParsingFailures() {
+  for(which in 1..3) {
+   val r=Rig();val key=when(which){1->"watch_history";2->"deleted_items";else->"deleted_groups"}
+   r.settings.values[key]=null;r.oldSettings.values[key]=null
+   assertEquals(outcome191{when(which){1->r.old.loadWatchHistory();else->r.old.loadDeletedItems()}},outcome191{when(which){1->r.repo.loadWatchHistory();else->r.repo.loadDeletedItems()}})
+   r.check()
+  }
+ }
  @Test fun groupedHiddenWriteIsOneEditorApplyAndPartialReadIsRetained() {
   val r=Rig();r.library.deletedItems.add(record191(1));r.old.deletedItems.add(record191(1));r.library.deletedGroups.add("g");r.old.deletedGroups.add("g")
   r.old.saveDeletedItems();r.repo.saveDeletedItems();r.check();assertEquals(listOf("edit","put:deleted_items","put:deleted_groups","apply"),r.settings.events)
@@ -97,7 +106,8 @@ class PersonalLibraryIntegrated191Test {
  }
  @Test fun preferencesSupplierIsLazyAndUsesCurrentStore() {
   val r=Rig();var calls=0;var current=r.settings.pref
-  val repo=PersonalLibraryPreferences191(r.library,{calls++;current},{calls++;current},object:TypeToken<List<ChannelRecord>>(){}.type)
+  val store=SharedPreferencesPersonalLibraryStore191<ChannelRecord>({calls++;current},{calls++;current},object:TypeToken<List<ChannelRecord>>(){}.type)
+  val repo=PersonalLibraryPreferences191(r.library,store)
   assertEquals(0,calls);repo.saveWatchHistory();assertEquals(1,calls);current=r.oldSettings.pref;repo.saveWatchHistory();assertEquals(2,calls);assertEquals(r.settings.values,r.oldSettings.values)
  }
  @Test fun hidingAndRestoringKeepReferencesDuplicatesAndModeTargets() {

@@ -3,6 +3,7 @@ package com.rabie.tv2.features.catalogue.session
 import com.rabie.tv2.domain.catalogue.CatalogueRefreshState191
 import com.rabie.tv2.domain.catalogue.CatalogueStore191
 import com.rabie.tv2.domain.favorites.PersonalLibrary191
+import com.rabie.tv2.domain.history.WatchHistory191
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.search.SearchSession191
 import com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState
@@ -20,7 +21,8 @@ import com.rabie.tv2.features.catalogue.presentation.StalkerScreenState191
 class CatalogueFeatureSession191(
     saveFavorites: () -> Unit,
     saveWatchHistory: () -> Unit,
-    diagnostics: (Exception) -> Unit
+    diagnostics: (Exception) -> Unit,
+    historyOwner: WatchHistory191<ChannelRecord>? = null
 ) {
     val store = CatalogueStore191<ChannelRecord>()
     val screen = CatalogueScreenState<ChannelRecord>()
@@ -31,7 +33,8 @@ class CatalogueFeatureSession191(
     val personalLibrary = PersonalLibrary191<ChannelRecord>(
         create = { ChannelRecord() },
         saveFavs = saveFavorites,
-        saveWatchHistory = saveWatchHistory
+        saveWatchHistory = saveWatchHistory,
+        historyOwner = historyOwner
     )
 
     /** Retires only ephemeral search state; persisted library/catalogue data is not cleared. */

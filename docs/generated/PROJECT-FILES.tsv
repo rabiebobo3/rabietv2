@@ -30,6 +30,7 @@ app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiLifecycleGraph19
 app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiMediaGraph191.kt	app / di
 app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiNavigationGraph191.kt	app / di
 app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiPresentationGraph191.kt	app / di
+app/src/main/java/com/rabie/tv2/di/composition/main/PersonalLibraryComposition191.kt	app / di
 app/src/main/java/com/rabie/tv2/di/composition/main/StalkerCatalogueDataAdapter191.kt	app / di
 app/src/main/java/com/rabie/tv2/di/composition/main/StalkerDataPortAdapter191.kt	app / di
 app/src/main/java/com/rabie/tv2/di/composition/main/StalkerHttpTransportAdapter191.kt	app / di
@@ -68,7 +69,6 @@ app/src/main/java/com/rabie/tv2/features/downloads/ui/OfflinePlayerActivity148.k
 app/src/main/java/com/rabie/tv2/features/downloads/ui/OfflinePlayerPresentation191.kt	app / host-composition / downloads
 app/src/main/java/com/rabie/tv2/features/downloads/ui/OfflineStyle149.kt	app / host-composition / downloads
 app/src/main/java/com/rabie/tv2/features/favorites/MainPersonalLibrary191.kt	app / host-composition / favorites
-app/src/main/java/com/rabie/tv2/features/favorites/PersonalLibraryComposition191.kt	app / host-composition / favorites
 app/src/main/java/com/rabie/tv2/features/favorites/binding/MainPersonalLibrary191Scope191.kt	app / host-composition / favorites
 app/src/main/java/com/rabie/tv2/features/favorites/binding/PersonalLibraryComposition191Scope191.kt	app / host-composition / favorites
 app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt	app / host-composition / guide
@@ -356,12 +356,10 @@ core/src/main/java/com/rabie/tv2/core/common/ui/ScreenRecordUtilities191.kt	core
 core/src/main/java/com/rabie/tv2/core/common/ui/ScreenViewUtilities191.kt	core / common
 core/src/main/java/com/rabie/tv2/core/common/ui/tasks/MainUiTasks191.kt	core / common
 core/src/main/java/com/rabie/tv2/core/database/README.md	core resources/configuration
-core/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt	core / settings
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateArchive.java	core / settings
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateIdentityPolicy.java	core / settings
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateInput.java	core / settings
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdatePackageVerifier.java	core / settings
-core/src/main/java/com/rabie/tv2/core/storage/HomePicksPreferences191.kt	core / storage
 core/src/main/java/com/rabie/tv2/core/storage/ScreenPreferences191.kt	core / storage
 core/network/src/main/kotlin/com/rabie/tv2/core/network/NetworkTimeoutPolicy191.kt	core / network
 core/lifecycle/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHostContracts191.kt	core / lifecycle
@@ -383,6 +381,7 @@ feature/live/src/main/kotlin/com/rabie/tv2/features/live/LiveCatalogueFeature191
 feature/movies/src/main/kotlin/com/rabie/tv2/features/movies/MoviesCatalogueFeature191.kt	feature / movies
 feature/series/src/main/kotlin/com/rabie/tv2/features/series/SeriesCatalogueFeature191.kt	feature / series
 feature/home/src/main/AndroidManifest.xml	feature resources/configuration
+feature/home/src/main/java/com/rabie/tv2/core/storage/HomePicksPreferences191.kt	feature / host-adapters
 feature/home/src/main/java/com/rabie/tv2/features/home/HomeBackgroundAccess191.kt	feature / home
 feature/home/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt	feature / home
 feature/login/src/main/AndroidManifest.xml	feature resources/configuration
@@ -408,11 +407,13 @@ feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/Ultimate1
 feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/live/LiveCast142.kt	feature / cast
 feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt	feature / cast
 feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/ui/CastSessionOwner191.kt	feature / cast
-feature/player/src/main/java/com/rabie/tv2/features/player/session/PlaybackFeatureSession191.kt	feature / player
+feature/playback/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt	feature / playback
+feature/history/src/main/kotlin/com/rabie/tv2/features/history/session/WatchHistoryFeatureSession191.kt	feature / history
 feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadManagerGateway148.kt	feature / downloads
 feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadPreflight148.kt	feature / downloads
 feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineRecordStore148.kt	feature / downloads
 feature/favorites/src/main/java/com/rabie/tv2/features/favorites/storage/PersonalLibraryPreferences191.kt	feature / favorites
+feature/settings/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt	feature / host-adapters
 feature/search/src/main/kotlin/com/rabie/tv2/features/search/SearchFeatureCoordinator191.kt	feature / search
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControl161.java	feature / dlna
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControlTransport191.java	feature / dlna
@@ -444,6 +445,7 @@ data/src/main/java/com/rabie/tv2/data/repositories/catalogue/CatalogueStore145.j
 data/src/main/java/com/rabie/tv2/data/repositories/catalogue/FileSmartCacheRepository.kt	data / repositories
 data/src/main/java/com/rabie/tv2/data/repositories/catalogue/GsonSmartCacheCodec.kt	data / repositories
 data/src/main/java/com/rabie/tv2/data/repositories/catalogue/StoredOrderRepository.kt	data / repositories
+data/src/main/java/com/rabie/tv2/data/repositories/favorites/SharedPreferencesPersonalLibraryStore191.kt	data / repositories
 data/src/main/java/com/rabie/tv2/data/repositories/home/HomeBackgroundRepository191.kt	data / repositories
 data/src/main/java/com/rabie/tv2/data/repositories/settings/SharedPreferencesSettingsRepository191.kt	data / repositories
 data/src/main/java/com/rabie/tv2/data/sources/CatalogueJson135.kt	data / sources / CatalogueJson135.kt
@@ -554,6 +556,7 @@ domain/src/main/kotlin/com/rabie/tv2/domain/failover/FailoverTargetSelector.kt	d
 domain/src/main/kotlin/com/rabie/tv2/domain/favorites/HomePicksPolicy191.kt	domain / favorites
 domain/src/main/kotlin/com/rabie/tv2/domain/favorites/MapDefaults.kt	domain / favorites
 domain/src/main/kotlin/com/rabie/tv2/domain/favorites/PersonalLibrary191.kt	domain / favorites
+domain/src/main/kotlin/com/rabie/tv2/domain/favorites/PersonalLibraryPersistence191.kt	domain / favorites
 domain/src/main/kotlin/com/rabie/tv2/domain/guide/MatchRowFormatter191.kt	domain / guide
 domain/src/main/kotlin/com/rabie/tv2/domain/guide/PrayerTimes191.kt	domain / guide
 domain/src/main/kotlin/com/rabie/tv2/domain/history/WatchHistory191.kt	domain / history

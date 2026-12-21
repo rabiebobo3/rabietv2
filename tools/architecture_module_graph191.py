@@ -89,7 +89,7 @@ def main() -> int:
     cycles = find_cycles(modules, edges)
     OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
     with OUT_CSV.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.writer(stream)
+        writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(("source_module", "target_module", "configuration"))
         writer.writerows(edges)
     lines = [

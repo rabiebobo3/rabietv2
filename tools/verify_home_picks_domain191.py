@@ -1,5 +1,5 @@
 from pathlib import Path
-app = Path('core/src/main/java/com/rabie/tv2/core/storage/HomePicksPreferences191.kt').read_text()
+app = Path('feature/home/src/main/java/com/rabie/tv2/core/storage/HomePicksPreferences191.kt').read_text()
 dom = Path('domain/src/main/kotlin/com/rabie/tv2/domain/favorites/HomePicksPolicy191.kt').read_text()
 test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/favorites/HomePicksPolicy191Test.kt').read_text()
 checks = {

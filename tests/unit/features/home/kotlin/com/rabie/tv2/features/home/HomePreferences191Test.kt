@@ -3,11 +3,13 @@ package com.rabie.tv2.features.home
 import android.content.Context
 import android.content.SharedPreferences
 import com.rabie.tv2.core.settings.SettingsFeatureAccess191
+import com.rabie.tv2.core.storage.HomePicksPreferences191
 import com.rabie.tv2.domain.settings.SettingValue191
 import com.rabie.tv2.domain.settings.SettingsFeatureSession191
 import com.rabie.tv2.domain.settings.SettingsRepository191
 import com.rabie.tv2.domain.settings.SettingsSnapshot191
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -71,6 +73,19 @@ class HomePreferences191Test {
         assertEquals(setOf("movie-1", "series-2"), preferences.savedPicks())
         preferences.clearPicks()
         assertTrue(preferences.savedPicks().isEmpty())
+    }
+
+    @Test fun categoryPinsPreserveDualFormatAndToggleSemantics() {
+        val preferences = context.getSharedPreferences("home_ui", Context.MODE_PRIVATE)
+        preferences.edit().putStringSet("picks", linkedSetOf("live|news"))
+            .putString("picks_str", "legacy,mirror").commit()
+        val pins = HomePicksPreferences191(preferences)
+        assertTrue(pins.contains("live", "news"))
+        assertTrue(pins.toggle("movie", "comedy"))
+        assertEquals(setOf("live|news", "movie|comedy"), preferences.getStringSet("picks", emptySet()))
+        assertEquals(setOf("live|news", "movie|comedy"), preferences.getString("picks_str", null)!!.split(",").toSet())
+        assertFalse(pins.toggle("live", "news"))
+        assertEquals(setOf("movie|comedy"), preferences.getStringSet("picks", emptySet()))
     }
 
     @Test fun homePathsAndSignedInUserUseExistingAppLocations() {

@@ -51,7 +51,7 @@ check('"package_name": "com.rabie.tv2"' in firebase_example,
 
 # 2) Gradle modules and one-way dependency direction.
 settings = read("settings.gradle")
-for module in ("':app'", "':core'", "':core:network'", "':core:lifecycle'", "':data'", "':domain'", "':playback'", "':feature:live'", "':feature:movies'", "':feature:series'", "':feature:home'", "':feature:login'", "':feature:updates'", "':feature:guide'", "':feature:player'", "':feature:downloads'", "':feature:favorites'", "':feature:search'", "':feature:dlna'"):
+for module in ("':app'", "':core'", "':core:network'", "':core:lifecycle'", "':data'", "':domain'", "':playback'", "':feature:live'", "':feature:movies'", "':feature:series'", "':feature:home'", "':feature:login'", "':feature:updates'", "':feature:guide'", "':feature:playback'", "':feature:downloads'", "':feature:favorites'", "':feature:search'", "':feature:dlna'"):
     check(module in settings, f"required Gradle module missing: {module}")
 guide_gradle = read("feature/guide/build.gradle")
 guide_widget = ROOT / "feature/guide/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt"
@@ -127,6 +127,19 @@ check("implementation project(':feature:login')" in app_gradle and
       (ROOT / "tests/unit/features/login/kotlin/com/rabie/tv2/features/login/LoginPreferences191Test.kt").is_file() and
       not (ROOT / "app/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt").exists(),
       "Login session preferences must be owned/tested in :feature:login")
+favorite_port = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/favorites/PersonalLibraryPersistence191.kt"
+favorite_facade = ROOT / "feature/favorites/src/main/java/com/rabie/tv2/features/favorites/storage/PersonalLibraryPreferences191.kt"
+favorite_store = ROOT / "data/src/main/java/com/rabie/tv2/data/repositories/favorites/SharedPreferencesPersonalLibraryStore191.kt"
+check(favorite_port.is_file() and favorite_facade.is_file() and favorite_store.is_file() and
+      "api project(':domain')" in read("feature/favorites/build.gradle") and
+      "testImplementation project(':data')" in read("feature/favorites/build.gradle") and
+      not re.search(r"(?m)^\s*implementation\s+project\(':data'\)", read("feature/favorites/build.gradle")) and
+      "implementation project(':domain')" in read("data/build.gradle") and
+      not (ROOT / "feature/favorites/src/main/java/com/rabie/tv2/features/favorites/storage/SharedPreferencesPersonalLibraryStore191.kt").exists() and
+      "android." not in favorite_port.read_text(encoding="utf-8") and
+      "SharedPreferences" not in favorite_facade.read_text(encoding="utf-8") and
+      "com.google.gson" not in favorite_facade.read_text(encoding="utf-8"),
+      "Favorites persistence must flow through a Domain port to Data; Feature facade stays platform/serialization-free")
 home_port = ROOT / "feature/home/src/main/java/com/rabie/tv2/features/home/HomeBackgroundAccess191.kt"
 login_auth_port = ROOT / "feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthUi191.kt"
 check(home_port.is_file() and login_auth_port.is_file() and
@@ -182,13 +195,22 @@ check("project(':playback')" in app_gradle and
 for test in ("MainRecoverySession191Test.kt", "PlaybackResources191Test.kt"):
     check((ROOT / f"tests/unit/playback/kotlin/com/rabie/tv2/{test}").is_file(),
           f"Playback module regression test missing: {test}")
-check((ROOT / "feature/player/src/main/java/com/rabie/tv2/features/player/session/PlaybackFeatureSession191.kt").is_file() and
-      "../tests/unit/features/player/kotlin" in read("feature/player/build.gradle") and
-      (ROOT / "tests/unit/features/player/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt").is_file() and
-      "implementation project(':feature:player')" in app_gradle,
-      "Player feature implementation and session tests must be owned by :feature:player")
+check((ROOT / "feature/playback/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt").is_file() and
+      "../tests/unit/features/playback/kotlin" in read("feature/playback/build.gradle") and
+      (ROOT / "tests/unit/features/playback/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt").is_file() and
+      "implementation project(':feature:playback')" in app_gradle,
+      "Player feature implementation and session tests must be owned by :feature:playback")
+history_session = ROOT / "feature/history/src/main/kotlin/com/rabie/tv2/features/history/session/WatchHistoryFeatureSession191.kt"
+history_test = ROOT / "tests/unit/features/history/kotlin/com/rabie/tv2/features/history/session/WatchHistoryFeatureSession191Test.kt"
+check(history_session.is_file() and history_test.is_file() and
+      "tests/unit/features/history/kotlin" in read("feature/history/build.gradle") and
+      "implementation project(':feature:history')" in app_gradle and
+      "WatchHistoryFeatureSession191" in read("app/src/main/java/com/rabie/tv2/di/composition/main/MainFeatureSessions191.kt") and
+      "historyOwner = watchHistory.domainOwner" in read("app/src/main/java/com/rabie/tv2/di/composition/main/MainFeatureSessions191.kt") and
+      "historyOwner = historyOwner" in read("feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt"),
+      "History feature session must own app-scoped state and share its Domain policy instance through the compatibility aggregate")
 playback_boundaries = read("gradle/architecture-boundaries.gradle")
-check("tests/unit/features/player/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt" in playback_boundaries,
+check("tests/unit/features/playback/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt" in playback_boundaries,
       "Gradle architecture guard must track the relocated Player feature regression test")
 playback_test_sources = sorted((ROOT / "tests/unit/playback").rglob("*.kt"))
 check(all("import com.rabie.tv2.features." not in path.read_text(encoding="utf-8") for path in playback_test_sources),
@@ -208,7 +230,7 @@ for source in sources_under("core/src/main"):
         errors.append(f"Core has an outer-layer dependency: {source.relative_to(ROOT)}")
 check("implementation project(':app')" not in read("data/build.gradle"),
       "Data must never depend on App")
-for module in ("live", "movies", "series", "player", "downloads", "favorites", "search"):
+for module in ("live", "movies", "series", "playback", "history", "settings", "downloads", "favorites", "search"):
     feature_gradle = read(f"feature/{module}/build.gradle")
     check("project(':domain')" in feature_gradle,
           f"{module} feature module must depend on Domain")
@@ -259,7 +281,7 @@ check(not list(domain_java_root.rglob("*.kt")) and not list(domain_kotlin_root.r
 
 # Android minSdk is 23; java.util.function is not available until API 24 without core-library desugaring.
 all_production_sources = [
-    p for root in ("app/src/main", "core/src/main", "core/network/src/main", "core/lifecycle/src/main", "data/src/main", "domain/src/main", "feature/src/main", "feature/cast/src/main", "feature/catalogue/src/main", "feature/sources/src/main", "feature/home/src/main", "feature/login/src/main", "feature/updates/src/main", "feature/guide/src/main", "feature/player/src/main", "feature/dlna/src/main", "playback/src/main")
+    p for root in ("app/src/main", "core/src/main", "core/network/src/main", "core/lifecycle/src/main", "data/src/main", "domain/src/main", "feature/src/main", "feature/cast/src/main", "feature/catalogue/src/main", "feature/sources/src/main", "feature/home/src/main", "feature/login/src/main", "feature/updates/src/main", "feature/guide/src/main", "feature/playback/src/main", "feature/history/src/main", "feature/settings/src/main", "feature/dlna/src/main", "playback/src/main")
     for p in sources_under(root)
 ]
 for source in all_production_sources:
@@ -355,7 +377,7 @@ app_adapter_allowlist = {
     "app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
 }
 actual_data_references: set[str] = set()
-source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "core/network/src/main/kotlin/com/rabie/tv2", "core/lifecycle/src/main/java/com/rabie/tv2", "feature/cast/src/main/kotlin/com/rabie/tv2", "feature/catalogue/src/main/kotlin/com/rabie/tv2", "feature/sources/src/main/kotlin/com/rabie/tv2", "feature/guide/src/main/java/com/rabie/tv2", "feature/guide/src/main/kotlin/com/rabie/tv2", "feature/home/src/main/java/com/rabie/tv2", "feature/home/src/main/kotlin/com/rabie/tv2", "feature/login/src/main/java/com/rabie/tv2", "feature/login/src/main/kotlin/com/rabie/tv2", "feature/updates/src/main/kotlin/com/rabie/tv2", "feature/player/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
+source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "core/network/src/main/kotlin/com/rabie/tv2", "core/lifecycle/src/main/java/com/rabie/tv2", "feature/cast/src/main/kotlin/com/rabie/tv2", "feature/catalogue/src/main/kotlin/com/rabie/tv2", "feature/sources/src/main/kotlin/com/rabie/tv2", "feature/guide/src/main/java/com/rabie/tv2", "feature/guide/src/main/kotlin/com/rabie/tv2", "feature/home/src/main/java/com/rabie/tv2", "feature/home/src/main/kotlin/com/rabie/tv2", "feature/login/src/main/java/com/rabie/tv2", "feature/login/src/main/kotlin/com/rabie/tv2", "feature/updates/src/main/kotlin/com/rabie/tv2", "feature/playback/src/main/java/com/rabie/tv2", "feature/history/src/main/kotlin/com/rabie/tv2", "feature/settings/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
 for root in source_roots:
     for source in sources_under(root):
         rel = source.relative_to(ROOT).as_posix()
@@ -424,9 +446,12 @@ check((ROOT / "tests/unit/features/search/kotlin/com/rabie/tv2/features/search/S
       "tests/unit/features/search/kotlin" in read("feature/search/build.gradle"),
       "Search module regression tests must live under tests/unit/features/search")
 check((ROOT / "feature/favorites/src/main/java/com/rabie/tv2/features/favorites/storage/PersonalLibraryPreferences191.kt").is_file() and
+      (ROOT / "data/src/main/java/com/rabie/tv2/data/repositories/favorites/SharedPreferencesPersonalLibraryStore191.kt").is_file() and
       "tests/unit/features/favorites/kotlin" in read("feature/favorites/build.gradle") and
+      "testImplementation project(':data')" in read("feature/favorites/build.gradle") and
+      not re.search(r"(?m)^\s*implementation\s+project\(':data'\)", read("feature/favorites/build.gradle")) and
       (ROOT / "tests/unit/features/favorites/kotlin/com/rabie/tv2/PersonalLibraryIntegrated191Test.kt").is_file(),
-      "favorites persistence and its behavior-parity tests must be owned by the favorites module")
+      "Favorites must own only its facade while Data owns legacy preference persistence and integration tests cover their contract")
 check((ROOT / "feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadManagerGateway148.kt").is_file() and
       (ROOT / "feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadPreflight148.kt").is_file(),
       "downloads platform adapters must be owned by the downloads feature module")
@@ -488,7 +513,9 @@ required_paths = (
     "domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackPlayerOwner191.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/playback/SurfaceCoordinator191.kt",
     "domain/src/main/java/com/rabie/tv2/domain/sources/SourceRequestCoordinator191.java",
-    "feature/player/src/main/java/com/rabie/tv2/features/player/session/PlaybackFeatureSession191.kt",
+    "feature/playback/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt",
+    "feature/history/src/main/kotlin/com/rabie/tv2/features/history/session/WatchHistoryFeatureSession191.kt",
+    "feature/settings/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt",
     "app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
     "feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/session/SourceProtocolFeatureSession191.kt",
     "feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt",

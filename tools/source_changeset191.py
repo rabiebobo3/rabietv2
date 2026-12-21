@@ -57,12 +57,14 @@ def parse_records(raw: bytes) -> list[tuple[str, str, str]]:
 
 def main() -> int:
     git("cat-file", "-e", f"{BASE}^{{commit}}")
-    staged = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode != 0
-    diff_args = ["diff", "--no-ext-diff", "--name-status", "-z", "--find-renames=20%", "-l5000"]
-    diff_args.extend([BASE, "--cached"] if staged else [BASE, "HEAD"])
-    diff_args.append("--")
-    raw = git(*diff_args)
-    records = parse_records(raw)
+    diff_args = ["diff", "--no-ext-diff", "--name-status", "-z", "--find-renames=20%", "-l5000", BASE, "--"]
+    records = parse_records(git(*diff_args))
+    # `git diff` deliberately excludes untracked files. Include new source/docs/config files
+    # from the working tree so this inventory describes the deliverable, not just the index.
+    untracked = git("ls-files", "--others", "--exclude-standard", "-z").decode("utf-8").split("\0")
+    for path in untracked:
+        if path and not path.endswith((".zip", ".zip.sha256")):
+            records.append(("A", "", path))
     changeset_path = OUT.relative_to(ROOT).as_posix()
     if not any(new == changeset_path or old == changeset_path for _, old, new in records):
         records.append(("A", "", changeset_path))

@@ -1,6 +1,6 @@
 # RabieTV2 — هيكلة المشروع
 
-> **آخر متابعة للهيكلة:** الوحدات `:core:network`, `:core:lifecycle`, و`:feature:player` أُضيفت، ومصدر Media3 العام أصبح مملوكاً لـ`:playback` من دون أن يجمعه App من مجلد خارجي. راجع [تقرير تسليم الهيكلة](docs/architecture/FINAL-STRUCTURE-DELIVERY-AR.md) للحالة الدقيقة وقيود التحقق؛ الفحوص الثابتة لا تعني أن APK بُني.
+> **آخر متابعة للهيكلة:** أصبحت جلسات `:feature:history`, `:feature:settings`, و`:feature:playback` وحدات فعلية متصلة بالتركيب، كما فُصل تخزين Favorites إلى Domain/Feature/Data. ما زالت موائمات وشاشات كثيرة في App، وبناء Android لهذه التغييرات لم يُتحقق منه محلياً لغياب JDK. راجع [التدقيق المعماري](docs/architecture/FINAL-ARCHITECTURE-AUDIT-191-AR.md) للحالة والقيود.
 
 > المرجع التنفيذي الشامل للحدود والملكية وخطوات التحقق: [REORGANIZATION-MASTER-191-AR.md](docs/architecture/REORGANIZATION-MASTER-191-AR.md).
 

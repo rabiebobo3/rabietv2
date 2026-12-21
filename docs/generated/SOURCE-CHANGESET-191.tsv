@@ -1079,6 +1079,7 @@ A		app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiLifecycleGrap
 A		app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiMediaGraph191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiNavigationGraph191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiPresentationGraph191.kt	production-code	addition or relocation destination; consult grouped commit context
+A		app/src/main/java/com/rabie/tv2/di/composition/main/PersonalLibraryComposition191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/di/composition/main/StalkerCatalogueDataAdapter191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/di/composition/main/StalkerDataPortAdapter191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/di/composition/main/StalkerHttpTransportAdapter191.kt	production-code	addition or relocation destination; consult grouped commit context
@@ -1117,7 +1118,6 @@ A		app/src/main/java/com/rabie/tv2/features/downloads/ui/OfflinePlayerActivity14
 A		app/src/main/java/com/rabie/tv2/features/downloads/ui/OfflinePlayerPresentation191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/downloads/ui/OfflineStyle149.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/favorites/MainPersonalLibrary191.kt	production-code	addition or relocation destination; consult grouped commit context
-A		app/src/main/java/com/rabie/tv2/features/favorites/PersonalLibraryComposition191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/favorites/binding/MainPersonalLibrary191Scope191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/favorites/binding/PersonalLibraryComposition191Scope191.kt	production-code	addition or relocation destination; consult grouped commit context
 R059	app/src/main/java/com/rabie/tv2/PrayerManager.kt	app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt	production-code	relocation/rename; consult migration ledger and commit context
@@ -1501,12 +1501,10 @@ A		core/src/main/java/com/rabie/tv2/core/common/ui/ScreenRecordUtilities191.kt	p
 A		core/src/main/java/com/rabie/tv2/core/common/ui/ScreenViewUtilities191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		core/src/main/java/com/rabie/tv2/core/common/ui/tasks/MainUiTasks191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		core/src/main/java/com/rabie/tv2/core/database/README.md	production-code	addition or relocation destination; consult grouped commit context
-A		core/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateArchive.java	production-code	addition or relocation destination; consult grouped commit context
 A		core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateIdentityPolicy.java	production-code	addition or relocation destination; consult grouped commit context
 A		core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateInput.java	production-code	addition or relocation destination; consult grouped commit context
 A		core/src/main/java/com/rabie/tv2/core/settings/updates/UpdatePackageVerifier.java	production-code	addition or relocation destination; consult grouped commit context
-A		core/src/main/java/com/rabie/tv2/core/storage/HomePicksPreferences191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		core/src/main/java/com/rabie/tv2/core/storage/ScreenPreferences191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
 A		data/src/main/AndroidManifest.xml	production-code	addition or relocation destination; consult grouped commit context
@@ -1518,6 +1516,7 @@ A		data/src/main/java/com/rabie/tv2/data/repositories/catalogue/CatalogueStore14
 A		data/src/main/java/com/rabie/tv2/data/repositories/catalogue/FileSmartCacheRepository.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/data/repositories/catalogue/GsonSmartCacheCodec.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/data/repositories/catalogue/StoredOrderRepository.kt	production-code	addition or relocation destination; consult grouped commit context
+A		data/src/main/java/com/rabie/tv2/data/repositories/favorites/SharedPreferencesPersonalLibraryStore191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/data/repositories/home/HomeBackgroundRepository191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/data/repositories/settings/SharedPreferencesSettingsRepository191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/data/sources/CatalogueJson135.kt	production-code	addition or relocation destination; consult grouped commit context
@@ -2045,7 +2044,6 @@ A		feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/Offline
 A		feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadPreflight148.kt	production-code	addition or relocation destination; consult grouped commit context
 A		feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineRecordStore148.kt	production-code	addition or relocation destination; consult grouped commit context
 A		feature/favorites/build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
-A		feature/favorites/src/main/java/com/rabie/tv2/features/favorites/storage/PersonalLibraryPreferences191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		feature/guide/README.md	other	addition or relocation destination; consult grouped commit context
 A		feature/guide/build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
 A		feature/guide/src/main/AndroidManifest.xml	production-code	addition or relocation destination; consult grouped commit context
@@ -2055,6 +2053,7 @@ A		feature/guide/src/main/res/drawable/premium_tile152.xml	production-resource	a
 A		feature/home/README.md	other	addition or relocation destination; consult grouped commit context
 A		feature/home/build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
 A		feature/home/src/main/AndroidManifest.xml	production-code	addition or relocation destination; consult grouped commit context
+A		feature/home/src/main/java/com/rabie/tv2/core/storage/HomePicksPreferences191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		feature/home/src/main/java/com/rabie/tv2/features/home/HomeBackgroundAccess191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		feature/home/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		feature/live/build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
@@ -2066,12 +2065,13 @@ A		feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthUi191.kt	pr
 A		feature/login/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		feature/movies/build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
 A		feature/movies/src/main/kotlin/com/rabie/tv2/features/movies/MoviesCatalogueFeature191.kt	production-code	addition or relocation destination; consult grouped commit context
-A		feature/player/build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
-A		feature/player/src/main/java/com/rabie/tv2/features/player/session/PlaybackFeatureSession191.kt	production-code	addition or relocation destination; consult grouped commit context
+A		feature/playback/build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
+A		feature/playback/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		feature/search/build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
 A		feature/search/src/main/kotlin/com/rabie/tv2/features/search/SearchFeatureCoordinator191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		feature/series/build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
 A		feature/series/src/main/kotlin/com/rabie/tv2/features/series/SeriesCatalogueFeature191.kt	production-code	addition or relocation destination; consult grouped commit context
+A		feature/settings/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		feature/sources/README.md	other	addition or relocation destination; consult grouped commit context
 A		feature/sources/build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
 A		feature/sources/src/main/kotlin/com/rabie/tv2/core/common/contracts/PortalScreenPort191.kt	production-code	addition or relocation destination; consult grouped commit context
@@ -2373,7 +2373,7 @@ A		tests/unit/features/home/kotlin/com/rabie/tv2/features/home/HomePreferences19
 A		tests/unit/features/live/kotlin/com/rabie/tv2/features/live/LiveCatalogueFeature191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/features/login/kotlin/com/rabie/tv2/features/login/LoginPreferences191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/features/movies/kotlin/com/rabie/tv2/features/movies/MoviesCatalogueFeature191Test.kt	tests	addition or relocation destination; consult grouped commit context
-A		tests/unit/features/player/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt	tests	addition or relocation destination; consult grouped commit context
+A		tests/unit/features/playback/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/features/search/kotlin/com/rabie/tv2/features/search/SearchFeatureCoordinator191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/features/series/kotlin/com/rabie/tv2/features/series/SeriesCatalogueFeature191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/features/sources/kotlin/com/rabie/tv2/features/sources/SourceProtocolFeatureSession191Test.kt	tests	addition or relocation destination; consult grouped commit context
@@ -2495,3 +2495,14 @@ A		tools/verify_xtream_series_info_coordinator191.py	verification-tooling	additi
 A		tools/verify_xtream_workflow_ports191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 D	workflows/build-rabie-admin.yml		other	removal or relocation origin; pair with destination/migration ledger
 D	workflows/build-rabie-tv2.yml		other	removal or relocation origin; pair with destination/migration ledger
+A		domain/src/main/kotlin/com/rabie/tv2/domain/favorites/PersonalLibraryPersistence191.kt	production-code	addition or relocation destination; consult grouped commit context
+A		feature/favorites/README.md	other	addition or relocation destination; consult grouped commit context
+A		feature/favorites/src/main/java/com/rabie/tv2/features/favorites/storage/PersonalLibraryPreferences191.kt	production-code	addition or relocation destination; consult grouped commit context
+A		feature/history/README.md	other	addition or relocation destination; consult grouped commit context
+A		feature/history/build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
+A		feature/history/src/main/kotlin/com/rabie/tv2/features/history/session/WatchHistoryFeatureSession191.kt	production-code	addition or relocation destination; consult grouped commit context
+A		feature/playback/README.md	other	addition or relocation destination; consult grouped commit context
+A		feature/settings/README.md	other	addition or relocation destination; consult grouped commit context
+A		feature/settings/build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
+A		tests/unit/features/history/kotlin/com/rabie/tv2/features/history/session/WatchHistoryFeatureSession191Test.kt	tests	addition or relocation destination; consult grouped commit context
+A		tests/unit/features/settings/kotlin/com/rabie/tv2/core/settings/SettingsFeatureAccess191Test.kt	tests	addition or relocation destination; consult grouped commit context

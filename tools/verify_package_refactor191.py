@@ -10,9 +10,11 @@ BASES = [
     'core/src/main/java', 'core/network/src/main/kotlin', 'core/lifecycle/src/main/java',
     'data/src/main/java', 'data/src/test/java',
     'domain/src/main/kotlin', 'domain/src/main/java',
-    'playback/src/main/java', 'feature/player/src/main/java',
+    'playback/src/main/java', 'feature/playback/src/main/java', 'feature/history/src/main/kotlin',
+    'feature/settings/src/main/java', 'feature/home/src/main/java',
     'tests/unit/domain/kotlin', 'tests/unit/domain/java',
-    'tests/unit/features/player/kotlin', 'tests/unit/core/network/kotlin',
+    'tests/unit/features/playback/kotlin', 'tests/unit/features/history/kotlin',
+    'tests/unit/features/settings/kotlin', 'tests/unit/features/home/kotlin', 'tests/unit/core/network/kotlin',
 ]
 errors = []
 classes = {}

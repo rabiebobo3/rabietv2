@@ -9,7 +9,7 @@ def check(name, condition):
     checks.append((name, bool(condition)))
 
 composition = (ROOT / 'app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt').read_text()
-feature = (ROOT / 'feature/player/src/main/java/com/rabie/tv2/features/player/session/PlaybackFeatureSession191.kt').read_text()
+feature = (ROOT / 'feature/playback/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt').read_text()
 recovery = (ROOT / 'playback/src/main/java/com/rabie/tv2/playback/session/MainRecoverySession191.kt').read_text()
 failover_scope = (ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt').read_text()
 stalker_scope = (ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerScope191.kt').read_text()

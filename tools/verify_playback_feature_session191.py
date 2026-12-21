@@ -3,7 +3,7 @@
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 def read(p): return (ROOT / p).read_text(encoding='utf-8')
-owner = read('feature/player/src/main/java/com/rabie/tv2/features/player/session/PlaybackFeatureSession191.kt')
+owner = read('feature/playback/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt')
 composition = read('app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt')
 checks = {
  'feature owner groups the playback session state': all(x in owner for x in ['val session = PlaybackSession191<androidx.media3.exoplayer.ExoPlayer>()', 'val commands: PlaybackCommandOwner191 get() = session.commands', 'val playerOwner: PlaybackPlayerOwner191<androidx.media3.exoplayer.ExoPlayer> get() = session.players', 'val recoveryPolicy: PlaybackRecovery191 get() = recovery.playbackRecovery191', 'val nova = MainNovaSession191(playerOwner)', 'val recovery = MainRecoverySession191(commands)', 'val smart = SmartPlaybackState191()', 'val linkCache = PlaybackLinkCache191<ChannelRecord>()', 'val resources = MainPlaybackResources191(playerOwner)']),

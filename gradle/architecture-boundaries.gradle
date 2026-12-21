@@ -265,12 +265,19 @@ tasks.register('verifyFeatureSessionOwnership') {
         ])
         def catalogue = source('feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt')
         if (catalogue.contains('StalkerSessionState191')) throw new GradleException('Stalker protocol session state belongs to Sources, not Catalogue')
-        requireAll('feature/player/src/main/java/com/rabie/tv2/features/player/session/PlaybackFeatureSession191.kt', [
+        requireAll('feature/playback/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt', [
             'val session = PlaybackSession191<androidx.media3.exoplayer.ExoPlayer>()',
             'get() = session.commands', 'get() = session.players',
             'val nova = MainNovaSession191(playerOwner)',
             'val recovery = MainRecoverySession191(commands)', 'val smart = SmartPlaybackState191()',
             'val linkCache = PlaybackLinkCache191', 'val resources = MainPlaybackResources191(playerOwner)'
+        ])
+        requireAll('feature/history/src/main/kotlin/com/rabie/tv2/features/history/session/WatchHistoryFeatureSession191.kt', [
+            'class WatchHistoryFeatureSession191<T : ChannelRecord>', 'val domainOwner = WatchHistory191(create, persist, now, limit)',
+            'var items: MutableList<T>', 'fun record(channel: T?)', 'fun restore(records: List<T>)'
+        ])
+        requireAll('domain/src/main/kotlin/com/rabie/tv2/domain/favorites/PersonalLibrary191.kt', [
+            'historyOwner: WatchHistory191<T>? = null', 'private val historyOwner = historyOwner ?: WatchHistory191(create, saveWatchHistory, now)'
         ])
         requireAll('domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackSession191.kt', [
             'val commands = PlaybackCommandOwner191()', 'val players = PlaybackPlayerOwner191<P>()'
@@ -286,7 +293,8 @@ tasks.register('verifyFeatureSessionOwnership') {
         ])
         def sessions = requireAll('app/src/main/java/com/rabie/tv2/di/composition/main/MainFeatureSessions191.kt', [
             'class MainFeatureSessions191(', 'val catalogue = CatalogueFeatureSession191(',
-            'val playback = PlaybackFeatureSession191()', 'val dlna = DlnaFeatureSession191(',
+            'val watchHistory = WatchHistoryFeatureSession191<ChannelRecord>(', 'historyOwner = watchHistory.domainOwner',
+            'val playback = PlaybackFeatureSession191()',  'val dlna = DlnaFeatureSession191(',
             'val cast = CastFeatureSession191()', 'val sources = SourceFeatureSession191(',
             'sources.close()', 'dlna.close()', 'cast.close()', 'catalogue.closeSearch()'
         ])
@@ -311,7 +319,7 @@ tasks.register('verifyFeatureSessionOwnership') {
          'tests/unit/features/catalogue/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191Test.kt',
          'tests/unit/features/catalogue/kotlin/com/rabie/tv2/features/catalogue/CatalogueFeatureOwnershipTest.kt',
          'tests/unit/features/sources/kotlin/com/rabie/tv2/features/sources/SourceProtocolFeatureSession191Test.kt',
-         'tests/unit/features/player/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt',
+         'tests/unit/features/playback/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt',
          'tests/unit/features/cast/kotlin/com/rabie/tv2/features/cast/CastFeatureSession191Test.kt',
          'tests/unit/domain/kotlin/com/rabie/tv2/domain/cast/CastProxySessionOwner191Test.kt',
          'tests/unit/features/dlna/kotlin/com/rabie/tv2/DlnaFeatureSession191Test.kt',
@@ -450,20 +458,22 @@ tasks.named('check') { dependsOn 'verifySourceProtocolDataBoundary191' }
 // feature policy/session code and transport primitives are compiled by their owning modules.
 tasks.register('verifyFinalModuleLayout191') {
     group = 'verification'
-    description = 'Enforces the final App/Core/Playback/Player module ownership layout.'
+    description = 'Enforces final App/Core/History/Settings/Playback module ownership and boundaries.'
     doLast {
         def appBuild = rootProject.file('app/build.gradle').getText('UTF-8')
         def playbackBuild = rootProject.file('playback/build.gradle').getText('UTF-8')
-        def playerBuild = rootProject.file('feature/player/build.gradle').getText('UTF-8')
+        def playbackFeatureBuild = rootProject.file('feature/playback/build.gradle').getText('UTF-8')
+        def historyBuild = rootProject.file('feature/history/build.gradle').getText('UTF-8')
+        def settingsFeatureBuild = rootProject.file('feature/settings/build.gradle').getText('UTF-8')
         def dataBuild = rootProject.file('data/build.gradle').getText('UTF-8')
         def settings = rootProject.file('settings.gradle').getText('UTF-8')
-        ["':core:network'", "':core:lifecycle'", "':feature:player'"].each { module ->
+        ["':core:network'", "':core:lifecycle'", "':feature:playback'", "':feature:history'", "':feature:settings'"].each { module ->
             if (!settings.contains(module)) throw new GradleException('Final module is not included: ' + module)
         }
         if (appBuild.contains('../playback/src/main/java')) {
             throw new GradleException('App must not compile sources from the Playback module source tree')
         }
-        if (!appBuild.contains("implementation project(':feature:player')")) {
+        if (!appBuild.contains("implementation project(':feature:playback')")) {
             throw new GradleException('App must compose the Player feature module')
         }
         if (!playbackBuild.contains("main.java.srcDirs = ['src/main/java']")) {
@@ -478,10 +488,22 @@ tasks.register('verifyFinalModuleLayout191') {
         if (!misplacedPlayback.isEmpty()) {
             throw new GradleException('App-bound player adapters remain in Playback source root: ' + misplacedPlayback)
         }
-        if (!playerBuild.contains("../../tests/unit/features/player/kotlin") ||
-            !rootProject.file('feature/player/src/main/java/com/rabie/tv2/features/player/session/PlaybackFeatureSession191.kt').isFile() ||
-            !rootProject.file('tests/unit/features/player/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt').isFile()) {
-            throw new GradleException('Player feature implementation/tests are not owned by :feature:player')
+        if (!playbackFeatureBuild.contains("../../tests/unit/features/playback/kotlin") ||
+            !rootProject.file('feature/playback/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt').isFile() ||
+            !rootProject.file('tests/unit/features/playback/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt').isFile()) {
+            throw new GradleException('Playback feature implementation/tests are not owned by :feature:playback')
+        }
+        if (!historyBuild.contains("tests/unit/features/history/kotlin") ||
+            !rootProject.file('feature/history/src/main/kotlin/com/rabie/tv2/features/history/session/WatchHistoryFeatureSession191.kt').isFile() ||
+            !rootProject.file('tests/unit/features/history/kotlin/com/rabie/tv2/features/history/session/WatchHistoryFeatureSession191Test.kt').isFile() ||
+            !appBuild.contains("implementation project(':feature:history')")) {
+            throw new GradleException('History feature session/tests are not included and composed by App')
+        }
+        if (!settingsFeatureBuild.contains("api project(':domain')") ||
+            !rootProject.file('feature/settings/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt').isFile() ||
+            !rootProject.file('tests/unit/features/settings/kotlin/com/rabie/tv2/core/settings/SettingsFeatureAccess191Test.kt').isFile() ||
+            !appBuild.contains("implementation project(':feature:settings')")) {
+            throw new GradleException('Settings access boundary/tests are not owned and composed by :feature:settings')
         }
         if (!rootProject.file('core/lifecycle/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHostContracts191.kt').isFile() ||
             !appBuild.contains("implementation project(':core:lifecycle')")) {

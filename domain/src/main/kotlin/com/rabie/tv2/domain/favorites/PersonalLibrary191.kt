@@ -9,10 +9,11 @@ class PersonalLibrary191<T : ChannelRecord>(
     private val create: () -> T,
     private val saveFavs: () -> Unit,
     private val saveWatchHistory: () -> Unit,
-    private val now: () -> Long = System::currentTimeMillis
+    private val now: () -> Long = System::currentTimeMillis,
+    historyOwner: WatchHistory191<T>? = null
 ) {
     var favList: MutableList<T> = ArrayList()
-    private val historyOwner = WatchHistory191(create, saveWatchHistory, now)
+    private val historyOwner = historyOwner ?: WatchHistory191(create, saveWatchHistory, now)
     var watchHistory: MutableList<T>
         get() = historyOwner.items
         set(value) { historyOwner.items = value }

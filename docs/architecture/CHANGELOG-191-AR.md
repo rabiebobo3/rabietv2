@@ -8,12 +8,16 @@
 |---|---|---|
 | فصل Domain/Data وCore وPlayback | وحدات Gradle الحالية في `settings.gradle` | عقود وسياسات مستقلة، مع إبقاء موائمات المنصة عند الحافة. بعض مصادر App لا تزال ضمن الميزات المضيفة وليست مكتبات ميزات مكتملة. |
 | تنظيم بروتوكولات المصادر | Domain/Data/`feature/sources` واختبارات M3U/Xtream/Stalker | ملكية الطلب والجلسة والإلغاء والأجيال؛ طوابير Volley وربط الشاشة يظلان موائمات App. |
-| تنظيم التشغيل | `domain/playback`, `playback`, `feature/player` واختباراتها | ملكية مشغل/جلسة/سطح/تعافي مفصولة تدريجياً؛ محولات Media3 وViews المرتبطة بالـActivity باقية في App، ولم يُثبت handoff على جهاز فعلي. |
+| تنظيم التشغيل | `domain/playback`, `playback`, `feature/playback` واختباراتها | ملكية مشغل/جلسة/سطح/تعافي مفصولة تدريجياً؛ محولات Media3 وViews المرتبطة بالـActivity باقية في App، ولم يُثبت handoff على جهاز فعلي. |
 | نقل سياسات/نماذج غير مرتبطة بالمضيف | Kotlin في Domain، وسياسات/واجهات ومختبرات Guide/Home/Login/Catalogue/Sources/Cast | وضع كل تنفيذ مستقل مع مالكه واختبار JVM/Robolectric المناسب؛ تفاصيل UI وموارد Android تظل في App. |
 | نقل DLNA إلى المالك الفعلي | `DlnaMediaHttp191`, `MovieDlnaRuntime191`, `MovieRelay172/174`, `MovieRelaySession191`, `MovieXml174` واختبار ملكية المرحّل | إبقاء النقل/التحكم والسياسات تحت `:feature:dlna` بدلاً من تجميع التنفيذ المستقل في App؛ App لا يزال يملك Activity/service/UI bridge. |
 | نقل Portal إلى Sources | `Ultimate187Host.kt`, `PortalScreenPort191.kt`, `Ultimate187Host191Test.kt` | جعل المضيف محايداً للوجهة ويعتمد منفذ الشاشة، مع ترك تركيب المشغل والموارد/الطوابير في App. |
 | تصحيح هوية الحزمة | `app/build.gradle`, حارس الهوية في `tools/verify_architecture_contracts191.py` | إعادة `versionName` إلى `10.9-mac148-complete-191` كما طلب المستخدم؛ لا تغيير لـapplicationId/namespace أو versionCode أو إعداد شهادة الإنتاج. |
-| إضافة رسم الاعتماديات المباشر | `tools/architecture_module_graph191.py`, `docs/generated/GRADLE-MODULE-DEPENDENCIES.*` | توثيق 22 وحدة و46 اعتماد project معلناً وكشف الدورات المصدرية؛ الرسم ليس إخراجاً محلولاً من Gradle. |
+| إضافة رسم الاعتماديات المباشر | `tools/architecture_module_graph191.py`, `docs/generated/GRADLE-MODULE-DEPENDENCIES.*` | توثيق الرسم المصدر الحالي (24 وحدة، 52 اعتماداً معلناً، بلا دورات معلنة)؛ الرسم ليس إخراجاً محلولاً من Gradle. |
+| إنشاء وحدة Settings فعلية | `feature/settings`, `settings.gradle`, اعتماد App وHome، واختبار `SettingsFeatureAccess191` | نقل بوابة Settings Android-facing من Core إلى ميزة مستقلة، مع إبقاء Domain session وData repository عند حدودهما؛ UI وإدارة أحداث الحوار ما زالت في App. نقل `HomePicksPreferences191` إلى `:feature:home` (مع اختبار تكامل SharedPreferences) لتجنّب اعتماد Core باتجاه Feature. |
+| ترقية Playback owner إلى ميزة مستقلة | نقل `feature/player` إلى `feature/playback` وتحديث المستهلكين، حواجز البنية، وسير CI | أصبح مالك جلسة التشغيل الحقيقي في `:feature:playback` بدلاً من اسم `:feature:player`؛ الاختبار يحافظ على مثيل/مالك اللاعب المشترك داخل الشاشة ويثبت العزل بين الشاشات. `:playback` يبقى وحدة مكونات التشغيل المشتركة. |
+| إنشاء وحدة History متصلة بالتركيب | `feature/history`, `MainFeatureSessions191`, `CatalogueFeatureSession191`, و`PersonalLibrary191` | جلسة الشاشة الجديدة تحقن مالك Domain نفسه في المكتبة، فتفصل lifecycle سجل المشاهدة دون تكرار الحالة أو كسر عقد `personalLibrary.watchHistory`. أضيفت اختبارات للحد/الحفظ والاستعادة والعزل. |
+| فصل تخزين Favorites | منفذ Domain جديد، واجهة `:feature:favorites` خفيفة، محوّل Data SharedPreferences/Gson، تركيب App واختبار تكامل parity | إخراج Android والتسلسل من كود الميزة مع إبقاء المفاتيح القديمة ومعاملات الكتابة؛ اعتماد `:data` محصور بالاختبارات. لم يُشغّل Gradle على هذا التغيير بعد لغياب Java محلياً. |
 
 ## التغييرات الموثقة في commits القريبة
 
@@ -30,8 +34,8 @@
 
 ## ما لم يكتمل
 
-1. App ما زال يحوي 220 ملف مصدر، بينها 169 موائماً/ملفاً في حزم الميزات و42 ملف Main؛ لم يتحقق شرط أن يكون App تركيباً فقط.
-2. لا توجد `:feature:history`, `:feature:settings`, ولا `:feature:playback`؛ يوجد `:playback` وملكية History/Settings جزئية داخل Domain/Data/App. لم تنشأ وحدات فارغة أو wrappers مكررة.
+1. App ما زال يحوي 220 ملف مصدر، بينها 168 موائماً/ملفاً في حزم الميزات و42 ملف Main؛ لم يتحقق شرط أن يكون App تركيباً فقط.
+2. وحدات `:feature:settings` و`:feature:playback` و`:feature:history` موجودة وتُستخدم في الإنتاج. ما زالت واجهة حوار الإعدادات وبعض واجهات Main/Player داخل App، وواجهة `PersonalLibrary.watchHistory` جسر توافق أثناء النقل. لم يُتحقق من بناء هذه الدفعة في Android محلياً بسبب غياب JDK.
 3. لا يوجد إثبات تثبيت فوق نسخة قديمة، اختبار Android TV فعلي، أو تحقق Cast/DLNA/Playback على جهاز.
 4. توقيع Release في CI مؤقت. شهادة الإنتاج لا توجد في مساحة العمل، ولم تُستخرج/تُغيّر.
 5. لا يمكن تشغيل Gradle محلياً لغياب JDK (`JAVA_HOME` و`java` غير متاحين). يُذكر كل run CI برقمه وبـSHA؛ لا يعادل تجربة جهاز.

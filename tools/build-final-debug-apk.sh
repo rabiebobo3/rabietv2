@@ -38,7 +38,9 @@ cd "$ROOT"
   :feature:login:testDebugUnitTest \
   :feature:updates:check \
   :feature:guide:check \
-  :feature:player:testDebugUnitTest \
+  :feature:playback:testDebugUnitTest \
+  :feature:history:testDebugUnitTest \
+  :feature:settings:testDebugUnitTest \
   :feature:dlna:testDebugUnitTest \
   :feature:downloads:testDebugUnitTest \
   :feature:favorites:testDebugUnitTest \

@@ -12,7 +12,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import com.rabie.tv2.features.cast.session.CastFeatureSession191
 import com.rabie.tv2.features.catalogue.session.CatalogueFeatureSession191
 import com.rabie.tv2.features.dlna.session.DlnaFeatureSession191
-import com.rabie.tv2.features.player.session.PlaybackFeatureSession191
+import com.rabie.tv2.features.playback.session.PlaybackFeatureSession191
 import com.rabie.tv2.features.sources.session.SourceFeatureSession191
 
 import com.rabie.tv2.*

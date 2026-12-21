@@ -3,8 +3,10 @@ package com.rabie.tv2.di.composition.main
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.features.cast.session.CastFeatureSession191
 import com.rabie.tv2.features.catalogue.session.CatalogueFeatureSession191
+import com.rabie.tv2.features.history.session.WatchHistoryFeatureSession191
+import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.features.dlna.session.DlnaFeatureSession191
-import com.rabie.tv2.features.player.session.PlaybackFeatureSession191
+import com.rabie.tv2.features.playback.session.PlaybackFeatureSession191
 import com.rabie.tv2.features.sources.session.SourceFeatureSession191
 
 /**
@@ -17,10 +19,15 @@ internal class MainFeatureSessions191(
     onSourceChanged: (SourceFeatureSession191) -> Unit,
     diagnostics: (Throwable) -> Unit = { error -> Diag.swallowed(error) }
 ) : AutoCloseable {
+    internal val watchHistory = WatchHistoryFeatureSession191<ChannelRecord>(
+        create = { ChannelRecord() },
+        persist = saveWatchHistory
+    )
     internal val catalogue = CatalogueFeatureSession191(
         saveFavorites = saveFavorites,
         saveWatchHistory = saveWatchHistory,
-        diagnostics = diagnostics
+        diagnostics = diagnostics,
+        historyOwner = watchHistory.domainOwner
     )
     internal val playback = PlaybackFeatureSession191()
     internal val dlna = DlnaFeatureSession191(diagnostics)

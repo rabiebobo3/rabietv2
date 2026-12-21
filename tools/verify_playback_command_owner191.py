@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 def read(path): return (ROOT / path).read_text(encoding='utf-8')
 owner = read('domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackCommandOwner191.kt')
-session = read('feature/player/src/main/java/com/rabie/tv2/features/player/session/PlaybackFeatureSession191.kt')
+session = read('feature/playback/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt')
 composition = read('app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt')
 start = read('app/src/main/java/com/rabie/tv2/features/player/commands/PlaybackStartAdapter191.kt')
 lifecycle = read('app/src/main/java/com/rabie/tv2/features/main/runtime/MainLifecycle191.kt')
