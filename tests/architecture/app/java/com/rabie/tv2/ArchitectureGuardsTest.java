@@ -224,6 +224,10 @@ public class ArchitectureGuardsTest {
             "features/dlna/discovery/DlnaDiscovery191.kt",
             "features/dlna/media/DlnaMediaHttp191.kt",
             "features/dlna/movie/MovieDlnaRuntime191.kt",
+            "features/dlna/movie/MovieRelay172.java",
+            "features/dlna/movie/MovieRelay174.java",
+            "features/dlna/movie/MovieXml174.java",
+            "features/dlna/movie/MovieRelaySession191.java",
             "playback/engine/Media3Preparation191.kt"}) {
             File owner = path.startsWith("features/")
                     ? sourceFile(path)

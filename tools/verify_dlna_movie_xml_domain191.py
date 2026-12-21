@@ -1,6 +1,6 @@
 from pathlib import Path
-xml = Path('app/src/main/java/com/rabie/tv2/features/dlna/movie/MovieXml174.java').read_text()
-relay = Path('app/src/main/java/com/rabie/tv2/features/dlna/movie/MovieRelay174.java').read_text()
+xml = Path('feature/dlna/src/main/java/com/rabie/tv2/features/dlna/movie/MovieXml174.java').read_text()
+relay = Path('feature/dlna/src/main/java/com/rabie/tv2/features/dlna/movie/MovieRelay174.java').read_text()
 dom = Path('domain/src/main/java/com/rabie/tv2/domain/dlna/MovieXmlPolicy191.java').read_text()
 test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/dlna/MovieXmlPolicy191Test.kt').read_text()
 checks = {

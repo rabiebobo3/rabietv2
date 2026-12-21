@@ -66,6 +66,15 @@ check(dlna_media_owner.is_file() and dlna_media_test.is_file() and
       "project(':data')" in read("feature/dlna/build.gradle") and
       not (ROOT / "app/src/main/java/com/rabie/tv2/features/dlna/media/DlnaMediaHttp191.kt").exists(),
       "DLNA HTTP/redirect implementation and regression suite must be feature-owned")
+dlna_movie_root = "feature/dlna/src/main/java/com/rabie/tv2/features/dlna/movie"
+dlna_movie_files = ("MovieDlnaRuntime191.kt", "MovieRelay172.java", "MovieRelay174.java", "MovieRelaySession191.java", "MovieXml174.java")
+dlna_movie_sources = [ROOT / dlna_movie_root / name for name in dlna_movie_files]
+check(all(path.is_file() for path in dlna_movie_sources) and
+      (ROOT / "tests/unit/features/dlna/java/com/rabie/tv2/features/dlna/movie/MovieRelayOwnership191Test.java").is_file() and
+      "tests/unit/features/dlna/java" in read("feature/dlna/build.gradle") and
+      all(not (ROOT / "app/src/main/java/com/rabie/tv2/features/dlna/movie" / name).exists() for name in dlna_movie_files) and
+      all("import android." not in path.read_text(encoding="utf-8") and "MainActivity" not in path.read_text(encoding="utf-8") for path in dlna_movie_sources),
+      "DLNA movie runtime, HTTP relays, XML adapter, and ownership tests must be Android-free and feature-owned")
 cast_live_owner = ROOT / "feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/live/LiveCast142.kt"
 cast_live_test = ROOT / "tests/unit/features/cast/kotlin/com/rabie/tv2/features/cast/live/LiveCast142Test.kt"
 check(cast_live_owner.is_file() and cast_live_test.is_file() and
