@@ -35,4 +35,4 @@
 
 ## التحقق
 
-اجتازت الحواجز الثابتة بعد استخراج Home/Login/Updates (`verify_architecture_contracts191.py`: 167 عقداً، وجرد الملكية: 633 ملف إنتاج/مورد بلا مالك مجهول، وجميع `tools/verify_*.py`). نجح GitHub Actions run `50821222402` على commit `325e800`: بناء Debug وفحصه كحزمة standalone، اختبارات الوحدات بما فيها Home/Login/Updates وDebug/Release، بناء Release مع R8، وAndroid Lint. رُفعت APKs وتقارير الاختبارات وLint كـartifacts. توقيع Release مؤقت لـCI وليس مفتاح الإنتاج؛ وهذا تحقق آلي لا اختبار جهاز. أدوات البناء الحالية محفوظة.
+اجتازت الحواجز الثابتة (`verify_architecture_contracts191.py`: 169 عقداً، وجرد الملكية: 633 ملف إنتاج/مورد بلا مالك مجهول، وجميع `tools/verify_*.py`). نجح GitHub Actions run `50833943552` على commit `a74c72e`: بناء Debug وفحصه كحزمة standalone، اختبارات Debug/Release ووحدات الميزات، بناء Release مع R8، وAndroid Lint. رُفعت APKs وتقارير الاختبارات وLint كـartifacts. توقيع Release مؤقت لـCI وليس مفتاح الإنتاج؛ وهذا تحقق آلي لا اختبار جهاز.
