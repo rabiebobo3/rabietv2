@@ -38,4 +38,4 @@
 
 ## التحقق
 
-اجتازت الحواجز الثابتة (`verify_architecture_contracts191.py`: 175 عقداً، وجرد الملكية: 635 ملف إنتاج/مورد بلا مالك مجهول، ومدققات Cast وDLNA والمشروع). نجح GitHub Actions run `50847169900` على commit `8858bfd` قبل نقل موائم HTTP الخاصة بـDLNA؛ أما هذا النقل فيخضع الآن لدورة CI جديدة. تتضمن دورة CI بناء Debug كحزمة standalone، اختبارات Debug/Release، بناء Release مع R8، وAndroid Lint. تُرفع APKs وتقارير الاختبارات وLint كـartifacts. APK الـRelease موقّع بمفتاح CI مؤقت وليس بمفتاح الإنتاج، لذلك يصلح للتحقق والتجربة وليس كتحديث منشور. لم يُجر اختبار على جهاز فعلي.
+اجتازت الحواجز الثابتة (`verify_architecture_contracts191.py`: 175 عقداً، وجرد الملكية: 635 ملف إنتاج/مورد بلا مالك مجهول، ومدققات Cast وDLNA والمشروع). نجح GitHub Actions run `50857806654` على commit `a549e62` بعد نقل موائم HTTP الخاصة بـDLNA؛ شمل بناء Debug كحزمة standalone، اختبارات Debug/Release، بناء Release مع R8، وAndroid Lint. رُفعت APKs وتقارير الاختبارات وLint كـartifacts. APK الـRelease موقّع بمفتاح CI مؤقت وليس بمفتاح الإنتاج، لذلك يصلح للتحقق والتجربة وليس كتحديث منشور. لم يُجر اختبار على جهاز فعلي.
