@@ -39,4 +39,4 @@
 
 ## التحقق
 
-اجتازت الحواجز الثابتة (`verify_architecture_contracts191.py`: 178 عقداً، وجرد الملكية: 635 ملف إنتاج/مورد بلا مالك مجهول، ومدققات Sources وCast وDLNA والمشروع). نجح GitHub Actions run `50857806654` على commit `a549e62` قبل نقل مضيف Portal إلى Sources؛ ويُعاد تشغيل دورة البناء والاختبارات بعد هذا النقل. دورة CI الكاملة تشمل بناء Debug كحزمة standalone، اختبارات Debug/Release، بناء Release مع R8، وAndroid Lint. تُرفع APKs وتقارير الاختبارات وLint كـartifacts. APK الـRelease موقّع بمفتاح CI مؤقت وليس بمفتاح الإنتاج، لذلك يصلح للتحقق والتجربة وليس كتحديث منشور. لم يُجر اختبار على جهاز فعلي.
+اجتازت الحواجز الثابتة (`verify_architecture_contracts191.py`: 178 عقداً، وجرد الملكية: 635 ملف إنتاج/مورد بلا مالك مجهول، ومدققات Sources وCast وDLNA والمشروع). نجح GitHub Actions run `50863989546` على commit `e36cc8c` بعد نقل مضيف Portal إلى Sources؛ وشمل بناء Debug كحزمة standalone، اختبارات Debug/Release، بناء Release مع R8، وAndroid Lint. رُفعت APKs وتقارير الاختبارات وLint كـartifacts. APK الـRelease موقّع بمفتاح CI مؤقت وليس بمفتاح الإنتاج، لذلك يصلح للتحقق والتجربة وليس كتحديث منشور. لم يُجر اختبار على جهاز فعلي.
