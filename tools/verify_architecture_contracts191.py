@@ -61,8 +61,13 @@ check("api project(':core')" in dlna_gradle and "api project(':domain')" in dlna
       "DLNA runtime and its protocol regressions must be owned by the DLNA module")
 check((ROOT / "feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControlTransport191.java").is_file() and
       (ROOT / "feature/dlna/src/main/java/com/rabie/tv2/features/dlna/discovery/DlnaDiscovery191.kt").is_file() and
-      (ROOT / "tests/unit/features/dlna/kotlin/com/rabie/tv2/DlnaFeatureSession191Test.kt").is_file(),
-      "DLNA control/discovery/session implementation and tests must have the same Gradle owner")
+      (ROOT / "feature/dlna/src/main/java/com/rabie/tv2/features/dlna/live/DlnaProxyServer191.java").is_file() and
+      (ROOT / "tests/unit/features/dlna/kotlin/com/rabie/tv2/DlnaFeatureSession191Test.kt").is_file() and
+      (ROOT / "tests/unit/features/dlna/java/com/rabie/tv2/features/dlna/live/DlnaProxyServer191Test.java").is_file() and
+      "tests/unit/features/dlna/java" in dlna_gradle and
+      not (ROOT / "app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaProxyServer191.java").exists() and
+      not (ROOT / "tests/unit/app/java/com/rabie/tv2/DlnaProxyServer191Test.java").exists(),
+      "DLNA control/discovery/proxy implementation and tests must have the same Gradle owner")
 dlna_sources = sources_under("feature/dlna/src/main")
 check(bool(dlna_sources) and all("com.rabie.tv2.features.main" not in p.read_text(encoding="utf-8", errors="replace") and
                                  "com.rabie.tv2.features.sources" not in p.read_text(encoding="utf-8", errors="replace")
