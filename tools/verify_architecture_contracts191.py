@@ -60,6 +60,13 @@ check("implementation project(':domain')" in guide_gradle and
       "com.rabie.tv2.feature.guide.R.drawable.premium_tile152" in read("app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt") and
       not (ROOT / "app/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt").exists(),
       "Guide presentation owner and its inward Domain dependency must be composed by App")
+guide_policy = ROOT / "feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191.kt"
+guide_policy_test = ROOT / "tests/unit/features/guide/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191Test.kt"
+check(guide_policy.is_file() and guide_policy_test.is_file() and
+      "tests/unit/features/guide/kotlin" in guide_gradle and
+      "PrayerPresentationPolicy191.weatherDescription(code)" in read("app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt") and
+      "android." not in guide_policy.read_text(encoding="utf-8") and "java.net." not in guide_policy.read_text(encoding="utf-8"),
+      "pure Guide weather/location policy must be feature-owned, Android-free, and unit tested")
 home_owner = ROOT / "feature/home/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt"
 login_owner = ROOT / "feature/login/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt"
 check("implementation project(':feature:home')" in app_gradle and
@@ -292,7 +299,7 @@ app_adapter_allowlist = {
     "app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
 }
 actual_data_references: set[str] = set()
-source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "core/network/src/main/kotlin/com/rabie/tv2", "core/lifecycle/src/main/java/com/rabie/tv2", "feature/guide/src/main/java/com/rabie/tv2", "feature/home/src/main/java/com/rabie/tv2", "feature/login/src/main/java/com/rabie/tv2", "feature/updates/src/main/kotlin/com/rabie/tv2", "feature/player/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
+source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "core/network/src/main/kotlin/com/rabie/tv2", "core/lifecycle/src/main/java/com/rabie/tv2", "feature/guide/src/main/java/com/rabie/tv2", "feature/guide/src/main/kotlin/com/rabie/tv2", "feature/home/src/main/java/com/rabie/tv2", "feature/login/src/main/java/com/rabie/tv2", "feature/updates/src/main/kotlin/com/rabie/tv2", "feature/player/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
 for root in source_roots:
     for source in sources_under(root):
         rel = source.relative_to(ROOT).as_posix()

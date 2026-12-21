@@ -25,15 +25,10 @@ import com.rabie.tv2.features.player.commands.*
 // ═══════ 🕌 مدير المواقيت: حساب فلكي محلي (بلا إنترنت) + أذان + موقع ═══════
 object PrayerManager {
     val NAMES = arrayOf("الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء")
-    val CITIES = arrayOf(
-        arrayOf("الجزائر العاصمة", "36.7538", "3.0588"), arrayOf("سطيف", "36.1911", "5.4137"),
-        arrayOf("وهران", "35.6971", "0.6308"), arrayOf("قسنطينة", "36.365", "6.6147"),
-        arrayOf("عنابة", "36.9", "7.7667"), arrayOf("باتنة", "35.5559", "6.1741"),
-        arrayOf("ورقلة", "31.9527", "5.3335"), arrayOf("بجاية", "36.7509", "5.0567"),
-        arrayOf("تلمسان", "34.8828", "1.315"), arrayOf("بسكرة", "34.8504", "5.7281"),
-        arrayOf("غرداية", "32.4909", "3.6735"), arrayOf("مكة المكرمة", "21.4225", "39.8262"),
-        arrayOf("المدينة المنورة", "24.4686", "39.6142")
-    )
+    // Compatibility view for the App-owned city picker; city data and matching belong to Guide.
+    val CITIES: Array<Array<String>> = PrayerPresentationPolicy191.cities.map {
+        arrayOf(it.name, it.latitude.toString(), it.longitude.toString())
+    }.toTypedArray()
 
     private var mp: MediaPlayer? = null
     private val triggered: HashSet<String> = HashSet<String>()
@@ -193,25 +188,10 @@ object PrayerManager {
             android.os.Handler(android.os.Looper.getMainLooper()).post({ onDone(fOk, fNm) })
         } }).start()
     }
-    fun hasArabic(s: String): Boolean {
-        try { if (s == null || s.isEmpty()) return false; for (ch in s.toCharArray()) if (Character.UnicodeBlock.of(ch) == Character.UnicodeBlock.ARABIC) return true } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
-        return false
-    }
-    fun nearestCityName(lat: Double, lon: Double): String {
-        try {
-            var bestN: String = ""; var bestD: Double = 1e9
-            for (row in CITIES) {
-                try {
-                    var cla: Double = java.lang.Double.parseDouble(row[1]); var clo: Double = java.lang.Double.parseDouble(row[2])
-                    var dx: Double = (cla - lat); var dy: Double = (clo - lon) * Math.cos(Math.toRadians(lat))
-                    var d: Double = Math.sqrt(dx * dx + dy * dy) * 111.0
-                    if (d < bestD) { bestD = d; bestN = row[0] }
-                } catch (e2: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e2) }
-            }
-            if (bestD < 30.0) return bestN
-        } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
-        return ""
-    }
+    fun hasArabic(s: String): Boolean = PrayerPresentationPolicy191.hasArabic(s)
+
+    fun nearestCityName(lat: Double, lon: Double): String =
+        PrayerPresentationPolicy191.nearestCityName(lat, lon)
 
     // ⛅ الطقس من Open-Meteo (مجاني بلا مفتاح)
     var wTemp: String = ""; var wDesc: String = ""
@@ -228,9 +208,7 @@ object PrayerManager {
                     val cw = o.getJSONObject("current_weather")
                     t = String.format(Locale.US, "%.0f", cw.getDouble("temperature"))
                     code = cw.getInt("weathercode")
-                    var d = "صافٍ ☀️"
-                    if (code in 1..2) d = "صافٍ جزئياً 🌤️" else if (code == 3) d = "غائم ☁️" else if (code in 45..48) d = "ضباب 🌫️" else if (code in 51..67 || code in 80..82) d = "مطر 🌧️" else if (code in 71..77 || code in 85..86) d = "ثلج ❄️" else if (code in 95..99) d = "عواصف ⛈️"
-                    wDesc = d
+                    wDesc = PrayerPresentationPolicy191.weatherDescription(code)
                 } else { try { conn.disconnect() } catch (e2: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e2) } }
                 wTemp = t
                 try { onDone.run() } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }

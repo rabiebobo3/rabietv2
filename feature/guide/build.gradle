@@ -12,10 +12,15 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = '17' }
-    sourceSets.main.java.srcDirs = ['src/main/java', 'src/main/kotlin']
+    sourceSets {
+        main.java.srcDirs = ['src/main/java', 'src/main/kotlin']
+        test.java.srcDirs = ['../../tests/unit/features/guide/java', '../../tests/unit/features/guide/kotlin']
+    }
+    testOptions { unitTests.returnDefaultValues = true }
     lint { abortOnError true; htmlReport true; xmlReport true; textReport true }
 }
 
 dependencies {
     implementation project(':domain')
+    testImplementation libs.junit
 }
