@@ -169,8 +169,8 @@ for source in domain_sources:
 domain_feature_owners = (
     "domain/src/main/java/com/rabie/tv2/domain/guide/MatchPolicy153.java",
     "domain/src/main/java/com/rabie/tv2/domain/catalogue/CatalogueSession158.java",
-    "domain/src/main/java/com/rabie/tv2/domain/sources/CloudServerCsvParser191.kt",
-    "domain/src/main/java/com/rabie/tv2/domain/cast/CastProxySessionOwner191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/sources/CloudServerCsvParser191.kt",
+    "domain/src/main/kotlin/com/rabie/tv2/domain/cast/CastProxySessionOwner191.kt",
 )
 for path in domain_feature_owners:
     check((ROOT / path).is_file(), f"Domain-owned feature policy missing: {path}")
@@ -188,6 +188,11 @@ for path in (
     "feature/src/main/java/com/rabie/tv2/features/cast/service/CastProxySessionOwner191.kt",
 ):
     check(not (ROOT / path).exists(), f"Duplicate Domain policy remains in shared feature source: {path}")
+
+domain_java_root = ROOT / "domain/src/main/java"
+domain_kotlin_root = ROOT / "domain/src/main/kotlin"
+check(not list(domain_java_root.rglob("*.kt")) and not list(domain_kotlin_root.rglob("*.java")),
+      "Domain Java and Kotlin implementations must live under their matching source roots")
 
 # Android minSdk is 23; java.util.function is not available until API 24 without core-library desugaring.
 all_production_sources = [

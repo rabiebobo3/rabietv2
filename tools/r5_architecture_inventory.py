@@ -35,10 +35,10 @@ def main():
     }
     packages = sorted(set(package_counts) | feature_module_dirs)
     domain_feature_owners = {
-        "cast": ["domain/src/main/java/com/rabie/tv2/domain/cast/CastProxySessionOwner191.kt"],
+        "cast": ["domain/src/main/kotlin/com/rabie/tv2/domain/cast/CastProxySessionOwner191.kt"],
         "catalogue": ["domain/src/main/java/com/rabie/tv2/domain/catalogue/CatalogueSession158.java"],
         "guide": ["domain/src/main/java/com/rabie/tv2/domain/guide/MatchPolicy153.java"],
-        "sources": ["domain/src/main/java/com/rabie/tv2/domain/sources/CloudServerCsvParser191.kt"],
+        "sources": ["domain/src/main/kotlin/com/rabie/tv2/domain/sources/CloudServerCsvParser191.kt"],
     }
     data_feature_owners = {
         "catalogue": ["data/src/main/java/com/rabie/tv2/data/repositories/catalogue/CatalogueStore145.java"],

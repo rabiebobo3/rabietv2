@@ -9,7 +9,7 @@ source_session = ROOT / "app/src/main/java/com/rabie/tv2/features/sources/sessio
 graph = ROOT / "app/src/main/java/com/rabie/tv2/di/composition/main/MainPlaybackRecoveryBindings191.kt"
 adapter = ROOT / "data/src/main/java/com/rabie/tv2/data/sources/HttpServerReachabilityProbe191.kt"
 adapter_test = ROOT / "tests/unit/data/kotlin/com/rabie/tv2/data/sources/HttpServerReachabilityProbe191Test.kt"
-contract = ROOT / "domain/src/main/java/com/rabie/tv2/domain/sources/ServerReachabilityProbe191.kt"
+contract = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/sources/ServerReachabilityProbe191.kt"
 checks = {
     "domain contract owns probe abstraction": contract.exists() and "interface ServerReachabilityProbe191" in contract.read_text(),
     "playback recovery contains no direct HTTP transport": all(x not in recovery.read_text() for x in ("HttpURLConnection", "URL(", "openConnection")),

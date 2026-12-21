@@ -13,7 +13,7 @@ app-host:cast,core,19,app/src/main/java/com/rabie/tv2/features/cast/ui/MainCast.
 app-host:cast,data,2,app/src/main/java/com/rabie/tv2/features/cast/ui/MainCast.kt,PlaybackDestination,data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt
 app-host:cast,domain,16,app/src/main/java/com/rabie/tv2/features/cast/binding/MainCastScope191.kt,StalkerSessionState191,domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSessionCoordinator.kt
 app-host:cast,domain,16,app/src/main/java/com/rabie/tv2/features/cast/live/LiveCast142.kt,LiveCastUrlPlanner191,domain/src/main/kotlin/com/rabie/tv2/domain/cast/LiveCastUrlPlanner191.kt
-app-host:cast,domain,16,app/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt,CastProxySessionOwner191,domain/src/main/java/com/rabie/tv2/domain/cast/CastProxySessionOwner191.kt
+app-host:cast,domain,16,app/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt,CastProxySessionOwner191,domain/src/main/kotlin/com/rabie/tv2/domain/cast/CastProxySessionOwner191.kt
 app-host:cast,domain,16,app/src/main/java/com/rabie/tv2/features/cast/ui/MainCast.kt,CastSwitchPolicy191,domain/src/main/java/com/rabie/tv2/domain/cast/CastSwitchPolicy191.java
 app-host:cast,domain,16,app/src/main/java/com/rabie/tv2/features/cast/ui/MainCast.kt,LiveCastSourcePolicy191,domain/src/main/java/com/rabie/tv2/domain/cast/LiveCastSourcePolicy191.java
 app-host:cast,feature:cast,3,app/src/main/java/com/rabie/tv2/features/cast/binding/MainCastScope191.kt,CastSessionOwner191,feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/ui/CastSessionOwner191.kt
@@ -315,7 +315,7 @@ app-host:search,core,14,app/src/main/java/com/rabie/tv2/features/search/binding/
 app-host:search,core,14,app/src/main/java/com/rabie/tv2/features/search/binding/MainSearchScope191.kt,ScreenPreferences191,core/src/main/java/com/rabie/tv2/core/storage/ScreenPreferences191.kt
 app-host:search,domain,49,app/src/main/java/com/rabie/tv2/features/search/MainSearch.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
 app-host:search,domain,49,app/src/main/java/com/rabie/tv2/features/search/MainSearch.kt,CatalogueSearch191,domain/src/main/kotlin/com/rabie/tv2/domain/search/CatalogueSearch191.kt
-app-host:search,domain,49,app/src/main/java/com/rabie/tv2/features/search/MainSearch.kt,ChannelNameCleaner191,domain/src/main/java/com/rabie/tv2/domain/search/ChannelNameCleaner191.kt
+app-host:search,domain,49,app/src/main/java/com/rabie/tv2/features/search/MainSearch.kt,ChannelNameCleaner191,domain/src/main/kotlin/com/rabie/tv2/domain/search/ChannelNameCleaner191.kt
 app-host:search,domain,49,app/src/main/java/com/rabie/tv2/features/search/MainSearch.kt,CatalogueNameCleaning191,domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueNameCleaning191.kt
 app-host:search,domain,49,app/src/main/java/com/rabie/tv2/features/search/binding/MainSearchScope191.kt,CatalogueStore191,domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueStore191.kt
 app-host:search,domain,49,app/src/main/java/com/rabie/tv2/features/search/binding/MainSearchScope191.kt,PersonalLibrary191,domain/src/main/kotlin/com/rabie/tv2/domain/favorites/PersonalLibrary191.kt

@@ -26,6 +26,8 @@
 10. أُنشئت `:feature:guide` كمالك Android UI لصفّ مباريات Guide المشترك، ونُقل إليه `PremiumMatchRow152` ومورده؛ يعتمد على Domain للتنسيق فقط، ويُركّبه App دون ربط الميزة بموارد المضيف.
 11. أُنشئت `:feature:home` لنقل مالك تفضيلات Home ولقطة الحساب مع اختبارات Robolectric؛ وأُنشئت `:feature:login` لنقل مالك تفضيلات جلسة Login واختبار حفظها ومسحها. تبقى الواجهات ومتكاملات Firebase/Activity في App.
 12. أُنشئت `:feature:updates` كـKotlin/JVM لوضع حالتي Home/Login وعقد الاستمرار المطبوع، مع اختبار انحدار مستقل. بقيت روابط النوافذ وتدفقات Firebase/التنزيل المضيفة في App.
+13. جُمعت إصدارات اعتماديات التطبيق والوحدات في `gradle/libs.versions.toml` بدل تكرار أرقامها داخل ملفات Gradle؛ بقيت إصدارات Gradle وAndroid/Kotlin plugins الحالية دون استبدال.
+14. نُقلت ملفات Kotlin الأربعة التي كانت موضوعة تحت `domain/src/main/java` إلى جذر Kotlin المطابق، وأُضيف حاجز يمنع عودة خلط Java/Kotlin.
 
 ## حدود المطابقة
 
