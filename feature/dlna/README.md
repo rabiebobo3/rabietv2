@@ -1,5 +1,3 @@
-# :feature:dlna
+# DLNA feature
 
-Owns the reusable DLNA protocol runtime: SOAP control transport, endpoint parsing, SSDP discovery, live-stream relay logic, and the screen-scoped control/discovery session. The UI and Activity-coupled bindings remain App-owned and depend inward on this module.
-
-Regression suites live in `tests/unit/features/dlna` and are compiled by this module. Dependencies are limited to `:core` and `:domain`; there is no dependency back to `:app`.
+`:feature:dlna` owns control, relay, and media-transport implementations. Redirect/status handling in `DlnaMediaHttp191` stays beside the DLNA proxy adapter; its tests are module-local. It depends on Domain redirect policy and Data's shared origin/header policy. App retains screen, Activity, and Main composition adapters.

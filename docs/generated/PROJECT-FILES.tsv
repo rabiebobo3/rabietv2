@@ -58,7 +58,6 @@ app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaCastService.kt	app / host
 app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaRelay163.java	app / host-composition / dlna
 app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaServiceSessionOwner191.kt	app / host-composition / dlna
 app/src/main/java/com/rabie/tv2/features/dlna/live/MainDlna.kt	app / host-composition / dlna
-app/src/main/java/com/rabie/tv2/features/dlna/media/DlnaMediaHttp191.kt	app / host-composition / dlna
 app/src/main/java/com/rabie/tv2/features/dlna/media/MainMediaHttp187.kt	app / host-composition / dlna
 app/src/main/java/com/rabie/tv2/features/dlna/movie/MainMovieDlna174.kt	app / host-composition / dlna
 app/src/main/java/com/rabie/tv2/features/dlna/movie/MovieDlnaRuntime191.kt	app / host-composition / dlna
@@ -428,6 +427,7 @@ feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaSoap163.java	
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/discovery/DlnaDiscovery191.kt	feature / dlna
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/live/DlnaLiveStream191.kt	feature / dlna
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/live/DlnaProxyServer191.java	feature / dlna
+feature/dlna/src/main/java/com/rabie/tv2/features/dlna/media/DlnaMediaHttp191.kt	feature / dlna
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt	feature / dlna
 playback/src/main/java/com/rabie/tv2/playback/engine/Media3Preparation191.kt	playback / engine
 playback/src/main/java/com/rabie/tv2/playback/session/MainNovaSession191.kt	playback / session

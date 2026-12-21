@@ -60,6 +60,12 @@ check("implementation project(':domain')" in guide_gradle and
       "com.rabie.tv2.feature.guide.R.drawable.premium_tile152" in read("app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt") and
       not (ROOT / "app/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt").exists(),
       "Guide presentation owner and its inward Domain dependency must be composed by App")
+dlna_media_owner = ROOT / "feature/dlna/src/main/java/com/rabie/tv2/features/dlna/media/DlnaMediaHttp191.kt"
+dlna_media_test = ROOT / "tests/unit/features/dlna/java/com/rabie/tv2/features/dlna/media/DlnaMediaHttp191Test.java"
+check(dlna_media_owner.is_file() and dlna_media_test.is_file() and
+      "project(':data')" in read("feature/dlna/build.gradle") and
+      not (ROOT / "app/src/main/java/com/rabie/tv2/features/dlna/media/DlnaMediaHttp191.kt").exists(),
+      "DLNA HTTP/redirect implementation and regression suite must be feature-owned")
 cast_live_owner = ROOT / "feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/live/LiveCast142.kt"
 cast_live_test = ROOT / "tests/unit/features/cast/kotlin/com/rabie/tv2/features/cast/live/LiveCast142Test.kt"
 check(cast_live_owner.is_file() and cast_live_test.is_file() and
