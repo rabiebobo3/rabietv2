@@ -2,6 +2,9 @@ package com.rabie.tv2.features.dlna.control;
 import org.junit.*;
 import static org.junit.Assert.*;
 import java.net.*;import java.io.*;import java.util.*;import java.nio.charset.StandardCharsets;import java.util.concurrent.atomic.*;
+import javax.xml.parsers.DocumentBuilderFactory;
+import org.w3c.dom.Document;
+import org.xml.sax.InputSource;
 import com.rabie.tv2.core.common.memory.*;
 import com.rabie.tv2.features.dlna.control.DlnaControl161;
 import com.rabie.tv2.features.dlna.control.DlnaSoap163;
@@ -31,6 +34,8 @@ public class DlnaRelay163Test {
   public void close()throws Exception{server.close();if(error!=null)throw new AssertionError(error);}
  }
  static Map<String,String> headers(String... values){Map<String,String> m=new HashMap<>();for(int i=0;i<values.length;i+=2)m.put(values[i],values[i+1]);return m;}
+ static final String SERVICE="urn:schemas-upnp-org:service:AVTransport:1";
+ static Document parse(String s)throws Exception{return DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(new InputSource(new StringReader(s)));}
  static final byte[] DATA="0123456789AB".getBytes(StandardCharsets.US_ASCII);
  DlnaRelay163 relay;
  @After public void close(){if(relay!=null)relay.close();}
@@ -56,17 +61,17 @@ public class DlnaRelay163Test {
    String media=local(source.url()+"/movie?token=secret",Collections.emptyMap());
    try(Fixture control=new Fixture(e->{
     assertEquals("POST",e.method);String soap=new String(e.body,StandardCharsets.UTF_8);
-    org.w3c.dom.Document d=DlnaSoap163Test.parse(soap);
+    org.w3c.dom.Document d=parse(soap);
     if(e.headers.get("soapaction").contains("SetAVTransportURI")){
      assertEquals(0,phase.getAndIncrement());assertEquals(media,d.getElementsByTagName("CurrentURI").item(0).getTextContent());
-     DlnaSoap163Test.parse(d.getElementsByTagName("CurrentURIMetaData").item(0).getTextContent());
+     parse(d.getElementsByTagName("CurrentURIMetaData").item(0).getTextContent());
     }else{
      assertTrue(e.headers.get("soapaction").contains("#Play"));assertEquals(1,phase.getAndIncrement());
      HttpURLConnection get=request(media,"GET","bytes=2-5");assertEquals(206,get.getResponseCode());assertEquals("2345",new String(body(get),StandardCharsets.US_ASCII));fetched.set(true);
     }
     e.reply(200,headers("Content-Length","0"),new byte[0]);
    })){
-    String svc=DlnaSoap163Test.SERVICE;
+    String svc=SERVICE;
     assertTrue(DlnaControl161.post(control.url()+"/av",svc,"SetAVTransportURI",DlnaSoap163.setUri(svc,media,"فيلم & <عنوان>","video/mp4",true)).success());
     assertTrue(DlnaControl161.post(control.url()+"/av",svc,"Play",DlnaSoap163.simple(svc,"Play",true)).success());assertEquals(2,phase.get());assertTrue(fetched.get());
    }
