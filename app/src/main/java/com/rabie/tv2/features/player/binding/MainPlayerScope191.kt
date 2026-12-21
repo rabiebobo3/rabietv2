@@ -26,15 +26,15 @@ import com.rabie.tv2.features.main.ui.MainUi.*
 import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.player.player.*
 import com.rabie.tv2.playback.engine.Media3Preparation191
-import com.rabie.tv2.playback.recovery.*
+import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.features.sources.servers.MainFailover.*
 import com.rabie.tv2.features.sources.xtream.*
 import com.rabie.tv2.presentation.catalogue.CatalogueScreenState
 import com.rabie.tv2.presentation.catalogue.ScreenNavigationState191
-import com.rabie.tv2.playback.engine.*
+import com.rabie.tv2.features.player.engine.*
 import com.rabie.tv2.playback.session.*
-import com.rabie.tv2.playback.watchdog.*
-import com.rabie.tv2.playback.commands.*
+import com.rabie.tv2.features.player.watchdog.*
+import com.rabie.tv2.features.player.commands.*
 
 /** Only actions required by MainPlayer.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])

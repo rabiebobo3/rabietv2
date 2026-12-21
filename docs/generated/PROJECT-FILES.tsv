@@ -61,6 +61,7 @@ app/src/main/java/com/rabie/tv2/features/dlna/binding/MainDlnaScope191.kt	app / 
 app/src/main/java/com/rabie/tv2/features/dlna/binding/MainMediaHttp187Scope191.kt	app / host-composition / dlna
 app/src/main/java/com/rabie/tv2/features/dlna/binding/MainMovieDlna174Scope191.kt	app / host-composition / dlna
 app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaCastService.kt	app / host-composition / dlna
+app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaProxyServer191.java	app / host-composition / dlna
 app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaRelay163.java	app / host-composition / dlna
 app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaServiceSessionOwner191.kt	app / host-composition / dlna
 app/src/main/java/com/rabie/tv2/features/dlna/live/MainDlna.kt	app / host-composition / dlna
@@ -156,6 +157,10 @@ app/src/main/java/com/rabie/tv2/features/player/binding/NovaMedia3Adapter191Scop
 app/src/main/java/com/rabie/tv2/features/player/binding/NovaRecoveryAdapter191Scope191.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/player/binding/NovaSourceAdapter191Scope191.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/player/binding/PlaybackStartAdapter191Scope191.kt	app / host-composition / player
+app/src/main/java/com/rabie/tv2/features/player/commands/PlaybackStartAdapter191.kt	app / host-composition / player
+app/src/main/java/com/rabie/tv2/features/player/engine/Media3PreparationAdapter191.kt	app / host-composition / player
+app/src/main/java/com/rabie/tv2/features/player/engine/NovaMedia3Adapter191.kt	app / host-composition / player
+app/src/main/java/com/rabie/tv2/features/player/engine/NovaSourceAdapter191.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/player/player/MainNova.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/player/player/MainPlayer/MainPlayerAspect191.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/player/player/MainPlayer/MainPlayerControls191.kt	app / host-composition / player
@@ -167,6 +172,10 @@ app/src/main/java/com/rabie/tv2/features/player/player/MainPlayer/MainPlayerResu
 app/src/main/java/com/rabie/tv2/features/player/player/MainPlayer/MainPlayerSetup191.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/player/player/MainPlayer/MainPlayerSmart191.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/player/player/MainQualityTools.kt	app / host-composition / player
+app/src/main/java/com/rabie/tv2/features/player/recovery/MainLiveRecovery.kt	app / host-composition / player
+app/src/main/java/com/rabie/tv2/features/player/recovery/NovaRecoveryAdapter191.kt	app / host-composition / player
+app/src/main/java/com/rabie/tv2/features/player/watchdog/MainFreezeGuard191.kt	app / host-composition / player
+app/src/main/java/com/rabie/tv2/features/player/watchdog/MainHeartbeat191.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/search/MainSearch.kt	app / host-composition / search
 app/src/main/java/com/rabie/tv2/features/search/binding/MainSearchScope191.kt	app / host-composition / search
 app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt	app / host-composition / sources
@@ -380,6 +389,8 @@ core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateInput.java	core / s
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdatePackageVerifier.java	core / settings
 core/src/main/java/com/rabie/tv2/core/storage/HomePicksPreferences191.kt	core / storage
 core/src/main/java/com/rabie/tv2/core/storage/ScreenPreferences191.kt	core / storage
+core/network/src/main/kotlin/com/rabie/tv2/core/network/NetworkTimeoutPolicy191.kt	core / network
+core/lifecycle/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHostContracts191.kt	core / lifecycle
 feature/src/main/java/com/rabie/tv2/features/cast/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/catalogue/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/dlna/README.md	feature resources/configuration
@@ -397,6 +408,7 @@ feature/src/main/java/com/rabie/tv2/features/updates/README.md	feature resources
 feature/live/src/main/kotlin/com/rabie/tv2/features/live/LiveCatalogueFeature191.kt	feature / live
 feature/movies/src/main/kotlin/com/rabie/tv2/features/movies/MoviesCatalogueFeature191.kt	feature / movies
 feature/series/src/main/kotlin/com/rabie/tv2/features/series/SeriesCatalogueFeature191.kt	feature / series
+feature/player/src/main/java/com/rabie/tv2/features/player/session/PlaybackFeatureSession191.kt	feature / player
 feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadManagerGateway148.kt	feature / downloads
 feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadPreflight148.kt	feature / downloads
 feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineRecordStore148.kt	feature / downloads
@@ -409,23 +421,13 @@ feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaSend191.kt	fe
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaSoap163.java	feature / dlna
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/discovery/DlnaDiscovery191.kt	feature / dlna
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/live/DlnaLiveStream191.kt	feature / dlna
-feature/dlna/src/main/java/com/rabie/tv2/features/dlna/live/DlnaProxyServer191.java	feature / dlna
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt	feature / dlna
-playback/src/main/java/com/rabie/tv2/playback/commands/PlaybackStartAdapter191.kt	playback / commands
 playback/src/main/java/com/rabie/tv2/playback/engine/Media3Preparation191.kt	playback / engine
-playback/src/main/java/com/rabie/tv2/playback/engine/Media3PreparationAdapter191.kt	playback / engine
-playback/src/main/java/com/rabie/tv2/playback/engine/NovaMedia3Adapter191.kt	playback / engine
-playback/src/main/java/com/rabie/tv2/playback/engine/NovaSourceAdapter191.kt	playback / engine
-playback/src/main/java/com/rabie/tv2/playback/recovery/MainLiveRecovery.kt	playback / recovery
-playback/src/main/java/com/rabie/tv2/playback/recovery/NovaRecoveryAdapter191.kt	playback / recovery
 playback/src/main/java/com/rabie/tv2/playback/session/MainNovaSession191.kt	playback / session
 playback/src/main/java/com/rabie/tv2/playback/session/MainPlaybackResources191.kt	playback / session
 playback/src/main/java/com/rabie/tv2/playback/session/MainRecoverySession191.kt	playback / session
-playback/src/main/java/com/rabie/tv2/playback/session/PlaybackFeatureSession191.kt	playback / session
 playback/src/main/java/com/rabie/tv2/playback/session/PlaybackResourcesAccess191.kt	playback / session
 playback/src/main/java/com/rabie/tv2/playback/session/PlaybackSessionAccess191.kt	playback / session
-playback/src/main/java/com/rabie/tv2/playback/watchdog/MainFreezeGuard191.kt	playback / watchdog
-playback/src/main/java/com/rabie/tv2/playback/watchdog/MainHeartbeat191.kt	playback / watchdog
 data/src/main/AndroidManifest.xml	data resources/configuration
 data/src/main/java/com/rabie/tv2/compat/catalogue/CatalogueStringRequest135.java	data / shared
 data/src/main/java/com/rabie/tv2/data/database/WatchHistoryDatabase191.kt	data / database

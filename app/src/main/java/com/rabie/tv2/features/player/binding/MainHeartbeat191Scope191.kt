@@ -19,7 +19,7 @@ import com.rabie.tv2.domain.sources.SourceRuntime191
 import com.rabie.tv2.features.main.ui.MainUi.*
 import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
-import com.rabie.tv2.playback.recovery.*
+import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.features.sources.servers.MainFailover.*
 import com.rabie.tv2.presentation.catalogue.ScreenNavigationState191
 

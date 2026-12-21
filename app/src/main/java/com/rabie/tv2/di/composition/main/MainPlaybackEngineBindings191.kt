@@ -58,14 +58,14 @@ import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.player.player.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
 import com.rabie.tv2.playback.engine.Media3Preparation191
-import com.rabie.tv2.playback.recovery.*
+import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.features.sources.m3u.*
 import com.rabie.tv2.features.sources.servers.MainFailover.*
 import com.rabie.tv2.features.sources.xtream.*
-import com.rabie.tv2.playback.engine.*
+import com.rabie.tv2.features.player.engine.*
 import com.rabie.tv2.playback.session.*
-import com.rabie.tv2.playback.watchdog.*
-import com.rabie.tv2.playback.commands.*
+import com.rabie.tv2.features.player.watchdog.*
+import com.rabie.tv2.features.player.commands.*
 
 /**
  * Main screen playback: player, surfaces, recoveries and media3 adapters.

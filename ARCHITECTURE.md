@@ -1,5 +1,7 @@
 # RabieTV2 — هيكلة المشروع
 
+> **آخر متابعة للهيكلة:** الوحدات `:core:network`, `:core:lifecycle`, و`:feature:player` أُضيفت، ومصدر Media3 العام أصبح مملوكاً لـ`:playback` من دون أن يجمعه App من مجلد خارجي. راجع [تقرير تسليم الهيكلة](docs/architecture/FINAL-STRUCTURE-DELIVERY-AR.md) للحالة الدقيقة وقيود التحقق؛ الفحوص الثابتة لا تعني أن APK بُني.
+
 > المرجع التنفيذي الشامل للحدود والملكية وخطوات التحقق: [REORGANIZATION-MASTER-191-AR.md](docs/architecture/REORGANIZATION-MASTER-191-AR.md).
 
 > المرجع الحالي بعد إنهاء فصل الشاشة الرئيسية: [COMPLETE-SCREEN-ARCHITECTURE-191-AR.md](docs/architecture/COMPLETE-SCREEN-ARCHITECTURE-191-AR.md). وثائق الدفعات السابقة تسجل حالتها التاريخية، ولا تمثل تلقائيًا الحالة الحالية أو أرقام تحقق هذه النسخة.

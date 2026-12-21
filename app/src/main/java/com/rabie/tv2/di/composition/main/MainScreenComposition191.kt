@@ -12,7 +12,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import com.rabie.tv2.features.cast.session.CastFeatureSession191
 import com.rabie.tv2.features.catalogue.session.CatalogueFeatureSession191
 import com.rabie.tv2.features.dlna.session.DlnaFeatureSession191
-import com.rabie.tv2.playback.session.PlaybackFeatureSession191
+import com.rabie.tv2.features.player.session.PlaybackFeatureSession191
 import com.rabie.tv2.features.sources.session.SourceFeatureSession191
 
 import com.rabie.tv2.*
@@ -40,8 +40,8 @@ import com.rabie.tv2.features.catalogue.screen.*
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.main.runtime.AndroidInputExtras191
 import com.rabie.tv2.features.main.ui.*
-import com.rabie.tv2.playback.watchdog.*
-import com.rabie.tv2.playback.watchdog.AndroidHeartbeatTaskScheduler191
+import com.rabie.tv2.features.player.watchdog.*
+import com.rabie.tv2.features.player.watchdog.AndroidHeartbeatTaskScheduler191
 import com.rabie.tv2.features.sources.servers.SourceRequests191
 import com.rabie.tv2.core.common.concurrency.CoalescingTask
 import com.rabie.tv2.core.common.diagnostics.Diag

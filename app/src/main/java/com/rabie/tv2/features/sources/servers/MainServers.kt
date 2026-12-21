@@ -41,7 +41,7 @@ import com.rabie.tv2.domain.sources.ServerRepository
 import com.rabie.tv2.features.main.ui.MainUi.*
 import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
-import com.rabie.tv2.playback.recovery.*
+import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.features.sources.m3u.*
 import com.rabie.tv2.presentation.adapters.*
 import com.rabie.tv2.presentation.adapters.CatalogueServerAdapter191

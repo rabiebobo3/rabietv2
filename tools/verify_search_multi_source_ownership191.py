@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def read(path): return (ROOT / path).read_text(encoding='utf-8')
 
 cross = read('data/src/main/java/com/rabie/tv2/data/repositories/CrossSourceSearch191.kt')
-nova = read('playback/src/main/java/com/rabie/tv2/playback/engine/NovaSourceAdapter191.kt')
+nova = read('app/src/main/java/com/rabie/tv2/features/player/engine/NovaSourceAdapter191.kt')
 session = read('playback/src/main/java/com/rabie/tv2/playback/session/MainNovaSession191.kt')
 source_cancel = read('app/src/main/java/com/rabie/tv2/features/main/runtime/MainSourceCancellation191.kt')
 source_graph = read('app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourceLifecycleGraph191.kt')
@@ -27,8 +27,8 @@ checks = {
     'source switch and lifecycle cancellation revoke active cross-source work': 'searchSession191.invalidate(); cancelCrossSourceSearch191()' in source_cancel and 'novaSession191.cancelCrossSourceSearch191()' in source_graph,
     'Nova selection changes revoke active source lookup': all(x in read(p) for p, x in [
         ('app/src/main/java/com/rabie/tv2/features/player/player/MainNova.kt', 'cancelCrossSourceSearch191(); novaSession191.novaSeq9++'),
-        ('playback/src/main/java/com/rabie/tv2/playback/engine/NovaSourceAdapter191.kt', 'cancelCrossSourceSearch191()\n        val selection = ++novaSession191.novaSeq9'),
-        ('playback/src/main/java/com/rabie/tv2/playback/recovery/NovaRecoveryAdapter191.kt', 'cancelCrossSourceSearch191()\n    val selection = ++novaSession191.novaSeq9'),
+        ('app/src/main/java/com/rabie/tv2/features/player/engine/NovaSourceAdapter191.kt', 'cancelCrossSourceSearch191()\n        val selection = ++novaSession191.novaSeq9'),
+        ('app/src/main/java/com/rabie/tv2/features/player/recovery/NovaRecoveryAdapter191.kt', 'cancelCrossSourceSearch191()\n    val selection = ++novaSession191.novaSeq9'),
         ('app/src/main/java/com/rabie/tv2/features/cast/ui/MainCast.kt', 'cancelCrossSourceSearch191(); novaSession191.novaSeq9++')]),
     'MainSearch passes generation validity into catalogue matching and guards publication': 'coordinator.search(q, source, voice, {\n    searchSession191.isCurrent(searchTicket191)' in main and '}) { !navigationState191.isKidsMode || !isAdultContent(it) }' in main and 'if (!searchSession191.isCurrent(searchTicket191) || isFinishing || isDestroyed) return' in main,
     'catalogue matcher checks validity throughout traversal': 'if (!current()) return stale()' in catalogue,

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
-source = root / 'playback/src/main/java/com/rabie/tv2/playback/recovery/MainLiveRecovery.kt'
+source = root / 'app/src/main/java/com/rabie/tv2/features/player/recovery/MainLiveRecovery.kt'
 text = source.read_text(encoding='utf-8')
 checks = {
     'live error delayed retry uses atomic recovery delivery': 'playbackRecovery191.deliverIfCurrent(recoveryAttempt)' in text,

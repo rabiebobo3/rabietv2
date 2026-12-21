@@ -5,11 +5,11 @@ import com.rabie.tv2.features.dlna.movie.MovieXml174;
 import com.rabie.tv2.domain.playback.MovieCastCoordinator191;
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.features.player.player.*
-import com.rabie.tv2.playback.engine.*
-import com.rabie.tv2.playback.recovery.*
+import com.rabie.tv2.features.player.engine.*
+import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.playback.session.*
-import com.rabie.tv2.playback.watchdog.*
-import com.rabie.tv2.playback.commands.*
+import com.rabie.tv2.features.player.watchdog.*
+import com.rabie.tv2.features.player.commands.*
 
 /** The shared file relay requires serialized preparation; ownership stays outside the screen. */
 internal object MovieDlnaRuntime191 {

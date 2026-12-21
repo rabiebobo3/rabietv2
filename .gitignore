@@ -28,3 +28,6 @@ captures/
 
 # Downloaded CI test artifacts (do not commit APKs)
 /artifacts/
+
+# Project-local JDK, Android SDK, Gradle distribution/cache and generated local signing key
+/.build-tools/

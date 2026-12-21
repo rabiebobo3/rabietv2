@@ -20,11 +20,11 @@ import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.features.player.player.*
-import com.rabie.tv2.playback.engine.*
-import com.rabie.tv2.playback.recovery.*
+import com.rabie.tv2.features.player.engine.*
+import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.playback.session.*
-import com.rabie.tv2.playback.watchdog.*
-import com.rabie.tv2.playback.commands.*
+import com.rabie.tv2.features.player.watchdog.*
+import com.rabie.tv2.features.player.commands.*
 
 // ═══════════════════════════════════════════════════════════════════
 // MainUi.kt — الواجهة: التهيئة، الأحداث، اللوحة الجانبية، الشعار العائم، التحميل

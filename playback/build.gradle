@@ -13,7 +13,8 @@ android {
     }
     kotlinOptions { jvmTarget = '17' }
     sourceSets {
-        main.java.srcDirs = ['src/main/java/com/rabie/tv2/playback/session']
+        // App-facing adapters stay in :app; Playback owns its session/runtime implementation.
+        main.java.srcDirs = ['src/main/java']
         test.java.srcDirs = ['../tests/unit/playback/java', '../tests/unit/playback/kotlin']
     }
     testOptions { unitTests.returnDefaultValues = true }
@@ -23,5 +24,6 @@ android {
 dependencies {
     api project(':domain')
     api 'androidx.media3:media3-exoplayer:1.2.1'
+    api 'androidx.media3:media3-exoplayer-hls:1.2.1'
     testImplementation 'junit:junit:4.13.2'
 }

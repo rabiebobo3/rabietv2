@@ -21,11 +21,11 @@ import com.rabie.tv2.domain.downloads.OfflinePolicy148
 import com.rabie.tv2.core.storage.*
 import com.rabie.tv2.features.player.player.*
 import com.rabie.tv2.features.player.player.MainPlayer.seek
-import com.rabie.tv2.playback.engine.*
-import com.rabie.tv2.playback.recovery.*
+import com.rabie.tv2.features.player.engine.*
+import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.playback.session.*
-import com.rabie.tv2.playback.watchdog.*
-import com.rabie.tv2.playback.commands.*
+import com.rabie.tv2.features.player.watchdog.*
+import com.rabie.tv2.features.player.commands.*
 
 /** Screen-local presentation. Other features receive only their dedicated state/contracts. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])

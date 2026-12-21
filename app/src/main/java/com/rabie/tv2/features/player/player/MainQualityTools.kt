@@ -25,7 +25,7 @@ import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.domain.playback.SmartQuality191
 import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
-import com.rabie.tv2.playback.recovery.*
+import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.presentation.adapters.*
 
 // ═══════════════════════════════════════════════════════════════════

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
-recovery = (root/'playback/src/main/java/com/rabie/tv2/playback/recovery/NovaRecoveryAdapter191.kt').read_text()
+recovery = (root/'app/src/main/java/com/rabie/tv2/features/player/recovery/NovaRecoveryAdapter191.kt').read_text()
 scope = (root/'app/src/main/java/com/rabie/tv2/features/player/binding/NovaRecoveryAdapter191Scope191.kt').read_text()
 composition = (root/'app/src/main/java/com/rabie/tv2/di/composition/main/MainPlaybackEngineBindings191.kt').read_text()
 session = (root/'playback/src/main/java/com/rabie/tv2/playback/session/MainNovaSession191.kt').read_text()

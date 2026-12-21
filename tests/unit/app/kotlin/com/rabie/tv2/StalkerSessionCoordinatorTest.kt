@@ -22,11 +22,11 @@ import com.rabie.tv2.features.main.ui.MainUi.*
 import com.rabie.tv2.features.player.player.*
 import com.rabie.tv2.features.sources.m3u.*
 import com.rabie.tv2.features.sources.servers.MainFailover.*
-import com.rabie.tv2.playback.engine.*
-import com.rabie.tv2.playback.recovery.*
+import com.rabie.tv2.features.player.engine.*
+import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.playback.session.*
-import com.rabie.tv2.playback.watchdog.*
-import com.rabie.tv2.playback.commands.*
+import com.rabie.tv2.features.player.watchdog.*
+import com.rabie.tv2.features.player.commands.*
 class StalkerSessionCoordinatorTest {
 
     @Test fun actualSessionDeclarationsKeep191DefaultsAndBothAccessorDirections() {

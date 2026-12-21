@@ -13,34 +13,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import com.rabie.tv2.features.main.runtime.*
 
-/** Android capabilities only. Never exposes feature state, a screen controller or a graph. */
-internal interface AndroidWindowHost191 {
-    val context: Context
-    val window: Window
-    val intent: Intent
-    val currentFocus: View?
-    val isFinishing: Boolean
-    val isDestroyed: Boolean
-    fun <T> observeSuccess(task: com.google.android.gms.tasks.Task<T>, listener: com.google.android.gms.tasks.OnSuccessListener<in T>): com.google.android.gms.tasks.Task<T> { error("No task observation on this host") }
-    fun <T> observeFailure(task: com.google.android.gms.tasks.Task<T>, listener: com.google.android.gms.tasks.OnFailureListener): com.google.android.gms.tasks.Task<T> { error("No task observation on this host") }
-    fun setContentView(layout: Int)
-    fun setContentView(view: View) { error("View content is not supported by this host") }
-    fun <T : View> findViewById(id: Int): T
-    fun runOnUiThread(action: Runnable)
-    fun finishAffinity()
-    fun overridePendingTransition(enter: Int, exit: Int)
-    fun finish()
-    fun startActivityForResult(intent: Intent, requestCode: Int)
-    fun requestPermissions(permissions: Array<String>, requestCode: Int)
-    @androidx.annotation.RequiresApi(26)
-    fun enterPictureInPictureMode(parameters: android.app.PictureInPictureParams): Boolean
-}
-
-internal interface AndroidScreenHost191 : AndroidWindowHost191, LifecycleOwner {
-    val onBackPressedDispatcher: OnBackPressedDispatcher
-    fun <I, O> registerForActivityResult(contract: ActivityResultContract<I, O>, callback: ActivityResultCallback<O>): ActivityResultLauncher<I>
-}
-
 /** Android binding support only; not available to domain/data policies. */
 internal abstract class AndroidWindowContext191(private val androidHost: AndroidWindowHost191) : ContextWrapper(androidHost.context) {
     fun <T> observeSuccess(task: com.google.android.gms.tasks.Task<T>, listener: com.google.android.gms.tasks.OnSuccessListener<in T>) = androidHost.observeSuccess(task, listener)

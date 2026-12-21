@@ -2,7 +2,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-recovery = ROOT / "playback/src/main/java/com/rabie/tv2/playback/recovery/MainLiveRecovery.kt"
+recovery = ROOT / "app/src/main/java/com/rabie/tv2/features/player/recovery/MainLiveRecovery.kt"
 scope = ROOT / "app/src/main/java/com/rabie/tv2/features/player/binding/MainLiveRecoveryScope191.kt"
 composition = ROOT / "app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt"
 source_session = ROOT / "app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt"

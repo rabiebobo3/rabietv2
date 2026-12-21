@@ -51,23 +51,25 @@ check('"package_name": "com.rabie.tv2"' in firebase_example,
 
 # 2) Gradle modules and one-way dependency direction.
 settings = read("settings.gradle")
-for module in ("':app'", "':core'", "':data'", "':domain'", "':playback'", "':feature:live'", "':feature:movies'", "':feature:series'", "':feature:downloads'", "':feature:favorites'", "':feature:search'", "':feature:dlna'"):
+for module in ("':app'", "':core'", "':core:network'", "':core:lifecycle'", "':data'", "':domain'", "':playback'", "':feature:live'", "':feature:movies'", "':feature:series'", "':feature:player'", "':feature:downloads'", "':feature:favorites'", "':feature:search'", "':feature:dlna'"):
     check(module in settings, f"required Gradle module missing: {module}")
-check("implementation project(':domain')" in read("data/build.gradle"),
-      "Data must depend on Domain")
+check("implementation project(':domain')" in read("data/build.gradle") and
+      "implementation project(':core:network')" in read("data/build.gradle"),
+      "Data must depend inward on Domain and the shared Core Network policy")
+check("implementation project(':core:lifecycle')" in app_gradle and
+      (ROOT / "core/lifecycle/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHostContracts191.kt").is_file(),
+      "Android lifecycle host contracts must be owned by Core Lifecycle")
+check((ROOT / "core/network/src/main/kotlin/com/rabie/tv2/core/network/NetworkTimeoutPolicy191.kt").is_file() and
+      "NetworkTimeouts191.normalize" in (ROOT / "data/src/main/java/com/rabie/tv2/data/sources/HttpServerReachabilityProbe191.kt").read_text(encoding="utf-8"),
+      "shared network timeout policy must be implemented by Core Network and used by Data")
 dlna_gradle = read("feature/dlna/build.gradle")
 check("api project(':core')" in dlna_gradle and "api project(':domain')" in dlna_gradle and
       "tests/unit/features/dlna/java" in dlna_gradle and "tests/unit/features/dlna/kotlin" in dlna_gradle,
       "DLNA runtime and its protocol regressions must be owned by the DLNA module")
 check((ROOT / "feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControlTransport191.java").is_file() and
       (ROOT / "feature/dlna/src/main/java/com/rabie/tv2/features/dlna/discovery/DlnaDiscovery191.kt").is_file() and
-      (ROOT / "feature/dlna/src/main/java/com/rabie/tv2/features/dlna/live/DlnaProxyServer191.java").is_file() and
-      (ROOT / "tests/unit/features/dlna/kotlin/com/rabie/tv2/DlnaFeatureSession191Test.kt").is_file() and
-      (ROOT / "tests/unit/features/dlna/java/com/rabie/tv2/features/dlna/live/DlnaProxyServer191Test.java").is_file() and
-      "tests/unit/features/dlna/java" in dlna_gradle and
-      not (ROOT / "app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaProxyServer191.java").exists() and
-      not (ROOT / "tests/unit/app/java/com/rabie/tv2/DlnaProxyServer191Test.java").exists(),
-      "DLNA control/discovery/proxy implementation and tests must have the same Gradle owner")
+      (ROOT / "tests/unit/features/dlna/kotlin/com/rabie/tv2/DlnaFeatureSession191Test.kt").is_file(),
+      "DLNA control/discovery/session implementation and tests must have the same Gradle owner")
 dlna_sources = sources_under("feature/dlna/src/main")
 check(bool(dlna_sources) and all("com.rabie.tv2.features.main" not in p.read_text(encoding="utf-8", errors="replace") and
                                  "com.rabie.tv2.features.sources" not in p.read_text(encoding="utf-8", errors="replace")
@@ -80,18 +82,22 @@ check("../tests/unit/core/java" in read("core/build.gradle"),
       "Core unit tests must be executed by the Core module")
 playback_gradle = read("playback/build.gradle")
 check("project(':playback')" in app_gradle and
-      "../playback/src/main/java/com/rabie/tv2/playback/engine" in app_gradle and
-      "../playback/src/main/java/com/rabie/tv2/playback/session" not in app_gradle and
-      "src/main/java/com/rabie/tv2/playback/session" in playback_gradle and
+      "../app/src/main/java/com/rabie/tv2/features/player/engine" not in app_gradle and
+      "../playback/src/main/java" not in app_gradle and
+      "src/main/java" in playback_gradle and
       "../tests/unit/playback/kotlin" in playback_gradle,
-      "Playback session ownership and unit tests must be built by the Playback module")
-for test in ("MainRecoverySession191Test.kt", "PlaybackResources191Test.kt", "PlaybackFeatureSession191Test.kt"):
+      "Playback adapters must compile in App while reusable Playback source/tests are owned by Playback")
+for test in ("MainRecoverySession191Test.kt", "PlaybackResources191Test.kt"):
     check((ROOT / f"tests/unit/playback/kotlin/com/rabie/tv2/{test}").is_file(),
           f"Playback module regression test missing: {test}")
+check((ROOT / "feature/player/src/main/java/com/rabie/tv2/features/player/session/PlaybackFeatureSession191.kt").is_file() and
+      "../tests/unit/features/player/kotlin" in read("feature/player/build.gradle") and
+      (ROOT / "tests/unit/features/player/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt").is_file() and
+      "implementation project(':feature:player')" in app_gradle,
+      "Player feature implementation and session tests must be owned by :feature:player")
 playback_boundaries = read("gradle/architecture-boundaries.gradle")
-check("tests/unit/playback/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt" in playback_boundaries and
-      "tests/unit/app/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt" not in playback_boundaries,
-      "Gradle playback ownership guard must track the relocated regression test")
+check("tests/unit/features/player/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt" in playback_boundaries,
+      "Gradle architecture guard must track the relocated Player feature regression test")
 playback_test_sources = sorted((ROOT / "tests/unit/playback").rglob("*.kt"))
 check(all("import com.rabie.tv2.features." not in path.read_text(encoding="utf-8") for path in playback_test_sources),
       "Playback module tests must not rely on app-host feature classes")
@@ -110,7 +116,7 @@ for source in sources_under("core/src/main"):
         errors.append(f"Core has an outer-layer dependency: {source.relative_to(ROOT)}")
 check("implementation project(':app')" not in read("data/build.gradle"),
       "Data must never depend on App")
-for module in ("live", "movies", "series", "downloads", "favorites", "search"):
+for module in ("live", "movies", "series", "player", "downloads", "favorites", "search"):
     feature_gradle = read(f"feature/{module}/build.gradle")
     check("project(':domain')" in feature_gradle,
           f"{module} feature module must depend on Domain")
@@ -156,7 +162,7 @@ for path in (
 
 # Android minSdk is 23; java.util.function is not available until API 24 without core-library desugaring.
 all_production_sources = [
-    p for root in ("app/src/main", "core/src/main", "data/src/main", "domain/src/main", "feature/src/main", "feature/dlna/src/main", "playback/src/main")
+    p for root in ("app/src/main", "core/src/main", "core/network/src/main", "core/lifecycle/src/main", "data/src/main", "domain/src/main", "feature/src/main", "feature/player/src/main", "feature/dlna/src/main", "playback/src/main")
     for p in sources_under(root)
 ]
 for source in all_production_sources:
@@ -167,8 +173,8 @@ for source in all_production_sources:
 data_sources = sources_under("data/src/main")
 check(bool(data_sources), "Data production source set must not be empty")
 forbidden_data = re.compile(
-    r"(?m)^\s*import\s+(?:com\.rabie\.tv2\.(?:features|application|presentation|core)\.|"
-    r"com\.google\.firebase\.|com\.google\.android\.gms\.|"
+    r"(?m)^\s*import\s+(?:com\.rabie\.tv2\.(?:features|application|presentation)\.|"
+    r"com\.rabie\.tv2\.core\.(?!network\.)|com\.google\.firebase\.|com\.google\.android\.gms\.|"
     r"androidx\.(?:appcompat|fragment|lifecycle|media3|activity)\.)"
 )
 for source in data_sources:
@@ -246,7 +252,7 @@ app_adapter_allowlist = {
     "app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
 }
 actual_data_references: set[str] = set()
-source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
+source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "core/network/src/main/kotlin/com/rabie/tv2", "core/lifecycle/src/main/java/com/rabie/tv2", "feature/player/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
 for root in source_roots:
     for source in sources_under(root):
         rel = source.relative_to(ROOT).as_posix()
@@ -374,7 +380,7 @@ required_paths = (
     "domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackPlayerOwner191.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/playback/SurfaceCoordinator191.kt",
     "domain/src/main/java/com/rabie/tv2/domain/sources/SourceRequestCoordinator191.java",
-    "playback/src/main/java/com/rabie/tv2/playback/session/PlaybackFeatureSession191.kt",
+    "feature/player/src/main/java/com/rabie/tv2/features/player/session/PlaybackFeatureSession191.kt",
     "app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
     "app/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt",
     "app/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt",

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
-feature = (root/'playback/src/main/java/com/rabie/tv2/playback/session/PlaybackFeatureSession191.kt').read_text()
+feature = (root/'feature/player/src/main/java/com/rabie/tv2/features/player/session/PlaybackFeatureSession191.kt').read_text()
 session = (root/'playback/src/main/java/com/rabie/tv2/playback/session/MainRecoverySession191.kt').read_text()
 owner = (root/'domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackCommandOwner191.kt').read_text()
 domain_session = (root/'domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackSession191.kt').read_text()
-recovery = (root/'playback/src/main/java/com/rabie/tv2/playback/recovery/MainLiveRecovery.kt').read_text()
+recovery = (root/'app/src/main/java/com/rabie/tv2/features/player/recovery/MainLiveRecovery.kt').read_text()
 window = (root/'domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveRecoveryWindow191.kt').read_text()
 recovery_session = (root/'playback/src/main/java/com/rabie/tv2/playback/session/MainRecoverySession191.kt').read_text()
 test = (root/'tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/PlaybackSession191Test.kt').read_text()

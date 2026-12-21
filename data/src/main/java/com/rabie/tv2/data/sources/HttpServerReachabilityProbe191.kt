@@ -1,6 +1,7 @@
 package com.rabie.tv2.data.sources
 
 import com.rabie.tv2.domain.sources.ServerReachabilityProbe191
+import com.rabie.tv2.core.network.NetworkTimeouts191
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.Collections
@@ -24,6 +25,7 @@ class HttpServerReachabilityProbe191 : ServerReachabilityProbe191 {
     ) {
         if (closed.get()) return
         val safeMethod = if (method.equals("HEAD", true)) "HEAD" else "GET"
+        val timeouts = NetworkTimeouts191.normalize(connectTimeoutMillis, readTimeoutMillis)
         try {
             executor.execute {
                 var connection: HttpURLConnection? = null
@@ -32,8 +34,8 @@ class HttpServerReachabilityProbe191 : ServerReachabilityProbe191 {
                     if (!closed.get()) {
                         connection = URL(url).openConnection() as HttpURLConnection
                         connection.requestMethod = safeMethod
-                        connection.connectTimeout = connectTimeoutMillis.coerceAtLeast(1)
-                        connection.readTimeout = readTimeoutMillis.coerceAtLeast(1)
+                        connection.connectTimeout = timeouts.connectMillis
+                        connection.readTimeout = timeouts.readMillis
                         active.add(connection)
                         if (!closed.get()) result = connection.responseCode
                     }

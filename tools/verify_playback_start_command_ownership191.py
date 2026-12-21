@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
-start = (root/'playback/src/main/java/com/rabie/tv2/playback/commands/PlaybackStartAdapter191.kt').read_text()
+start = (root/'app/src/main/java/com/rabie/tv2/features/player/commands/PlaybackStartAdapter191.kt').read_text()
 media = (root/'playback/src/main/java/com/rabie/tv2/playback/engine/Media3Preparation191.kt').read_text()
 smart = (root/'app/src/main/java/com/rabie/tv2/features/player/player/MainPlayer/MainPlayerSmart191.kt').read_text()
 scope = (root/'app/src/main/java/com/rabie/tv2/features/player/binding/PlaybackStartAdapter191Scope191.kt').read_text()

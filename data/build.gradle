@@ -21,6 +21,7 @@ android {
 }
 dependencies {
     implementation project(':domain')
+    implementation project(':core:network')
     implementation 'com.android.volley:volley:1.2.1'
     implementation 'com.google.code.gson:gson:2.10.1'
     testImplementation 'junit:junit:4.13.2'
@@ -37,7 +38,7 @@ tasks.register('verifyDataModuleDependencies') {
     group = 'verification'
     doLast {
         def projects = configurations.implementation.dependencies.withType(ProjectDependency).collect { it.dependencyProject.path }
-        if (projects != [':domain']) throw new GradleException('Data project dependency must be domain only: ' + projects)
+        if (projects.toSet() != [':domain', ':core:network'] as Set) throw new GradleException('Data project dependencies must be Domain + Core Network only: ' + projects)
         def forbidden = configurations.releaseCompileClasspath.resolvedConfiguration.resolvedArtifacts.findAll {
             def g = it.moduleVersion.id.group
             g.startsWith('com.google.firebase') || g.startsWith('androidx.media3') || g.startsWith('com.google.android.gms') || g.startsWith('androidx.appcompat')
@@ -48,7 +49,7 @@ tasks.register('verifyDataModuleDependencies') {
             imports.each { match ->
                 def name = match[1]
                 if (name.startsWith('com.rabie.tv2.') &&
-                    !(name.startsWith('com.rabie.tv2.domain.') || name.startsWith('com.rabie.tv2.data.') || name.startsWith('com.rabie.tv2.portal.'))) {
+                    !(name.startsWith('com.rabie.tv2.domain.') || name.startsWith('com.rabie.tv2.data.') || name.startsWith('com.rabie.tv2.portal.') || name.startsWith('com.rabie.tv2.core.network.'))) {
                     throw new GradleException('Data must not import an app/screen class: ' + source.name + ': ' + name)
                 }
             }

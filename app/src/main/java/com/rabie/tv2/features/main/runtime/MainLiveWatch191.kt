@@ -20,7 +20,7 @@ import com.rabie.tv2.core.storage.*
 import com.rabie.tv2.features.main.ui.MainUi.*
 import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
-import com.rabie.tv2.playback.recovery.*
+import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.features.sources.servers.MainFailover.*
 
 internal fun MainLiveWatch191Scope191.createLiveWatch191(): LiveWatch191 {

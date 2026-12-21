@@ -1,0 +1,14 @@
+plugins { id 'org.jetbrains.kotlin.jvm' }
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    kotlinOptions.jvmTarget = '17'
+}
+
+sourceSets.test.java.srcDirs = ['../../tests/unit/core/network/java', '../../tests/unit/core/network/kotlin']
+kotlin.sourceSets.test.kotlin.srcDirs = ['../../tests/unit/core/network/kotlin', '../../tests/unit/core/network/java']
+
+dependencies { testImplementation 'junit:junit:4.13.2' }

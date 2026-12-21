@@ -10,7 +10,7 @@ import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.domain.catalogue.CatalogueRefreshState191
 import com.rabie.tv2.domain.sources.StalkerSessionState191
 import com.rabie.tv2.features.main.runtime.*
-import com.rabie.tv2.playback.recovery.*
+import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.portal.SessionKey
 
 /** Only actions required by MainPortalComposition191.kt. */

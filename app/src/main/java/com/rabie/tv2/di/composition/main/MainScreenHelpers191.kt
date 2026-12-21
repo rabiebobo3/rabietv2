@@ -9,7 +9,7 @@ import com.rabie.tv2.core.common.ui.tasks.MainUiTasks191
 import com.rabie.tv2.features.catalogue.screen.*
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.main.ui.*
-import com.rabie.tv2.playback.watchdog.*
+import com.rabie.tv2.features.player.watchdog.*
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.playback.FreezeGuard191
 import com.rabie.tv2.domain.playback.Heartbeat191

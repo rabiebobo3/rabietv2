@@ -28,7 +28,7 @@ import com.rabie.tv2.features.catalogue.screen.*
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
-import com.rabie.tv2.playback.recovery.*
+import com.rabie.tv2.features.player.recovery.*
 /** Production composition graph and bounded bindings, without provider/network startup. */
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, sdk = [28])

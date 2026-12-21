@@ -21,11 +21,11 @@ import com.rabie.tv2.features.main.navigation.*
 import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.player.player.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
-import com.rabie.tv2.playback.engine.*
-import com.rabie.tv2.playback.recovery.*
+import com.rabie.tv2.features.player.engine.*
+import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.playback.session.*
-import com.rabie.tv2.playback.watchdog.*
-import com.rabie.tv2.playback.commands.*
+import com.rabie.tv2.features.player.watchdog.*
+import com.rabie.tv2.features.player.commands.*
 
 /** Only actions required by NovaSourceAdapter191.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])

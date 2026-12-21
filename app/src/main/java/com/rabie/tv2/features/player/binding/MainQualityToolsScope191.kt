@@ -12,7 +12,7 @@ import com.rabie.tv2.domain.model.ServerRecord
 import com.rabie.tv2.domain.playback.SmartPlaybackState191
 import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
-import com.rabie.tv2.playback.recovery.*
+import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.presentation.catalogue.CatalogueScreenState
 
 /** Only actions required by MainQualityTools.kt. */

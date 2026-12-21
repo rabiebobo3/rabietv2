@@ -66,12 +66,9 @@ android {
     kotlinOptions { jvmTarget = '17' }
     sourceSets {
         main {
-            // The APK remains the Android host; implementation ownership is separated by top-level source areas.
-            java.srcDirs = ['src/main/java',
-                '../playback/src/main/java/com/rabie/tv2/playback/commands',
-                '../playback/src/main/java/com/rabie/tv2/playback/engine',
-                '../playback/src/main/java/com/rabie/tv2/playback/recovery',
-                '../playback/src/main/java/com/rabie/tv2/playback/watchdog']
+            // The APK is the Android host. Only host-bound UI/composition adapters live here;
+            // reusable playback session owners are compiled by :playback.
+            java.srcDirs = ['src/main/java']
             manifest.srcFile 'src/main/AndroidManifest.xml'
             res.srcDirs = ['tv/res']
         }
@@ -93,12 +90,14 @@ android {
 }
 dependencies {
     implementation project(':core')
+    implementation project(':core:lifecycle')
     implementation project(':domain')
     implementation project(':data')
     implementation project(':feature:live')
     implementation project(':feature:movies')
     implementation project(':feature:series')
     implementation project(':feature:downloads')
+    implementation project(':feature:player')
     implementation project(':feature:favorites')
     implementation project(':feature:search')
     implementation project(':feature:dlna')

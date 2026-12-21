@@ -75,16 +75,16 @@ import com.rabie.tv2.features.main.ui.MainUi.*
 import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.player.player.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
-import com.rabie.tv2.playback.recovery.*
+import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.features.sources.m3u.*
 import com.rabie.tv2.features.sources.servers.MainFailover.*
 import com.rabie.tv2.features.sources.xtream.*
 import com.rabie.tv2.data.sources.stalker.*
 import com.rabie.tv2.data.repositories.*
-import com.rabie.tv2.playback.engine.*
+import com.rabie.tv2.features.player.engine.*
 import com.rabie.tv2.playback.session.*
-import com.rabie.tv2.playback.watchdog.*
-import com.rabie.tv2.playback.commands.*
+import com.rabie.tv2.features.player.watchdog.*
+import com.rabie.tv2.features.player.commands.*
 
 /**
  * Main screen ui: screen chrome, dialogs, navigation, adapters, input and lifecycle.
