@@ -64,7 +64,7 @@ class CrossSourceSearch191Test {
     @Test fun cancellationDuringResponseBodyDisconnectsAndReturnsNoResults() {
         val http = MockWebServer()
         http.enqueue(MockResponse().setBody("[{\"stream_id\":\"42\",\"name\":\"sport\"}]")
-            .setBodyDelay(5, TimeUnit.SECONDS))
+            .setBodyDelay(1, TimeUnit.SECONDS))
         http.start()
         val cancellation = CrossSourceSearch191.Cancellation()
         val result = AtomicReference<List<com.rabie.tv2.domain.model.ChannelRecord>>()
