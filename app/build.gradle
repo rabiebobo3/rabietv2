@@ -23,7 +23,7 @@ android {
         minSdk 23
         targetSdk 34
         versionCode 191
-        versionName "10.9-mac148-complete-191-structure4"
+        versionName "10.9-mac148-complete-191"
         // User-visible structural release counter for this named architecture iteration.
         buildConfigField 'int', 'STRUCTURE_REVISION', '4'
         buildConfigField 'String', 'TMDB_API_KEY', "\"${tmdbKey}\""
@@ -140,7 +140,7 @@ tasks.register('verifyProductionIdentity191') {
     doLast {
         def c = android.defaultConfig
         if (c.applicationId != 'com.rabie.tv2' || c.versionCode != 191 ||
-            c.versionName != '10.9-mac148-complete-191-structure4' ||
+            c.versionName != '10.9-mac148-complete-191' ||
             c.buildConfigFields.get('STRUCTURE_REVISION')?.value != '4') {
             throw new GradleException('Production identity/version mismatch')
         }

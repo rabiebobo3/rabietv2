@@ -37,7 +37,7 @@ for token in (
     "namespace 'com.rabie.tv2'",
     'applicationId "com.rabie.tv2"',
     "versionCode 191",
-    'versionName "10.9-mac148-complete-191-structure4"',
+    'versionName "10.9-mac148-complete-191"',
     "minSdk 23",
     "targetSdk 34",
 ):
