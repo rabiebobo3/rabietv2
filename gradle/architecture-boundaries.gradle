@@ -92,6 +92,7 @@ tasks.register('verifyMainScreenArchitecture') {
         def base = file('../app/src/main/java/com/rabie/tv2')
         def appBase = file('../app/src/main/java/com/rabie/tv2')
         def appMain = new File(appBase, 'features/main')
+        def compositionMain = new File(appBase, 'di/composition/main')
         def featureRoot = new File(base, 'features')
         def scopes = (fileTree(featureRoot) { include '**/binding/*Scope191.kt'; exclude 'main/**' }.files +
                       fileTree(new File(appMain, 'binding')) { include '*Scope191.kt' }.files).unique()
@@ -117,7 +118,8 @@ tasks.register('verifyMainScreenArchitecture') {
         def appMainFiles = fileTree(appMain) { include '**/*.kt' }.files
         def playbackRoot = rootProject.file('playback/src/main/java/com/rabie/tv2')
         def playbackFiles = fileTree(playbackRoot) { include '**/*.kt' }.files
-        (featureFiles + appMainFiles + playbackFiles).each { f ->
+        def compositionFiles = [new File(compositionMain, 'PersonalLibraryComposition191.kt')].findAll { it.isFile() }
+        (featureFiles + appMainFiles + playbackFiles + compositionFiles).each { f ->
             def source = f.getText('UTF-8')
             if (source =~ /\bfun\s+MainActivity\s*\./) throw new GradleException('Activity feature extension returned: ' + f)
             (source =~ /\bfun\s+(\w+Scope191)\s*\.\s*(\w+)/).each { match ->
