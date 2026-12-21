@@ -19,7 +19,7 @@ class MoviesCatalogueFeature191Test {
 
     @Test fun acceptsMovieKindAndRejectsLiveAndSeriesKinds() {
         val movie = ChannelRecord().apply { g = "Movies" }
-        val live = ChannelRecord().apply { g = "News" }
+        val live = ChannelRecord().apply { g = "News"; pid = "root" }
         val series = ChannelRecord().apply { isF = "1" }
 
         assertEquals("movie", MoviesCatalogueFeature191.MODE)

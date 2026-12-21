@@ -195,7 +195,7 @@ jobs:
 
           log_path = pathlib.Path(sys.argv[1])
           failures = []
-          for report in pathlib.Path('.').glob('**/build/test-results/testDebugUnitTest/TEST-*.xml'):
+          for report in pathlib.Path('.').glob('**/build/test-results/**/TEST-*.xml'):
               try:
                   root = ET.parse(report).getroot()
                   for case in root.iter('testcase'):
