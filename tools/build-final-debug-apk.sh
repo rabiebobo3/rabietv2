@@ -36,6 +36,7 @@ cd "$ROOT"
   :feature:series:check \
   :feature:home:testDebugUnitTest \
   :feature:login:testDebugUnitTest \
+  :feature:updates:check \
   :feature:guide:check \
   :feature:player:testDebugUnitTest \
   :feature:dlna:testDebugUnitTest \

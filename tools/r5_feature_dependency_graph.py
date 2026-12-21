@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse, collections, csv, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FEATURE_MODULES = ("live", "movies", "series", "home", "login", "guide", "catalogue", "sources", "cast", "player", "downloads", "favorites", "search", "dlna")
+FEATURE_MODULES = ("live", "movies", "series", "home", "login", "updates", "guide", "catalogue", "sources", "cast", "player", "downloads", "favorites", "search", "dlna")
 APP_AREAS = [ROOT / f"{area}/src/main/java/com/rabie/tv2" for area in ("app", "core", "feature", "playback")] + [
     ROOT / f"feature/{module}/src/main/{source_set}/com/rabie/tv2"
     for module in FEATURE_MODULES for source_set in ("java", "kotlin")
@@ -28,7 +28,7 @@ def owner(path: pathlib.Path) -> str:
     parts = path.relative_to(ROOT).parts
     area = parts[0]
     if area == "feature":
-        module_names = {"live", "movies", "series", "home", "login", "guide", "catalogue", "sources", "cast", "player", "downloads", "favorites", "search", "dlna"}
+        module_names = {"live", "movies", "series", "home", "login", "updates", "guide", "catalogue", "sources", "cast", "player", "downloads", "favorites", "search", "dlna"}
         if len(parts) > 1 and parts[1] in module_names:
             return "feature:" + parts[1]
         if len(parts) > 8 and parts[7] == "features":

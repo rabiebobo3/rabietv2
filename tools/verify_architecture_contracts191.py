@@ -51,7 +51,7 @@ check('"package_name": "com.rabie.tv2"' in firebase_example,
 
 # 2) Gradle modules and one-way dependency direction.
 settings = read("settings.gradle")
-for module in ("':app'", "':core'", "':core:network'", "':core:lifecycle'", "':data'", "':domain'", "':playback'", "':feature:live'", "':feature:movies'", "':feature:series'", "':feature:home'", "':feature:login'", "':feature:guide'", "':feature:player'", "':feature:downloads'", "':feature:favorites'", "':feature:search'", "':feature:dlna'"):
+for module in ("':app'", "':core'", "':core:network'", "':core:lifecycle'", "':data'", "':domain'", "':playback'", "':feature:live'", "':feature:movies'", "':feature:series'", "':feature:home'", "':feature:login'", "':feature:updates'", "':feature:guide'", "':feature:player'", "':feature:downloads'", "':feature:favorites'", "':feature:search'", "':feature:dlna'"):
     check(module in settings, f"required Gradle module missing: {module}")
 guide_gradle = read("feature/guide/build.gradle")
 guide_widget = ROOT / "feature/guide/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt"
@@ -74,6 +74,14 @@ check("implementation project(':feature:login')" in app_gradle and
       (ROOT / "tests/unit/features/login/kotlin/com/rabie/tv2/features/login/LoginPreferences191Test.kt").is_file() and
       not (ROOT / "app/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt").exists(),
       "Login session preferences must be owned/tested in :feature:login")
+updates_owner = ROOT / "feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt"
+updates_source = read("feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt")
+check("implementation project(':feature:updates')" in app_gradle and
+      "org.jetbrains.kotlin.jvm" in read("feature/updates/build.gradle") and updates_owner.is_file() and
+      "tests/unit/features/updates/kotlin" in read("feature/updates/build.gradle") and
+      (ROOT / "tests/unit/features/updates/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191Test.kt").is_file() and
+      not any(token in updates_source for token in ("android.", "com.google.firebase", "features.main", "com.rabie.tv2.app")),
+      "Updates state and continuation must have a pure-JVM feature owner and module tests")
 check("implementation project(':domain')" in read("data/build.gradle") and
       "implementation project(':core:network')" in read("data/build.gradle"),
       "Data must depend inward on Domain and the shared Core Network policy")
@@ -183,7 +191,7 @@ for path in (
 
 # Android minSdk is 23; java.util.function is not available until API 24 without core-library desugaring.
 all_production_sources = [
-    p for root in ("app/src/main", "core/src/main", "core/network/src/main", "core/lifecycle/src/main", "data/src/main", "domain/src/main", "feature/src/main", "feature/home/src/main", "feature/login/src/main", "feature/guide/src/main", "feature/player/src/main", "feature/dlna/src/main", "playback/src/main")
+    p for root in ("app/src/main", "core/src/main", "core/network/src/main", "core/lifecycle/src/main", "data/src/main", "domain/src/main", "feature/src/main", "feature/home/src/main", "feature/login/src/main", "feature/updates/src/main", "feature/guide/src/main", "feature/player/src/main", "feature/dlna/src/main", "playback/src/main")
     for p in sources_under(root)
 ]
 for source in all_production_sources:
@@ -273,7 +281,7 @@ app_adapter_allowlist = {
     "app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
 }
 actual_data_references: set[str] = set()
-source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "core/network/src/main/kotlin/com/rabie/tv2", "core/lifecycle/src/main/java/com/rabie/tv2", "feature/guide/src/main/java/com/rabie/tv2", "feature/home/src/main/java/com/rabie/tv2", "feature/login/src/main/java/com/rabie/tv2", "feature/player/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
+source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "core/network/src/main/kotlin/com/rabie/tv2", "core/lifecycle/src/main/java/com/rabie/tv2", "feature/guide/src/main/java/com/rabie/tv2", "feature/home/src/main/java/com/rabie/tv2", "feature/login/src/main/java/com/rabie/tv2", "feature/updates/src/main/kotlin/com/rabie/tv2", "feature/player/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
 for root in source_roots:
     for source in sources_under(root):
         rel = source.relative_to(ROOT).as_posix()

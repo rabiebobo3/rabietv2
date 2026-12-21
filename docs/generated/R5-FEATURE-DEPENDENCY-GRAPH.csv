@@ -146,8 +146,7 @@ app-host:home,app-host:guide,42,app/src/main/java/com/rabie/tv2/features/home/Ho
 app-host:home,app-host:guide,42,app/src/main/java/com/rabie/tv2/features/home/HomePrayer191.kt,PrayerManager,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt
 app-host:home,app-host:main,4,app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt,MainActivity,app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt
 app-host:home,app-host:main,4,app/src/main/java/com/rabie/tv2/features/home/HomeRows191.kt,MainActivity,app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt
-app-host:home,app-host:updates,4,app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt,HomeUpdateBinding191,app/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt
-app-host:home,app-host:updates,4,app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt,HomeUpdateState191,app/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt
+app-host:home,app-host:updates,2,app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt,HomeUpdateBinding191,app/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt
 app-host:home,app-root,16,app/src/main/java/com/rabie/tv2/features/home/HomeAccount191.kt,PremiumDialogBuilder152,app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt
 app-host:home,app-root,16,app/src/main/java/com/rabie/tv2/features/home/HomeActivity.kt,AndroidCompatActivityHost191,app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidActivityHost191.kt
 app-host:home,app-root,16,app/src/main/java/com/rabie/tv2/features/home/HomeChrome191.kt,PremiumDialogBuilder152,app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt
@@ -170,14 +169,12 @@ app-host:home,domain,20,app/src/main/java/com/rabie/tv2/features/home/HomeRows19
 app-host:home,feature:guide,2,app/src/main/java/com/rabie/tv2/features/home/HomeMatches191.kt,PremiumMatchRow152,feature/guide/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt
 app-host:home,feature:home,6,app/src/main/java/com/rabie/tv2/features/home/HomeAccountGateway191.kt,AccountSnapshot191,feature/home/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt
 app-host:home,feature:home,6,app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt,HomePreferences191,feature/home/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt
+app-host:home,feature:updates,2,app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt,HomeUpdateState191,feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt
 app-host:home,navigation,2,app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt,ExitConfirm154,app/src/main/java/com/rabie/tv2/navigation/ExitConfirm154.kt
 app-host:home,presentation,2,app/src/main/java/com/rabie/tv2/features/home/HomeRows191.kt,HomeRowRenderer191,app/src/main/java/com/rabie/tv2/presentation/home/HomeRowRenderer191.kt
 app-host:login,app-host:downloads,2,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,OfflineDownloads148,app/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloads148.kt
 app-host:login,app-host:home,2,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,HomeActivity,app/src/main/java/com/rabie/tv2/features/home/HomeActivity.kt
-app-host:login,app-host:updates,6,app/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt,LoginContinuation191,app/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt
-app-host:login,app-host:updates,6,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,LoginContinuation191,app/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt
-app-host:login,app-host:updates,6,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,LoginUpdateBinding191,app/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt
-app-host:login,app-host:updates,6,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,LoginUpdateState191,app/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt
+app-host:login,app-host:updates,2,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,LoginUpdateBinding191,app/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt
 app-host:login,app-root,4,app/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt,AndroidCompatActivityHost191,app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidActivityHost191.kt
 app-host:login,app-root,4,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,AndroidBindingContext191,app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHost191.kt
 app-host:login,application,2,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,CrashGuard,app/src/main/java/com/rabie/tv2/application/CrashGuard.kt
@@ -187,6 +184,9 @@ app-host:login,core,19,app/src/main/java/com/rabie/tv2/features/login/LoginNotif
 app-host:login,core,19,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,Diag,core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java
 app-host:login,domain,8,app/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt,AccountAdmission191,domain/src/main/kotlin/com/rabie/tv2/domain/account/AccountAdmission191.kt
 app-host:login,feature:login,1,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,LoginPreferences191,feature/login/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt
+app-host:login,feature:updates,4,app/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt,LoginContinuation191,feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt
+app-host:login,feature:updates,4,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,LoginContinuation191,feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt
+app-host:login,feature:updates,4,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,LoginUpdateState191,feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt
 app-host:login,navigation,2,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,ExitConfirm154,app/src/main/java/com/rabie/tv2/navigation/ExitConfirm154.kt
 app-host:main,app-host:cast,2,app/src/main/java/com/rabie/tv2/features/main/runtime/MainLifecycle191.kt,CastProxyService143,app/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt
 app-host:main,app-host:catalogue,19,app/src/main/java/com/rabie/tv2/features/main/navigation/MainBrowseProjection191.kt,MainBrowseProjection191Scope191,app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainBrowseProjection191Scope191.kt
@@ -390,6 +390,9 @@ app-host:updates,core,28,app/src/main/java/com/rabie/tv2/features/updates/LoginA
 app-host:updates,core,28,app/src/main/java/com/rabie/tv2/features/updates/LoginActivityUpdates.kt,UpdatePackageVerifier,core/src/main/java/com/rabie/tv2/core/settings/updates/UpdatePackageVerifier.java
 app-host:updates,domain,9,app/src/main/java/com/rabie/tv2/features/updates/HomeActivityUpdates.kt,UpdatePolicy191,domain/src/main/kotlin/com/rabie/tv2/domain/updates/UpdatePolicy191.kt
 app-host:updates,domain,9,app/src/main/java/com/rabie/tv2/features/updates/LoginActivityUpdates.kt,UpdatePolicy191,domain/src/main/kotlin/com/rabie/tv2/domain/updates/UpdatePolicy191.kt
+app-host:updates,feature:updates,3,app/src/main/java/com/rabie/tv2/features/updates/LoginActivityUpdates.kt,LoginContinuation191,feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt
+app-host:updates,feature:updates,3,app/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt,HomeUpdateState191,feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt
+app-host:updates,feature:updates,3,app/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt,LoginUpdateState191,feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt
 app-root,core,6,app/src/main/java/com/rabie/tv2/RabieTV2Application.kt,SettingsFeatureAccess191,core/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt
 app-root,core,6,app/src/main/java/com/rabie/tv2/RabieTV2Application.kt,StalkerResponseLinkAccess191,core/src/main/java/com/rabie/tv2/core/common/ui/ScreenRecordUtilities191.kt
 app-root,core,6,app/src/main/java/com/rabie/tv2/core/storage/FirebaseValues191.kt,Diag,core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java

@@ -98,6 +98,7 @@ dependencies {
     implementation project(':feature:series')
     implementation project(':feature:home')
     implementation project(':feature:login')
+    implementation project(':feature:updates')
     implementation project(':feature:guide')
     implementation project(':feature:catalogue')
     implementation project(':feature:sources')

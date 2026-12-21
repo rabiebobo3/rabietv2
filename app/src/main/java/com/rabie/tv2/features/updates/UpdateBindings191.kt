@@ -2,20 +2,6 @@ package com.rabie.tv2.features.updates
 import com.rabie.tv2.core.lifecycle.AndroidWindowContext191
 import com.rabie.tv2.core.lifecycle.AndroidWindowHost191
 import com.rabie.tv2.features.main.runtime.*
-/** Continuations are update-flow events, not nested types owned by the login Activity. */
-internal fun interface LoginContinuation191 { fun run() }
-
-internal class HomeUpdateState191 {
-    var updateCheckedThisOpen = false
-    var homePendingApk: java.io.File? = null
-}
-
-internal class LoginUpdateState191 {
-    var pendingInstallFile: java.io.File? = null
-    var pendingNext: LoginContinuation191? = null
-    var urlExternal = ""
-}
-
 /** An update binding can only access update state and Android capabilities. */
 internal class HomeUpdateBinding191(host: AndroidWindowHost191, internal val state: HomeUpdateState191) : AndroidWindowContext191(host)
 
