@@ -9,7 +9,6 @@ import com.google.gson.JsonObject;
 import com.rabie.tv2.core.common.contracts.XtreamCallback191;
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import org.json.JSONArray;
-import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.R
 
 import com.rabie.tv2.features.player.binding.MainPlayerScope191

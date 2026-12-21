@@ -403,6 +403,7 @@ feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/session/Catal
 feature/sources/src/main/kotlin/com/rabie/tv2/core/common/contracts/PortalScreenPort191.kt	feature / host-adapters
 feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/servers/ServerItem.kt	feature / sources
 feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/session/SourceProtocolFeatureSession191.kt	feature / sources
+feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/StalkerPagingPolicy191.kt	feature / sources
 feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt	feature / sources
 feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/live/LiveCast142.kt	feature / cast
 feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt	feature / cast

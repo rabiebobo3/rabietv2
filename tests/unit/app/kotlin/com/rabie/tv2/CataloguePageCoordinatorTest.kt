@@ -8,8 +8,8 @@ import com.rabie.tv2.data.sources.*
 import com.rabie.tv2.domain.catalogue.CataloguePageState
 import com.rabie.tv2.features.main.navigation.*
 import com.rabie.tv2.features.main.runtime.*
-import com.rabie.tv2.features.main.util.ST_WINDOW
-import com.rabie.tv2.features.main.util.ST_MAX_PAGES
+import com.rabie.tv2.features.sources.stalker.StalkerPagingPolicy191.MAX_PAGES as ST_MAX_PAGES
+import com.rabie.tv2.features.sources.stalker.StalkerPagingPolicy191.WINDOW as ST_WINDOW
 import com.rabie.tv2.features.main.ui.MainUi.*
 import com.rabie.tv2.presentation.home.*
 import com.rabie.tv2.features.sources.stalker.loadStalkerMoviesPage

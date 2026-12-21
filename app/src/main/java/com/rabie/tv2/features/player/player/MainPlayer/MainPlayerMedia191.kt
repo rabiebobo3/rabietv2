@@ -5,7 +5,6 @@ import com.bumptech.glide.Glide;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import com.rabie.tv2.features.main.runtime.*
 
 import com.rabie.tv2.features.player.binding.MainPlayerScope191
 

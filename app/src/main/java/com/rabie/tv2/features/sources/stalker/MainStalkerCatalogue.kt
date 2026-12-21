@@ -1,6 +1,4 @@
 package com.rabie.tv2.features.sources.stalker
-import com.rabie.tv2.features.main.util.ST_MAX_PAGES
-import com.rabie.tv2.features.main.util.ST_WINDOW
 
 import com.rabie.tv2.features.sources.binding.MainStalkerCatalogueScope191
 
@@ -183,7 +181,7 @@ private fun MainStalkerCatalogueScope191.legacyCategoryPages191(
     val source = sourceActivationLease(sourceRuntime191.activeServerId)
     val pageLease = state.lease()
     return com.rabie.tv2.domain.catalogue.CataloguePageCoordinator(
-        state, ST_WINDOW, ST_MAX_PAGES,
+        state, StalkerPagingPolicy191.WINDOW, StalkerPagingPolicy191.MAX_PAGES,
         load = { page ->
             if (movies) loadStalkerMoviesPage(categoryId, categoryName, page)
             else loadStalkerSeriesPage(categoryId, categoryName, page)

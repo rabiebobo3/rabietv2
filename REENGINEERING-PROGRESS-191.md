@@ -589,3 +589,11 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - [x] Reduced remaining `features/* -> features.main` imports from **207** to **202** (`8` explicit `MainActivity`, `111` small 1–3 symbol wildcards, `83` heavy 4+ symbol wildcards, `0` zero-match wildcards).
 - [x] Project organization audit PASS (`611` production files/resources assigned); all `93/93` `tools/verify_*.py` guards pass.
 - [ ] NOT performed in this session: Gradle/Kotlin/JUnit compilation, Android build, Robolectric, Lint, R8/Release, signing/APK and physical-device validation (no Android SDK, Kotlin compiler, Gradle distribution or network in the sandbox).
+
+## Continuation 108 — Stalker paging policy moved to Sources ownership
+
+- Moved the Stalker catalogue paging defaults (`window=3`, `maxPages=40`) out of Main's shared mutable statics into `:feature:sources` as `StalkerPagingPolicy191`; production paging and the compatibility regression test now depend on the feature-owned policy.
+- Removed five analyzer-confirmed unused wildcard imports from Main in Cast, Player and Server-management files. (One zero-match import remains in Nova's binding; it is being left untouched pending symbol/compiler confirmation.)
+- Preserved existing paging values and dispatch behavior; added a focused policy test and regenerated project/dependency inventories.
+- Verification: integrated static runner PASS (101 Python audit/guard tools); architecture contracts PASS (187 checks); Gradle graph PASS (24 modules, 52 edges, 0 cycles). Main-import analyzer now reports 203 references (down from 210 in the immediately preceding snapshot).
+- Gradle/Android/JUnit execution for this increment is pending CI; static verification does not prove compilation or runtime behavior.
