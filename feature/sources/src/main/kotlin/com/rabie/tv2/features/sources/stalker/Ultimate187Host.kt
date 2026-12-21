@@ -4,15 +4,7 @@ import com.rabie.tv2.portal.*
 import java.util.concurrent.Executors
 import com.rabie.tv2.core.common.contracts.PortalScreenPort191
 import com.rabie.tv2.core.common.contracts.PortalScreenSnapshot191
-import com.rabie.tv2.features.login.*
-import com.rabie.tv2.domain.account.*
 import com.rabie.tv2.domain.sources.StalkerApiUrl
-import com.rabie.tv2.features.player.player.*
-import com.rabie.tv2.features.player.engine.*
-import com.rabie.tv2.features.player.recovery.*
-import com.rabie.tv2.playback.session.*
-import com.rabie.tv2.features.player.watchdog.*
-import com.rabie.tv2.features.player.commands.*
 
 private object Ultimate187Workers {
     val executor = Executors.newFixedThreadPool(2) { job -> Thread(job, "portal187").apply { isDaemon = true } }
@@ -20,8 +12,8 @@ private object Ultimate187Workers {
 
 /** Port-driven playback session and destination-neutral prepared media owner.
  * MAC catalogue retrieval is the148 Volley path, not this playback runtime. */
-internal class Ultimate187Host(private val port: PortalScreenPort191) {
-    val sessions = PortalSessionStore()
+class Ultimate187Host(private val port: PortalScreenPort191) {
+    internal val sessions = PortalSessionStore()
     private val http = JvmPortalHttp(Ultimate187Workers.executor)
     private var token = ""
     private var generation = Int.MIN_VALUE

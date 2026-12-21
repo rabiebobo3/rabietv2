@@ -1,14 +1,12 @@
-package com.rabie.tv2
+package com.rabie.tv2.features.sources.stalker
 
+import com.rabie.tv2.core.common.contracts.PortalScreenPort191
+import com.rabie.tv2.core.common.contracts.PortalScreenSnapshot191
 import com.rabie.tv2.portal.*
 import org.junit.Assert.*
 import org.junit.Test
-import com.rabie.tv2.core.common.contracts.PortalScreenPort191
-import com.rabie.tv2.core.common.contracts.PortalScreenSnapshot191
-import com.rabie.tv2.features.login.*
-import com.rabie.tv2.features.sources.stalker.Ultimate187Host
 
-class PortalScreenOwnership191Test {
+class Ultimate187Host191Test {
     private class Port : PortalScreenPort191 {
         var value: PortalScreenSnapshot191? = PortalScreenSnapshot191(
             SessionKey("source", "https://provider.example/portal.php", "00:11:22:33:44:55"), "token", 1)

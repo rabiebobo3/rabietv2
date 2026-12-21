@@ -83,6 +83,19 @@ check(refresh_snapshot.is_file() and refresh_snapshot_test.is_file() and
       "tests/unit/features/catalogue/kotlin" in read("feature/catalogue/build.gradle") and
       "tests/unit/features/sources/kotlin" in read("feature/sources/build.gradle"),
       "pure Catalogue and Sources models and tests must be owned by their feature modules")
+sources_gradle = read("feature/sources/build.gradle")
+sources_host = ROOT / "feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt"
+sources_port = ROOT / "feature/sources/src/main/kotlin/com/rabie/tv2/core/common/contracts/PortalScreenPort191.kt"
+sources_host_test = ROOT / "tests/unit/features/sources/kotlin/com/rabie/tv2/features/sources/stalker/Ultimate187Host191Test.kt"
+check("com.android.library" in sources_gradle and "api project(':data')" in sources_gradle and
+      "api project(':domain')" in sources_gradle and sources_host.is_file() and
+      sources_port.is_file() and sources_host_test.is_file() and
+      "android." not in sources_host.read_text(encoding="utf-8") and
+      "com.rabie.tv2.features.player" not in sources_host.read_text(encoding="utf-8") and
+      "com.rabie.tv2.features.login" not in sources_host.read_text(encoding="utf-8") and
+      not (ROOT / "app/src/main/java/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt").exists() and
+      not (ROOT / "app/src/main/java/com/rabie/tv2/core/common/contracts/PortalScreenPort191.kt").exists(),
+      "Sources feature must own the port-driven portal runtime and module tests")
 guide_policy = ROOT / "feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191.kt"
 guide_policy_test = ROOT / "tests/unit/features/guide/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191Test.kt"
 check(guide_policy.is_file() and guide_policy_test.is_file() and
@@ -468,6 +481,8 @@ required_paths = (
     "feature/player/src/main/java/com/rabie/tv2/features/player/session/PlaybackFeatureSession191.kt",
     "app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
     "feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/session/SourceProtocolFeatureSession191.kt",
+    "feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt",
+    "feature/sources/src/main/kotlin/com/rabie/tv2/core/common/contracts/PortalScreenPort191.kt",
     "feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt",
     "feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt",
     "feature/dlna/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt",

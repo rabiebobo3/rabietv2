@@ -8,7 +8,6 @@ app/src/main/java/com/rabie/tv2/application/MyFirebaseMessagingService.kt	app / 
 app/src/main/java/com/rabie/tv2/castproxy/CastRelay143.java	app / castproxy
 app/src/main/java/com/rabie/tv2/castproxy/TsWindow143.java	app / castproxy
 app/src/main/java/com/rabie/tv2/compat/catalogue/OrderPolicy156.java	app / compat
-app/src/main/java/com/rabie/tv2/core/common/contracts/PortalScreenPort191.kt	app / core
 app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt	app / core
 app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidActivityHost191.kt	app / core
 app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHost191.kt	app / core
@@ -208,7 +207,6 @@ app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt	ap
 app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSession.kt	app / host-composition / sources
 app/src/main/java/com/rabie/tv2/features/sources/stalker/MainUltimate187Catalogue.kt	app / host-composition / sources
 app/src/main/java/com/rabie/tv2/features/sources/stalker/MainUltimate187MoviePlayback.kt	app / host-composition / sources
-app/src/main/java/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt	app / host-composition / sources
 app/src/main/java/com/rabie/tv2/features/sources/xtream/MainXtream.kt	app / host-composition / sources
 app/src/main/java/com/rabie/tv2/features/updates/HomeActivityUpdates.kt	app / host-composition / updates
 app/src/main/java/com/rabie/tv2/features/updates/LoginActivityUpdates.kt	app / host-composition / updates
@@ -408,8 +406,10 @@ feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/presentation/
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/presentation/StalkerScreenState191.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/screen/RefreshView156.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt	feature / catalogue
+feature/sources/src/main/kotlin/com/rabie/tv2/core/common/contracts/PortalScreenPort191.kt	feature / host-adapters
 feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/servers/ServerItem.kt	feature / sources
 feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/session/SourceProtocolFeatureSession191.kt	feature / sources
+feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt	feature / sources
 feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/live/LiveCast142.kt	feature / cast
 feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt	feature / cast
 feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/ui/CastSessionOwner191.kt	feature / cast
