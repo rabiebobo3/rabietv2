@@ -73,7 +73,8 @@ check(all(path.is_file() for path in dlna_movie_sources) and
       (ROOT / "tests/unit/features/dlna/java/com/rabie/tv2/features/dlna/movie/MovieRelayOwnership191Test.java").is_file() and
       "tests/unit/features/dlna/java" in read("feature/dlna/build.gradle") and
       all(not (ROOT / "app/src/main/java/com/rabie/tv2/features/dlna/movie" / name).exists() for name in dlna_movie_files) and
-      all("import android." not in path.read_text(encoding="utf-8") and "MainActivity" not in path.read_text(encoding="utf-8") for path in dlna_movie_sources),
+      all("import android." not in path.read_text(encoding="utf-8") and "MainActivity" not in path.read_text(encoding="utf-8") and
+          not re.search(r"(?m)^\s*import\s+com\.rabie\.tv2\.(?:application|features\.(?:player|dlna\.live)|playback|presentation)\.", path.read_text(encoding="utf-8")) for path in dlna_movie_sources),
       "DLNA movie runtime, HTTP relays, XML adapter, and ownership tests must be Android-free and feature-owned")
 cast_live_owner = ROOT / "feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/live/LiveCast142.kt"
 cast_live_test = ROOT / "tests/unit/features/cast/kotlin/com/rabie/tv2/features/cast/live/LiveCast142Test.kt"
