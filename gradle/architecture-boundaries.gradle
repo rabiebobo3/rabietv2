@@ -65,9 +65,9 @@ tasks.register('verifyProjectOrganization') {
     description = 'Enforces project-wide production source placement and the tracked file inventory.'
     doLast {
         def featureOwners = ['main', 'home', 'login', 'updates', 'guide', 'sources', 'catalogue', 'player', 'cast', 'dlna', 'search', 'downloads', 'favorites', 'library', 'live', 'movies', 'series']
-        def base = file('../feature/src/main/java/com/rabie/tv2')
+        def base = file('../app/src/main/java/com/rabie/tv2')
         def entries = rootProject.file('docs/generated/PROJECT-FILES.tsv').readLines('UTF-8').drop(1).collect { it.split('\t')[0] } as Set
-        ['app', 'data', 'domain', 'core', 'feature', 'playback'].each { module ->
+        ['app', 'data', 'domain', 'core', 'feature', 'feature/live', 'feature/movies', 'feature/series', 'feature/downloads', 'feature/favorites', 'feature/search', 'feature/dlna', 'playback'].each { module ->
             fileTree(rootProject.file(module + '/src/main')).files.each { f ->
                 def path = rootProject.relativePath(f)
                 if (!entries.contains(path)) throw new GradleException('Uninventoried production file: ' + path + '; update tools/audit_project.py inventory')
@@ -89,10 +89,11 @@ tasks.register('verifyMainScreenArchitecture') {
     group = 'verification'
     description = 'Rejects Activity feature extensions and implicit whole-screen binding dependencies.'
     doLast {
-        def base = file('../feature/src/main/java/com/rabie/tv2')
+        def base = file('../app/src/main/java/com/rabie/tv2')
         def appBase = file('../app/src/main/java/com/rabie/tv2')
         def appMain = new File(appBase, 'features/main')
-        def scopes = (fileTree(new File(base, 'features')) { include '**/binding/*Scope191.kt' }.files +
+        def featureRoot = new File(base, 'features')
+        def scopes = (fileTree(featureRoot) { include '**/binding/*Scope191.kt'; exclude 'main/**' }.files +
                       fileTree(new File(appMain, 'binding')) { include '*Scope191.kt' }.files).unique()
         if (scopes.size() != 54) throw new GradleException('Expected 54 feature-owned binding contracts across feature owners and App composition, got ' + scopes.size())
         scopes.each { f ->
@@ -112,7 +113,7 @@ tasks.register('verifyMainScreenArchitecture') {
             }
         }
         def methods = []
-        def featureFiles = fileTree(base) { include '**/*.kt' }.files
+        def featureFiles = fileTree(featureRoot) { include '**/*.kt'; exclude 'main/**' }.files
         def appMainFiles = fileTree(appMain) { include '**/*.kt' }.files
         def playbackRoot = rootProject.file('playback/src/main/java/com/rabie/tv2')
         def playbackFiles = fileTree(playbackRoot) { include '**/*.kt' }.files
@@ -153,7 +154,7 @@ tasks.register('verifyActivityBoundaries') {
     description = 'Rejects feature/UI ownership, feature extensions and state in every Activity entry point.'
     doLast {
         def appBase = file('src/main/java/com/rabie/tv2')
-        def base = file('../feature/src/main/java/com/rabie/tv2')
+        def base = file('../app/src/main/java/com/rabie/tv2')
         def controllers = ['HomePresentation191.kt','LoginPresentation191.kt','OfflinePlayerPresentation191.kt','OfflineLibraryPresentation191.kt','CrashReportPresentation191.kt','LoginAuthController191.kt','LoginUpdateBinding191.kt']
         def activities = (fileTree(appBase) { include '**/*Activity*.kt' }.files + fileTree(base) { include '**/*Activity*.kt' }.files).unique()
         if (activities.size() < 6) throw new GradleException('Activity scan unexpectedly small: ' + activities.size())
@@ -180,10 +181,10 @@ tasks.register('verifyActivityBoundaries') {
         def updates = fileTree(base) { include 'features/updates/*.kt' }.files.collect { it.getText('UTF-8') }.join('\n')
         if (updates =~ /\b(?:HomeActivity|LoginActivity)\b/) throw new GradleException('Update scope depends on a whole screen Activity')
         if (!updates.contains('internal class HomeUpdateBinding191') || !updates.contains('internal class LoginUpdateBinding191')) throw new GradleException('Typed update state/providers missing')
-        def auth = file('../feature/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt').getText('UTF-8')
+        def auth = file('../app/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt').getText('UTF-8')
         if (auth =~ /\b(?:Activity|AppCompatActivity|EditText|Button|TextView|ProgressBar|AlertDialog)\b/) throw new GradleException('Auth controller depends on Android views/Activity')
         if (!auth.contains('interface LoginAuthUi191') || !auth.contains('class LoginAuthState191')) throw new GradleException('Explicit authentication port/state missing')
-        def offline = file('../feature/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloads148.kt').getText('UTF-8')
+        def offline = file('../app/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloads148.kt').getText('UTF-8')
         if (offline =~ /fun\s+\w+\(\s*a:\s*Activity/) throw new GradleException('Offline downloads require an Activity')
         logger.lifecycle('Activity lifecycle boundary: ' + checked.size() + ' entry points forward only; auth/update/offline dependencies explicit PASS')
     }
@@ -196,7 +197,7 @@ tasks.register('verifyFeatureOwnership') {
     group = 'verification'
     description = 'Caps screen file size, forbids direct Firebase/preferences access outside owners, and requires typed update continuations.'
     doLast {
-        def base = file('../feature/src/main/java/com/rabie/tv2')
+        def base = file('../app/src/main/java/com/rabie/tv2')
         def caps = ['features/home/HomePresentation191.kt':220, 'features/login/LoginPresentation191.kt':220,
                     'features/updates/LoginActivityUpdates.kt':320, 'features/updates/HomeActivityUpdates.kt':200]
         caps.each { name, cap ->
@@ -246,18 +247,18 @@ tasks.register('verifyFeatureSessionOwnership') {
             text
         }
         def composition = source('app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt')
-        requireAll('feature/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt', [
+        requireAll('app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt', [
             'val requests = SourceRequests191()', 'val stalker = StalkerSessionState191()',
             'val xtream = XtreamSessionState191()', 'val verification = ServerVerification191()',
             'val runtime = SourceRuntime191<ServerRecord>'
         ])
-        requireAll('feature/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt', [
+        requireAll('app/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt', [
             'val store = CatalogueStore191', 'val screen = CatalogueScreenState',
             'val navigation = ScreenNavigationState191()', 'val refresh = CatalogueRefreshState191()',
             'val stalkerScreen = StalkerScreenState191()', 'val search = SearchSession191',
             'val personalLibrary = PersonalLibrary191'
         ])
-        def catalogue = source('feature/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt')
+        def catalogue = source('app/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt')
         if (catalogue.contains('StalkerSessionState191')) throw new GradleException('Stalker protocol session state belongs to Sources, not Catalogue')
         requireAll('playback/src/main/java/com/rabie/tv2/playback/session/PlaybackFeatureSession191.kt', [
             'val session = PlaybackSession191<androidx.media3.exoplayer.ExoPlayer>()',
@@ -273,9 +274,9 @@ tasks.register('verifyFeatureSessionOwnership') {
             'class PlaybackPlayerOwner191<P : Any>', 'fun promotePending(', 'fun takePending()', 'fun takeActive()'
         ])
         if (playerOwner =~ /(?m)^\s*import\s+(android|androidx)\./) throw new GradleException('Domain player owner must remain platform independent')
-        requireAll('feature/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt', ['val sdk = CastSessionOwner191()', 'fun close()'])
-        requireAll('feature/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt', ['val control = DlnaControlTransport191', 'val discovery = DlnaDiscovery191', 'control.close()', 'discovery.close()'])
-        requireAll('feature/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControlTransport191.java', [
+        requireAll('app/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt', ['val sdk = CastSessionOwner191()', 'fun close()'])
+        requireAll('feature/dlna/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt', ['val control = DlnaControlTransport191', 'val discovery = DlnaDiscovery191', 'control.close()', 'discovery.close()'])
+        requireAll('feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControlTransport191.java', [
             'public void close()', 'closed = true;', 'commandRevision.incrementAndGet();', 'disconnectActiveLocked();'
         ])
         def sessions = requireAll('app/src/main/java/com/rabie/tv2/di/composition/main/MainFeatureSessions191.kt', [
@@ -295,7 +296,7 @@ tasks.register('verifyFeatureSessionOwnership') {
         ])
         ['playback/src/main/java/com/rabie/tv2/playback/engine/NovaMedia3Adapter191.kt',
          'playback/src/main/java/com/rabie/tv2/playback/commands/PlaybackStartAdapter191.kt',
-         'feature/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverBackup191.kt'].each { path ->
+         'app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverBackup191.kt'].each { path ->
             def text = source(path)
             if (text.contains('.smallPV.setPlayer(') || text.contains('.fullPV.setPlayer(')) throw new GradleException('PlayerView binding bypasses SurfaceCoordinator191: ' + path)
         }
@@ -305,7 +306,7 @@ tasks.register('verifyFeatureSessionOwnership') {
          'tests/unit/playback/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt',
          'tests/unit/app/kotlin/com/rabie/tv2/CastFeatureSession191Test.kt',
          'tests/unit/domain/kotlin/com/rabie/tv2/domain/cast/CastProxySessionOwner191Test.kt',
-         'tests/unit/app/kotlin/com/rabie/tv2/DlnaFeatureSession191Test.kt',
+         'tests/unit/features/dlna/kotlin/com/rabie/tv2/DlnaFeatureSession191Test.kt',
          'tests/unit/app/kotlin/com/rabie/tv2/DlnaServiceSessionOwner191Test.kt',
          'tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/PlaybackPlayerOwner191Test.kt',
          'tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/SurfaceCoordinator191Test.kt',
@@ -326,7 +327,7 @@ tasks.register('verifyPlaybackFeaturePort191') {
     description = 'Enforces Playback resource/session ports across feature boundaries.'
     doLast {
         def appBase = file('src/main/java/com/rabie/tv2')
-        def featureBase = file('../feature/src/main/java/com/rabie/tv2')
+        def featureBase = file('../app/src/main/java/com/rabie/tv2')
         def contractFile = rootProject.file('playback/src/main/java/com/rabie/tv2/playback/session/PlaybackResourcesAccess191.kt')
         def sessionPortFile = rootProject.file('playback/src/main/java/com/rabie/tv2/playback/session/PlaybackSessionAccess191.kt')
         def implementationFile = rootProject.file('playback/src/main/java/com/rabie/tv2/playback/session/MainPlaybackResources191.kt')
@@ -351,8 +352,8 @@ tasks.register('verifyPlaybackFeaturePort191') {
         if (!novaImplementation.contains(': NovaSessionAccess191')) throw new GradleException('Nova session does not implement its port')
         if (!recoveryImplementation.contains(': RecoverySessionAccess191')) throw new GradleException('Recovery session does not implement its port')
         def violations = []
-        fileTree(file('../feature/src/main/java/com/rabie/tv2/features')) { include '**/*.kt', '**/*.java' }.files.each { f ->
-            def rel = file('../feature/src/main/java/com/rabie/tv2/features').toPath().relativize(f.toPath()).toString().replace('\\', '/')
+        fileTree(file('../app/src/main/java/com/rabie/tv2/features')) { include '**/*.kt', '**/*.java' }.files.each { f ->
+            def rel = file('../app/src/main/java/com/rabie/tv2/features').toPath().relativize(f.toPath()).toString().replace('\\', '/')
             if (rel.startsWith('playback/')) return
             def source = f.getText('UTF-8')
             if (source.contains('features.playback.session.MainPlaybackResources191') ||
@@ -371,7 +372,7 @@ tasks.register('verifyCatalogueDataBoundary191') {
     group = 'verification'
     description = 'Rejects direct Data implementation references from the Catalogue feature.'
     doLast {
-        def base = file('../feature/src/main/java/com/rabie/tv2')
+        def base = file('../app/src/main/java/com/rabie/tv2')
         def catalogueFiles = fileTree(new File(base, 'features/catalogue')) { include '**/*.kt', '**/*.java' }.files
         def bad = []
         catalogueFiles.each { f ->
@@ -392,7 +393,7 @@ tasks.register('verifyM3uDataBoundary191') {
     group = 'verification'
     description = 'Keeps M3U transport implementation in Data behind the cancellable Domain contract.'
     doLast {
-        def base = file('../feature/src/main/java/com/rabie/tv2')
+        def base = file('../app/src/main/java/com/rabie/tv2')
         def m3u = new File(base, 'features/sources/m3u/MainM3u.kt').getText('UTF-8')
         def scope = new File(base, 'features/sources/binding/MainM3uScope191.kt').getText('UTF-8')
         def downloader = rootProject.file('data/src/main/java/com/rabie/tv2/data/sources/m3u/HttpPlaylistDownloader.kt').getText('UTF-8')
@@ -416,9 +417,9 @@ tasks.register('verifySourceProtocolDataBoundary191') {
     description = 'Rejects direct Data module imports from M3U/Xtream/Stalker feature workflows.'
     doLast {
         def roots = [
-            file('../feature/src/main/java/com/rabie/tv2/features/sources/m3u'),
-            file('../feature/src/main/java/com/rabie/tv2/features/sources/xtream'),
-            file('../feature/src/main/java/com/rabie/tv2/features/sources/stalker')
+            file('../app/src/main/java/com/rabie/tv2/features/sources/m3u'),
+            file('../app/src/main/java/com/rabie/tv2/features/sources/xtream'),
+            file('../app/src/main/java/com/rabie/tv2/features/sources/stalker')
         ]
         def violations = []
         roots.each { root ->

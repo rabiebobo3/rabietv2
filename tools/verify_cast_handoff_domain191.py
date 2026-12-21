@@ -1,5 +1,5 @@
 from pathlib import Path
-host = Path('feature/src/main/java/com/rabie/tv2/features/cast/ui/MainCast.kt').read_text()
+host = Path('app/src/main/java/com/rabie/tv2/features/cast/ui/MainCast.kt').read_text()
 playback = Path('playback/src/main/java/com/rabie/tv2/playback/engine/NovaMedia3Adapter191.kt')
 wrapper = Path('feature/src/main/java/com/rabie/tv2/features/cast/live/LiveCastHandoff160.java')
 dom = Path('domain/src/main/java/com/rabie/tv2/domain/cast/LiveCastSourcePolicy191.java').read_text()

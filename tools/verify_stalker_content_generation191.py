@@ -2,7 +2,7 @@
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 gens = (root/'domain/src/main/java/com/rabie/tv2/domain/sources/RequestGenerations191.java').read_text()
-main = (root/'feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSession.kt').read_text()
+main = (root/'app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSession.kt').read_text()
 test = (root/'tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/SourceProtocolGeneration191Test.kt').read_text()
 checks = {
     'dedicated monotonic Stalker content ticket': 'AtomicInteger stalkerContent' in gens and 'issueStalkerContent()' in gens,

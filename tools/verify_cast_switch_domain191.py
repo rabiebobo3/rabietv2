@@ -1,5 +1,5 @@
 from pathlib import Path
-host = Path('feature/src/main/java/com/rabie/tv2/features/cast/ui/MainCast.kt').read_text()
+host = Path('app/src/main/java/com/rabie/tv2/features/cast/ui/MainCast.kt').read_text()
 wrapper = Path('feature/src/main/java/com/rabie/tv2/features/cast/live/CastSwitch167.java')
 dom = Path('domain/src/main/java/com/rabie/tv2/domain/cast/CastSwitchPolicy191.java').read_text()
 test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/cast/CastSwitchPolicy191Test.kt').read_text()

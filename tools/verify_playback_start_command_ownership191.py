@@ -3,8 +3,8 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 start = (root/'playback/src/main/java/com/rabie/tv2/playback/commands/PlaybackStartAdapter191.kt').read_text()
 media = (root/'playback/src/main/java/com/rabie/tv2/playback/engine/Media3Preparation191.kt').read_text()
-smart = (root/'feature/src/main/java/com/rabie/tv2/features/player/player/MainPlayer/MainPlayerSmart191.kt').read_text()
-scope = (root/'feature/src/main/java/com/rabie/tv2/features/player/binding/PlaybackStartAdapter191Scope191.kt').read_text()
+smart = (root/'app/src/main/java/com/rabie/tv2/features/player/player/MainPlayer/MainPlayerSmart191.kt').read_text()
+scope = (root/'app/src/main/java/com/rabie/tv2/features/player/binding/PlaybackStartAdapter191Scope191.kt').read_text()
 checks = {
     'selection ticket gates Media3 preparation': 'engine.runIfCurrent(ticket) { screen.prepareSmart(channel.u, position, false) }' in start,
     'normal play is issued only through PlaybackEngine': 'engine.executePlay(ticket)' in start,

@@ -3,7 +3,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 coord = (ROOT / 'domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/XtreamSeriesInfoCoordinator191.kt').read_text()
 test = (ROOT / 'tests/unit/domain/kotlin/com/rabie/tv2/domain/catalogue/XtreamSeriesInfoCoordinator191Test.kt').read_text()
-main = (ROOT / 'feature/src/main/java/com/rabie/tv2/features/sources/xtream/MainXtream.kt').read_text()
+main = (ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/xtream/MainXtream.kt').read_text()
 checks = {
     'coordinator is Android-free': 'android.' not in coord and 'Toast' not in coord,
     'global ticket supersedes prior coordinator instances': 'private val nextTicket = AtomicLong(0L)' in coord and 'ticket == nextTicket.get()' in coord,

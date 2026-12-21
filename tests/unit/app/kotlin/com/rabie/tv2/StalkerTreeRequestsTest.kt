@@ -421,7 +421,7 @@ internal fun EpisodeScreen191.fetchStalkerEpisodesRequest(urls: MutableList<Stri
                 createEntry = { com.rabie.tv2.domain.model.ChannelRecord() },
                 allow = { episode -> !(isKidsMode && isAdultContent(episode)) },
                 emit = { episode -> synchronized(database) { episode.order = database.size; database.add(episode) } }
-            ); 
+            );
             val checkEpisodes = getEpisodesForParent(parentFolderId)
             foundSeason && !checkEpisodes.isEmpty()
         },

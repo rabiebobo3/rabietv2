@@ -2,7 +2,7 @@
 """Verify Catalogue feature depends on domain repository contracts, not Data implementations."""
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / 'feature/src/main/java/com/rabie/tv2'
+BASE = ROOT / 'app/src/main/java/com/rabie/tv2'
 violations = []
 for path in (BASE / 'features/catalogue').rglob('*'):
     if path.is_file() and path.suffix in {'.kt', '.java'}:

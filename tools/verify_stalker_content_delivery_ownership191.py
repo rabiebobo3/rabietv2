@@ -2,8 +2,8 @@
 """Verify Stalker bootstrap content callbacks retain the content-generation lease through decode."""
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
-session = (root/'feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSession.kt').read_text()
-cat = (root/'feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt').read_text()
+session = (root/'app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSession.kt').read_text()
+cat = (root/'app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt').read_text()
 checks = {
     'content pipeline passes its current generation into genre fetch': 'fetchStalkerGenres(base, Runnable { done() }, current)' in session,
     'content pipeline passes its current generation into live fetch': 'fetchStalkerLive(base, Runnable { done() }, current)' in session,

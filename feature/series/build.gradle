@@ -7,5 +7,10 @@ java {
 tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
     kotlinOptions.jvmTarget = '17'
 }
+sourceSets.test.java.srcDirs = ['../../tests/unit/features/series/java']
+kotlin.sourceSets.test.kotlin.srcDirs = ['../../tests/unit/features/series/kotlin']
 
-dependencies { implementation project(':domain') }
+dependencies {
+    implementation project(':domain')
+    testImplementation 'junit:junit:4.13.2'
+}

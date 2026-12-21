@@ -1,5 +1,5 @@
 from pathlib import Path
-app = Path('feature/src/main/java/com/rabie/tv2/features/dlna/discovery/DlnaDiscovery191.kt').read_text()
+app = Path('feature/dlna/src/main/java/com/rabie/tv2/features/dlna/discovery/DlnaDiscovery191.kt').read_text()
 dom = Path('domain/src/main/kotlin/com/rabie/tv2/domain/dlna/DlnaDiscoveryPolicy191.kt').read_text()
 test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/dlna/DlnaDiscoveryPolicy191Test.kt').read_text()
 checks = {

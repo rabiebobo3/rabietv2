@@ -1,5 +1,5 @@
 from pathlib import Path
-app = Path('feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt').read_text()
+app = Path('app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt').read_text()
 kind = Path('domain/src/main/java/com/rabie/tv2/domain/sources/StalkerCategoryKind191.java').read_text()
 test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerCategoryKind191Test.kt').read_text()
 s = app.index('private fun MainStalkerCatalogueScope191.loadStalkerCategoryPage191')

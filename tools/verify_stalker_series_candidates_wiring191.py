@@ -2,7 +2,7 @@
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 domain = root / 'domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCandidates.kt'
-app = root / 'feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt'
+app = root / 'app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerSeries.kt'
 test = root / 'tests/unit/domain/kotlin/com/rabie/tv2/StalkerRequestCandidatesTest.kt'
 s = app.read_text()
 checks = {

@@ -42,4 +42,3 @@ internal fun MainScreenComposition191.createInputRouter191(): com.rabie.tv2.doma
 internal fun MainScreenComposition191.createInputResults191(): com.rabie.tv2.domain.screen.ScreenInputResults191 = binding_MainInput191.createInputResults191()
 internal fun MainScreenComposition191.createRemote191(): com.rabie.tv2.domain.screen.ScreenRemote191<com.rabie.tv2.domain.model.ChannelRecord, android.view.View, androidx.recyclerview.widget.RecyclerView> = binding_MainRemote191.createRemote191()
 internal fun MainScreenComposition191.createUiTasks191(): com.rabie.tv2.core.common.ui.tasks.MainUiTasks191 = binding_MainUiTaskBindings191.createUiTasks191()
-

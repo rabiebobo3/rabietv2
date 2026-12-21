@@ -2,7 +2,7 @@
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 coord = (ROOT / 'domain/src/main/kotlin/com/rabie/tv2/domain/sources/XtreamLoginCoordinator191.kt').read_text()
-main = (ROOT / 'feature/src/main/java/com/rabie/tv2/features/sources/xtream/MainXtream.kt').read_text()
+main = (ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/xtream/MainXtream.kt').read_text()
 test = (ROOT / 'tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/XtreamLoginCoordinator191Test.kt').read_text()
 checks = {
     'login policy is Android-free': 'android.' not in coord and 'Toast' not in coord,

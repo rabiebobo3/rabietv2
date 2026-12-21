@@ -3,7 +3,7 @@
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 usecase = (root / "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueImport191.kt").read_text(encoding="utf-8")
-adapter = (root / "feature/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt").read_text(encoding="utf-8")
+adapter = (root / "app/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt").read_text(encoding="utf-8")
 tests = (root / "tests/unit/domain/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueImport191Test.kt").read_text(encoding="utf-8")
 checks = {
     "use case is Android-free and owns parser invocation": "package com.rabie.tv2.domain.catalogue" in usecase and "parser.read(reader" in usecase and "android." not in usecase,

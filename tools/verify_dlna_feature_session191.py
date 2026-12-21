@@ -3,7 +3,7 @@
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 def read(p): return (ROOT / p).read_text(encoding='utf-8')
-owner = read('feature/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt')
+owner = read('feature/dlna/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt')
 composition = read('app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt')
 checks = {
  'feature session owns control and discovery': 'val control = DlnaControlTransport191' in owner and 'val discovery = DlnaDiscovery191' in owner,

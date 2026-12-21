@@ -51,10 +51,23 @@ check('"package_name": "com.rabie.tv2"' in firebase_example,
 
 # 2) Gradle modules and one-way dependency direction.
 settings = read("settings.gradle")
-for module in ("':app'", "':core'", "':data'", "':domain'", "':playback'", "':feature:live'", "':feature:movies'", "':feature:series'", "':feature:downloads'", "':feature:favorites'", "':feature:search'"):
+for module in ("':app'", "':core'", "':data'", "':domain'", "':playback'", "':feature:live'", "':feature:movies'", "':feature:series'", "':feature:downloads'", "':feature:favorites'", "':feature:search'", "':feature:dlna'"):
     check(module in settings, f"required Gradle module missing: {module}")
 check("implementation project(':domain')" in read("data/build.gradle"),
       "Data must depend on Domain")
+dlna_gradle = read("feature/dlna/build.gradle")
+check("api project(':core')" in dlna_gradle and "api project(':domain')" in dlna_gradle and
+      "tests/unit/features/dlna/java" in dlna_gradle and "tests/unit/features/dlna/kotlin" in dlna_gradle,
+      "DLNA runtime and its protocol regressions must be owned by the DLNA module")
+check((ROOT / "feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControlTransport191.java").is_file() and
+      (ROOT / "feature/dlna/src/main/java/com/rabie/tv2/features/dlna/discovery/DlnaDiscovery191.kt").is_file() and
+      (ROOT / "tests/unit/features/dlna/kotlin/com/rabie/tv2/DlnaFeatureSession191Test.kt").is_file(),
+      "DLNA control/discovery/session implementation and tests must have the same Gradle owner")
+dlna_sources = sources_under("feature/dlna/src/main")
+check(bool(dlna_sources) and all("com.rabie.tv2.features.main" not in p.read_text(encoding="utf-8", errors="replace") and
+                                 "com.rabie.tv2.features.sources" not in p.read_text(encoding="utf-8", errors="replace")
+                                 for p in dlna_sources),
+      "DLNA module must remain independent from App screens and provider adapters")
 check("implementation project(':core')" in app_gradle and
       "../core/src/main/java" not in app_gradle,
       "Core production code must be built by its own module and composed by App")
@@ -138,7 +151,7 @@ for path in (
 
 # Android minSdk is 23; java.util.function is not available until API 24 without core-library desugaring.
 all_production_sources = [
-    p for root in ("app/src/main", "core/src/main", "data/src/main", "domain/src/main", "feature/src/main", "playback/src/main")
+    p for root in ("app/src/main", "core/src/main", "data/src/main", "domain/src/main", "feature/src/main", "feature/dlna/src/main", "playback/src/main")
     for p in sources_under(root)
 ]
 for source in all_production_sources:
@@ -166,13 +179,69 @@ check((ROOT / "tests/unit/data/java/com/rabie/tv2/data/repositories/catalogue/Ca
       "../tests/unit/data/java" in read("data/build.gradle"),
       "catalogue persistence regressions must run in the Data module")
 
+# Test sources follow their production owner; app must not recompile domain/data/core unit suites.
+core_gradle = read("core/build.gradle")
+data_gradle = read("data/build.gradle")
+check("../tests/unit/core/kotlin" in core_gradle and
+      (ROOT / "tests/unit/core/kotlin/com/rabie/tv2/CoalescingTaskTest.kt").is_file() and
+      not (ROOT / "tests/unit/app/kotlin/com/rabie/tv2/CoalescingTaskTest.kt").exists(),
+      "Core Kotlin tests must compile and run only from the Core owner")
+check("../tests/unit/data/kotlin" in data_gradle and
+      (ROOT / "tests/unit/data/kotlin/com/rabie/tv2/data/sources/HttpServerReachabilityProbe191Test.kt").is_file() and
+      (ROOT / "tests/unit/data/kotlin/com/rabie/tv2/data/sources/CatalogueJson135Test.kt").is_file() and
+      (ROOT / "tests/unit/data/kotlin/com/rabie/tv2/data/sources/stalker/StalkerLiveValidityTest.kt").is_file() and
+      (ROOT / "tests/unit/data/kotlin/com/rabie/tv2/data/repositories/CrossSourceSearch191Test.kt").is_file() and
+      (ROOT / "tests/unit/data/kotlin/com/rabie/tv2/data/database/WatchHistoryDatabase191Test.kt").is_file() and
+      (ROOT / "data/src/main/java/com/rabie/tv2/data/sources/HttpServerReachabilityProbe191.kt").is_file() and
+      (ROOT / "data/src/main/java/com/rabie/tv2/data/sources/CatalogueJson135.kt").is_file() and
+      not (ROOT / "app/src/main/java/com/rabie/tv2/features/sources/servers/HttpServerReachabilityProbe191.kt").exists() and
+      not (ROOT / "app/src/main/java/com/rabie/tv2/features/sources/xtream/CatalogueJson135.kt").exists() and
+      not (ROOT / "tests/unit/app/kotlin/com/rabie/tv2/features/sources/servers/HttpServerReachabilityProbe191Test.kt").exists() and
+      not (ROOT / "tests/unit/app/kotlin/com/rabie/tv2/CatalogueJson135Test.kt").exists(),
+      "Data network/parser implementations and regression tests must be Data-owned, not App tests")
+check("testImplementation 'org.json:json:20240303'" in data_gradle and
+      "testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'" in data_gradle and
+      "testImplementation 'org.robolectric:robolectric:4.12.2'" in data_gradle and
+      "maxHeapSize = '384m'" in data_gradle,
+      "Data tests require JSON, local HTTP, Robolectric and streaming stress-test dependencies")
+check("../tests/unit/core/kotlin" in core_gradle and
+      "testImplementation 'org.robolectric:robolectric:4.12.2'" in core_gradle and
+      (ROOT / "tests/unit/core/kotlin/com/rabie/tv2/MainUiTasks191AndroidTest.kt").is_file() and
+      not (ROOT / "tests/unit/app/kotlin/com/rabie/tv2/MainUiTasks191AndroidTest.kt").exists(),
+      "Core Android lifecycle regression tests must run under the Core owner")
+check((ROOT / "tests/unit/domain/kotlin/com/rabie/tv2/ForcedSessionRecoveryTest.kt").is_file() and
+      not (ROOT / "tests/unit/app/kotlin/com/rabie/tv2/ForcedSessionRecoveryTest.kt").exists(),
+      "Domain session-recovery regression tests must run under the Domain owner")
+for test in (
+    "ChannelNameCleaner191Test.kt", "CatalogueSafety136Test.kt", "CatalogueSessionCoordinatorTest.kt",
+    "FailoverRetryGateTest.kt", "StalkerContentValidityTest.kt", "StalkerPortalEndpointTest.kt",
+    "StalkerReconnectEndpointTest.kt", "StalkerReconnectTopUpTest.kt", "XtreamApiAddressTest.kt",
+):
+    check((ROOT / "tests/unit/domain/kotlin/com/rabie/tv2" / test).is_file() and
+          not (ROOT / "tests/unit/app/kotlin/com/rabie/tv2" / test).exists(),
+          f"Domain regression test must have a single Domain owner: {test}")
+for test in (
+    "StalkerCategoryValidityTest.kt", "XtreamApiClientTest.kt", "XtreamApiValidityTest.kt",
+    "XtreamSource191Test.kt", "StalkerSelectedLiveLinkTest.kt", "ProductionOrderCodecTest.kt",
+):
+    check((ROOT / "tests/unit/data/kotlin/com/rabie/tv2" / test).is_file() and
+          not (ROOT / "tests/unit/app/kotlin/com/rabie/tv2" / test).exists(),
+          f"Data regression test must have a single Data owner: {test}")
+for test in (
+    "ScreenBootstrap191Test.kt", "ScreenLifecycle191Test.kt", "ScreenRemote191Test.kt",
+    "ChannelKind191Test.kt", "FailoverActivationCoordinatorTest.kt", "FailoverTargetSelectorTest.kt",
+):
+    check(not (ROOT / "tests/unit/app/kotlin/com/rabie/tv2" / test).exists(),
+          f"duplicate App copy of owner regression test must be removed: {test}")
+
 # 4b) Data implementations may be referenced only by explicit App composition adapters.
 composition_root = ROOT / "app/src/main/java/com/rabie/tv2/di/composition"
 app_adapter_allowlist = {
     "app/src/main/java/com/rabie/tv2/RabieTV2Application.kt",
+    "app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
 }
 actual_data_references: set[str] = set()
-source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "feature/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
+source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
 for root in source_roots:
     for source in sources_under(root):
         rel = source.relative_to(ROOT).as_posix()
@@ -182,16 +251,16 @@ for root in source_roots:
         if "com.rabie.tv2.data." in body:
             actual_data_references.add(rel)
 check(actual_data_references == app_adapter_allowlist,
-      "Data may be referenced outside the main composition package only by the two registered App adapters: "
+      "Data may be referenced outside the main composition package only by registered Android/composition owners: "
       f"expected={sorted(app_adapter_allowlist)} actual={sorted(actual_data_references)}")
 check(not any(path.startswith(("core/", "feature/", "playback/")) for path in actual_data_references),
       "Core, Feature and Playback source areas must use ports and never import Data")
 
 # 5) Provider workflows consume ports; their implementation adapters stay at the composition edge.
 protocol_roots = (
-    "feature/src/main/java/com/rabie/tv2/features/sources/m3u",
-    "feature/src/main/java/com/rabie/tv2/features/sources/xtream",
-    "feature/src/main/java/com/rabie/tv2/features/sources/stalker",
+    "app/src/main/java/com/rabie/tv2/features/sources/m3u",
+    "app/src/main/java/com/rabie/tv2/features/sources/xtream",
+    "app/src/main/java/com/rabie/tv2/features/sources/stalker",
 )
 protocol_sources = [p for root in protocol_roots for p in sources_under(root)]
 check(bool(protocol_sources), "M3U/Xtream/Stalker production source roots must exist")
@@ -201,7 +270,12 @@ for source in protocol_sources:
         errors.append(f"Source protocol implementation reaches Data directly: {source.relative_to(ROOT)}")
 
 # 6) Required feature ownership roots and screen composition structure.
-feature_root = ROOT / "feature/src/main/java/com/rabie/tv2/features"
+feature_root = ROOT / "app/src/main/java/com/rabie/tv2/features"
+legacy_shared_sources = ROOT / "feature/src/main/java/com/rabie/tv2/features"
+check(not any(p.suffix in {".kt", ".java"} for p in legacy_shared_sources.rglob("*") if p.is_file()),
+      "no production feature implementation may remain in the legacy shared source tree")
+check("../feature/src/main/java" not in app_gradle,
+      "App must compile its App-owned adapters from app/src, not a shared source tree")
 required_features = {
     "main", "home", "login", "updates", "guide", "sources", "catalogue",
     "live", "movies", "series", "player", "cast", "dlna", "downloads", "favorites", "search",
@@ -214,11 +288,20 @@ if main_host.is_dir():
     actual_features.add("main")
 check(actual_features == required_features,
       f"feature ownership roots changed: expected={sorted(required_features)} actual={sorted(actual_features)}")
-check(main_host.is_dir() and not (feature_root / "main").exists(),
+check(main_host.is_dir(),
       "Main screen composition, Activity, and binding runtime must be owned by the App host")
-for name, owner in (("live", "LiveCatalogueFeature191.kt"), ("movies", "MoviesCatalogueFeature191.kt"), ("series", "SeriesCatalogueFeature191.kt")):
+for name, owner, test_owner in (
+    ("live", "LiveCatalogueFeature191.kt", "LiveCatalogueFeature191Test.kt"),
+    ("movies", "MoviesCatalogueFeature191.kt", "MoviesCatalogueFeature191Test.kt"),
+    ("series", "SeriesCatalogueFeature191.kt", "SeriesCatalogueFeature191Test.kt"),
+):
     module_owner = ROOT / f"feature/{name}/src/main/kotlin/com/rabie/tv2/features/{name}/{owner}"
+    test_file = ROOT / f"tests/unit/features/{name}/kotlin/com/rabie/tv2/features/{name}/{test_owner}"
+    module_gradle = read(f"feature/{name}/build.gradle")
     check(module_owner.is_file(), f"feature module lacks executable catalogue ownership: {name}")
+    check(test_file.is_file() and "testImplementation 'junit:junit:4.13.2'" in module_gradle and
+          f"tests/unit/features/{name}/kotlin" in module_gradle,
+          f"{name} behavior tests must execute with their feature owner")
     check(not (feature_root / name / owner).exists(), f"{name} ownership must not remain in the legacy feature source set")
 check((ROOT / "feature/search/src/main/kotlin/com/rabie/tv2/features/search/SearchFeatureCoordinator191.kt").is_file() and
       "SearchFeatureCoordinator191<Ch>" in (feature_root / "search/MainSearch.kt").read_text(encoding="utf-8"),
@@ -287,20 +370,20 @@ required_paths = (
     "domain/src/main/kotlin/com/rabie/tv2/domain/playback/SurfaceCoordinator191.kt",
     "domain/src/main/java/com/rabie/tv2/domain/sources/SourceRequestCoordinator191.java",
     "playback/src/main/java/com/rabie/tv2/playback/session/PlaybackFeatureSession191.kt",
-    "feature/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
-    "feature/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt",
-    "feature/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt",
-    "feature/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt",
+    "app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
+    "app/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt",
+    "app/src/main/java/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt",
+    "feature/dlna/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/history/WatchHistory191.kt",
     "domain/src/main/kotlin/com/rabie/tv2/domain/history/WatchHistoryPersistence191.kt",
     "domain/src/main/java/com/rabie/tv2/domain/sources/BooleanSupplier191.java",
     "data/src/main/java/com/rabie/tv2/data/database/WatchHistoryDatabase191.kt",
     "tests/unit/domain/kotlin/com/rabie/tv2/domain/history/WatchHistory191Test.kt",
-    "tests/unit/app/kotlin/com/rabie/tv2/data/database/WatchHistoryDatabase191Test.kt",
+    "tests/unit/data/kotlin/com/rabie/tv2/data/database/WatchHistoryDatabase191Test.kt",
     "core/src/main/java/com/rabie/tv2/core/database/README.md",
     "app/src/main/java/com/rabie/tv2/RabieTV2Application.kt",
     "app/src/main/java/com/rabie/tv2/di/composition/home/HomeScreenComposition191.kt",
-    "feature/src/main/java/com/rabie/tv2/features/home/HomeBackgroundAccess191.kt",
+    "app/src/main/java/com/rabie/tv2/features/home/HomeBackgroundAccess191.kt",
 )
 for path in required_paths:
     check((ROOT / path).is_file(), f"critical architecture owner missing: {path}")

@@ -64,7 +64,7 @@ try { host.wasPlaying = (host.player != null && (host.player!!.isPlaying() || ho
 host.releaseLocks(); host.savePlayback(); host.playbackStopped(); try { if (host.player != null) { host.player!!.stop(); } } catch (e: Exception) { host.error(e) }  }
 fun start(superCall: () -> Unit) {  superCall(); try { if (host.wasPlaying && !host.casting && !host.castProxyActive) { host.wasPlaying = false; host.postDelayed(600) { try { if (host.channelReady) host.reprepare() } catch (eRS9: Exception) { host.error(eRS9) } } } } catch (eST9: Exception) { host.error(eST9) }  }
 fun resume(superCall: () -> Unit) {  superCall(); host.hideSystemUi();host.foreground=true;host.playbackForeground();host.removeLiveWatch();host.postLiveWatch();  }
-fun destroy(superCall: () -> Unit) { 
+fun destroy(superCall: () -> Unit) {
 host.cancelUltimate()
 host.invalidateActivation()
 try { host.unregisterNetwork() } catch (e: Exception) { host.error(e) }

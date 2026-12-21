@@ -3,7 +3,7 @@
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 def read(p): return (ROOT / p).read_text(encoding='utf-8')
-owner = read('feature/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt')
+owner = read('app/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt')
 composition = read('app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt')
 checks = {
  'owner contains catalogue store, presentation and refresh state': all(x in owner for x in ['val store = CatalogueStore191', 'val screen = CatalogueScreenState', 'val navigation = ScreenNavigationState191', 'val refresh = CatalogueRefreshState191']),

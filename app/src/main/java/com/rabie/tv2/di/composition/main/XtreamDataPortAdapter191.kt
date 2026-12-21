@@ -9,7 +9,7 @@ import com.rabie.tv2.domain.sources.XtreamSessionState191
 import com.rabie.tv2.domain.sources.TextRequestTransport
 import com.rabie.tv2.domain.sources.CancellableTextRequestTransport
 import com.rabie.tv2.features.sources.binding.*
-import com.rabie.tv2.features.sources.xtream.CatalogueJson135
+import com.rabie.tv2.data.sources.CatalogueJson135
 import com.rabie.tv2.data.sources.*
 import com.rabie.tv2.data.sources.xtream.*
 import com.rabie.tv2.data.sources.stalker.*

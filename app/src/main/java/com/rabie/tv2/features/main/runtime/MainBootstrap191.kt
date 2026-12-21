@@ -55,7 +55,7 @@ MemoryManager.start(getApplicationContext());
  } }
 override fun layout() { with(screen) { setContentView(R.layout.activity_main);
  } }
-override fun backdrop() { with(screen) { 
+override fun backdrop() { with(screen) {
 try {
 var rl: android.view.ViewGroup = findViewById(R.id.root_layout)
 var bgIv = ImageView(this); bgIv.setImageResource(R.drawable.bg_home_photo); bgIv.setScaleType(ImageView.ScaleType.CENTER_CROP); bgIv.setLayoutParams(android.view.ViewGroup.LayoutParams(-1, -1))

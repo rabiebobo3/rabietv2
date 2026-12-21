@@ -55,7 +55,7 @@ for token in ["namespace 'com.rabie.tv2'", 'applicationId "com.rabie.tv2"', 'ver
         errors.append(f'application identity changed/missing: {token}')
 
 for provider in ('xtream', 'stalker'):
-    base = ROOT / f'feature/src/main/java/com/rabie/tv2/features/sources/{provider}'
+    base = ROOT / f'app/src/main/java/com/rabie/tv2/features/sources/{provider}'
     if not base.exists():
         errors.append(f'missing provider package: {provider}')
         continue

@@ -2,7 +2,7 @@
 """Source-level regression guard for Cast proxy generation/callback ownership."""
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-service = (ROOT / 'feature/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt').read_text()
+service = (ROOT / 'app/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt').read_text()
 owner = (ROOT / 'domain/src/main/java/com/rabie/tv2/domain/cast/CastProxySessionOwner191.kt').read_text()
 required_owner = (
     'AtomicInteger(0)', 'fun begin(', 'fun cancelIfCurrent(', 'fun isCurrent(',

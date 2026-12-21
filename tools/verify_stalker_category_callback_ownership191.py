@@ -1,5 +1,5 @@
 from pathlib import Path
-app = Path('feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt').read_text()
+app = Path('app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerCatalogue.kt').read_text()
 start = app.index('private fun MainStalkerCatalogueScope191.loadStalkerCategories191')
 end = app.index('\ninternal fun MainStalkerCatalogueScope191.loadStalkerMoviesInCategory', start)
 body = app[start:end]

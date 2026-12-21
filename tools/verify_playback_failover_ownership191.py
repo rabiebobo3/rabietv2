@@ -11,9 +11,9 @@ def check(name, condition):
 composition = (ROOT / 'app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt').read_text()
 feature = (ROOT / 'playback/src/main/java/com/rabie/tv2/playback/session/PlaybackFeatureSession191.kt').read_text()
 recovery = (ROOT / 'playback/src/main/java/com/rabie/tv2/playback/session/MainRecoverySession191.kt').read_text()
-failover_scope = (ROOT / 'feature/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt').read_text()
-stalker_scope = (ROOT / 'feature/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerScope191.kt').read_text()
-failover_exec = (ROOT / 'feature/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt').read_text()
+failover_scope = (ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/binding/MainFailoverScope191.kt').read_text()
+stalker_scope = (ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerScope191.kt').read_text()
+failover_exec = (ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt').read_text()
 failover_domain = (ROOT / 'domain/src/main/kotlin/com/rabie/tv2/domain/failover/FailoverPlaybackAdapter191.kt').read_text()
 owner = (ROOT / 'domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackCommandOwner191.kt').read_text()
 

@@ -43,7 +43,7 @@ def scan(path):
                 # tail until end of statement (newline or ;) at depth 1 -> approximate with line
                 e=s.find('\n',i); tail=s[i:e if e!=-1 else n]
                 nxt=s[e+1:e+120].lstrip() if e!=-1 else ''
-                props.append((m.group(2),mods.strip(),tail,nxt)); 
+                props.append((m.group(2),mods.strip(),tail,nxt));
             m2=re.compile(r'(?<![\w.])fun\s+(?:<[^>]*>\s*)?(?:[\w.]+\.)?(\w+)\s*\(').match(s,i)
             if m2: funs.append(m2.group(1))
             m3=re.compile(r'(?<![\w.])(inner\s+)?(?:data\s+)?(class|interface|object)\s+(\w+)').match(s,i)

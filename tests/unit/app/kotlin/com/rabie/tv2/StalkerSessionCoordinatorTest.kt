@@ -1161,11 +1161,11 @@ class StalkerSessionCoordinatorTest {
 }
 
 internal class FrozenSessionFields191 {
-internal var stalkerToken: String =     ""    
-internal var stalkerCookie =     ""    
+internal var stalkerToken: String =     ""
+internal var stalkerCookie =     ""
 internal var stalkerHeaders: MutableMap<String, String> = HashMap<String, String>()
-internal var stalkerBasePath: String =     ""    
-internal var stalkerMac =     ""    
+internal var stalkerBasePath: String =     ""
+internal var stalkerMac =     ""
 internal var stalkerReconnectOnly: Boolean = false
 
     fun snapshot(): List<Any> = listOf(stalkerToken,stalkerCookie,stalkerHeaders.toMap(),stalkerBasePath,stalkerMac,stalkerReconnectOnly)

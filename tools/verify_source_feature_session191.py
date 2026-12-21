@@ -3,9 +3,9 @@
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 def read(p): return (ROOT / p).read_text(encoding='utf-8')
-owner = read('feature/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt')
+owner = read('app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt')
 composition = read('app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt')
-catalogue = read('feature/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt')
+catalogue = read('app/src/main/java/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt')
 checks = {
  'source owner groups requests, activation and both provider sessions': all(x in owner for x in ['val requests = SourceRequests191()', 'val stalker = StalkerSessionState191()', 'val xtream = XtreamSessionState191()', 'val verification = ServerVerification191()', 'val runtime = SourceRuntime191<ServerRecord>']),
  'composition creates one screen-scoped source feature session': 'private val sourceFeatureSession191 get() = featureSessions191.sources' in composition and 'sources = SourceFeatureSession191(onSourceChanged)' in read('app/src/main/java/com/rabie/tv2/di/composition/main/MainFeatureSessions191.kt'),

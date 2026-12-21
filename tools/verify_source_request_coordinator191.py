@@ -2,8 +2,8 @@
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 coordinator = (root / 'domain/src/main/java/com/rabie/tv2/domain/sources/SourceRequestCoordinator191.java').read_text()
-requests = (root / 'feature/src/main/java/com/rabie/tv2/features/sources/servers/SourceRequests191.kt').read_text()
-m3u = (root / 'feature/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt').read_text()
+requests = (root / 'app/src/main/java/com/rabie/tv2/features/sources/servers/SourceRequests191.kt').read_text()
+m3u = (root / 'app/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt').read_text()
 checks = {
     'domain coordinator owns generations': 'private final RequestGenerations191 generations' in coordinator,
     'domain coordinator owns playlist leases': 'private final PlaylistRequestOwner191 playlists' in coordinator,

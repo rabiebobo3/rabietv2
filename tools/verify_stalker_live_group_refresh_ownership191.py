@@ -1,6 +1,6 @@
 from pathlib import Path
 owner = Path('domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCallbackOwner191.kt').read_text()
-production = Path('feature/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerLiveGroups.kt').read_text()
+production = Path('app/src/main/java/com/rabie/tv2/features/sources/stalker/MainStalkerLiveGroups.kt').read_text()
 tests = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCallbackOwner191Test.kt').read_text()
 checks = {
     'atomic callback owner': 'AtomicBoolean(false)' in owner and 'compareAndSet(false, true)' in owner,

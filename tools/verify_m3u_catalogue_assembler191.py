@@ -3,7 +3,7 @@
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 domain = (root / "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueAssembler191.kt").read_text(encoding="utf-8")
-adapter = (root / "feature/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt").read_text(encoding="utf-8")
+adapter = (root / "app/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt").read_text(encoding="utf-8")
 tests = (root / "tests/unit/domain/kotlin/com/rabie/tv2/domain/catalogue/M3uCatalogueAssembler191Test.kt").read_text(encoding="utf-8")
 checks = {
     "assembler is platform-neutral Domain code": "package com.rabie.tv2.domain.catalogue" in domain and "android." not in domain and "MainActivity" not in domain,

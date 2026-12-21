@@ -3,7 +3,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 domain = root / "domain/src/main/kotlin/com/rabie/tv2/domain/failover/FailoverPlaybackAdapter191.kt"
-production = root / "feature/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt"
+production = root / "app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt"
 tests = root / "tests/unit/domain/kotlin/com/rabie/tv2/domain/failover/FailoverPlaybackAdapter191Test.kt"
 for path in (domain, production, tests):
     assert path.is_file(), f"missing {path}"

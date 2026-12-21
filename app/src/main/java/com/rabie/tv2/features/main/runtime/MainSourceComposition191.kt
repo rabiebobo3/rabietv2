@@ -8,4 +8,3 @@ internal fun MainSourceComposition191Scope191.sourceActivationLease(expectedServ
     val current = sourceRuntime191.activationScope.lease()
     return { current() && !isFinishing && !isDestroyed && sourceRuntime191.activeServerId == expectedServerId }
 }
-

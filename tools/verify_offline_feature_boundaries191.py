@@ -2,7 +2,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "feature/src/main/java/com/rabie/tv2/features/downloads/core"
+BASE = ROOT / "app/src/main/java/com/rabie/tv2/features/downloads/core"
 MODULE = ROOT / "feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core"
 DOMAIN_POLICY = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/downloads/OfflinePolicy148.kt"
 DOMAIN_TEST = ROOT / "tests/unit/domain/kotlin/com/rabie/tv2/domain/downloads/OfflinePolicy148Test.kt"

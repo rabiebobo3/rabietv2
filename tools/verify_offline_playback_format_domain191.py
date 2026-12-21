@@ -1,5 +1,5 @@
 from pathlib import Path
-app = Path('feature/src/main/java/com/rabie/tv2/features/downloads/ui/OfflinePlayerPresentation191.kt').read_text()
+app = Path('app/src/main/java/com/rabie/tv2/features/downloads/ui/OfflinePlayerPresentation191.kt').read_text()
 dom = Path('domain/src/main/kotlin/com/rabie/tv2/domain/downloads/OfflinePlaybackFormat191.kt').read_text()
 test = Path('tests/unit/domain/kotlin/com/rabie/tv2/domain/downloads/OfflinePlaybackFormat191Test.kt').read_text()
 checks = {

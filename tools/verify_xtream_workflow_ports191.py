@@ -2,7 +2,7 @@
 """Static guard for Xtream workflow port segregation (no Gradle/build required)."""
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
-base = root / 'feature/src/main/java/com/rabie/tv2'
+base = root / 'app/src/main/java/com/rabie/tv2'
 binding = base / 'features/sources/binding'
 feature = base / 'features/sources/xtream/MainXtream.kt'
 adapter = root / 'app/src/main/java/com/rabie/tv2/di/composition/main/XtreamDataPortAdapter191.kt'

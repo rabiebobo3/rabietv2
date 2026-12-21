@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse, collections, csv, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-APP_AREAS = [ROOT / f"{area}/src/main/java/com/rabie/tv2" for area in ("app", "core", "feature", "playback")]
+APP_AREAS = [ROOT / f"{area}/src/main/java/com/rabie/tv2" for area in ("app", "core", "feature", "playback")] + [ROOT / "feature/dlna/src/main/java/com/rabie/tv2"]
 DOMAIN = ROOT / "domain/src/main"
 DATA = ROOT / "data/src/main"
 EXTS = {".kt", ".java"}
@@ -21,17 +21,28 @@ IDENT = re.compile(r"\b[A-Za-z_$][\w$]*\b")
 
 
 def owner(path: pathlib.Path) -> str:
-    area = path.relative_to(ROOT).parts[0]
-    rel = path.relative_to(ROOT / area / "src/main/java/com/rabie/tv2").parts
-    if area == "feature" and len(rel) >= 2 and rel[0] == "features":
-        return "feature:" + rel[1]
+    parts = path.relative_to(ROOT).parts
+    area = parts[0]
+    if area == "feature":
+        module_names = {"live", "movies", "series", "downloads", "favorites", "search", "dlna"}
+        if len(parts) > 1 and parts[1] in module_names:
+            return "feature:" + parts[1]
+        if len(parts) > 8 and parts[7] == "features":
+            return "feature:" + parts[8]
+        return "feature-root"
     if area == "playback":
         return "playback"
     if area == "core":
         return "core"
-    if rel:
-        return rel[0] if rel[0] in {"presentation", "application", "compat", "castproxy", "navigation", "di"} else "app-root"
-    return "app-root"
+    if area == "app":
+        try:
+            rel = path.relative_to(ROOT / "app/src/main/java/com/rabie/tv2").parts
+        except ValueError:
+            rel = ()
+        if len(rel) > 1 and rel[0] == "features":
+            return "app-host:" + rel[1]
+        return rel[0] if rel and rel[0] in {"presentation", "application", "compat", "castproxy", "navigation", "di"} else "app-root"
+    return area
 
 
 def clean_source(text: str) -> str:

@@ -67,7 +67,7 @@ android {
     sourceSets {
         main {
             // The APK remains the Android host; implementation ownership is separated by top-level source areas.
-            java.srcDirs = ['src/main/java', '../feature/src/main/java',
+            java.srcDirs = ['src/main/java',
                 '../playback/src/main/java/com/rabie/tv2/playback/commands',
                 '../playback/src/main/java/com/rabie/tv2/playback/engine',
                 '../playback/src/main/java/com/rabie/tv2/playback/recovery',
@@ -101,6 +101,7 @@ dependencies {
     implementation project(':feature:downloads')
     implementation project(':feature:favorites')
     implementation project(':feature:search')
+    implementation project(':feature:dlna')
     implementation project(':playback')
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.gms:play-services-tasks:18.2.0'

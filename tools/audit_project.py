@@ -41,7 +41,7 @@ def audit():
     for area in SOURCE_AREAS:
         source_roots = [ROOT / area / 'src/main']
         if area == 'feature':
-            source_roots.extend(ROOT / 'feature' / name / 'src/main' for name in ('live', 'movies', 'series', 'downloads', 'favorites', 'search'))
+            source_roots.extend(ROOT / 'feature' / name / 'src/main' for name in ('live', 'movies', 'series', 'downloads', 'favorites', 'search', 'dlna'))
         if area == 'app':
             source_roots.append(ROOT / 'app/tv')
         for source_root in source_roots:

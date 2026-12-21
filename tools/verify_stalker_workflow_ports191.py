@@ -3,9 +3,9 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BINDING = ROOT / 'feature/src/main/java/com/rabie/tv2/features/sources/binding'
+BINDING = ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/binding'
 COMPOSITION = ROOT / 'app/src/main/java/com/rabie/tv2/di/composition/main'
-FEATURE = ROOT / 'feature/src/main/java/com/rabie/tv2/features/sources/stalker'
+FEATURE = ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/stalker'
 
 def read(name):
     return (BINDING / name).read_text(encoding='utf-8')

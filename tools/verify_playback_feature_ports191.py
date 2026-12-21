@@ -3,7 +3,7 @@
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CORE = ROOT / 'playback/src/main/java/com/rabie/tv2/playback/session'
-PLAYER = ROOT / 'feature/src/main/java/com/rabie/tv2/features/player'
+PLAYER = ROOT / 'app/src/main/java/com/rabie/tv2/features/player'
 checks = [
     (CORE / 'PlaybackResourcesAccess191.kt', 'interface PlaybackResourcesAccess191'),
     (CORE / 'PlaybackSessionAccess191.kt', 'interface NovaSessionAccess191'),

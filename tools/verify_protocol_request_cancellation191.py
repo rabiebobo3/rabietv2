@@ -7,7 +7,7 @@ cat = (root/'data/src/main/java/com/rabie/tv2/data/sources/VolleyCatalogueTransp
 st = (root/'data/src/main/java/com/rabie/tv2/data/sources/stalker/VolleyStalkerTransport.kt').read_text()
 xt = (root/'app/src/main/java/com/rabie/tv2/di/composition/main/XtreamDataPortAdapter191.kt').read_text()
 st_adapter = (root/'app/src/main/java/com/rabie/tv2/di/composition/main/StalkerHttpTransportAdapter191.kt').read_text()
-owner = (root/'feature/src/main/java/com/rabie/tv2/features/sources/servers/SourceRequests191.kt').read_text()
+owner = (root/'app/src/main/java/com/rabie/tv2/features/sources/servers/SourceRequests191.kt').read_text()
 test = (root/'tests/unit/domain/java/com/rabie/tv2/domain/sources/SourceRequestCoordinator191Test.java').read_text()
 checks = {
     'domain cancellation capability has no Android dependency': 'interface CancellableTextRequestTransport' in contract and 'fun cancel()' in contract,

@@ -2,7 +2,7 @@
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 domain = (root / 'domain/src/main/kotlin/com/rabie/tv2/domain/failover/FailoverReadinessPoller.kt').read_text()
-production = (root / 'feature/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt').read_text()
+production = (root / 'app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt').read_text()
 tests = (root / 'tests/unit/domain/kotlin/com/rabie/tv2/FailoverReadinessPollerTest.kt').read_text()
 checks = {
     'poller exposes explicit cancellation': 'fun cancel()' in domain,

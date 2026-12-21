@@ -2,7 +2,7 @@
 
 ## Reference
 
-Base archive: `RabieTV2-191-catalogue-identity-dedup-continuation-46.zip`  
+Base archive: `RabieTV2-191-catalogue-identity-dedup-continuation-46.zip`
 Base SHA-256: `486bcdc953ac4009c43856d4437dc5a0164ae890223ece22dfe5aa799b65a51b`
 
 The reference archive was left unchanged. Work was performed in a separate extracted directory.
