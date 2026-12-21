@@ -218,11 +218,16 @@ jobs:
                   lines = log_path.read_text(errors='replace').splitlines()
               except Exception as error:
                   lines = [f'Unable to read Gradle unit-test log at {log_path}: {error}']
-              diagnostic_pattern = re.compile(r'^\s*(?:e:|FAILURE:|Execution failed for task|What went wrong:|Caused by:)|error:|cannot find symbol|package .* does not exist')
+              diagnostic_pattern = re.compile(
+                  r'(?i)(^\s*(?:e:|FAILURE:|Execution failed|What went wrong:|Caused by:|> Task .* FAILED)|'
+                  r'error:|cannot find symbol|package .* does not exist|daemon|timed out|no tests found|'
+                  r'exception|assertionerror|could not|failed with an exception)'
+              )
               diagnostic = [line for line in lines if diagnostic_pattern.search(line)]
-              fallback = [line for line in lines if re.search(r'^> Task .* FAILED$', line)]
-              selected = diagnostic[-18:] if diagnostic else (fallback[-12:] if fallback else lines[-30:])
-              excerpt = chr(10).join(line[:500] for line in selected)
+              # Preserve the tail as well: Gradle failures such as a vanished daemon or a
+              # test worker crash may not include the usual compiler/task markers.
+              selected = list(dict.fromkeys(diagnostic[-24:] + lines[-45:]))
+              excerpt = chr(10).join(line[:500] for line in selected[-65:])
           excerpt = excerpt.replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A')
           print(f'::warning title=Unit test failure summary::{excerpt[:3500]}')
           PY
