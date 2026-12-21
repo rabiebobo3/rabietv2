@@ -25,17 +25,6 @@ internal class LoginAuthState191 {
     internal var watchdog: Runnable? = null
 }
 
-/** The only channel from the authentication flow back to the login screen. */
-internal interface LoginAuthUi191 {
-    fun credentials(): Pair<String, String>
-    fun busyChanged(busy: Boolean)
-    fun error(message: String)
-    fun authenticated(message: String)
-    fun sessionRejected(message: String, restoreUser: String?)
-    fun navigateHome()
-    fun requestNotificationPermission()
-}
-
 /** Firebase admission, session token, server binding and watchdog policy. */
 internal class LoginAuthController191(private val state: LoginAuthState191, private val ui: LoginAuthUi191) {
 internal fun doLogin() {

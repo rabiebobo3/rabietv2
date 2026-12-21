@@ -60,6 +60,23 @@ check("implementation project(':domain')" in guide_gradle and
       "com.rabie.tv2.feature.guide.R.drawable.premium_tile152" in read("app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt") and
       not (ROOT / "app/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt").exists(),
       "Guide presentation owner and its inward Domain dependency must be composed by App")
+cast_live_owner = ROOT / "feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/live/LiveCast142.kt"
+cast_live_test = ROOT / "tests/unit/features/cast/kotlin/com/rabie/tv2/features/cast/live/LiveCast142Test.kt"
+check(cast_live_owner.is_file() and cast_live_test.is_file() and
+      "tests/unit/features/cast/kotlin" in read("feature/cast/build.gradle") and
+      not (ROOT / "app/src/main/java/com/rabie/tv2/features/cast/live/LiveCast142.kt").exists(),
+      "framework-free live cast URL adapter and regression tests must be owned by Cast feature")
+refresh_snapshot = ROOT / "feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/screen/RefreshView156.kt"
+refresh_snapshot_test = ROOT / "tests/unit/features/catalogue/kotlin/com/rabie/tv2/features/catalogue/screen/RefreshView156Test.kt"
+server_row = ROOT / "feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/servers/ServerItem.kt"
+server_row_test = ROOT / "tests/unit/features/sources/kotlin/com/rabie/tv2/features/sources/servers/ServerItemTest.kt"
+check(refresh_snapshot.is_file() and refresh_snapshot_test.is_file() and
+      server_row.is_file() and server_row_test.is_file() and
+      not (ROOT / "app/src/main/java/com/rabie/tv2/features/catalogue/screen/RefreshView156.kt").exists() and
+      not (ROOT / "app/src/main/java/com/rabie/tv2/features/sources/servers/ServerItem.kt").exists() and
+      "tests/unit/features/catalogue/kotlin" in read("feature/catalogue/build.gradle") and
+      "tests/unit/features/sources/kotlin" in read("feature/sources/build.gradle"),
+      "pure Catalogue and Sources models and tests must be owned by their feature modules")
 guide_policy = ROOT / "feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191.kt"
 guide_policy_test = ROOT / "tests/unit/features/guide/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191Test.kt"
 check(guide_policy.is_file() and guide_policy_test.is_file() and
@@ -81,6 +98,16 @@ check("implementation project(':feature:login')" in app_gradle and
       (ROOT / "tests/unit/features/login/kotlin/com/rabie/tv2/features/login/LoginPreferences191Test.kt").is_file() and
       not (ROOT / "app/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt").exists(),
       "Login session preferences must be owned/tested in :feature:login")
+home_port = ROOT / "feature/home/src/main/java/com/rabie/tv2/features/home/HomeBackgroundAccess191.kt"
+login_auth_port = ROOT / "feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthUi191.kt"
+check(home_port.is_file() and login_auth_port.is_file() and
+      not (ROOT / "app/src/main/java/com/rabie/tv2/features/home/HomeBackgroundAccess191.kt").exists() and
+      not (ROOT / "app/src/main/java/com/rabie/tv2/features/login/LoginAuthUi191.kt").exists() and
+      "interface HomeBackgroundAccess191" in home_port.read_text(encoding="utf-8") and
+      "interface LoginAuthUi191" in login_auth_port.read_text(encoding="utf-8") and
+      "android." not in login_auth_port.read_text(encoding="utf-8") and
+      "Firebase" not in login_auth_port.read_text(encoding="utf-8"),
+      "Home and Login UI ports must be feature-owned and framework-neutral")
 updates_owner = ROOT / "feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt"
 updates_source = read("feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt")
 check("implementation project(':feature:updates')" in app_gradle and
@@ -203,7 +230,7 @@ check(not list(domain_java_root.rglob("*.kt")) and not list(domain_kotlin_root.r
 
 # Android minSdk is 23; java.util.function is not available until API 24 without core-library desugaring.
 all_production_sources = [
-    p for root in ("app/src/main", "core/src/main", "core/network/src/main", "core/lifecycle/src/main", "data/src/main", "domain/src/main", "feature/src/main", "feature/home/src/main", "feature/login/src/main", "feature/updates/src/main", "feature/guide/src/main", "feature/player/src/main", "feature/dlna/src/main", "playback/src/main")
+    p for root in ("app/src/main", "core/src/main", "core/network/src/main", "core/lifecycle/src/main", "data/src/main", "domain/src/main", "feature/src/main", "feature/cast/src/main", "feature/catalogue/src/main", "feature/sources/src/main", "feature/home/src/main", "feature/login/src/main", "feature/updates/src/main", "feature/guide/src/main", "feature/player/src/main", "feature/dlna/src/main", "playback/src/main")
     for p in sources_under(root)
 ]
 for source in all_production_sources:
@@ -299,7 +326,7 @@ app_adapter_allowlist = {
     "app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
 }
 actual_data_references: set[str] = set()
-source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "core/network/src/main/kotlin/com/rabie/tv2", "core/lifecycle/src/main/java/com/rabie/tv2", "feature/guide/src/main/java/com/rabie/tv2", "feature/guide/src/main/kotlin/com/rabie/tv2", "feature/home/src/main/java/com/rabie/tv2", "feature/login/src/main/java/com/rabie/tv2", "feature/updates/src/main/kotlin/com/rabie/tv2", "feature/player/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
+source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "core/network/src/main/kotlin/com/rabie/tv2", "core/lifecycle/src/main/java/com/rabie/tv2", "feature/cast/src/main/kotlin/com/rabie/tv2", "feature/catalogue/src/main/kotlin/com/rabie/tv2", "feature/sources/src/main/kotlin/com/rabie/tv2", "feature/guide/src/main/java/com/rabie/tv2", "feature/guide/src/main/kotlin/com/rabie/tv2", "feature/home/src/main/java/com/rabie/tv2", "feature/home/src/main/kotlin/com/rabie/tv2", "feature/login/src/main/java/com/rabie/tv2", "feature/login/src/main/kotlin/com/rabie/tv2", "feature/updates/src/main/kotlin/com/rabie/tv2", "feature/player/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
 for root in source_roots:
     for source in sources_under(root):
         rel = source.relative_to(ROOT).as_posix()
@@ -447,7 +474,8 @@ required_paths = (
     "core/src/main/java/com/rabie/tv2/core/database/README.md",
     "app/src/main/java/com/rabie/tv2/RabieTV2Application.kt",
     "app/src/main/java/com/rabie/tv2/di/composition/home/HomeScreenComposition191.kt",
-    "app/src/main/java/com/rabie/tv2/features/home/HomeBackgroundAccess191.kt",
+    "feature/home/src/main/java/com/rabie/tv2/features/home/HomeBackgroundAccess191.kt",
+    "feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthUi191.kt",
 )
 for path in required_paths:
     check((ROOT / path).is_file(), f"critical architecture owner missing: {path}")
