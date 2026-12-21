@@ -41,8 +41,9 @@ class SharedPreferencesPersonalLibraryStore191<T : ChannelRecord>(
         decode(settings().getString(KEY_DELETED_ITEMS, EMPTY_JSON) ?: "")
 
     override fun loadDeletedGroups(): MutableList<String> =
+        // The former non-null list assignment raised NPE when legacy JSON decoded to null.
         Gson().fromJson<MutableList<String>?>(settings().getString(KEY_DELETED_GROUPS, EMPTY_JSON) ?: "", STRING_LIST_TYPE)
-            ?: ArrayList()
+            ?: throw NullPointerException("Legacy deleted-groups JSON decoded to null")
 
     override fun saveDeletedState(items: List<T>, groups: List<String>) {
         settings().edit()
@@ -52,7 +53,9 @@ class SharedPreferencesPersonalLibraryStore191<T : ChannelRecord>(
     }
 
     private fun decode(json: String): MutableList<T> =
-        Gson().fromJson<MutableList<T>?>(json, channelListType) ?: ArrayList()
+        // Preserve the legacy NPE boundary instead of silently repairing null/empty documents.
+        Gson().fromJson<MutableList<T>?>(json, channelListType)
+            ?: throw NullPointerException("Legacy personal-library JSON decoded to null")
 
     private companion object {
         const val KEY_FAVOURITES = "f"
