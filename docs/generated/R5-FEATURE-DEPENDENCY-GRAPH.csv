@@ -577,9 +577,8 @@ feature:catalogue,domain,20,feature/catalogue/src/main/kotlin/com/rabie/tv2/feat
 feature:catalogue,feature:live,3,feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191.kt,LiveCatalogueFeature191,feature/live/src/main/kotlin/com/rabie/tv2/features/live/LiveCatalogueFeature191.kt
 feature:catalogue,feature:movies,4,feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191.kt,MoviesCatalogueFeature191,feature/movies/src/main/kotlin/com/rabie/tv2/features/movies/MoviesCatalogueFeature191.kt
 feature:catalogue,feature:series,4,feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191.kt,SeriesCatalogueFeature191,feature/series/src/main/kotlin/com/rabie/tv2/features/series/SeriesCatalogueFeature191.kt
-feature:dlna,core,5,feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaEndpoint162.java,Diag,core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java
-feature:dlna,core,5,feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaSend191.kt,Diag,core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java
-feature:dlna,core,5,feature/dlna/src/main/java/com/rabie/tv2/features/dlna/movie/MovieRelay174.java,Diag,core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java
+feature:dlna,core,4,feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaEndpoint162.java,Diag,core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java
+feature:dlna,core,4,feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaSend191.kt,Diag,core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java
 feature:dlna,data,2,feature/dlna/src/main/java/com/rabie/tv2/features/dlna/media/DlnaMediaHttp191.kt,MediaRequestPolicy,data/src/main/java/com/rabie/tv2/portal/MediaRequestPolicy.kt
 feature:dlna,domain,40,feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControl161.java,DlnaControlPolicy191,domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaControlPolicy191.java
 feature:dlna,domain,40,feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaEndpoint162.java,DlnaEndpointPolicy191,domain/src/main/java/com/rabie/tv2/domain/dlna/DlnaEndpointPolicy191.java
