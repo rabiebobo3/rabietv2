@@ -3,14 +3,12 @@ package com.rabie.tv2.features.home
 import androidx.appcompat.app.AlertDialog
 import com.rabie.tv2.R
 
-import android.content.Intent
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.ui.PremiumDialogBuilder152
-import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.domain.home.HomeRowsPolicy191
@@ -18,7 +16,10 @@ import com.rabie.tv2.presentation.home.*
 import com.rabie.tv2.presentation.home.HomeRowRenderer191
 
 /** Home content rows and their picker; preferences and files come from the screen wallet. */
-internal class HomeRows191(private val screen: HomePresentation191) {
+internal class HomeRows191(
+    private val screen: HomePresentation191,
+    private val mainNavigator: HomeMainNavigator191
+) {
 fun showPicker() {
 try {
 var f = screen.preferences.summaryFile()
@@ -90,10 +91,7 @@ for (row in rows) {
    row.items.forEach { items.put(it) }
    com.rabie.tv2.presentation.home.HomeRowRenderer191(screen) { mode, name ->
        try {
-           val intent = Intent(screen, MainActivity::class.java)
-           intent.putExtra("home_mode", mode); intent.putExtra("auto_search", name)
-           intent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-           screen.startActivity(intent)
+           mainNavigator.open(HomeMainRequest191(mode = mode, autoSearch = name))
        } catch (error: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(error) }
    }.render(box!!, row.title, items, row.mode, cardW, imgH, dm)
 }

@@ -2,7 +2,6 @@ package com.rabie.tv2.features.home
 
 import com.rabie.tv2.R
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.KeyEvent;
@@ -18,7 +17,6 @@ import com.rabie.tv2.core.common.memory.MemoryManager
 import com.rabie.tv2.navigation.ExitConfirm154
 import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
-import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.downloads.core.OfflineDownloads148
 import com.rabie.tv2.features.updates.*
@@ -30,12 +28,16 @@ import com.rabie.tv2.domain.sources.*
  * Home composition: launcher wiring, lifecycle forwarding and the owners below.
  * Feature logic lives in HomeChrome191 / HomePrayer191 / HomeMatches191 / HomeRows191 / HomeAccount191 / features/updates.
  */
-internal class HomePresentation191(host: AndroidScreenHost191, backgrounds: HomeBackgroundAccess191) : AndroidBindingContext191(host) {
+internal class HomePresentation191(
+    host: AndroidScreenHost191,
+    backgrounds: HomeBackgroundAccess191,
+    private val mainNavigator: HomeMainNavigator191
+) : AndroidBindingContext191(host) {
 internal val preferences = HomePreferences191(applicationContext)
 internal val chrome = HomeChrome191(this, backgrounds)
 internal val prayer = HomePrayer191(this)
 internal val matches = HomeMatches191(this)
-internal val rows = HomeRows191(this)
+internal val rows = HomeRows191(this, mainNavigator)
 internal val account = HomeAccount191(this)
 
 private val updateState191 = HomeUpdateState191()
@@ -157,11 +159,7 @@ delay += 70;
 // فتح الرئيسية دون إعادة إنشائها إن كانت حية: لا شاشة ترحيب ولا إعادة تحميل
 private fun openMain(mode: String?, action: String?) {
 try {
-var i: Intent = Intent(this, MainActivity::class.java)
-i.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
-if (mode != null) i.putExtra(      "home_mode"      , mode);
-if (action != null) i.putExtra(      "home_action"      , action);
-startActivity(i);
+mainNavigator.open(HomeMainRequest191(mode = mode, action = action));
 try { overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out); } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
 } catch (e: Exception) {
 Toast.makeText(this,       "❌ خطأ: "       + e.message, Toast.LENGTH_SHORT).show();

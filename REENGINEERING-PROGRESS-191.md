@@ -623,3 +623,10 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Removed the analyzer-confirmed zero-match `features.main.navigation.*` wildcard from Nova source adapter scope; all navigation helpers used by the file are provided through its explicit action interface, so the import was not a dependency.
 - Remaining `features/* -> features.main.*` imports: 202 (9 explicit, 193 wildcard); analyzer reports no zero-match wildcards.
 - Feature binding ownership checks PASS (54 contracts / 8 owners), feature session boundaries PASS, integrated static verification PASS (101 checks). Build/test validation remains pending CI.
+
+## Continuation 113 — Home-to-Main navigation dependency inversion
+
+- Added framework-free `HomeMainRequest191` / `HomeMainNavigator191` contracts to `:feature:home` so the Home presentation and row picker no longer import or instantiate `MainActivity`.
+- Moved Activity targeting, legacy intent extras, and `SINGLE_TOP` / `REORDER_TO_FRONT` flags to the Home app composition adapter; preserved the three existing navigation forms (home mode, home action, row auto-search).
+- Added a feature unit test and a 5-check architecture guard. Feature contracts, 187 architecture checks, binding ownership (54 contracts / 8 owners), module graph (24 modules / 52 edges / 0 cycles), and integrated static checks PASS (102 tools).
+- Cross-feature Main imports reduced from 202 to 200 (explicit MainActivity imports: 9 to 7). Android/Gradle tests for this change remain pending CI; local Gradle execution is unavailable because Java is not installed.
