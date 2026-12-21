@@ -22,7 +22,7 @@ android {
 
 dependencies {
     api project(':domain')
-    implementation 'com.google.code.gson:gson:2.10.1'
-    testImplementation 'com.google.code.gson:gson:2.10.1'
-    testImplementation 'junit:junit:4.13.2'
+    implementation libs.gson
+    testImplementation libs.gson
+    testImplementation libs.junit
 }

@@ -12,5 +12,5 @@ sourceSets.test.java.srcDirs = ['../../tests/unit/features/sources/java']
 
 dependencies {
     implementation project(':domain')
-    testImplementation 'junit:junit:4.13.2'
+    testImplementation libs.junit
 }

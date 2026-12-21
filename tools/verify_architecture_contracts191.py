@@ -239,16 +239,22 @@ check("../tests/unit/data/kotlin" in data_gradle and
       not (ROOT / "tests/unit/app/kotlin/com/rabie/tv2/features/sources/servers/HttpServerReachabilityProbe191Test.kt").exists() and
       not (ROOT / "tests/unit/app/kotlin/com/rabie/tv2/CatalogueJson135Test.kt").exists(),
       "Data network/parser implementations and regression tests must be Data-owned, not App tests")
-check("testImplementation 'org.json:json:20240303'" in data_gradle and
-      "testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'" in data_gradle and
-      "testImplementation 'org.robolectric:robolectric:4.12.2'" in data_gradle and
+check("testImplementation libs.json" in data_gradle and
+      "testImplementation libs.mockwebserver" in data_gradle and
+      "testImplementation libs.robolectric" in data_gradle and
       "maxHeapSize = '384m'" in data_gradle,
       "Data tests require JSON, local HTTP, Robolectric and streaming stress-test dependencies")
 check("../tests/unit/core/kotlin" in core_gradle and
-      "testImplementation 'org.robolectric:robolectric:4.12.2'" in core_gradle and
+      "testImplementation libs.robolectric" in core_gradle and
       (ROOT / "tests/unit/core/kotlin/com/rabie/tv2/MainUiTasks191AndroidTest.kt").is_file() and
       not (ROOT / "tests/unit/app/kotlin/com/rabie/tv2/MainUiTasks191AndroidTest.kt").exists(),
       "Core Android lifecycle regression tests must run under the Core owner")
+catalog = read("gradle/libs.versions.toml")
+check("media3 = \"1.2.1\"" in catalog and "junit = \"4.13.2\"" in catalog and
+      "implementation libs.media3.exoplayer" in app_gradle and
+      "platform(libs.firebase.bom)" in app_gradle and
+      not re.search(r"['\"][A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+:[0-9][^'\"]*['\"]", "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in ROOT.glob("**/build.gradle"))),
+      "External dependency versions must be centralized in the Gradle version catalog")
 check((ROOT / "tests/unit/domain/kotlin/com/rabie/tv2/ForcedSessionRecoveryTest.kt").is_file() and
       not (ROOT / "tests/unit/app/kotlin/com/rabie/tv2/ForcedSessionRecoveryTest.kt").exists(),
       "Domain session-recovery regression tests must run under the Domain owner")
@@ -339,7 +345,7 @@ for name, owner, test_owner in (
     test_file = ROOT / f"tests/unit/features/{name}/kotlin/com/rabie/tv2/features/{name}/{test_owner}"
     module_gradle = read(f"feature/{name}/build.gradle")
     check(module_owner.is_file(), f"feature module lacks executable catalogue ownership: {name}")
-    check(test_file.is_file() and "testImplementation 'junit:junit:4.13.2'" in module_gradle and
+    check(test_file.is_file() and "testImplementation libs.junit" in module_gradle and
           f"tests/unit/features/{name}/kotlin" in module_gradle,
           f"{name} behavior tests must execute with their feature owner")
     check(not (feature_root / name / owner).exists(), f"{name} ownership must not remain in the legacy feature source set")
@@ -359,7 +365,7 @@ check((ROOT / "feature/downloads/src/main/java/com/rabie/tv2/features/downloads/
 check((ROOT / "feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineRecordStore148.kt").is_file() and
       (ROOT / "tests/unit/features/downloads/kotlin/com/rabie/tv2/features/downloads/core/OfflineRecordStore148Test.kt").is_file(),
       "offline record persistence and its Robolectric tests must be owned by downloads")
-check("robolectric:robolectric:4.12.2" in read("feature/downloads/build.gradle"),
+check("libs.robolectric" in read("feature/downloads/build.gradle"),
       "downloads persistence tests must run with Android SharedPreferences semantics")
 check(not (feature_root / "downloads/core/OfflineDownloadManagerGateway148.kt").exists() and
       not (feature_root / "downloads/core/OfflineDownloadPreflight148.kt").exists(),

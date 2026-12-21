@@ -12,5 +12,5 @@ kotlin.sourceSets.test.kotlin.srcDirs = ['../../tests/unit/features/movies/kotli
 
 dependencies {
     implementation project(':domain')
-    testImplementation 'junit:junit:4.13.2'
+    testImplementation libs.junit
 }

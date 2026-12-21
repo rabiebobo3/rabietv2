@@ -23,7 +23,7 @@ android {
 
 dependencies {
     api project(':domain')
-    api 'androidx.media3:media3-exoplayer:1.2.1'
-    api 'androidx.media3:media3-exoplayer-hls:1.2.1'
-    testImplementation 'junit:junit:4.13.2'
+    api libs.media3.exoplayer
+    api libs.media3.exoplayer.hls
+    testImplementation libs.junit
 }

@@ -17,9 +17,9 @@ android {
 }
 
 dependencies {
-    api 'androidx.activity:activity:1.8.2'
-    api 'androidx.lifecycle:lifecycle-runtime:2.6.2'
-    api 'androidx.annotation:annotation:1.7.1'
-    api 'com.google.android.gms:play-services-tasks:18.2.0'
-    testImplementation 'junit:junit:4.13.2'
+    api libs.androidx.activity
+    api libs.androidx.lifecycle.runtime
+    api libs.androidx.annotation
+    api libs.gms.tasks
+    testImplementation libs.junit
 }

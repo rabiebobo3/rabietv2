@@ -11,5 +11,5 @@ kotlin.sourceSets.test.kotlin.srcDirs = ['../../tests/unit/features/updates/kotl
 sourceSets.test.java.srcDirs = ['../../tests/unit/features/updates/java']
 
 dependencies {
-    testImplementation 'junit:junit:4.13.2'
+    testImplementation libs.junit
 }

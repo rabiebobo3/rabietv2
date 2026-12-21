@@ -12,7 +12,7 @@ sourceSets {
 }
 kotlin.sourceSets.test.kotlin.srcDirs = ['../tests/unit/domain/kotlin', '../tests/unit/domain/java']
 
-dependencies { testImplementation 'junit:junit:4.13.2' }
+dependencies { testImplementation libs.junit }
 
 // Domain is intentionally Kotlin/JDK-only. Keep tests out of this production boundary.
 tasks.register('verifyDomainBoundary') {

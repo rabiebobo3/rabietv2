@@ -11,4 +11,4 @@ tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
 sourceSets.test.java.srcDirs = ['../../tests/unit/core/network/java', '../../tests/unit/core/network/kotlin']
 kotlin.sourceSets.test.kotlin.srcDirs = ['../../tests/unit/core/network/kotlin', '../../tests/unit/core/network/java']
 
-dependencies { testImplementation 'junit:junit:4.13.2' }
+dependencies { testImplementation libs.junit }

@@ -15,5 +15,5 @@ dependencies {
     implementation project(':feature:live')
     implementation project(':feature:movies')
     implementation project(':feature:series')
-    testImplementation 'junit:junit:4.13.2'
+    testImplementation libs.junit
 }
