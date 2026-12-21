@@ -222,9 +222,10 @@ tasks.register('verifyFeatureOwnership') {
         def updates = fileTree(base) { include 'features/updates/*.kt' }.files.collect { it.getText('UTF-8') }.join('\n')
         if (updates =~ /pendingNext:\s*Any\?/) throw new GradleException('Update continuation must stay typed as LoginContinuation191')
         if (updates =~ /\bsval\(/) throw new GradleException('Update scope must use the shared Firebase value adapter')
-        def owners = ['HomeChrome191.kt','HomePrayer191.kt','HomeMatches191.kt','HomeRows191.kt','HomeAccount191.kt','HomePreferences191.kt','HomeAccountGateway191.kt']
+        def owners = ['HomeChrome191.kt','HomePrayer191.kt','HomeMatches191.kt','HomeRows191.kt','HomeAccount191.kt','HomeAccountGateway191.kt']
         owners.each { if (!new File(base, 'features/home/' + it).exists()) throw new GradleException('Missing home owner: ' + it) }
-        logger.lifecycle('Feature ownership: home split into 7 owners, login 4 owners, updates typed PASS')
+        if (!rootProject.file('feature/home/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt').isFile()) throw new GradleException('Missing Home preferences module owner')
+        logger.lifecycle('Feature ownership: Home App adapters split from module-owned preferences, login session preferences module-owned, updates typed PASS')
     }
 }
 tasks.named('preBuild') { dependsOn 'verifyFeatureOwnership' }
