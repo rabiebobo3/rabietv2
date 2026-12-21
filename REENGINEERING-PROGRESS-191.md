@@ -616,4 +616,10 @@ The production Xtream catalogue loader now admits one start per loader instance 
 
 - The CI run for continuation 110 found one failure in `CrossSourceSearch191Test.cancellingOneSourceDisconnectsItAndContinuesWithRemainingSources`: a provider cancelled just as its response stream was being registered could synchronously close that stream on the search worker and delay progress to the next provider.
 - Changed rejected/late stream cleanup to use the same daemon close path as active cancellation; cancellation no longer performs a potentially blocking stream close on the worker that must continue to remaining providers.
-- Focused search ownership guard PASS (15 checks), architecture contracts PASS (187 checks), and module graph PASS (24/52/0). Android/Gradle confirmation for this fix is pending CI.
+- Focused search ownership guard PASS (15 checks), architecture contracts PASS (187 checks), and module graph PASS (24/52/0). The full static runner also passed (101 audit/guard tools); Android/Gradle confirmation for this fix is pending CI.
+
+## Continuation 112 — Remove an unused cross-feature wildcard
+
+- Removed the analyzer-confirmed zero-match `features.main.navigation.*` wildcard from Nova source adapter scope; all navigation helpers used by the file are provided through its explicit action interface, so the import was not a dependency.
+- Remaining `features/* -> features.main.*` imports: 202 (9 explicit, 193 wildcard); analyzer reports no zero-match wildcards.
+- Feature binding ownership checks PASS (54 contracts / 8 owners), feature session boundaries PASS, integrated static verification PASS (101 checks). Build/test validation remains pending CI.
