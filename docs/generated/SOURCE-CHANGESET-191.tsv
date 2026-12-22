@@ -1156,7 +1156,6 @@ A		app/src/main/java/com/rabie/tv2/features/main/runtime/MainBootstrap191.kt	pro
 A		app/src/main/java/com/rabie/tv2/features/main/runtime/MainInput191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/main/runtime/MainLifecycle191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/main/runtime/MainLiveWatch191.kt	production-code	addition or relocation destination; consult grouped commit context
-A		app/src/main/java/com/rabie/tv2/features/main/runtime/MainPortalComposition191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/main/runtime/MainRemote191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/main/runtime/MainUiTaskBindings191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/main/ui/MainAdapterComposition191.kt	production-code	addition or relocation destination; consult grouped commit context
@@ -1231,6 +1230,7 @@ A		app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamDataPort191.kt
 A		app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamEpisodePort191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamRequestPort191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt	production-code	addition or relocation destination; consult grouped commit context
+A		app/src/main/java/com/rabie/tv2/features/sources/runtime/PortalComposition191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/sources/runtime/SourceActivationComposition191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/sources/runtime/SourceCancellationComposition191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverBackup191.kt	production-code	addition or relocation destination; consult grouped commit context
@@ -2543,3 +2543,4 @@ A		tools/verify_xtream_series_info_coordinator191.py	verification-tooling	additi
 A		tools/verify_xtream_workflow_ports191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 D	workflows/build-rabie-admin.yml		other	removal or relocation origin; pair with destination/migration ledger
 D	workflows/build-rabie-tv2.yml		other	removal or relocation origin; pair with destination/migration ledger
+A		tools/verify_portal_composition_ownership191.py	verification-tooling	addition or relocation destination; consult grouped commit context

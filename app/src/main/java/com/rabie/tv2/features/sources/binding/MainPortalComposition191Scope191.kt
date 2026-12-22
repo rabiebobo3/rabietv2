@@ -13,7 +13,7 @@ import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.portal.SessionKey
 
-/** Only actions required by MainPortalComposition191.kt. */
+/** Narrow screen and receiver ports for the Sources-owned portal host adapter. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainPortalComposition191Scope191Actions {
     fun dlnaMovie174(ctrl: kotlin.String, source: kotlin.String, title: kotlin.String): kotlin.Unit

@@ -714,4 +714,11 @@ The production Xtream catalogue loader now admits one start per loader instance 
 
 - Moved the App-side `SourceCancellation191` wiring and `cancelSourceRequests` adapter from `features/main/runtime` to `features/sources/runtime`; the Domain coordinator still owns cancellation ordering, and relay/DLNA effects remain injected at the App composition edge.
 - Updated composition imports, source-scope inventory, screen-capability mapping, and the existing cancellation/search architecture guards without changing cancellation order or callbacks.
-- Targeted cancellation, cross-source-search, screen-graph, source-activation, and organization checks pass; `features.main.*` import estimate remains 195. Full integrated validation and CI for this move remain to be run.
+- Targeted cancellation, cross-source-search, screen-graph, source-activation, and organization checks pass; integrated static verification passes 113 guards, organization audit assigns 651 production files/resources, architecture contracts pass 187, and the graph remains 24 modules / 52 edges / 0 cycles. The lexical Main-import estimate remains 195.
+- CI run `51027810281` for commit `de8c9bb` reached Debug APK build; it is being superseded by the adjacent portal-composition ownership change below, and cannot validate that follow-up.
+
+## Continuation 126 — Portal host composition moved to Sources
+
+- Relocated `MainPortalComposition191`'s two Android host-composition extensions from `features/main/runtime` into `features/sources/runtime`, beside the Sources-owned activation and cancellation adapters.
+- Preserved the weak screen reference, lifecycle checks, narrow `PortalScreenPort191` bridge, Stalker renewal callback, and Cast/DLNA route behavior. Updated both DI graph imports, screen capability/scope inventories, and added a wiring/ownership guard.
+- Targeted portal, cancellation, activation, and screen-graph guards pass; integrated verification passes 113 guards; project audit assigns 651 production files/resources; architecture contracts are 187; module graph is 24/52/0. Gradle/Android CI for the combined update is pending.
