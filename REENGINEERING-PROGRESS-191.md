@@ -720,7 +720,7 @@ The production Xtream catalogue loader now admits one start per loader instance 
 ## Continuation 126 — Portal host composition moved to Sources
 
 - Relocated `MainPortalComposition191`'s two Android host-composition extensions from `features/main/runtime` into `features/sources/runtime`, beside the Sources-owned activation and cancellation adapters.
-- Preserved the weak screen reference, lifecycle checks, narrow `PortalScreenPort191` bridge, Stalker renewal callback, and Cast/DLNA route behavior. Updated both DI graph imports, screen capability/scope inventories, and added a wiring/ownership guard.
+- Preserved the weak screen reference, lifecycle checks, narrow `PortalScreenPort191` bridge, Stalker renewal callback, and Cast/DLNA route behavior. Updated both DI graph imports, screen capability/scope inventories, and added a wiring/ownership guard. Removed the now-unused Main runtime wildcard import from the Sources portal binding; the binding contract is now explicitly guarded as Main-independent.
 - Targeted portal, cancellation, activation, and screen-graph guards pass; integrated verification passes 113 guards; project audit assigns 651 production files/resources; architecture contracts are 187; module graph is 24/52/0. Gradle/Android CI for the combined update is pending.
 
 ## Continuation 127 — Shared Stalker episode identity normalization

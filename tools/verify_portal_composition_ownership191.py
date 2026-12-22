@@ -7,6 +7,7 @@ MAIN = ROOT / "app/src/main/java/com/rabie/tv2/features/main/runtime/MainPortalC
 SOURCE = ROOT / "app/src/main/java/com/rabie/tv2/features/sources/runtime/PortalComposition191.kt"
 COMPOSITION = ROOT / "app/src/main/java/com/rabie/tv2/di/composition/main"
 INVENTORY = ROOT / "tools/main-screen-scope-inventory191.txt"
+BINDING = ROOT / "app/src/main/java/com/rabie/tv2/features/sources/binding/MainPortalComposition191Scope191.kt"
 
 
 def require(ok: bool, message: str) -> None:
@@ -36,6 +37,9 @@ def main() -> None:
                     and "import com.rabie.tv2.features.sources.runtime.ultimate187Snapshot191" in text
                     for text in host_callers + snapshot_callers),
             "Both composition graphs import the Sources-owned portal adapter")
+    binding = BINDING.read_text(encoding="utf-8")
+    require("com.rabie.tv2.features.main." not in binding,
+            "Sources portal binding contract has no dependency on Main runtime")
     inventory = INVENTORY.read_text(encoding="utf-8")
     require("features/main/runtime/MainPortalComposition191.kt:" not in inventory
             and all(f"features/sources/runtime/PortalComposition191.kt:MainPortalComposition191Scope191.{name}" in inventory
