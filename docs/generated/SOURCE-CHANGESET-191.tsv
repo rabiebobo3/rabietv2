@@ -1222,6 +1222,7 @@ A		app/src/main/java/com/rabie/tv2/features/sources/binding/MainXtreamScope191.k
 A		app/src/main/java/com/rabie/tv2/features/sources/binding/SourceLoadAdapter191Scope191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerCatalogueDataPort191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerDataPort191.kt	production-code	addition or relocation destination; consult grouped commit context
+A		app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerPayload191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerSeriesDataPort191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerSessionDataPort191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerTransportPort191.kt	production-code	addition or relocation destination; consult grouped commit context
@@ -1529,6 +1530,7 @@ A		data/src/main/java/com/rabie/tv2/data/sources/VolleyCatalogueTransport.kt	pro
 A		data/src/main/java/com/rabie/tv2/data/sources/m3u/HttpPlaylistDownloader.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerCatalogueGuardTransport.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerCategoryRepository.kt	production-code	addition or relocation destination; consult grouped commit context
+A		data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerEpisodeCommandEncoder191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerEpisodeMapper.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerEpisodesRepository.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerLiveCommand.kt	production-code	addition or relocation destination; consult grouped commit context
@@ -2244,6 +2246,7 @@ A		tests/unit/data/kotlin/com/rabie/tv2/data/repositories/CrossSourceSearch191Te
 A		tests/unit/data/kotlin/com/rabie/tv2/data/repositories/sources/RealtimeAssignedPanelServerRepository191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/data/kotlin/com/rabie/tv2/data/sources/CatalogueJson135Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/data/kotlin/com/rabie/tv2/data/sources/HttpServerReachabilityProbe191Test.kt	tests	addition or relocation destination; consult grouped commit context
+A		tests/unit/data/kotlin/com/rabie/tv2/data/sources/stalker/StalkerEpisodeCommandEncoder191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/data/kotlin/com/rabie/tv2/data/sources/stalker/StalkerLiveValidityTest.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/java/com/rabie/tv2/domain/catalogue/CatalogueSession158Test.java	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/java/com/rabie/tv2/domain/catalogue/OrderPolicyTest.java	tests	addition or relocation destination; consult grouped commit context
@@ -2388,6 +2391,7 @@ A		tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/XtreamConfiguration191T
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/XtreamLoginCoordinator191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/XtreamSessionState191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/updates/UpdatePolicy191Test.kt	tests	addition or relocation destination; consult grouped commit context
+A		tests/unit/domain/kotlin/com/rabie/tv2/portal/PlaybackContractTest.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/features/cast/kotlin/com/rabie/tv2/features/cast/CastFeatureSession191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/features/cast/kotlin/com/rabie/tv2/features/cast/live/LiveCast142Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/features/catalogue/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191Test.kt	tests	addition or relocation destination; consult grouped commit context
@@ -2447,6 +2451,7 @@ A		tools/organize-imports.py	verification-tooling	addition or relocation destina
 A		tools/r5_architecture_inventory.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/r5_feature_dependency_graph.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/source_changeset191.py	verification-tooling	addition or relocation destination; consult grouped commit context
+A		tools/verify_android_host_context_owner191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_architecture_contracts191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_assigned_panel_server_repository191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_batch_checkpoint191.sh	verification-tooling	addition or relocation destination; consult grouped commit context
@@ -2513,6 +2518,7 @@ A		tools/verify_playback_route_policy191.py	verification-tooling	addition or rel
 A		tools/verify_playback_start_command_ownership191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_playback_surface_owner191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_portal_composition_ownership191.py	verification-tooling	addition or relocation destination; consult grouped commit context
+A		tools/verify_portal_contract_domain191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_protocol_generation_delivery191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_protocol_request_cancellation191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_protocol_request_completion191.py	verification-tooling	addition or relocation destination; consult grouped commit context
@@ -2567,9 +2573,3 @@ A		tools/verify_xtream_series_info_coordinator191.py	verification-tooling	additi
 A		tools/verify_xtream_workflow_ports191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 D	workflows/build-rabie-admin.yml		other	removal or relocation origin; pair with destination/migration ledger
 D	workflows/build-rabie-tv2.yml		other	removal or relocation origin; pair with destination/migration ledger
-A		app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerPayload191.kt	production-code	addition or relocation destination; consult grouped commit context
-A		data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerEpisodeCommandEncoder191.kt	production-code	addition or relocation destination; consult grouped commit context
-A		tests/unit/data/kotlin/com/rabie/tv2/data/sources/stalker/StalkerEpisodeCommandEncoder191Test.kt	tests	addition or relocation destination; consult grouped commit context
-A		tests/unit/domain/kotlin/com/rabie/tv2/portal/PlaybackContractTest.kt	tests	addition or relocation destination; consult grouped commit context
-A		tools/verify_android_host_context_owner191.py	verification-tooling	addition or relocation destination; consult grouped commit context
-A		tools/verify_portal_contract_domain191.py	verification-tooling	addition or relocation destination; consult grouped commit context
