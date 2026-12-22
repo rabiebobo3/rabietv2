@@ -1,10 +1,10 @@
 source_owner,target_owner,symbol_reference_count,evidence_source,symbol,declared_in
 app-host:cast,app-host:dlna,1,app/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt,DlnaCastService,app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaCastService.kt
-app-host:cast,app-host:main,3,app/src/main/java/com/rabie/tv2/features/cast/service/CastOptionsProvider.kt,MainActivity,app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt
-app-host:cast,app-host:main,3,app/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt,MainActivity,app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt
 app-host:cast,app-host:sources,3,app/src/main/java/com/rabie/tv2/features/cast/binding/MainCastScope191.kt,SourceRequests191,app/src/main/java/com/rabie/tv2/features/sources/servers/SourceRequests191.kt
 app-host:cast,app-root,5,app/src/main/java/com/rabie/tv2/features/cast/binding/MainCastScope191.kt,AndroidBindingContext191,app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHost191.kt
 app-host:cast,app-root,5,app/src/main/java/com/rabie/tv2/features/cast/ui/MainCast.kt,PremiumDialogBuilder152,app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt
+app-host:cast,application,3,app/src/main/java/com/rabie/tv2/features/cast/service/CastOptionsProvider.kt,MainActivityEntryPoint191,app/src/main/java/com/rabie/tv2/application/composition/main/MainActivityEntryPoint191.kt
+app-host:cast,application,3,app/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt,MainActivityEntryPoint191,app/src/main/java/com/rabie/tv2/application/composition/main/MainActivityEntryPoint191.kt
 app-host:cast,castproxy,4,app/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt,CastRelay143,app/src/main/java/com/rabie/tv2/castproxy/CastRelay143.java
 app-host:cast,core,19,app/src/main/java/com/rabie/tv2/features/cast/binding/MainCastScope191.kt,MainUiTasks191,core/src/main/java/com/rabie/tv2/core/common/ui/tasks/MainUiTasks191.kt
 app-host:cast,core,19,app/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt,Diag,core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java
@@ -60,12 +60,12 @@ app-host:catalogue,presentation,15,app/src/main/java/com/rabie/tv2/features/cata
 app-host:catalogue,presentation,15,app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainNavigationScope191.kt,CatalogueItemAdapter191,app/src/main/java/com/rabie/tv2/presentation/adapters/CatalogueItemAdapter191.kt
 app-host:catalogue,presentation,15,app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainRefreshScope191.kt,MainViewBindings191,app/src/main/java/com/rabie/tv2/presentation/screen/MainViewBindings191.kt
 app-host:catalogue,presentation,15,app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainRefreshScope191.kt,ScreenNavigationDialogs191,app/src/main/java/com/rabie/tv2/presentation/dialogs/ScreenNavigationDialogs191.kt
-app-host:dlna,app-host:main,2,app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaCastService.kt,MainActivity,app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt
 app-host:dlna,app-host:sources,6,app/src/main/java/com/rabie/tv2/features/dlna/binding/MainDlnaScope191.kt,SourceRequests191,app/src/main/java/com/rabie/tv2/features/sources/servers/SourceRequests191.kt
 app-host:dlna,app-host:sources,6,app/src/main/java/com/rabie/tv2/features/dlna/binding/MainMovieDlna174Scope191.kt,SourceRequests191,app/src/main/java/com/rabie/tv2/features/sources/servers/SourceRequests191.kt
 app-host:dlna,app-root,6,app/src/main/java/com/rabie/tv2/features/dlna/binding/MainDlnaScope191.kt,AndroidBindingContext191,app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHost191.kt
 app-host:dlna,app-root,6,app/src/main/java/com/rabie/tv2/features/dlna/binding/MainMediaHttp187Scope191.kt,AndroidBindingContext191,app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHost191.kt
 app-host:dlna,app-root,6,app/src/main/java/com/rabie/tv2/features/dlna/binding/MainMovieDlna174Scope191.kt,AndroidBindingContext191,app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHost191.kt
+app-host:dlna,application,2,app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaCastService.kt,MainActivityEntryPoint191,app/src/main/java/com/rabie/tv2/application/composition/main/MainActivityEntryPoint191.kt
 app-host:dlna,core,35,app/src/main/java/com/rabie/tv2/features/dlna/binding/MainDlnaScope191.kt,ScreenPreferences191,core/src/main/java/com/rabie/tv2/core/storage/ScreenPreferences191.kt
 app-host:dlna,core,35,app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaCastService.kt,Diag,core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java
 app-host:dlna,core,35,app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaRelay163.java,Diag,core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java
@@ -424,6 +424,7 @@ app-root,data,4,app/src/main/java/com/rabie/tv2/RabieTV2Application.kt,StalkerRe
 app-root,data,4,app/src/main/java/com/rabie/tv2/RabieTV2Application.kt,SharedPreferencesSettingsRepository191,data/src/main/java/com/rabie/tv2/data/repositories/settings/SharedPreferencesSettingsRepository191.kt
 app-root,feature:settings,2,app/src/main/java/com/rabie/tv2/RabieTV2Application.kt,SettingsFeatureAccess191,feature/settings/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt
 application,app-host:login,2,app/src/main/java/com/rabie/tv2/application/MyFirebaseMessagingService.kt,LoginActivity,app/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt
+application,app-host:main,3,app/src/main/java/com/rabie/tv2/application/composition/main/MainActivityEntryPoint191.kt,MainActivity,app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt
 application,app-root,4,app/src/main/java/com/rabie/tv2/application/CrashReportActivity.kt,AndroidActivityHost191,app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidActivityHost191.kt
 application,app-root,4,app/src/main/java/com/rabie/tv2/application/CrashReportPresentation191.kt,AndroidWindowContext191,app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHost191.kt
 application,core,15,app/src/main/java/com/rabie/tv2/application/CrashGuard.kt,Diag,core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java
@@ -661,7 +662,6 @@ playback,domain,35,playback/src/main/java/com/rabie/tv2/playback/session/MainPla
 playback,domain,35,playback/src/main/java/com/rabie/tv2/playback/session/MainPlaybackResources191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
 playback,domain,35,playback/src/main/java/com/rabie/tv2/playback/session/MainRecoverySession191.kt,LiveFailureBudget136,domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveFailureBudget136.kt
 playback,domain,35,playback/src/main/java/com/rabie/tv2/playback/session/MainRecoverySession191.kt,LiveRecovery151,domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveRecovery151.kt
-presentation,app-host:main,1,app/src/main/java/com/rabie/tv2/presentation/dialogs/ScreenNavigationDialogs191.kt,MainActivity,app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt
 presentation,app-root,5,app/src/main/java/com/rabie/tv2/presentation/dialogs/ScreenNavigationDialogs191.kt,PremiumDialogBuilder152,app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt
 presentation,app-root,5,app/src/main/java/com/rabie/tv2/presentation/dialogs/ScreenSettingsDialogs191.kt,PremiumDialogBuilder152,app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt
 presentation,core,6,app/src/main/java/com/rabie/tv2/presentation/dialogs/ScreenSettingsDialogs191.kt,Diag,core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java

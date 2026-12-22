@@ -2473,6 +2473,7 @@ A		tools/verify_failover_readiness_cancellation191.py	verification-tooling	addit
 A		tools/verify_failover_rescue_policy191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_feature_binding_main_isolation191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_feature_binding_ownership_r5.py	verification-tooling	addition or relocation destination; consult grouped commit context
+A		tools/verify_feature_main_import_boundary191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_feature_session_boundaries191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_home_navigation_boundary191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_home_picks_domain191.py	verification-tooling	addition or relocation destination; consult grouped commit context
@@ -2554,4 +2555,4 @@ A		tools/verify_xtream_series_info_coordinator191.py	verification-tooling	additi
 A		tools/verify_xtream_workflow_ports191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 D	workflows/build-rabie-admin.yml		other	removal or relocation origin; pair with destination/migration ledger
 D	workflows/build-rabie-tv2.yml		other	removal or relocation origin; pair with destination/migration ledger
-A		tools/verify_feature_main_import_boundary191.py	verification-tooling	addition or relocation destination; consult grouped commit context
+A		app/src/main/java/com/rabie/tv2/application/composition/main/MainActivityEntryPoint191.kt	production-code	addition or relocation destination; consult grouped commit context

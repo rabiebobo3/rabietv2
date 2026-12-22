@@ -5,6 +5,7 @@ app/src/main/java/com/rabie/tv2/application/CrashGuard.kt	app / application
 app/src/main/java/com/rabie/tv2/application/CrashReportActivity.kt	app / application
 app/src/main/java/com/rabie/tv2/application/CrashReportPresentation191.kt	app / application
 app/src/main/java/com/rabie/tv2/application/MyFirebaseMessagingService.kt	app / application
+app/src/main/java/com/rabie/tv2/application/composition/main/MainActivityEntryPoint191.kt	app / application
 app/src/main/java/com/rabie/tv2/castproxy/CastRelay143.java	app / castproxy
 app/src/main/java/com/rabie/tv2/castproxy/TsWindow143.java	app / castproxy
 app/src/main/java/com/rabie/tv2/compat/catalogue/OrderPolicy156.java	app / compat

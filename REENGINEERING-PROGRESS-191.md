@@ -754,3 +754,9 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Removed 110 wildcard imports of `features.main.*` from 48 non-Main feature files. These imports exposed only scope extensions whose receivers are Main-owned binding contracts, not the feature-specific scopes used at those call sites; no feature API or runtime statement changed.
 - The lexical Main-import inventory dropped from 113 to 3. The remaining explicit `MainActivity` references are confined to Cast notification/provider and DLNA service navigation targets. Added a guard banning wildcard Main imports and allowlisting those three host-class references.
 - Integrated static verification passes 118 audit/guard tools. This removes import-level coupling; actual cross-feature callback/port relationships remain inventoried and are not described as fully decoupled. CI compilation is required to confirm removal safety.
+
+## Continuation 132 — MainActivity host references confined to App composition
+
+- Added `MainActivityEntryPoint191` under App composition to provide the Main class name to Cast SDK and create notification content intents for Cast/DLNA services. This preserves the existing `MainActivity` destination and `FLAG_ACTIVITY_SINGLE_TOP` behavior.
+- Removed the final direct `MainActivity` imports from Cast/DLNA services and a stale import from a presentation dialog. The feature-side analyzer now reports 0 `features.main.*` imports outside the Main feature; the remaining cross-feature communication is through existing scopes/ports, not wildcard imports.
+- Updated boundary guards to allow direct Activity naming only in the app composition host and to preserve Cast/DLNA notification routing. Integrated source verification passes 118 guards; Android compilation/receiver tests remain for CI/device validation.

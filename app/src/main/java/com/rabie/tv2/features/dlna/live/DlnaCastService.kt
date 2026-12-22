@@ -15,7 +15,7 @@ import android.os.IBinder;
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.features.dlna.movie.MovieRelay172
 import com.rabie.tv2.features.dlna.movie.MovieRelay174
-import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.application.composition.main.MainActivityEntryPoint191
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.storage.*
 import com.rabie.tv2.presentation.adapters.*
@@ -151,7 +151,7 @@ var wT: Int = (if (target > 2) target / 2 else 1); Thread.sleep((wT * 1000).toLo
     private fun buildNotif(): Notification { try { var nm: NotificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 if (Build.VERSION.SDK_INT >= 26) { var ch: NotificationChannel = NotificationChannel("dlna_cast", "بث الشاشة", NotificationManager.IMPORTANCE_LOW); nm.createNotificationChannel(ch) }
 var bldr: Notification.Builder = (if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, "dlna_cast") else Notification.Builder(this))
-val open = PendingIntent.getActivity(this, 5152, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0))
+val open = MainActivityEntryPoint191.contentIntent(this, 5152, PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0))
 bldr.setContentIntent(open)
 bldr.setContentTitle("📡 البث يعمل إلى الشاشة").setContentText(if (sessionOwner191.lastTitle.isEmpty()) "القناة تُبث الآن — الهاتف هو المصدر" else sessionOwner191.lastTitle).setSmallIcon(android.R.drawable.ic_media_play).setOngoing(true)
 try { var si: PendingIntent = PendingIntent.getService(this, 5151, Intent(this, DlnaCastService::class.java).setAction("STOP"), (if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0)); bldr.addAction(android.R.drawable.ic_delete, "⏹ إيقاف البث", si) } catch (eA: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eA) }

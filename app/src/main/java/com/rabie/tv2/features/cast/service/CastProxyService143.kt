@@ -16,7 +16,7 @@ import java.util.concurrent.Executors;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.features.dlna.live.DlnaCastService
-import com.rabie.tv2.features.main.MainActivity
+import com.rabie.tv2.application.composition.main.MainActivityEntryPoint191
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.storage.*
 import com.rabie.tv2.domain.account.*
@@ -142,7 +142,7 @@ class CastProxyService143 : Service() {
         if (Build.VERSION.SDK_INT >= 26) manager.createNotificationChannel(NotificationChannel("cast_proxy_143", "بث Chromecast", NotificationManager.IMPORTANCE_LOW))
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0)
         val stop = PendingIntent.getService(this, 6151, Intent(this, CastProxyService143::class.java).setAction("STOP"), flags)
-        val open = PendingIntent.getActivity(this, 6152, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), flags)
+        val open = MainActivityEntryPoint191.contentIntent(this, 6152, flags)
         val builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, "cast_proxy_143") else Notification.Builder(this)
         return builder.setSmallIcon(android.R.drawable.ic_media_play).setContentTitle("Chromecast — بروكسي الهاتف يعمل")
             .setContentText(title).setContentIntent(open).setOngoing(true)
