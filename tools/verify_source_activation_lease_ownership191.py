@@ -30,8 +30,10 @@ def main() -> None:
             and all("import com.rabie.tv2.features.sources.runtime.sourceActivationLease" in p.read_text(encoding="utf-8")
                     for p in composition_callers),
             "All composition wiring call sites import the Sources-owned extension")
-    require("MainSourceComposition191Scope191.sourceActivationLease" not in INVENTORY.read_text(encoding="utf-8"),
-            "Main runtime scope inventory no longer claims the Sources-owned lease")
+    inventory = INVENTORY.read_text(encoding="utf-8")
+    require("features/main/runtime/MainSourceComposition191.kt:MainSourceComposition191Scope191.sourceActivationLease" not in inventory
+            and "features/sources/runtime/SourceActivationLease191.kt:MainSourceComposition191Scope191.sourceActivationLease" in inventory,
+            "Scope inventory tracks the Sources-owned path instead of Main runtime")
     print("SOURCE_ACTIVATION_LEASE_OWNERSHIP_191_PASS")
 
 
