@@ -1,5 +1,7 @@
 package com.rabie.tv2.di.composition.main
 
+import com.rabie.tv2.features.sources.runtime.invalidateSourceActivation
+
 import com.rabie.tv2.features.search.setupSearch
 import com.rabie.tv2.features.search.startVoiceSearch
 

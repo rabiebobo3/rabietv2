@@ -1,5 +1,7 @@
 package com.rabie.tv2.di.composition.main
 
+import com.rabie.tv2.features.sources.runtime.failoverActivationStarted
+
 import com.rabie.tv2.features.sources.runtime.sourceActivationLease
 
 import com.rabie.tv2.features.catalogue.binding.MainOrderScope191Actions
