@@ -679,3 +679,9 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Added the pure `FailoverRescuePolicy191` decision table and wired `tryBackupForCurrent` to it, while keeping primary-live signaling, request generation/reset effects, playback, Firebase requests, and timeout scheduling in the App adapter.
 - Preserved precedence: ineligible channel → current request busy → next cached link → exhausted matches → fetch; a changed channel identity resets stale request state before other actions.
 - Added six Domain regression tests and an architecture guard. Static validation: integrated runner PASS (108 audit/guard tools), project organization PASS (648 production files/resources), architecture contracts PASS (187), module graph PASS (24/52/0), `git diff --check` clean. CI run `50951869093` for commit `c21be89` passed Debug APK/standalone verification, Debug+Release tests, Release/R8, and Android Lint: https://github.com/rabiebobo3/rabietv2/actions/runs/50951869093. Lint reported existing warnings only.
+
+## Continuation 121 — Dual rescue source completion ownership moved to Domain
+
+- Moved completion counting, stale-result admission, and timeout-vs-final-result arbitration for the parallel panel and legacy rescue lookups into synchronized Domain owner `RescueSourceCompletionOwner191`.
+- Kept Firebase reads, decoding, request validity, playback, and final side effects in the App adapter; failed lookups still count as completed sources, and only one terminal result/timeout can finish.
+- Added five tests, including concurrent terminal delivery. Integrated static runner PASS (109 audit/guard tools), project organization PASS (649 production files/resources), architecture contracts PASS (187), module graph PASS (24 modules / 52 edges / 0 cycles), and `git diff --check` clean. CI validation is pending.

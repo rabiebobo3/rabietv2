@@ -44,6 +44,7 @@ def main():
             "domain/src/main/kotlin/com/rabie/tv2/domain/sources/PendingPanelServerPolicy191.kt",
             "domain/src/main/kotlin/com/rabie/tv2/domain/sources/RescueChannelIdentityPolicy191.kt",
             "domain/src/main/kotlin/com/rabie/tv2/domain/sources/FailoverRescueDecision191.kt",
+            "domain/src/main/kotlin/com/rabie/tv2/domain/sources/RescueSourceCompletionOwner191.kt",
         ],
     }
     data_feature_owners = {

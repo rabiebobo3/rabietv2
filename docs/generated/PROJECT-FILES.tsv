@@ -615,6 +615,7 @@ domain/src/main/kotlin/com/rabie/tv2/domain/sources/PlaylistLoadIdentity191.kt	d
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/PlaylistRequestOwner191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/RescueChannelIdentityPolicy191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/RescueChannelMatcher191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/RescueSourceCompletionOwner191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/ScopedTextTransport191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/ServerReachabilityProbe191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/ServerRepository.kt	domain / sources

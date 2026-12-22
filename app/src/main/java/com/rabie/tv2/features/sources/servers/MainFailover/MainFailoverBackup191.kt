@@ -24,6 +24,7 @@ import com.rabie.tv2.core.common.ui.*
 import com.rabie.tv2.domain.sources.BackupChannelIdentity191
 import com.rabie.tv2.domain.sources.FailoverRescueDecision191
 import com.rabie.tv2.domain.sources.FailoverRescuePolicy191
+import com.rabie.tv2.domain.sources.RescueSourceCompletionOwner191
 import com.rabie.tv2.domain.sources.PanelRescueChannelIdentity191
 import com.rabie.tv2.domain.sources.RescueChannelIdentityPolicy191
 import com.rabie.tv2.features.main.runtime.*
@@ -130,14 +131,13 @@ internal fun MainFailoverScope191.tryBackupForCurrent(): Boolean {
     val targetName = name!!
     recoverySession191.backupBusy116 = true
     val generation = ++recoverySession191.backupRequestGeneration136
-    val done = java.util.concurrent.atomic.AtomicBoolean(false)
-    var remaining = 2
+    val completion = RescueSourceCompletionOwner191(expectedSources = 2)
     val fromPanel = java.util.ArrayList<String>()
     val fromLegacy = java.util.ArrayList<String>()
     fun valid(): Boolean = !isFinishing && playbackResources191.channelReady &&
         key == liveKey136() && generation == recoverySession191.backupRequestGeneration136
     fun finish() {
-        if (!valid() || !done.compareAndSet(false, true)) return
+        if (!valid()) return
         recoverySession191.backupBusy116 = false
         recoverySession191.backupUrls116.clear()
         for (url in fromPanel + fromLegacy) backupAddUrl116(url)
@@ -150,15 +150,18 @@ internal fun MainFailoverScope191.tryBackupForCurrent(): Boolean {
         }
     }
     fun complete(snapshot: com.google.firebase.database.DataSnapshot?, panel: Boolean) {
-        if (!valid() || done.get()) return
+        if (!completion.canAccept(valid())) return
         if (snapshot != null) {
             recoverySession191.backupUrls116.clear()
             if (panel) processRescueSnap116(snapshot) else processBackupSnap116(snapshot)
             (if (panel) fromPanel else fromLegacy).addAll(recoverySession191.backupUrls116)
             recoverySession191.backupUrls116.clear()
         }
-        remaining--
-        if (remaining == 0) finish()
+        when (completion.sourceCompleted(valid())) {
+            RescueSourceCompletionOwner191.Completion.FINISH -> finish()
+            RescueSourceCompletionOwner191.Completion.WAITING,
+            RescueSourceCompletionOwner191.Completion.REJECTED -> Unit
+        }
     }
     addDebug("Rescue136: fetching both rescue sources for " + targetName)
     val db = com.google.firebase.database.FirebaseDatabase.getInstance()
@@ -168,7 +171,12 @@ internal fun MainFailoverScope191.tryBackupForCurrent(): Boolean {
     db.getReference("backup_links").get()
         .addOnSuccessListener { complete(it, false) }
         .addOnFailureListener { addDebug("Rescue136: legacy fetch failed " + it.javaClass.simpleName); complete(null, false) }
-    uiTasks191.handler.postDelayed({ if (valid() && !done.get()) { addDebug("Rescue136: fetch timeout"); finish() } }, 10000L)
+    uiTasks191.handler.postDelayed({
+        if (completion.claimTimeout(valid())) {
+            addDebug("Rescue136: fetch timeout")
+            finish()
+        }
+    }, 10000L)
     return true
 }
 
