@@ -64,25 +64,25 @@ try { findViewById<View>(R.id.rv_items).setBackgroundColor(0x00000000) } catch (
 try { findViewById<View>(R.id.top_tabs).setBackgroundColor(0x66050A18) } catch (e2: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e2) }
 } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
  } }
-override fun network() { with(screen) { try { if (android.os.Build.VERSION.SDK_INT >= 24) { var cm: android.net.ConnectivityManager = getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager; val callback169 = object : android.net.ConnectivityManager.NetworkCallback() { override fun onAvailable(network: android.net.Network) { runOnUiThread({ try { if (!smartPlayback191.netSeenOnce) { smartPlayback191.netSeenOnce = true; return@runOnUiThread; }; Toast.makeText(screen, "✅ عاد الاتصال بالإنترنت", Toast.LENGTH_SHORT).show(); if (playbackResources191.exoPlayer != null && playbackResources191.exoPlayer!!.getPlaybackState() == Player.STATE_IDLE && playbackResources191.channelReady) { reprepareCurrent(); } } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) } }); } }; sourceRequests191.networkCallback169 = callback169; cm.registerDefaultNetworkCallback(callback169); } } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
+override fun network() { with(screen) { try { if (android.os.Build.VERSION.SDK_INT >= 24) { var cm: android.net.ConnectivityManager = getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager; val callback169 = object : android.net.ConnectivityManager.NetworkCallback() { override fun onAvailable(network: android.net.Network) { runOnUiThread({ try { if (!smartPlayback191.netSeenOnce) { smartPlayback191.netSeenOnce = true; return@runOnUiThread; }; Toast.makeText(screen, "✅ عاد الاتصال بالإنترنت", Toast.LENGTH_SHORT).show(); if (playbackResources191.exoPlayer != null && playbackResources191.exoPlayer!!.getPlaybackState() == Player.STATE_IDLE && playbackResources191.channelReady) { reprepareCurrent(); } } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) } }); } }; mainSourceRuntimeAccess191.networkCallback169 = callback169; cm.registerDefaultNetworkCallback(callback169); } } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
  } }
 override fun systemUi() { with(screen) { hideSystemUI();
  } }
 override fun cutout() { with(screen) { try { if (android.os.Build.VERSION.SDK_INT >= 28) { var wa: android.view.WindowManager.LayoutParams = getWindow().getAttributes(); wa.layoutInDisplayCutoutMode = android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES; getWindow().setAttributes(wa); } } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
  } }
-override fun queues() { with(screen) { sourceRequests191.requestQueue = createPrimaryRequestQueue();
-sourceRequests191.requestQueue.start();
+override fun queues() { with(screen) { mainSourceRuntimeAccess191.requestQueue = createPrimaryRequestQueue();
+mainSourceRuntimeAccess191.requestQueue.start();
 // Catalogue downloads stay serial; portal session/link control has its own serial worker.
-sourceRequests191.portalRequestQueue = RequestQueue(NoCache(), BasicNetwork(HurlStack()), 1)
-sourceRequests191.portalRequestQueue.start()
+mainSourceRuntimeAccess191.portalRequestQueue = RequestQueue(NoCache(), BasicNetwork(HurlStack()), 1)
+mainSourceRuntimeAccess191.portalRequestQueue.start()
 // Selected-category pages must not sit behind the full live-channel snapshot.
-sourceRequests191.stalkerPageRequestQueue = RequestQueue(NoCache(), BasicNetwork(HurlStack()), 1)
-sourceRequests191.stalkerPageRequestQueue.start()
+mainSourceRuntimeAccess191.stalkerPageRequestQueue = RequestQueue(NoCache(), BasicNetwork(HurlStack()), 1)
+mainSourceRuntimeAccess191.stalkerPageRequestQueue.start()
 
  } }
 override fun refreshListener() { with(screen) { installRefreshListener151();
  } }
-override fun picker() { with(screen) { serverScreen191.filePicker = registerForActivityResult(ActivityResultContracts.GetContent(), { uri ->  if (uri != null) { serverScreen191.selectedFilePath = uri.toString(); Toast.makeText(this,       "✅ تم اختيار: "       + getFileName(uri), Toast.LENGTH_SHORT).show(); } });
+override fun picker() { with(screen) { mainSourceRuntimeAccess191.filePicker = registerForActivityResult(ActivityResultContracts.GetContent(), { uri ->  if (uri != null) { mainSourceRuntimeAccess191.selectedFilePath = uri.toString(); Toast.makeText(this,       "✅ تم اختيار: "       + getFileName(uri), Toast.LENGTH_SHORT).show(); } });
  } }
 override fun preferences() { with(screen) { screenPreferences191.settingsPref = getSharedPreferences(      "app_settings"      , MODE_PRIVATE);
 traceNavigation158("create")

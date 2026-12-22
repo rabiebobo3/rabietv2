@@ -84,21 +84,21 @@ return ScreenLifecycle191(object : ScreenLifecyclePort191 {
     override fun hideSystemUi() { screen.hideSystemUI() }
     override fun postLiveWatch() { screen.uiTasks191.handler.post(screen.uiTasks191.liveWatch151) }
     override fun pipHint() { with(screen) { try { if (android.os.Build.VERSION.SDK_INT >= 26 && playbackResources191.stayFull && playbackResources191.exoPlayer != null && playbackResources191.exoPlayer!!.isPlaying()) { var rb: android.util.Rational = android.util.Rational(16, 9); try { var vs: androidx.media3.common.VideoSize = playbackResources191.exoPlayer!!.getVideoSize(); if (vs.width > 0 && vs.height > 0) rb = android.util.Rational(vs.width, vs.height) } catch (eV: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eV) }; var pB: android.app.PictureInPictureParams.Builder = android.app.PictureInPictureParams.Builder().setAspectRatio(rb); enterPictureInPictureMode(pB.build()) } } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) } } }
-    override fun cancelUltimate() { PlaybackLifecycle191(screen.playbackCommands191).destroyed(); screen.sourceRequests191.ultimate187Host?.cancel(); screen.sourceRequests191.ultimate187Host = null }
+    override fun cancelUltimate() { PlaybackLifecycle191(screen.playbackCommands191).destroyed(); screen.mainSourceRuntimeAccess191.cancelUltimateHost() }
     override fun invalidateActivation() { screen.invalidateSourceActivation() }
-    override fun unregisterNetwork() { with(screen) { sourceRequests191.networkCallback169?.let { (getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager).unregisterNetworkCallback(it) } } }
-    override fun clearNetworkReference() { screen.sourceRequests191.networkCallback169 = null }
+    override fun unregisterNetwork() { with(screen) { mainSourceRuntimeAccess191.networkCallback169?.let { (getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager).unregisterNetworkCallback(it) } } }
+    override fun clearNetworkReference() { screen.mainSourceRuntimeAccess191.networkCallback169 = null }
     override fun traceDestroy() { screen.traceNavigation158("destroy") }
-    override fun advanceCatalogueGeneration() { screen.sourceRequests191.generations.issueCatalogueRequest() }
+    override fun advanceCatalogueGeneration() { screen.mainSourceRuntimeAccess191.generations.issueCatalogueRequest() }
     override fun freezeStop() { screen.freezeStop9() }
     override fun stopGuard() { screen.novaStopGuard9() }
     override fun cancelPendingStart() { screen.novaSession191.novaStartRun9?.let { screen.uiTasks191.handler.removeCallbacks(it) } }
     override fun stopHeartbeat() { screen.stopHeartbeat() }
     override fun stopFloating() { screen.stopFloatingTextTimer() }
     override fun cancelSources() { screen.cancelSourceRequests() }
-    override fun stopCatalogueQueue() { screen.sourceRequests191.stopCatalogue() }
-    override fun stopPortalQueue() { screen.sourceRequests191.stopPortal() }
-    override fun stopPageQueue() { screen.sourceRequests191.stopPages() }
+    override fun stopCatalogueQueue() { screen.mainSourceRuntimeAccess191.stopCatalogue() }
+    override fun stopPortalQueue() { screen.mainSourceRuntimeAccess191.stopPortal() }
+    override fun stopPageQueue() { screen.mainSourceRuntimeAccess191.stopPages() }
     override fun clearMainCallbacks() { screen.uiTasks191.close() }
     override fun clearHeartbeatCallbacks() { screen.heartbeatTaskOwner191.close() }
     override fun destroyImages() { Glide.with(screen).onDestroy() }

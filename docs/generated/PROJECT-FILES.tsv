@@ -42,6 +42,7 @@ app/src/main/java/com/rabie/tv2/features/cast/binding/MainCastScope191.kt	app / 
 app/src/main/java/com/rabie/tv2/features/cast/service/CastOptionsProvider.kt	app / host-composition / cast
 app/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt	app / host-composition / cast
 app/src/main/java/com/rabie/tv2/features/cast/ui/MainCast.kt	app / host-composition / cast
+app/src/main/java/com/rabie/tv2/features/catalogue/binding/CatalogueSourceRuntimeAccess191.kt	app / host-composition / catalogue
 app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainBrowseProjection191Scope191.kt	app / host-composition / catalogue
 app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainCatalogueSession158Scope191.kt	app / host-composition / catalogue
 app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainNavigationScope191.kt	app / host-composition / catalogue
@@ -98,6 +99,7 @@ app/src/main/java/com/rabie/tv2/features/main/binding/MainLifecycle191Scope191.k
 app/src/main/java/com/rabie/tv2/features/main/binding/MainLiveWatch191Scope191.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/binding/MainRemote191Scope191.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/binding/MainSettingsDialogEvents191Scope191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/binding/MainSourceRuntimeAccess191.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/binding/MainSurfaceCoordinator191Scope191.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/binding/MainSurfaceScope191.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/binding/MainUiScope191.kt	app / host-composition / main

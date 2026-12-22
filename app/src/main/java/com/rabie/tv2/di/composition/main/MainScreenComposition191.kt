@@ -153,6 +153,49 @@ internal val sourceCatalogueAccess191: com.rabie.tv2.features.sources.binding.So
             set(value) { navigationState191.rebuildPending = value }
     }
 }
+/** Catalogue needs a read-only view of queue identity and generation fencing. */
+internal val catalogueSourceRuntimeAccess191: com.rabie.tv2.features.catalogue.binding.CatalogueSourceRuntimeAccess191 by lazy {
+    object : com.rabie.tv2.features.catalogue.binding.CatalogueSourceRuntimeAccess191 {
+        override val requestQueue: com.android.volley.RequestQueue
+            get() = sourceRequests191.requestQueue
+        override val generations: com.rabie.tv2.domain.sources.RequestGenerations191
+            get() = sourceRequests191.generations
+    }
+}
+
+/** Main consumes only source lifecycle/queue operations, not the Sources resource owner. */
+internal val mainSourceRuntimeAccess191: com.rabie.tv2.features.main.binding.MainSourceRuntimeAccess191 by lazy {
+    object : com.rabie.tv2.features.main.binding.MainSourceRuntimeAccess191 {
+        override var requestQueue: com.android.volley.RequestQueue
+            get() = sourceRequests191.requestQueue
+            set(value) { sourceRequests191.requestQueue = value }
+        override var portalRequestQueue: com.android.volley.RequestQueue
+            get() = sourceRequests191.portalRequestQueue
+            set(value) { sourceRequests191.portalRequestQueue = value }
+        override var stalkerPageRequestQueue: com.android.volley.RequestQueue
+            get() = sourceRequests191.stalkerPageRequestQueue
+            set(value) { sourceRequests191.stalkerPageRequestQueue = value }
+        override var networkCallback169: android.net.ConnectivityManager.NetworkCallback?
+            get() = sourceRequests191.networkCallback169
+            set(value) { sourceRequests191.networkCallback169 = value }
+        override val generations: com.rabie.tv2.domain.sources.RequestGenerations191
+            get() = sourceRequests191.generations
+        override var filePicker: androidx.activity.result.ActivityResultLauncher<String>
+            get() = serverScreen191.filePicker
+            set(value) { serverScreen191.filePicker = value }
+        override var selectedFilePath: String
+            get() = serverScreen191.selectedFilePath
+            set(value) { serverScreen191.selectedFilePath = value }
+        override fun cancelUltimateHost() {
+            sourceRequests191.ultimate187Host?.cancel()
+            sourceRequests191.ultimate187Host = null
+        }
+        override fun stopCatalogue() = sourceRequests191.stopCatalogue()
+        override fun stopPortal() = sourceRequests191.stopPortal()
+        override fun stopPages() = sourceRequests191.stopPages()
+    }
+}
+
 /** Narrow Player-facing surface; Player does not own or import Catalogue presentation state. */
 internal val playbackCatalogueAccess191: com.rabie.tv2.features.player.binding.PlaybackCatalogueAccess191 by lazy {
     object : com.rabie.tv2.features.player.binding.PlaybackCatalogueAccess191 {

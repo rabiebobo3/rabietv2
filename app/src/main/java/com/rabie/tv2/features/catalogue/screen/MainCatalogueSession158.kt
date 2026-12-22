@@ -26,12 +26,12 @@ internal fun MainCatalogueSession158Scope191.traceNavigation158(event: String) {
 /** Renew credentials only; never call loadData/forceReload or clear the catalogue here. */
 internal fun MainCatalogueSession158Scope191.requestStalkerCatalogue158(mode: String, categoryId: String, categoryName: String) {
     if (catalogueRefreshState191.active || isFinishing || isDestroyed) return
-    val request158 = sourceRequests191.generations.issueCatalogueRequest()
+    val request158 = catalogueSourceRuntimeAccess191.generations.issueCatalogueRequest()
     val server158 = sourceRuntime191.activeServerId
     val refresh158 = catalogueRefreshState191.generation
     fun valid158(): Boolean = CatalogueSession158.valid(
         server158, sourceRuntime191.activeServerId, refresh158, catalogueRefreshState191.generation,
-        catalogueRefreshState191.active, isFinishing || isDestroyed, request158, sourceRequests191.generations.getCatalogueRequest()
+        catalogueRefreshState191.active, isFinishing || isDestroyed, request158, catalogueSourceRuntimeAccess191.generations.getCatalogueRequest()
     ) && catalogueScreenState.mode == mode && catalogueScreenState.category == categoryName
     fun resume158() {
         if (!valid158()) return

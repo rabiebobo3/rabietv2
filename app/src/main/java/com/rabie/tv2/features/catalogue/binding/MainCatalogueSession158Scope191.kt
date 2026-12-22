@@ -3,7 +3,6 @@ import com.rabie.tv2.core.common.ui.tasks.MainUiTasks191
 
 import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
-import com.rabie.tv2.features.sources.servers.SourceRequests191
 import com.rabie.tv2.application.*
 import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.domain.catalogue.CatalogueRefreshState191
@@ -34,7 +33,7 @@ internal class MainCatalogueSession158Scope191(
     private val provide_catalogueScreenState: () -> com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_catalogueStore191: () -> com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_screenInstance158: () -> kotlin.String,
-    private val provide_sourceRequests191: () -> com.rabie.tv2.features.sources.servers.SourceRequests191,
+    private val provide_catalogueSourceRuntimeAccess191: () -> CatalogueSourceRuntimeAccess191,
     private val provide_sourceRuntime191: () -> com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord>,
     private val provide_stalkerSessionState: () -> com.rabie.tv2.domain.sources.StalkerSessionState191,
     private val provide_uiTasks191: () -> com.rabie.tv2.core.common.ui.tasks.MainUiTasks191,
@@ -44,7 +43,7 @@ internal class MainCatalogueSession158Scope191(
     internal val catalogueScreenState: com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueScreenState()
     internal val catalogueStore191: com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueStore191()
     internal val screenInstance158: kotlin.String get() = provide_screenInstance158()
-    internal val sourceRequests191: com.rabie.tv2.features.sources.servers.SourceRequests191 get() = provide_sourceRequests191()
+    internal val catalogueSourceRuntimeAccess191: CatalogueSourceRuntimeAccess191 get() = provide_catalogueSourceRuntimeAccess191()
     internal val sourceRuntime191: com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_sourceRuntime191()
     internal val stalkerSessionState: com.rabie.tv2.domain.sources.StalkerSessionState191 get() = provide_stalkerSessionState()
     internal val uiTasks191: com.rabie.tv2.core.common.ui.tasks.MainUiTasks191 get() = provide_uiTasks191()

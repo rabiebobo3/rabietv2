@@ -9,7 +9,6 @@ import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
 import com.rabie.tv2.features.cast.ui.CastSessionOwner191
 import com.rabie.tv2.playback.session.PlaybackResourcesAccess191
-import com.rabie.tv2.features.sources.servers.SourceRequests191
 import com.rabie.tv2.features.catalogue.screen.*
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.domain.playback.HeartbeatTaskOwner191
@@ -44,7 +43,7 @@ internal class MainLifecycle191Scope191(
     private val provide_playbackResources191: () -> com.rabie.tv2.playback.session.PlaybackResourcesAccess191,
     private val provide_playbackCommands191: () -> com.rabie.tv2.domain.playback.PlaybackCommandOwner191,
     private val provide_recoverySession191: () -> com.rabie.tv2.playback.session.RecoverySessionAccess191,
-    private val provide_sourceRequests191: () -> com.rabie.tv2.features.sources.servers.SourceRequests191,
+    private val provide_mainSourceRuntimeAccess191: () -> MainSourceRuntimeAccess191,
     private val provide_uiTasks191: () -> com.rabie.tv2.core.common.ui.tasks.MainUiTasks191,
     private val actions: MainLifecycle191Scope191Actions
 ) : AndroidBindingContext191(host) {
@@ -54,7 +53,7 @@ internal class MainLifecycle191Scope191(
     internal val playbackResources191: com.rabie.tv2.playback.session.PlaybackResourcesAccess191 get() = provide_playbackResources191()
     internal val playbackCommands191 get() = provide_playbackCommands191()
     internal val recoverySession191: com.rabie.tv2.playback.session.RecoverySessionAccess191 get() = provide_recoverySession191()
-    internal val sourceRequests191: com.rabie.tv2.features.sources.servers.SourceRequests191 get() = provide_sourceRequests191()
+    internal val mainSourceRuntimeAccess191: MainSourceRuntimeAccess191 get() = provide_mainSourceRuntimeAccess191()
     internal val uiTasks191: com.rabie.tv2.core.common.ui.tasks.MainUiTasks191 get() = provide_uiTasks191()
     internal fun cancelSourceRequests(): kotlin.Unit = actions.cancelSourceRequests()
     internal fun freezeStop9(): kotlin.Unit = actions.freezeStop9()

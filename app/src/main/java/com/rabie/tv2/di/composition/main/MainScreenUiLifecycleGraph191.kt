@@ -100,9 +100,8 @@ internal fun MainScreenComposition191.provideBinding_MainBootstrap191(): MainBoo
         { playbackResources191 },
         { screenPreferences191 },
         { screenViews191 },
-        { serverScreen191 },
+        { mainSourceRuntimeAccess191 },
         { smartPlayback191 },
-        { sourceRequestsProvider },
         { sourceRuntime191 },
         object : MainBootstrap191Scope191Actions {
             override fun addDebug(msg: kotlin.String): kotlin.Unit = binding_MainUtils.addDebug(msg = msg)
@@ -173,7 +172,7 @@ internal fun MainScreenComposition191.provideBinding_MainLifecycle191(): MainLif
         { playbackResources191 },
         { playbackCommands191 },
         { recoverySession191 },
-        { sourceRequestsProvider },
+        { mainSourceRuntimeAccess191 },
         { uiTasks191 },
         object : MainLifecycle191Scope191Actions {
             override fun cancelSourceRequests(): kotlin.Unit = binding_MainSourceCancellation191.cancelSourceRequests()

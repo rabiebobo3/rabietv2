@@ -101,7 +101,7 @@ internal fun MainRefreshScope191.restoreRefreshView156() {
 }
 
 internal fun MainRefreshScope191.installRefreshListener151(){
-    sourceRequests191.requestQueue.addRequestFinishedListener<Any>{request->
+    catalogueSourceRuntimeAccess191.requestQueue.addRequestFinishedListener<Any>{request->
         if(catalogueRefreshState191.active && catalogueRefreshState191.providerStarted && !request.isCanceled){
             if (isStalkerServer() && (!stalkerSessionState.catalogueHealthy || stalkerSessionState.cataloguePartial)) { finishRefresh151(false); return@addRequestFinishedListener }
             val uri=Uri.parse(request.url);val action=uri.getQueryParameter("action")?:""
