@@ -5,8 +5,6 @@ import android.widget.*;
 import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.rabie.tv2.R;
-import com.rabie.tv2.features.main.runtime.*
-import com.rabie.tv2.features.main.ui.*
 
 open class CatalogueGroupAdapter191 : RecyclerView.Adapter<CatalogueGroupAdapter191.VH> {
 var groups: MutableList<String> = ArrayList<String>()

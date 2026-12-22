@@ -5,8 +5,6 @@ import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
 import com.rabie.tv2.domain.model.ChannelRecord;
 import com.rabie.tv2.domain.model.ServerRecord;
-import com.rabie.tv2.features.main.runtime.*
-import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
 
 /** Rendering reads and user events only. No Activity, network, player, preferences or provider API. */

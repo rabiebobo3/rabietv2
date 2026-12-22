@@ -1054,6 +1054,7 @@ R066	app/src/main/java/com/rabie/tv2/CrashGuard.kt	app/src/main/java/com/rabie/t
 A		app/src/main/java/com/rabie/tv2/application/CrashReportActivity.kt	production-code	addition or relocation destination; consult grouped commit context
 R070	app/src/main/java/com/rabie/tv2/CrashReportActivity.kt	app/src/main/java/com/rabie/tv2/application/CrashReportPresentation191.kt	production-code	relocation/rename; consult migration ledger and commit context
 R085	app/src/main/java/com/rabie/tv2/MyFirebaseMessagingService.kt	app/src/main/java/com/rabie/tv2/application/MyFirebaseMessagingService.kt	production-code	relocation/rename; consult migration ledger and commit context
+A		app/src/main/java/com/rabie/tv2/application/composition/main/MainActivityEntryPoint191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/castproxy/CastRelay143.java	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/castproxy/TsWindow143.java	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/compat/catalogue/OrderPolicy156.java	production-code	addition or relocation destination; consult grouped commit context
@@ -2555,4 +2556,4 @@ A		tools/verify_xtream_series_info_coordinator191.py	verification-tooling	additi
 A		tools/verify_xtream_workflow_ports191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 D	workflows/build-rabie-admin.yml		other	removal or relocation origin; pair with destination/migration ledger
 D	workflows/build-rabie-tv2.yml		other	removal or relocation origin; pair with destination/migration ledger
-A		app/src/main/java/com/rabie/tv2/application/composition/main/MainActivityEntryPoint191.kt	production-code	addition or relocation destination; consult grouped commit context
+A		tools/verify_core_presentation_main_isolation191.py	verification-tooling	addition or relocation destination; consult grouped commit context
