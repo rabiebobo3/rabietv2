@@ -14,7 +14,7 @@ import com.rabie.tv2.domain.model.ServerRecord
 import com.rabie.tv2.domain.playback.PlaybackLinkCache191
 import com.rabie.tv2.domain.sources.SourceRuntime191
 import com.rabie.tv2.domain.sources.XtreamSessionState191
-import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
+import com.rabie.tv2.core.presentation.ScreenNavigationState191
 
 /** Only actions required by MainSmartCache.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
@@ -33,7 +33,7 @@ internal class MainSmartCacheScope191(
     private val provide_cacheSaveCoordinator: () -> com.rabie.tv2.core.common.concurrency.CoalescingTask,
     private val provide_catalogueRefreshState191: () -> com.rabie.tv2.domain.catalogue.CatalogueRefreshState191,
     private val provide_catalogueStore191: () -> com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord>,
-    private val provide_navigationState191: () -> com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191,
+    private val provide_navigationState191: () -> com.rabie.tv2.core.presentation.ScreenNavigationState191,
     private val provide_personalLibrary191: () -> com.rabie.tv2.domain.favorites.PersonalLibrary191<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_playbackLinkCache191: () -> com.rabie.tv2.domain.playback.PlaybackLinkCache191<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_screenPreferences191: () -> com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord>,
@@ -45,7 +45,7 @@ internal class MainSmartCacheScope191(
     internal val cacheSaveCoordinator: com.rabie.tv2.core.common.concurrency.CoalescingTask get() = provide_cacheSaveCoordinator()
     internal val catalogueRefreshState191: com.rabie.tv2.domain.catalogue.CatalogueRefreshState191 get() = provide_catalogueRefreshState191()
     internal val catalogueStore191: com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueStore191()
-    internal val navigationState191: com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191 get() = provide_navigationState191()
+    internal val navigationState191: com.rabie.tv2.core.presentation.ScreenNavigationState191 get() = provide_navigationState191()
     internal val personalLibrary191: com.rabie.tv2.domain.favorites.PersonalLibrary191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_personalLibrary191()
     internal val playbackLinkCache191: com.rabie.tv2.domain.playback.PlaybackLinkCache191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_playbackLinkCache191()
     internal val screenPreferences191: com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_screenPreferences191()

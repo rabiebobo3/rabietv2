@@ -1,6 +1,6 @@
 package com.rabie.tv2.features.main.navigation
 
-import com.rabie.tv2.features.catalogue.binding.MainBrowseProjection191Scope191
+import com.rabie.tv2.features.main.binding.MainBrowseProjection191Scope191
 
 import com.rabie.tv2.domain.catalogue.CatalogueBrowseProjection191;
 import com.rabie.tv2.domain.catalogue.RegionalGroupOrder;

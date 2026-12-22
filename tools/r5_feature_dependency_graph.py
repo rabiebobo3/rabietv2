@@ -14,7 +14,7 @@ FEATURE_MODULES = ("live", "movies", "series", "home", "login", "updates", "guid
 APP_AREAS = [ROOT / f"{area}/src/main/java/com/rabie/tv2" for area in ("app", "core", "feature", "playback")] + [
     ROOT / f"feature/{module}/src/main/{source_set}/com/rabie/tv2"
     for module in FEATURE_MODULES for source_set in ("java", "kotlin")
-]
+] + [ROOT / "core/screen-state/src/main/kotlin/com/rabie/tv2"]
 DOMAIN = ROOT / "domain/src/main"
 DATA = ROOT / "data/src/main"
 EXTS = {".kt", ".java"}

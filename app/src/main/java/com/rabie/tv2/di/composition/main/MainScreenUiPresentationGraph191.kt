@@ -2,8 +2,8 @@ package com.rabie.tv2.di.composition.main
 
 import com.rabie.tv2.features.cast.binding.MainCastScope191Actions
 import com.rabie.tv2.features.dlna.binding.MainDlnaScope191Actions
-import com.rabie.tv2.features.catalogue.binding.MainBrowseProjection191Scope191Actions
-import com.rabie.tv2.features.catalogue.binding.MainNavigationScope191Actions
+import com.rabie.tv2.features.main.binding.MainBrowseProjection191Scope191Actions
+import com.rabie.tv2.features.main.binding.MainNavigationScope191Actions
 import com.rabie.tv2.features.search.binding.MainSearchScope191Actions
 import com.rabie.tv2.features.downloads.binding.MainDownloadsScope191Actions
 import com.rabie.tv2.features.main.binding.MainLifecycle191Scope191Actions
@@ -16,8 +16,8 @@ import com.rabie.tv2.features.main.binding.MainUtilsScope191Actions
 import com.rabie.tv2.features.favorites.binding.PersonalLibraryComposition191Scope191Actions
 import com.rabie.tv2.features.favorites.binding.MainPersonalLibrary191Scope191Actions
 import com.rabie.tv2.features.cast.binding.MainCastScope191
-import com.rabie.tv2.features.catalogue.binding.MainBrowseProjection191Scope191
-import com.rabie.tv2.features.catalogue.binding.MainNavigationScope191
+import com.rabie.tv2.features.main.binding.MainBrowseProjection191Scope191
+import com.rabie.tv2.features.main.binding.MainNavigationScope191
 import com.rabie.tv2.features.search.binding.MainSearchScope191
 import com.rabie.tv2.features.dlna.binding.MainDlnaScope191
 import com.rabie.tv2.features.favorites.binding.MainPersonalLibrary191Scope191

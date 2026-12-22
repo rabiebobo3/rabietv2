@@ -6,8 +6,8 @@ import com.rabie.tv2.domain.favorites.PersonalLibrary191
 import com.rabie.tv2.domain.history.WatchHistory191
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.search.SearchSession191
-import com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState
-import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
+import com.rabie.tv2.core.presentation.CatalogueScreenState
+import com.rabie.tv2.core.presentation.ScreenNavigationState191
 import com.rabie.tv2.features.catalogue.presentation.StalkerScreenState191
 
 /**

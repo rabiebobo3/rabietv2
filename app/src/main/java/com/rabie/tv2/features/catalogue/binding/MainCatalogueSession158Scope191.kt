@@ -11,7 +11,7 @@ import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.model.ServerRecord
 import com.rabie.tv2.domain.sources.SourceRuntime191
 import com.rabie.tv2.domain.sources.StalkerSessionState191
-import com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState
+import com.rabie.tv2.core.presentation.CatalogueScreenState
 
 /** Only actions required by MainCatalogueSession158.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
@@ -30,7 +30,7 @@ internal interface MainCatalogueSession158Scope191Actions {
 internal class MainCatalogueSession158Scope191(
     host: AndroidScreenHost191,
     private val provide_catalogueRefreshState191: () -> com.rabie.tv2.domain.catalogue.CatalogueRefreshState191,
-    private val provide_catalogueScreenState: () -> com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord>,
+    private val provide_catalogueScreenState: () -> com.rabie.tv2.core.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_catalogueStore191: () -> com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_screenInstance158: () -> kotlin.String,
     private val provide_catalogueSourceRuntimeAccess191: () -> CatalogueSourceRuntimeAccess191,
@@ -40,7 +40,7 @@ internal class MainCatalogueSession158Scope191(
     private val actions: MainCatalogueSession158Scope191Actions
 ) : AndroidBindingContext191(host) {
     internal val catalogueRefreshState191: com.rabie.tv2.domain.catalogue.CatalogueRefreshState191 get() = provide_catalogueRefreshState191()
-    internal val catalogueScreenState: com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueScreenState()
+    internal val catalogueScreenState: com.rabie.tv2.core.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueScreenState()
     internal val catalogueStore191: com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueStore191()
     internal val screenInstance158: kotlin.String get() = provide_screenInstance158()
     internal val catalogueSourceRuntimeAccess191: CatalogueSourceRuntimeAccess191 get() = provide_catalogueSourceRuntimeAccess191()

@@ -1,4 +1,4 @@
-package com.rabie.tv2.features.catalogue.presentation
+package com.rabie.tv2.core.presentation
 
 import java.util.Stack
 

@@ -1,4 +1,4 @@
-package com.rabie.tv2.features.catalogue.binding
+package com.rabie.tv2.features.main.binding
 
 import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
@@ -6,7 +6,7 @@ import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.domain.catalogue.CatalogueStore191
 import com.rabie.tv2.domain.favorites.PersonalLibrary191
 import com.rabie.tv2.domain.model.ChannelRecord
-import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
+import com.rabie.tv2.core.presentation.ScreenNavigationState191
 
 /** Only actions required by MainBrowseProjection191.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
@@ -24,12 +24,12 @@ internal interface MainBrowseProjection191Scope191Actions {
 internal class MainBrowseProjection191Scope191(
     host: AndroidScreenHost191,
     private val provide_catalogueStore191: () -> com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord>,
-    private val provide_navigationState191: () -> com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191,
+    private val provide_navigationState191: () -> com.rabie.tv2.core.presentation.ScreenNavigationState191,
     private val provide_personalLibrary191: () -> com.rabie.tv2.domain.favorites.PersonalLibrary191<com.rabie.tv2.domain.model.ChannelRecord>,
     private val actions: MainBrowseProjection191Scope191Actions
 ) : AndroidBindingContext191(host) {
     internal val catalogueStore191: com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueStore191()
-    internal val navigationState191: com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191 get() = provide_navigationState191()
+    internal val navigationState191: com.rabie.tv2.core.presentation.ScreenNavigationState191 get() = provide_navigationState191()
     internal val personalLibrary191: com.rabie.tv2.domain.favorites.PersonalLibrary191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_personalLibrary191()
     internal fun catalogueSnapshot136(map: kotlin.collections.Map<kotlin.String, kotlin.collections.MutableList<com.rabie.tv2.domain.model.ChannelRecord>>): kotlin.collections.Map<kotlin.String, kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord>> = actions.catalogueSnapshot136(map = map)
     internal fun databaseSnapshot136(): kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord> = actions.databaseSnapshot136()

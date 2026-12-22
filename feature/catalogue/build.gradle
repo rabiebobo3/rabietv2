@@ -11,6 +11,7 @@ kotlin.sourceSets.test.kotlin.srcDirs = ['../../tests/unit/features/catalogue/ko
 sourceSets.test.java.srcDirs = ['../../tests/unit/features/catalogue/java']
 
 dependencies {
+    implementation project(':core:screen-state')
     implementation project(':domain')
     implementation project(':feature:live')
     implementation project(':feature:movies')

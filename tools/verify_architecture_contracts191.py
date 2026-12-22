@@ -51,8 +51,17 @@ check('"package_name": "com.rabie.tv2"' in firebase_example,
 
 # 2) Gradle modules and one-way dependency direction.
 settings = read("settings.gradle")
-for module in ("':app'", "':core'", "':core:network'", "':core:lifecycle'", "':data'", "':domain'", "':playback'", "':feature:live'", "':feature:movies'", "':feature:series'", "':feature:home'", "':feature:login'", "':feature:updates'", "':feature:guide'", "':feature:playback'", "':feature:downloads'", "':feature:favorites'", "':feature:search'", "':feature:dlna'"):
+for module in ("':app'", "':core'", "':core:network'", "':core:lifecycle'", "':core:screen-state'", "':data'", "':domain'", "':playback'", "':feature:live'", "':feature:movies'", "':feature:series'", "':feature:home'", "':feature:login'", "':feature:updates'", "':feature:guide'", "':feature:playback'", "':feature:downloads'", "':feature:favorites'", "':feature:search'", "':feature:dlna'"):
     check(module in settings, f"required Gradle module missing: {module}")
+screen_state_gradle = read("core/screen-state/build.gradle")
+screen_state_sources = [read("core/screen-state/src/main/kotlin/com/rabie/tv2/core/presentation/" + name)
+                        for name in ("CatalogueScreenState.kt", "ScreenNavigationState191.kt")]
+check(all(source for source in screen_state_sources) and
+      all("import android." not in source and "import androidx." not in source and "com.rabie.tv2.features." not in source for source in screen_state_sources) and
+      "implementation project(':core:screen-state')" in read("app/build.gradle") and
+      "implementation project(':core:screen-state')" in read("feature/catalogue/build.gradle") and
+      "android." not in screen_state_gradle and "com.android" not in screen_state_gradle,
+      "per-screen mutable presentation state is owned by the Android-free shared screen-state module")
 guide_gradle = read("feature/guide/build.gradle")
 guide_policy = ROOT / "feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191.kt"
 home_gradle = read("feature/home/build.gradle")
@@ -277,7 +286,7 @@ main_input = read("app/src/main/java/com/rabie/tv2/features/main/runtime/MainInp
 main_bootstrap_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainBootstrap191Scope191.kt")
 main_input_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainInput191Scope191.kt")
 main_remote_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainRemote191Scope191.kt")
-catalogue_navigation_scope = read("app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainNavigationScope191.kt")
+main_navigation_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainNavigationScope191.kt")
 check("LoginContinuation191" not in login_presentation and "MainActivity" not in main_utils,
       "Login and Main utilities must not retain stale cross-screen/update imports")
 check("com.rabie.tv2.features.search." not in main_bootstrap and
@@ -299,7 +308,7 @@ check("features.main.ui.showSettingsMenu" not in main_input_scope and
           "features.main.ui.MainUi.showSidePanelFull", "features.main.ui.showSettingsMenu",
           "features.main.ui.toggleFull", "features.player.player.MainPlayer.seek",
           "features.player.player.MainPlayer.showOverlay", "features.player.player.MainPlayer.togglePlay")) and
-      "features.player.player.MainPlayer.showOverlay" not in catalogue_navigation_scope and
+      "features.player.player.MainPlayer.showOverlay" not in main_navigation_scope and
       all(f"fun {name}" in main_remote_scope for name in ("saveCustomOrder", "saveGroupOrder", "seek", "showOverlay", "showSettingsMenu", "showSidePanelFull", "togglePlay")),
       "Main Remote and Input scopes expose typed actions instead of importing duplicate feature extensions")
 check("checkPrayer() = screen.checkPrayer191()" in main_heartbeat_player and
@@ -395,7 +404,7 @@ check(not list(domain_java_root.rglob("*.kt")) and not list(domain_kotlin_root.r
 
 # Android minSdk is 23; java.util.function is not available until API 24 without core-library desugaring.
 all_production_sources = [
-    p for root in ("app/src/main", "core/src/main", "core/network/src/main", "core/lifecycle/src/main", "data/src/main", "domain/src/main", "feature/src/main", "feature/cast/src/main", "feature/catalogue/src/main", "feature/sources/src/main", "feature/home/src/main", "feature/login/src/main", "feature/updates/src/main", "feature/guide/src/main", "feature/playback/src/main", "feature/history/src/main", "feature/settings/src/main", "feature/dlna/src/main", "playback/src/main")
+    p for root in ("app/src/main", "core/src/main", "core/network/src/main", "core/lifecycle/src/main", "core/screen-state/src/main", "data/src/main", "domain/src/main", "feature/src/main", "feature/cast/src/main", "feature/catalogue/src/main", "feature/sources/src/main", "feature/home/src/main", "feature/login/src/main", "feature/updates/src/main", "feature/guide/src/main", "feature/playback/src/main", "feature/history/src/main", "feature/settings/src/main", "feature/dlna/src/main", "playback/src/main")
     for p in sources_under(root)
 ]
 for source in all_production_sources:
@@ -490,7 +499,7 @@ app_adapter_allowlist = {
     "app/src/main/java/com/rabie/tv2/RabieTV2Application.kt",
 }
 actual_data_references: set[str] = set()
-source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "core/network/src/main/kotlin/com/rabie/tv2", "core/lifecycle/src/main/java/com/rabie/tv2", "feature/cast/src/main/kotlin/com/rabie/tv2", "feature/catalogue/src/main/kotlin/com/rabie/tv2", "feature/sources/src/main/kotlin/com/rabie/tv2", "feature/guide/src/main/java/com/rabie/tv2", "feature/guide/src/main/kotlin/com/rabie/tv2", "feature/home/src/main/java/com/rabie/tv2", "feature/home/src/main/kotlin/com/rabie/tv2", "feature/login/src/main/java/com/rabie/tv2", "feature/login/src/main/kotlin/com/rabie/tv2", "feature/updates/src/main/kotlin/com/rabie/tv2", "feature/playback/src/main/java/com/rabie/tv2", "feature/history/src/main/kotlin/com/rabie/tv2", "feature/settings/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
+source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "core/network/src/main/kotlin/com/rabie/tv2", "core/lifecycle/src/main/java/com/rabie/tv2", "core/screen-state/src/main/kotlin/com/rabie/tv2", "feature/cast/src/main/kotlin/com/rabie/tv2", "feature/catalogue/src/main/kotlin/com/rabie/tv2", "feature/sources/src/main/kotlin/com/rabie/tv2", "feature/guide/src/main/java/com/rabie/tv2", "feature/guide/src/main/kotlin/com/rabie/tv2", "feature/home/src/main/java/com/rabie/tv2", "feature/home/src/main/kotlin/com/rabie/tv2", "feature/login/src/main/java/com/rabie/tv2", "feature/login/src/main/kotlin/com/rabie/tv2", "feature/updates/src/main/kotlin/com/rabie/tv2", "feature/playback/src/main/java/com/rabie/tv2", "feature/history/src/main/kotlin/com/rabie/tv2", "feature/settings/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
 for root in source_roots:
     for source in sources_under(root):
         rel = source.relative_to(ROOT).as_posix()

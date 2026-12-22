@@ -1,4 +1,4 @@
-package com.rabie.tv2.features.catalogue.presentation
+package com.rabie.tv2.core.presentation
 
 /** Ephemeral navigation state, owned by a single screen; no Android references. */
 class ScreenNavigationState191 {

@@ -15,13 +15,13 @@ import com.rabie.tv2.di.composition.main.MainScreenComposition191;
 import com.rabie.tv2.core.common.ui.tasks.MainUiTasks191;
 import com.rabie.tv2.domain.sources.*;
 import com.rabie.tv2.features.main.runtime.*;
-import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191;
+import com.rabie.tv2.core.presentation.ScreenNavigationState191;
 import com.rabie.tv2.features.catalogue.presentation.StalkerScreenState191;
 
 /** Structural boundary checks; not a substitute for device acceptance. */
 public class ScreenOwnershipCompletion191Test {
     private String read(String name) throws Exception {
-        for (String root : new String[]{"../feature/sources/src/main/kotlin/com/rabie/tv2/", "feature/sources/src/main/kotlin/com/rabie/tv2/", "../feature/src/main/java/com/rabie/tv2/", "feature/src/main/java/com/rabie/tv2/", "../feature/catalogue/src/main/kotlin/com/rabie/tv2/", "feature/catalogue/src/main/kotlin/com/rabie/tv2/", "../app/src/main/java/com/rabie/tv2/", "app/src/main/java/com/rabie/tv2/", "../core/src/main/java/com/rabie/tv2/", "core/src/main/java/com/rabie/tv2/", "../playback/src/main/java/com/rabie/tv2/", "playback/src/main/java/com/rabie/tv2/", "src/main/java/com/rabie/tv2/"}) {
+        for (String root : new String[]{"../feature/sources/src/main/kotlin/com/rabie/tv2/", "feature/sources/src/main/kotlin/com/rabie/tv2/", "../feature/src/main/java/com/rabie/tv2/", "feature/src/main/java/com/rabie/tv2/", "../feature/catalogue/src/main/kotlin/com/rabie/tv2/", "feature/catalogue/src/main/kotlin/com/rabie/tv2/", "../app/src/main/java/com/rabie/tv2/", "app/src/main/java/com/rabie/tv2/", "../core/src/main/java/com/rabie/tv2/", "core/src/main/java/com/rabie/tv2/", "../core/screen-state/src/main/kotlin/com/rabie/tv2/", "core/screen-state/src/main/kotlin/com/rabie/tv2/", "../playback/src/main/java/com/rabie/tv2/", "playback/src/main/java/com/rabie/tv2/", "src/main/java/com/rabie/tv2/"}) {
             Path candidate = Path.of(root + name);
             if (Files.isRegularFile(candidate)) return new String(Files.readAllBytes(candidate), java.nio.charset.StandardCharsets.UTF_8);
         }
@@ -69,7 +69,7 @@ public class ScreenOwnershipCompletion191Test {
         assertFalse(scope.contains("MainActivity"));
     }
     @Test public void navigationAndPagingOwnersHaveNoAndroidOrScreenDependency() throws Exception {
-        for (String path : new String[]{"features/catalogue/presentation/ScreenNavigationState191.kt", "features/catalogue/presentation/StalkerScreenState191.kt"}) {
+        for (String path : new String[]{"presentation/ScreenNavigationState191.kt", "features/catalogue/presentation/StalkerScreenState191.kt"}) {
             String source = read(path);
             assertFalse(source.contains("MainActivity"));
             assertFalse(source.contains("import android."));

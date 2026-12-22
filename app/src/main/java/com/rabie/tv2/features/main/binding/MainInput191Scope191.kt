@@ -9,8 +9,8 @@ import com.rabie.tv2.features.sources.servers.*
 import com.rabie.tv2.domain.catalogue.CatalogueStore191
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.search.SearchSession191
-import com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState
-import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
+import com.rabie.tv2.core.presentation.CatalogueScreenState
+import com.rabie.tv2.core.presentation.ScreenNavigationState191
 
 /** Only actions required by MainInput191.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
@@ -27,17 +27,17 @@ internal interface MainInput191Scope191Actions {
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal class MainInput191Scope191(
     host: AndroidScreenHost191,
-    private val provide_catalogueScreenState: () -> com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord>,
+    private val provide_catalogueScreenState: () -> com.rabie.tv2.core.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_catalogueStore191: () -> com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord>,
-    private val provide_navigationState191: () -> com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191,
+    private val provide_navigationState191: () -> com.rabie.tv2.core.presentation.ScreenNavigationState191,
     private val provide_screenViews191: () -> com.rabie.tv2.presentation.screen.MainViewBindings191,
     private val provide_searchSession191: () -> com.rabie.tv2.domain.search.SearchSession191,
     private val provide_uiTasks191: () -> com.rabie.tv2.core.common.ui.tasks.MainUiTasks191,
     private val actions: MainInput191Scope191Actions
 ) : AndroidBindingContext191(host) {
-    internal val catalogueScreenState: com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueScreenState()
+    internal val catalogueScreenState: com.rabie.tv2.core.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueScreenState()
     internal val catalogueStore191: com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueStore191()
-    internal val navigationState191: com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191 get() = provide_navigationState191()
+    internal val navigationState191: com.rabie.tv2.core.presentation.ScreenNavigationState191 get() = provide_navigationState191()
     internal val screenViews191: com.rabie.tv2.presentation.screen.MainViewBindings191 get() = provide_screenViews191()
     internal val searchSession191: com.rabie.tv2.domain.search.SearchSession191 get() = provide_searchSession191()
     internal val uiTasks191: com.rabie.tv2.core.common.ui.tasks.MainUiTasks191 get() = provide_uiTasks191()

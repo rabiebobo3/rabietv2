@@ -9,7 +9,7 @@ import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.core.storage.ScreenPreferences191
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.model.ServerRecord
-import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
+import com.rabie.tv2.core.presentation.ScreenNavigationState191
 
 /** Only actions required by MainSettingsDialogEvents191.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
@@ -33,13 +33,13 @@ internal interface MainSettingsDialogEvents191Scope191Actions {
 internal class MainSettingsDialogEvents191Scope191(
     host: AndroidScreenHost191,
     private val provide_castOwner191: () -> com.rabie.tv2.features.cast.ui.CastSessionOwner191,
-    private val provide_navigationState191: () -> com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191,
+    private val provide_navigationState191: () -> com.rabie.tv2.core.presentation.ScreenNavigationState191,
     private val provide_playbackResources191: () -> com.rabie.tv2.playback.session.PlaybackResourcesAccess191,
     private val provide_screenPreferences191: () -> com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord>,
     private val actions: MainSettingsDialogEvents191Scope191Actions
 ) : AndroidBindingContext191(host) {
     internal val castOwner191: com.rabie.tv2.features.cast.ui.CastSessionOwner191 get() = provide_castOwner191()
-    internal val navigationState191: com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191 get() = provide_navigationState191()
+    internal val navigationState191: com.rabie.tv2.core.presentation.ScreenNavigationState191 get() = provide_navigationState191()
     internal val playbackResources191: com.rabie.tv2.playback.session.PlaybackResourcesAccess191 get() = provide_playbackResources191()
     internal val screenPreferences191: com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_screenPreferences191()
     internal fun animateDialogShow(d: android.app.Dialog): kotlin.Unit = actions.animateDialogShow(d = d)

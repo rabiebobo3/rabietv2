@@ -8,4 +8,4 @@ repositories { google(); mavenCentral() }
 }
 include ':app', ':core', ':data', ':domain', ':playback'
 include ':feature:live', ':feature:movies', ':feature:series', ':feature:home', ':feature:login', ':feature:updates', ':feature:guide', ':feature:catalogue', ':feature:sources', ':feature:cast', ':feature:playback', ':feature:history', ':feature:downloads', ':feature:favorites', ':feature:settings', ':feature:search', ':feature:dlna'
-include ':core:network', ':core:lifecycle'
+include ':core:network', ':core:lifecycle', ':core:screen-state'

@@ -14,7 +14,7 @@ import com.rabie.tv2.domain.playback.SmartPlaybackState191
 import com.rabie.tv2.domain.sources.SourceRuntime191
 import com.rabie.tv2.features.player.player.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
-import com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState
+import com.rabie.tv2.core.presentation.CatalogueScreenState
 import com.rabie.tv2.features.player.engine.*
 import com.rabie.tv2.playback.session.*
 import com.rabie.tv2.features.player.watchdog.*
@@ -38,7 +38,7 @@ internal interface MainSurfaceCoordinator191Scope191Actions {
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal class MainSurfaceCoordinator191Scope191(
     host: AndroidScreenHost191,
-    private val provide_catalogueScreenState: () -> com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord>,
+    private val provide_catalogueScreenState: () -> com.rabie.tv2.core.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_playbackResources191: () -> com.rabie.tv2.playback.session.PlaybackResourcesAccess191,
     private val provide_recoverySession191: () -> com.rabie.tv2.playback.session.RecoverySessionAccess191,
     private val provide_screenViews191: () -> com.rabie.tv2.presentation.screen.MainViewBindings191,
@@ -47,7 +47,7 @@ internal class MainSurfaceCoordinator191Scope191(
     private val provide_uiTasks191: () -> com.rabie.tv2.core.common.ui.tasks.MainUiTasks191,
     private val actions: MainSurfaceCoordinator191Scope191Actions
 ) : AndroidBindingContext191(host) {
-    internal val catalogueScreenState: com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueScreenState()
+    internal val catalogueScreenState: com.rabie.tv2.core.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueScreenState()
     internal val playbackResources191: com.rabie.tv2.playback.session.PlaybackResourcesAccess191 get() = provide_playbackResources191()
     internal val recoverySession191: com.rabie.tv2.playback.session.RecoverySessionAccess191 get() = provide_recoverySession191()
     internal val screenViews191: com.rabie.tv2.presentation.screen.MainViewBindings191 get() = provide_screenViews191()
