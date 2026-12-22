@@ -72,7 +72,7 @@ import com.rabie.tv2.features.player.commands.*
  * Each binding keeps the exact wiring and stays one instance per screen via BindingCache191.
  */
 internal fun MainScreenComposition191.provideBinding_MainLiveRecovery(): MainLiveRecoveryScope191 = bindings.get("MainLiveRecovery") { MainLiveRecoveryScope191(host,
-        { castOwner191 },
+        { castOwner191.casting },
         { freezeGuard191 },
         { heartbeatCoordinator191 },
         { heartbeatTaskOwner191 },
@@ -83,6 +83,7 @@ internal fun MainScreenComposition191.provideBinding_MainLiveRecovery(): MainLiv
         { uiTasks191 },
         object : MainLiveRecoveryScope191Actions {
             override fun addDebug(msg: kotlin.String): kotlin.Unit = binding_MainUtils.addDebug(msg = msg)
+            override fun isCastProxyActive(): kotlin.Boolean = com.rabie.tv2.features.cast.service.CastProxyService143.active
             override fun reprepareCurrent(): kotlin.Unit = binding_MainPlayer.reprepareCurrent()
             override fun showLoading(show: kotlin.Boolean): kotlin.Unit = binding_MainUi.showLoading(show = show)
             override fun tryBackupForCurrent(): kotlin.Boolean = binding_MainFailover.tryBackupForCurrent()

@@ -15,7 +15,7 @@ import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.portal.PlaybackDestination
 
 internal fun MainMovieDlna174Scope191.dlnaMovie174(ctrl: String, source: String, title: String, prepared187: Boolean = false) {
- if (!prepared187 && sourceRequests191.ultimate187Host?.handoffKnown(source, com.rabie.tv2.portal.PlaybackDestination.DLNA, ctrl) == true) return
+ if (!prepared187 && sourceRequests191.handoffKnown191(source, com.rabie.tv2.portal.PlaybackDestination.DLNA, ctrl)) return
  val command191 = dlnaControl191.beginCommand()
  val source191 = sourceActivationLease(sourceRuntime191.activeServerId)
  val current191 = { source191() && dlnaControl191.isCurrentCommand(command191) }

@@ -7,7 +7,7 @@ import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
 import com.rabie.tv2.features.cast.ui.CastSessionOwner191
 import com.rabie.tv2.playback.session.PlaybackResourcesAccess191
-import com.rabie.tv2.features.sources.servers.SourceRequests191
+import com.rabie.tv2.application.SourceRequestAccess191
 import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.domain.sources.StalkerSessionState191
 import com.rabie.tv2.features.player.player.*
@@ -35,7 +35,7 @@ internal class MainCastScope191(
     private val provide_novaSession191: () -> com.rabie.tv2.playback.session.NovaSessionAccess191,
     private val provide_playbackResources191: () -> com.rabie.tv2.playback.session.PlaybackResourcesAccess191,
     private val provide_recoverySession191: () -> com.rabie.tv2.playback.session.RecoverySessionAccess191,
-    private val provide_sourceRequests191: () -> com.rabie.tv2.features.sources.servers.SourceRequests191,
+    private val provide_sourceRequests191: () -> com.rabie.tv2.application.SourceRequestAccess191,
     private val provide_stalkerSessionState: () -> com.rabie.tv2.domain.sources.StalkerSessionState191,
     private val provide_uiTasks191: () -> com.rabie.tv2.core.common.ui.tasks.MainUiTasks191,
     private val actions: MainCastScope191Actions
@@ -44,7 +44,7 @@ internal class MainCastScope191(
     internal val novaSession191: com.rabie.tv2.playback.session.NovaSessionAccess191 get() = provide_novaSession191()
     internal val playbackResources191: com.rabie.tv2.playback.session.PlaybackResourcesAccess191 get() = provide_playbackResources191()
     internal val recoverySession191: com.rabie.tv2.playback.session.RecoverySessionAccess191 get() = provide_recoverySession191()
-    internal val sourceRequests191: com.rabie.tv2.features.sources.servers.SourceRequests191 get() = provide_sourceRequests191()
+    internal val sourceRequests191: com.rabie.tv2.application.SourceRequestAccess191 get() = provide_sourceRequests191()
     internal val stalkerSessionState: com.rabie.tv2.domain.sources.StalkerSessionState191 get() = provide_stalkerSessionState()
     internal val uiTasks191: com.rabie.tv2.core.common.ui.tasks.MainUiTasks191 get() = provide_uiTasks191()
     internal fun addDebug(msg: kotlin.String): kotlin.Unit = actions.addDebug(msg = msg)

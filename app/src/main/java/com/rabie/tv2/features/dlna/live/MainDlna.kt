@@ -49,12 +49,12 @@ internal fun MainDlnaScope191.dlnaLanIp(): String { try { var e: java.util.Enume
 
 internal fun MainDlnaScope191.dlnaProxyUrl(u: String): String = DlnaCastService.proxy191.url(u, dlnaLanIp())
 internal fun MainDlnaScope191.dlnaMime(u: String): String { try { var t: String = u.toLowerCase(); if (t.contains(".m3u8")) return "application/vnd.apple.mpegurl"; if (t.contains(".ts")) return "video/mp2t"; if (t.contains(".mp4")) return "video/mp4"; if (t.contains(".mkv")) return "video/x-matroska"; return "video/mpeg" } catch (e: Exception) { return "video/mpeg" } }
-internal fun MainDlnaScope191.dlnaSend(ctrl: String, url: String, title: String, prepared187: Boolean = false) { if (!prepared187 && sourceRequests191.ultimate187Host?.handoffKnown(url, com.rabie.tv2.portal.PlaybackDestination.DLNA, ctrl) == true) return; if (!prepared187 && catalogueScreenState.mode == "movie") { dlnaMovie174(ctrl, url, title); return }; val movieLocal171 = catalogueScreenState.mode == "movie"; val command191 = dlnaControl191.beginCommand(); val movieRelayCommand191 = MovieRelay172.beginCommand(); val source191 = sourceActivationLease(sourceRuntime191.activeServerId); val current191 = { source191() && dlnaControl191.isCurrentCommand(command191) }; Thread({ try { dlnaControl191.lastError = 0; dlnaControl191.lastAction = ""
-val headerOwner191 = sourceRequests191.ultimate187Host
+internal fun MainDlnaScope191.dlnaSend(ctrl: String, url: String, title: String, prepared187: Boolean = false) { if (!prepared187 && sourceRequests191.handoffKnown191(url, com.rabie.tv2.portal.PlaybackDestination.DLNA, ctrl)) return; if (!prepared187 && catalogueScreenState.mode == "movie") { dlnaMovie174(ctrl, url, title); return }; val movieLocal171 = catalogueScreenState.mode == "movie"; val command191 = dlnaControl191.beginCommand(); val movieRelayCommand191 = MovieRelay172.beginCommand(); val source191 = sourceActivationLease(sourceRuntime191.activeServerId); val current191 = { source191() && dlnaControl191.isCurrentCommand(command191) }; Thread({ try { dlnaControl191.lastError = 0; dlnaControl191.lastAction = ""
+val headerOwner191 = sourceRequests191
 val mediaHttp191 = com.rabie.tv2.features.dlna.media.DlnaMediaHttp191()
 val liveStream191 = com.rabie.tv2.features.dlna.live.DlnaLiveStream191(
     open = { original, target -> mediaHttp191.open(original, target,
-        headerOwner191?.headersFor(original) ?: mapOf("User-Agent" to "Lavf/58.29.100")) },
+        headerOwner191.headersFor191(original) ?: mapOf("User-Agent" to "Lavf/58.29.100")) },
     diagnostics = { error -> com.rabie.tv2.core.common.diagnostics.Diag.swallowed(error) }
 )
 

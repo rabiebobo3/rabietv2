@@ -113,7 +113,7 @@ internal fun MainCastScope191.playOnCast(streamUrl: String, title: String, logo:
     if (session == null || !session.isConnected || client == null) {
         Toast.makeText(this, "Chromecast غير متصل", Toast.LENGTH_SHORT).show(); return
     }
-    if (!prepared187 && sourceRequests191.ultimate187Host?.handoffKnown(streamUrl, com.rabie.tv2.portal.PlaybackDestination.CAST) == true) return
+    if (!prepared187 && sourceRequests191.handoffKnown191(streamUrl, com.rabie.tv2.portal.PlaybackDestination.CAST)) return
     val request = sourceRequests191.generations.issueProxyCast()
     val playingUri143 = try { playbackResources191.exoPlayer?.currentMediaItem?.localConfiguration?.uri?.toString() ?: "" } catch (e: Exception) { "" }
     val legacySource143 = if (recoverySession191.rescuePlaybackKey135.isNotEmpty() && playingUri143 == recoverySession191.rescuePlaybackUrl135) playingUri143 else streamUrl

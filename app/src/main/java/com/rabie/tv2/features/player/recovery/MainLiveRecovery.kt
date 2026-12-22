@@ -14,7 +14,6 @@ import com.google.android.gms.cast.framework.*;
 import java.io.*;
 import java.util.*;
 import com.rabie.tv2.core.common.memory.*
-import com.rabie.tv2.features.cast.service.CastProxyService143
 import com.rabie.tv2.features.login.*
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.domain.account.*
@@ -26,7 +25,7 @@ import com.rabie.tv2.core.common.ui.getT
 // (دوال امتداد على MainActivity: نُقلت حرفياً من MainActivity.kt بلا تغيير في المنطق)
 // ═══════════════════════════════════════════════════════════════════
 
-internal fun MainLiveRecoveryScope191.primaryLive151():Boolean=playbackResources191.channelReady && getT(playbackResources191.currentCh)=="live" && !castOwner191.casting && !CastProxyService143.active && recoverySession191.rescuePlaybackUrl135.isEmpty()
+internal fun MainLiveRecoveryScope191.primaryLive151():Boolean=playbackResources191.channelReady && getT(playbackResources191.currentCh)=="live" && !isCastSessionActive191 && !isCastProxyActive() && recoverySession191.rescuePlaybackUrl135.isEmpty()
 
 internal fun MainLiveRecoveryScope191.signalLive151(started: Long = android.os.SystemClock.elapsedRealtime()) = recoveryWatch191.signal(started)
 
