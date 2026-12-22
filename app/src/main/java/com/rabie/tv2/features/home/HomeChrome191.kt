@@ -14,7 +14,6 @@ import com.bumptech.glide.Glide
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.core.common.ui.PremiumDialogBuilder152
-import com.rabie.tv2.features.guide.PrayerManager
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.storage.*
 /**
@@ -56,9 +55,9 @@ internal class HomeChrome191(
     fun setupLauncherUI() {
         try {
             applyHomeBg(); tickHome(); downloadBgs(); screen.rows.loadHomeRows(); screen.prayer.setup()
-            PrayerManager.downloadAdhan(screen)
+            screen.prayerAccess.downloadAdhan(screen)
             try {
-                if (android.os.Build.VERSION.SDK_INT >= 23 && androidx.core.content.ContextCompat.checkSelfPermission(screen, android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED) PrayerManager.autoLocate(screen)
+                if (android.os.Build.VERSION.SDK_INT >= 23 && androidx.core.content.ContextCompat.checkSelfPermission(screen, android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED) screen.prayerAccess.autoLocate(screen)
             } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
             val bgBtn: View? = screen.findViewById(R.id.btn_home_bg)
             if (bgBtn != null) bgBtn.setOnClickListener { showBgPicker() }

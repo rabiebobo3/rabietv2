@@ -30,6 +30,7 @@ import com.rabie.tv2.domain.sources.*
 internal class HomePresentation191(
     host: AndroidScreenHost191,
     backgrounds: HomeBackgroundAccess191,
+    internal val prayerAccess: HomePrayerAccess191,
     private val mainNavigator: HomeMainNavigator191
 ) : AndroidBindingContext191(host) {
 internal val preferences = HomePreferences191(applicationContext)

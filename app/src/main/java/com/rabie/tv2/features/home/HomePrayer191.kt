@@ -12,7 +12,6 @@ import androidx.appcompat.app.AlertDialog
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.core.common.ui.PremiumDialogBuilder152
-import com.rabie.tv2.features.guide.PrayerManager
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.storage.*
 import com.rabie.tv2.domain.sources.*
@@ -40,7 +39,7 @@ internal class HomePrayer191(private val screen: HomePresentation191) {
     }
 
     fun tick() {
-        try { PrayerManager.checkAndTrigger(screen); updatePill() } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
+        try { screen.prayerAccess.checkAndTrigger(screen); updatePill() } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
         if (!(screen.isFinishing || screen.isDestroyed)) screen.handler.postDelayed({ tick() }, 60000)
     }
 
@@ -48,20 +47,20 @@ internal class HomePrayer191(private val screen: HomePresentation191) {
         try {
             val t: TextView? = screen.findViewById(R.id.txt_prayer_next) ?: return
             val cal = java.util.Calendar.getInstance()
-            val times = PrayerManager.compute(PrayerManager.getLat(screen), PrayerManager.getLon(screen), cal)
+            val times = screen.prayerAccess.compute(screen.prayerAccess.getLat(screen), screen.prayerAccess.getLon(screen), cal)
             val now = cal.get(java.util.Calendar.HOUR_OF_DAY) * 60 + cal.get(java.util.Calendar.MINUTE)
             for (i in intArrayOf(0, 2, 3, 4, 5)) {
-                val m: Int = if (times[i].isNaN()) -1 else Math.round(PrayerManager.raa(times[i]) * 60).toInt() % (24 * 60)
-                if (m >= now) { t!!.text = " " + PrayerManager.NAMES[i] + " " + PrayerManager.fmt(times[i]); return }
+                val m: Int = if (times[i].isNaN()) -1 else Math.round(screen.prayerAccess.raa(times[i]) * 60).toInt() % (24 * 60)
+                if (m >= now) { t!!.text = " " + screen.prayerAccess.names[i] + " " + screen.prayerAccess.fmt(times[i]); return }
             }
-            t!!.text = " " + PrayerManager.NAMES[0] + " " + PrayerManager.fmt(times[0])
+            t!!.text = " " + screen.prayerAccess.names[0] + " " + screen.prayerAccess.fmt(times[0])
         } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
     }
 
     fun showWeatherDialog() {
         try {
-            val t = if (PrayerManager.wTemp.isEmpty()) "جاري الجلب..." else PrayerManager.wTemp + "°C — " + PrayerManager.wDesc
-            PremiumDialogBuilder152(screen).setTitle("⛅ الطقس — " + PrayerManager.getCity(screen)).setMessage(t + "\n\nحسب موقعك الحالي")
+            val t = if (screen.prayerAccess.weatherTemperature.isEmpty()) "جاري الجلب..." else screen.prayerAccess.weatherTemperature + "°C — " + screen.prayerAccess.weatherDescription
+            PremiumDialogBuilder152(screen).setTitle("⛅ الطقس — " + screen.prayerAccess.getCity(screen)).setMessage(t + "\n\nحسب موقعك الحالي")
                 .setPositiveButton("🔄 تحديث") { _, _ -> refreshWeather(); Toast.makeText(screen, "🔄 جاري التحديث...", Toast.LENGTH_SHORT).show() }
                 .setNegativeButton("إغلاق", null).show()
         } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
@@ -69,12 +68,12 @@ internal class HomePrayer191(private val screen: HomePresentation191) {
 
     fun refreshWeather() {
         try {
-            PrayerManager.fetchWeather(screen, Runnable {
+            screen.prayerAccess.fetchWeather(screen, Runnable {
                 screen.runOnUiThread {
                     if (screen.isFinishing || screen.isDestroyed) return@runOnUiThread
                     try {
                         val t: TextView? = screen.findViewById(R.id.txt_weather)
-                        if (t != null && PrayerManager.wTemp.isNotEmpty()) t.text = " " + PrayerManager.wTemp + "°"
+                        if (t != null && screen.prayerAccess.weatherTemperature.isNotEmpty()) t.text = " " + screen.prayerAccess.weatherTemperature + "°"
                     } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
                 }
             })
@@ -87,7 +86,7 @@ internal class HomePrayer191(private val screen: HomePresentation191) {
         }
     }
 
-    private fun locate() { PrayerManager.smartLocate(screen) { ok, name ->
+    private fun locate() { screen.prayerAccess.smartLocate(screen) { ok, name ->
         try {
             if (ok) { updatePill(); refreshWeather(); Toast.makeText(screen, "✅ موقعك: " + name, Toast.LENGTH_LONG).show() }
             else Toast.makeText(screen, "⚠️ تعذر التحديد", Toast.LENGTH_LONG).show()
@@ -123,7 +122,7 @@ var scrl = android.widget.ScrollView(screen); scrl.setFillViewport(true); scrl.s
 // الرأس
 var brand = TextView(screen); brand.setText("🕌 Rabie pro"); brand.setTextColor(0xFFF5C542.toInt()); brand.setTextSize((12 * k)); brand.setTypeface(null, android.graphics.Typeface.BOLD); brand.setGravity(android.view.Gravity.CENTER); brand.setBackgroundResource(R.drawable.bg_pill_dark); brand.setPadding((((14) * k) * dm.density).toInt(), (((3) * k) * dm.density).toInt(), (((14) * k) * dm.density).toInt(), (((3) * k) * dm.density).toInt()); content.addView(brand)
 var title = TextView(screen); title.setText("مواقيت الصلاة"); title.setTextColor(0xFFF5C542.toInt()); title.setTextSize((24 * k)); title.setTypeface(null, android.graphics.Typeface.BOLD); title.setGravity(android.view.Gravity.CENTER); title.setShadowLayer(4f, 0f, 2f, 0xAA000000.toInt()); var tlp0 = LinearLayout.LayoutParams(-2, -2); tlp0.topMargin = (((4) * k) * dm.density).toInt(); title.setLayoutParams(tlp0); content.addView(title)
-var cityName0: String = PrayerManager.getCity(screen); if (!PrayerManager.hasArabic(cityName0)) cityName0 = "تلقائي"
+var cityName0: String = screen.prayerAccess.getCity(screen); if (!screen.prayerAccess.hasArabic(cityName0)) cityName0 = "تلقائي"
 var loc = TextView(screen); loc.setText("📍 " + cityName0 + " · الجزائر"); loc.setTextColor(0xFFF2F6FC.toInt()); loc.setTextSize((13 * k)); loc.setGravity(android.view.Gravity.CENTER); loc.setBackgroundResource(R.drawable.bg_pill_dark); loc.setPadding((((14) * k) * dm.density).toInt(), (((4) * k) * dm.density).toInt(), (((14) * k) * dm.density).toInt(), (((4) * k) * dm.density).toInt()); var lp0 = LinearLayout.LayoutParams(-2, -2); lp0.topMargin = (((5) * k) * dm.density).toInt(); loc.setLayoutParams(lp0); content.addView(loc)
 // الوسط: ساعة يسار + بطاقة القادمة وسط + مساحة يمين (يظهر المسجد)
 var mid = LinearLayout(screen); mid.setOrientation((if (portrait) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL)); mid.setGravity(android.view.Gravity.CENTER); var mlp = LinearLayout.LayoutParams(-1, -2); mlp.topMargin = (((8) * k) * dm.density).toInt(); mid.setLayoutParams(mlp); content.addView(mid)
@@ -144,7 +143,7 @@ var timeTvs: Array<TextView?> = arrayOfNulls<TextView>(6)
 var cells: Array<LinearLayout?> = arrayOfNulls<LinearLayout>(6)
 for (ix in 0..5) {
 var cell = LinearLayout(screen); cell.setOrientation(LinearLayout.VERTICAL); cell.setGravity(android.view.Gravity.CENTER); cell.setBackgroundResource(R.drawable.bg_prayer_card); var q = (((3) * k) * dm.density).toInt(); cell.setPadding(q, (((7) * k) * dm.density).toInt(), q, (((7) * k) * dm.density).toInt()); var clp2 = LinearLayout.LayoutParams(0, -2); clp2.weight = 1f; if (ix < 5) clp2.rightMargin = (((4) * k) * dm.density).toInt(); cell.setLayoutParams(clp2)
-var tn = TextView(screen); tn.setText(PrayerManager.NAMES[ix]); tn.setTextColor(0xFFE8D89A.toInt()); tn.setTextSize((12 * k)); tn.setGravity(android.view.Gravity.CENTER); cell.addView(tn)
+var tn = TextView(screen); tn.setText(screen.prayerAccess.names[ix]); tn.setTextColor(0xFFE8D89A.toInt()); tn.setTextSize((12 * k)); tn.setGravity(android.view.Gravity.CENTER); cell.addView(tn)
 var tt = TextView(screen); tt.setTextColor(0xFFFFFFFF.toInt()); tt.setTextSize((14 * k)); tt.setTypeface(null, android.graphics.Typeface.BOLD); tt.setGravity(android.view.Gravity.CENTER); cell.addView(tt)
 nameTvs[ix] = tn; timeTvs[ix] = tt; cells[ix] = cell
 row.addView(cell)
@@ -157,12 +156,12 @@ var dlg0: AlertDialog? = null
 var bloc = Button(screen); bloc.setText("📍 موقعي"); bloc.setTextColor(0xFFF2F6FC.toInt()); bloc.setTextSize((12 * k)); bloc.setBackgroundResource(R.drawable.bg_pill_dark); bloc.setPadding((((12) * k) * dm.density).toInt(), 0, (((12) * k) * dm.density).toInt(), 0); bloc.setOnClickListener({ v -> try {
 if (android.os.Build.VERSION.SDK_INT >= 23 && androidx.core.content.ContextCompat.checkSelfPermission(screen, android.Manifest.permission.ACCESS_FINE_LOCATION) != android.content.pm.PackageManager.PERMISSION_GRANTED) { locWanted = true; screen.requestPermissions(arrayOf<String>(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION), 9201); return@setOnClickListener; }
 Toast.makeText(screen, "📍 جاري تحديد موقعك...", Toast.LENGTH_SHORT).show()
-PrayerManager.smartLocate(screen, { ok3, nm3 -> try { if (ok3) { updatePill(); refreshWeather(); try { dlg0!!.dismiss() } catch (e4: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e4) } } else Toast.makeText(screen, "⚠️ تعذر التحديد", Toast.LENGTH_LONG).show() } catch (e4: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e4) } })
+screen.prayerAccess.smartLocate(screen, { ok3, nm3 -> try { if (ok3) { updatePill(); refreshWeather(); try { dlg0!!.dismiss() } catch (e4: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e4) } } else Toast.makeText(screen, "⚠️ تعذر التحديد", Toast.LENGTH_LONG).show() } catch (e4: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e4) } })
 } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) } }); btns.addView(bloc)
 var bcity = Button(screen); bcity.setText("🏙️ مدينة"); bcity.setTextColor(0xFFF2F6FC.toInt()); bcity.setTextSize((12 * k)); bcity.setBackgroundResource(R.drawable.bg_pill_dark); bcity.setPadding((((12) * k) * dm.density).toInt(), 0, (((12) * k) * dm.density).toInt(), 0); var b1lp = LinearLayout.LayoutParams(-2, -2); b1lp.leftMargin = (((8) * k) * dm.density).toInt(); bcity.setLayoutParams(b1lp); bcity.setOnClickListener({ v -> try {
-var names = arrayOfNulls<String>(PrayerManager.CITIES.size)
-for (i in 0 until PrayerManager.CITIES.size) names[i] = PrayerManager.CITIES[i][0]
-PremiumDialogBuilder152(screen).setTitle("🏙️ اختر مدينتك").setItems(names, { d, w -> try { var row2 = PrayerManager.CITIES[w]; PrayerManager.setCity(screen, row2[0], row2[1], row2[2]); updatePill(); refreshWeather(); try { dlg0!!.dismiss() } catch (e4: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e4) } } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) } }).show()
+var names = arrayOfNulls<String>(screen.prayerAccess.cities.size)
+for (i in 0 until screen.prayerAccess.cities.size) names[i] = screen.prayerAccess.cities[i][0]
+PremiumDialogBuilder152(screen).setTitle("🏙️ اختر مدينتك").setItems(names, { d, w -> try { var row2 = screen.prayerAccess.cities[w]; screen.prayerAccess.setCity(screen, row2[0], row2[1], row2[2]); updatePill(); refreshWeather(); try { dlg0!!.dismiss() } catch (e4: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e4) } } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) } }).show()
 } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) } }); btns.addView(bcity)
 var bclose = Button(screen); bclose.setText("إغلاق"); bclose.setTextColor(0xFF0A1626.toInt()); bclose.setTextSize((12 * k)); bclose.setTypeface(null, android.graphics.Typeface.BOLD); bclose.setBackgroundResource(R.drawable.bg_gold_fill); bclose.setPadding((((14) * k) * dm.density).toInt(), 0, (((14) * k) * dm.density).toInt(), 0); var b2lp = LinearLayout.LayoutParams(-2, -2); b2lp.leftMargin = (((8) * k) * dm.density).toInt(); bclose.setLayoutParams(b2lp); btns.addView(bclose)
 var dlg: AlertDialog = PremiumDialogBuilder152(screen).setView(root).create(); dlg0 = dlg
@@ -175,14 +174,14 @@ public override fun run() {
 try {
 var now = java.util.Calendar.getInstance()
 clock.setText(java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US).format(now.getTime()))
-var times: Array<Double> = PrayerManager.compute(PrayerManager.getLat(screen), PrayerManager.getLon(screen), now)
+var times: Array<Double> = screen.prayerAccess.compute(screen.prayerAccess.getLat(screen), screen.prayerAccess.getLon(screen), now)
 var nowMin: Int = now.get(java.util.Calendar.HOUR_OF_DAY) * 60 + now.get(java.util.Calendar.MINUTE)
 var nextIdx: Int = -1; var nextMin: Int = 0
 var order2: IntArray = intArrayOf(0, 2, 3, 4, 5)
-for (ix in order2) { var tMin: Int = parseHM(PrayerManager.fmt(times[ix])); if (tMin > nowMin && nextIdx < 0) { nextIdx = ix; nextMin = tMin } }
+for (ix in order2) { var tMin: Int = parseHM(screen.prayerAccess.fmt(times[ix])); if (tMin > nowMin && nextIdx < 0) { nextIdx = ix; nextMin = tMin } }
 var diffSec: Long = 0
-if (nextIdx < 0) { var tmF = java.util.Calendar.getInstance(); tmF.add(java.util.Calendar.DATE, 1); var tF: Array<Double> = PrayerManager.compute(PrayerManager.getLat(screen), PrayerManager.getLon(screen), tmF); nextIdx = 0; nextMin = parseHM(PrayerManager.fmt(tF[0])); diffSec = ((24*60 - nowMin + nextMin) * 60L) - now.get(java.util.Calendar.SECOND) } else { diffSec = ((nextMin - nowMin) * 60L) - now.get(java.util.Calendar.SECOND) }
-nxName.setText(PrayerManager.NAMES[nextIdx])
+if (nextIdx < 0) { var tmF = java.util.Calendar.getInstance(); tmF.add(java.util.Calendar.DATE, 1); var tF: Array<Double> = screen.prayerAccess.compute(screen.prayerAccess.getLat(screen), screen.prayerAccess.getLon(screen), tmF); nextIdx = 0; nextMin = parseHM(screen.prayerAccess.fmt(tF[0])); diffSec = ((24*60 - nowMin + nextMin) * 60L) - now.get(java.util.Calendar.SECOND) } else { diffSec = ((nextMin - nowMin) * 60L) - now.get(java.util.Calendar.SECOND) }
+nxName.setText(screen.prayerAccess.names[nextIdx])
 var hh: Long = diffSec / 3600; var mm: Long = (diffSec % 3600) / 60; var ss: Long = diffSec % 60
 nxTimer.setText(String.format(java.util.Locale.US, "%02d:%02d:%02d", hh, mm, ss))
 for (ix2 in 0..5) {
@@ -192,7 +191,7 @@ var on: Boolean = (ix2 == nextIdx)
 cellX.setActivated(on)
 tnX.setTextColor((if (on) 0xFF0A1226 else 0xFFE8D89A).toInt())
 ttX.setTextColor((if (on) 0xFF0A1226 else 0xFFFFFFFF).toInt())
-if (ttX != null) ttX.setText(PrayerManager.fmt(times[ix2]))
+if (ttX != null) ttX.setText(screen.prayerAccess.fmt(times[ix2]))
 }
 } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
 handlerPrayer.postDelayed(this, 1000)

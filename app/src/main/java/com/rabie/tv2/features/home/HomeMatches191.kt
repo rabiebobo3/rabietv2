@@ -7,14 +7,13 @@ import android.widget.TextView
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.ui.PremiumDialogBuilder152
 import com.rabie.tv2.domain.guide.MatchPolicy153
-import com.rabie.tv2.features.guide.PrayerManager
 import com.rabie.tv2.features.guide.PremiumMatchRow152
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.storage.*
 import com.rabie.tv2.domain.sources.*
 import com.rabie.tv2.presentation.adapters.*
 
-/** Today's matches dialog and its strict parsing; the network itself stays in PrayerManager. */
+/** Today's matches dialog and its strict parsing; the Guide request is supplied by the composition boundary. */
 internal class HomeMatches191(private val screen: HomePresentation191) {
     fun showDialog() {
 try {
@@ -24,7 +23,7 @@ var tv = TextView(screen); tv.setText("⚽ جاري جلب مباريات الي
 var scr = android.widget.ScrollView(screen); scr.addView(box)
 val matchesDialog = PremiumDialogBuilder152(screen).setTitle("⚽ مباريات اليوم — بتوقيت الجزائر").setView(scr).setPositiveButton("إغلاق", null).setNeutralButton("إعادة المحاولة", { _, _ -> showDialog() }).create()
 matchesDialog.show()
-PrayerManager.fetchMatches({ res -> screen.runOnUiThread({ try {
+screen.prayerAccess.fetchMatches({ res -> screen.runOnUiThread({ try {
 if (screen.isFinishing || screen.isDestroyed || !matchesDialog.isShowing) return@runOnUiThread
 box.removeAllViews()
 val matchNow153 = System.currentTimeMillis()

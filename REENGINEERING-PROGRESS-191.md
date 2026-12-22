@@ -818,3 +818,11 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Moved `MediaRequestPolicy` from Data to Domain; it remains in the same package/API and the Data Portal runtime still consumes it through the existing `data -> domain` dependency.
 - This removes the last direct `feature:dlna -> data` edge. Added Domain tests for same/cross-origin header handling, effective ports, malformed URLs, and CR/LF injection. Removed an unused DLNA service import from Cast's proxy service.
 - The previous CI (`51074042899`) passed Debug, the complete Debug/Release unit-test batch, Release/R8, and Lint. Continuation 141 is a new unbuilt change and requires fresh CI.
+
+## Continuation 142 — Home-to-Guide capability boundary
+
+- Added `HomePrayerAccess191` to `:feature:home` as a narrow Home-facing contract for prayer timing/location/weather and match fetches.
+- Injected the existing `PrayerManager` implementation only from `HomeScreenComposition191`; Home's UI/workflow classes now depend on the Home contract rather than importing the Guide runtime singleton. The shared `PremiumMatchRow152` presentation component remains a deliberate feature-module dependency.
+- Preserved the existing computation, persistence, network request, callback, and UI behavior by delegating each method/property through the app composition adapter.
+- Added `verify_home_guide_port191.py`; updated the Home navigation guard and module ownership documentation. Focused Home Guide guard, Home navigation guard, architecture guards, package guard, project inventory, and `git diff --check` pass. Inventory assigns 661 production files/resources; current graph has 512 files, 581 symbols, 177 edges, and zero ambiguous symbols.
+- CI for the previous source commit `be700ab` passed Debug APK, Debug/Release unit tests, Release/R8, and Lint. This continuation is newer and still requires fresh CI; no local Java runtime is available in this sandbox.
