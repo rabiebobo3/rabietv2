@@ -8,11 +8,16 @@ import com.rabie.tv2.features.home.HomeBackgroundAccess191
 import com.rabie.tv2.features.home.HomeMainNavigator191
 import com.rabie.tv2.features.home.HomePresentation191
 import com.rabie.tv2.features.home.HomePrayerAccess191
+import com.rabie.tv2.features.home.HomeUpdateAccess191
+import com.rabie.tv2.features.updates.HomeUpdateBinding191
+import com.rabie.tv2.features.updates.HomeUpdateState191
+import com.rabie.tv2.features.updates.checkAppUpdate
+import com.rabie.tv2.features.updates.homeInstallFromFile
 import com.rabie.tv2.features.guide.PrayerManager
 import com.rabie.tv2.features.main.MainActivity
 import java.io.File
 
-/** App-level adapter assembly for the Home feature's background file/network capability. */
+/** App composition for Home background, Guide, Updates, and navigation capabilities. */
 internal object HomeScreenComposition191 {
     private const val BACKGROUND_ENDPOINT =
         "https://rabiepro-bb7e9-default-rtdb.firebaseio.com/updates/rabie_tv2/assets/bg_"
@@ -55,6 +60,18 @@ internal object HomeScreenComposition191 {
                 PrayerManager.fetchWeather(context, onDone)
             override fun fetchMatches(onDone: (String) -> Unit) = PrayerManager.fetchMatches(onDone)
         }
-        return HomePresentation191(host, access, prayerAccess, mainNavigator)
+        val updateState = HomeUpdateState191()
+        val updateBinding by lazy { HomeUpdateBinding191(host, updateState) }
+        val updateAccess = object : HomeUpdateAccess191 {
+            override fun checkAppUpdate() = updateBinding.checkAppUpdate()
+            override fun installPendingUpdate(canInstallPackages: Boolean): Boolean {
+                if (!canInstallPackages) return false
+                val apk = updateState.homePendingApk?.takeIf { it.exists() } ?: return false
+                updateState.homePendingApk = null
+                updateBinding.homeInstallFromFile(apk)
+                return true
+            }
+        }
+        return HomePresentation191(host, access, prayerAccess, updateAccess, mainNavigator)
     }
 }

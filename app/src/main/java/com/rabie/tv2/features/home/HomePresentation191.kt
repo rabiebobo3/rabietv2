@@ -18,19 +18,17 @@ import com.rabie.tv2.navigation.ExitConfirm154
 import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
 import com.rabie.tv2.features.downloads.core.OfflineDownloads148
-import com.rabie.tv2.features.updates.*
-import com.rabie.tv2.features.updates.HomeUpdateBinding191
-import com.rabie.tv2.features.updates.HomeUpdateState191
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.domain.sources.*
 /**
  * Home composition: launcher wiring, lifecycle forwarding and the owners below.
- * Feature logic lives in HomeChrome191 / HomePrayer191 / HomeMatches191 / HomeRows191 / HomeAccount191 / features/updates.
+ * Feature logic lives in HomeChrome191 / HomePrayer191 / HomeMatches191 / HomeRows191 / HomeAccount191; Guide and Updates are accessed through injected capabilities.
  */
 internal class HomePresentation191(
     host: AndroidScreenHost191,
     backgrounds: HomeBackgroundAccess191,
     internal val prayerAccess: HomePrayerAccess191,
+    private val updateAccess: HomeUpdateAccess191,
     private val mainNavigator: HomeMainNavigator191
 ) : AndroidBindingContext191(host) {
 internal val preferences = HomePreferences191(applicationContext)
@@ -40,8 +38,6 @@ internal val matches = HomeMatches191(this)
 internal val rows = HomeRows191(this, mainNavigator)
 internal val account = HomeAccount191(this)
 
-private val updateState191 = HomeUpdateState191()
-private val updates191 by lazy { HomeUpdateBinding191(host, updateState191) }
 internal val accountGateway = HomeAccountGateway191()
 
 internal val accountRequest185 get() = accountTicket191
@@ -82,7 +78,7 @@ if (first != null) first.requestFocus();
 animateEntrance();
 showWelcomeOnce();
 chrome.setupLauncherUI();
-updates191.checkAppUpdate();
+updateAccess.checkAppUpdate();
 try { if (intent != null && intent.getBooleanExtra("open_rows_picker", false)) { android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ -> try { rows.showPicker() } catch (eP: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eP) } }, 700); } } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
 }
 
@@ -103,8 +99,7 @@ if (requestCode == 7101) {
 try {
 var okG: Boolean = true
 try { if (android.os.Build.VERSION.SDK_INT >= 26) okG = getPackageManager().canRequestPackageInstalls(); } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
-var f7: java.io.File? = updateState191.homePendingApk
-if (okG && f7 != null && f7.exists()) { updateState191.homePendingApk = null; updates191.homeInstallFromFile(f7) } else Toast.makeText(this, "🔐 لم يُمنح الإذن — فعّل «السماح من هذا المصدر» ثم أعد المحاولة", Toast.LENGTH_LONG).show()
+if (!updateAccess.installPendingUpdate(okG)) Toast.makeText(this, "🔐 لم يُمنح الإذن — فعّل «السماح من هذا المصدر» ثم أعد المحاولة", Toast.LENGTH_LONG).show()
 } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
 return
 }

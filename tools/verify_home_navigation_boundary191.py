@@ -18,7 +18,7 @@ checks = {
     "feature port is free of Android and MainActivity dependencies": "android." not in port and "MainActivity" not in port,
     "Home presentation and content rows use the injected navigator": "HomeRows191(this, mainNavigator)" in presentation and "mainNavigator.open(HomeMainRequest191" in presentation and "mainNavigator.open(HomeMainRequest191" in rows,
     "only app composition maps the request to MainActivity and legacy extras": "MainActivity::class.java" in composition and all(x in composition for x in ['"home_mode"', '"home_action"', '"auto_search"', "FLAG_ACTIVITY_SINGLE_TOP", "FLAG_ACTIVITY_REORDER_TO_FRONT"]),
-    "composition injects the navigator and the feature port has unit coverage": "HomePresentation191(host, access, prayerAccess, mainNavigator)" in composition and "navigatorReceivesTheCompleteRequestedDestination" in test,
+    "composition injects the navigator and the feature port has unit coverage": "HomePresentation191(host, access, prayerAccess, updateAccess, mainNavigator)" in composition and "navigatorReceivesTheCompleteRequestedDestination" in test,
 }
 for label, ok in checks.items():
     print(("PASS" if ok else "FAIL") + ": " + label)

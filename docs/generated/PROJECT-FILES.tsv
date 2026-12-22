@@ -387,6 +387,7 @@ feature/home/src/main/java/com/rabie/tv2/features/home/HomeBackgroundAccess191.k
 feature/home/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt	feature / home
 feature/home/src/main/kotlin/com/rabie/tv2/features/home/HomeMainNavigation191.kt	feature / home
 feature/home/src/main/kotlin/com/rabie/tv2/features/home/HomePrayerAccess191.kt	feature / home
+feature/home/src/main/kotlin/com/rabie/tv2/features/home/HomeUpdateAccess191.kt	feature / home
 feature/login/src/main/AndroidManifest.xml	feature resources/configuration
 feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthUi191.kt	feature / login
 feature/login/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt	feature / login

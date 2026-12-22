@@ -826,3 +826,10 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Preserved the existing computation, persistence, network request, callback, and UI behavior by delegating each method/property through the app composition adapter.
 - Added `verify_home_guide_port191.py`; updated the Home navigation guard and module ownership documentation. Focused Home Guide guard, Home navigation guard, architecture guards, package guard, project inventory, and `git diff --check` pass. Inventory assigns 661 production files/resources; current graph has 512 files, 581 symbols, 177 edges, and zero ambiguous symbols.
 - CI for the previous source commit `be700ab` passed Debug APK, Debug/Release unit tests, Release/R8, and Lint. This continuation is newer and still requires fresh CI; no local Java runtime is available in this sandbox.
+
+## Continuation 143 — Home-to-Updates capability boundary
+
+- Added the Home-owned `HomeUpdateAccess191` contract and injected it into `HomePresentation191`.
+- Moved Home's direct use of `HomeUpdateBinding191` / `HomeUpdateState191` and update feature extensions to the App composition adapter. The adapter preserves the screen-scoped pending APK state, install permission gate, file-existence gate, clear-before-install ordering, and existing denial toast behavior.
+- Added `verify_home_updates_port191.py`; updated the Home ownership note and existing Home/Guide/navigation checks.
+- Focused Home Guide, Updates, and Main-navigation guards pass. Current project audit assigns 662 production files/resources; dependency graph scans 513 files, 582 symbols, 177 edges, and 0 ambiguous symbols. Full integrated static verification and fresh CI are pending for this continuation.
