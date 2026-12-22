@@ -18,10 +18,8 @@ import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import java.io.*;
 import java.util.*;
 import com.rabie.tv2.application.*
-import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.features.favorites.*
-import com.rabie.tv2.features.main.ui.MainUi.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
 
 // Nova adapter boundary: MainNova. Existing provider/playback order retained.

@@ -21,14 +21,9 @@ import java.util.*;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.features.catalogue.screen.*
-import com.rabie.tv2.features.main.runtime.*
-import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.domain.account.*
 import com.rabie.tv2.domain.catalogue.XtreamCatalogueLoadPort
 import com.rabie.tv2.domain.catalogue.XtreamCatalogueLoader
-import com.rabie.tv2.features.main.navigation.*
-import com.rabie.tv2.features.main.ui.MainUi.*
-import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.sources.servers.MainFailover.*
 
 // ═══════════════════════════════════════════════════════════════════

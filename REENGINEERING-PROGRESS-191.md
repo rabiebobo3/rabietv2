@@ -748,3 +748,9 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Removed 81 stale `features.main.*` imports from 29 feature binding contracts. These contracts are now self-contained against Domain, core lifecycle, data-independent types and their feature-owned ports; implementation extensions remain behind the existing App composition wiring.
 - Added `verify_feature_binding_main_isolation191.py`, covering all 40 feature binding contracts, and the integrated runner includes it automatically. The lexical Main-import count falls from 194 to 113 (heuristic only; not a full dependency graph).
 - Integrated static verification passes 117 audit/guard tools; full architecture contracts and compile remain subject to CI. No runtime behavior or binding signatures changed.
+
+## Continuation 131 — Removed stale Main wildcard imports across feature implementations
+
+- Removed 110 wildcard imports of `features.main.*` from 48 non-Main feature files. These imports exposed only scope extensions whose receivers are Main-owned binding contracts, not the feature-specific scopes used at those call sites; no feature API or runtime statement changed.
+- The lexical Main-import inventory dropped from 113 to 3. The remaining explicit `MainActivity` references are confined to Cast notification/provider and DLNA service navigation targets. Added a guard banning wildcard Main imports and allowlisting those three host-class references.
+- Integrated static verification passes 118 audit/guard tools. This removes import-level coupling; actual cross-feature callback/port relationships remain inventoried and are not described as fully decoupled. CI compilation is required to confirm removal safety.

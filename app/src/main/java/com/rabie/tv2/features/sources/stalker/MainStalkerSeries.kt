@@ -18,15 +18,10 @@ import java.util.*;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import com.rabie.tv2.application.*
-import com.rabie.tv2.features.main.runtime.*
-import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.domain.sources.*
 import com.rabie.tv2.domain.sources.ScopedTextTransport191
 import com.rabie.tv2.domain.sources.StalkerSeasonIdentity
 import com.rabie.tv2.domain.sources.TextRequestTransport
-import com.rabie.tv2.features.main.navigation.*
-import com.rabie.tv2.features.main.ui.MainUi.*
-import com.rabie.tv2.features.main.util.*
 // ═══════════════════════════════════════════════════════════════════
 // MainStalker.kt — سيرفرات Stalker/MAC: الجلب والتشغيل والحلقات
 // (دوال امتداد على MainActivity: نُقلت حرفياً من MainActivity.kt بلا تغيير في المنطق)

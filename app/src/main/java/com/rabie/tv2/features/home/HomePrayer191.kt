@@ -13,7 +13,6 @@ import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.core.common.ui.PremiumDialogBuilder152
 import com.rabie.tv2.features.guide.PrayerManager
-import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.storage.*
 import com.rabie.tv2.domain.sources.*

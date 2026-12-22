@@ -17,7 +17,6 @@ import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.features.dlna.live.DlnaCastService
 import com.rabie.tv2.features.main.MainActivity
-import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.storage.*
 import com.rabie.tv2.domain.account.*

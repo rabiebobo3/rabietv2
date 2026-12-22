@@ -5,8 +5,6 @@ import com.rabie.tv2.features.sources.binding.MainUltimate187MoviePlaybackScope1
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import com.rabie.tv2.portal.*;
 import com.rabie.tv2.application.*
-import com.rabie.tv2.features.main.runtime.*
-import com.rabie.tv2.features.main.ui.MainUi.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
 
 /** Clone the existing persisted model rather than dropping metadata/favourites/resume fields.

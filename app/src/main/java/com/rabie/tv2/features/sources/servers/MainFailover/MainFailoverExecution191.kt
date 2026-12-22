@@ -23,7 +23,6 @@ import java.util.*;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.features.catalogue.screen.*
-import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.sources.servers.*
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.domain.account.*
@@ -33,8 +32,6 @@ import com.rabie.tv2.domain.failover.FailoverRetryGate
 import com.rabie.tv2.domain.failover.FailoverTargetSelector
 import com.rabie.tv2.domain.failover.FailoverPlaybackAdapter191
 import com.rabie.tv2.domain.playback.PlaybackCommandOwner191
-import com.rabie.tv2.features.main.ui.MainUi.*
-import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
 import com.rabie.tv2.core.common.ui.getT
 

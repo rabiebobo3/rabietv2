@@ -11,7 +11,6 @@ import com.rabie.tv2.domain.model.ServerRecord as Server;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.features.catalogue.screen.*
-import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.sources.servers.*
 import com.rabie.tv2.domain.catalogue.CatalogueSessionCoordinator
 import com.rabie.tv2.domain.catalogue.CatalogueSessionPort
@@ -20,9 +19,6 @@ import com.rabie.tv2.domain.sources.StalkerContentCoordinator
 import com.rabie.tv2.domain.sources.StalkerPortalEndpoint
 import com.rabie.tv2.domain.sources.StalkerReconnectTopUp
 import com.rabie.tv2.domain.sources.TextRequestTransport
-import com.rabie.tv2.features.main.navigation.*
-import com.rabie.tv2.features.main.ui.MainUi.*
-import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.player.player.*
 import com.rabie.tv2.features.sources.m3u.*
 import com.rabie.tv2.features.sources.servers.MainFailover.*

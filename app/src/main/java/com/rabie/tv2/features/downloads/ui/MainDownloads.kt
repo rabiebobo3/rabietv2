@@ -20,8 +20,6 @@ import org.json.JSONObject;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.ui.*
 import com.rabie.tv2.core.common.ui.PremiumDialogBuilder152
-import com.rabie.tv2.features.main.runtime.*
-import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.features.downloads.core.OfflineDownloads148
 import com.rabie.tv2.domain.downloads.OfflinePolicy148
 import com.rabie.tv2.domain.downloads.StalkerEpisodeDownloadLinkPolicy148

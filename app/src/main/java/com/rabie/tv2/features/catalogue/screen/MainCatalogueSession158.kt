@@ -7,13 +7,10 @@ import android.widget.Toast;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.domain.catalogue.CatalogueSession158
-import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.domain.account.*
 import com.rabie.tv2.domain.catalogue.CatalogueSessionCoordinator
 import com.rabie.tv2.domain.catalogue.CatalogueSessionPort
-import com.rabie.tv2.features.main.navigation.*
-import com.rabie.tv2.features.main.ui.MainUi.*
 import com.rabie.tv2.features.sources.m3u.*
 
 /** Bounded diagnostics contain only event, mode and random screen ID, not subscription data. */
