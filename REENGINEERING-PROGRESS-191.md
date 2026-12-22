@@ -845,3 +845,9 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Moved `PremiumMatchRow152` from Guide to Home: repository search showed Home is its sole feature consumer, so Guide no longer owns unrelated Home presentation.
 - Moved the reusable `premium_tile152` drawable into Core UI because it is also used by Core's dialog styling and App layouts. Updated the row and dialog builder to reference the correct module-owned resources; visual content and formatter behavior are unchanged.
 - Updated architecture/ownership guards and module documentation. The lexical graph falls from 176 to 174 owner edges (514 files, 583 symbols, 0 ambiguous); the architecture verifier now passes 188 checks. Full integrated sweep and fresh CI are required for the latest resource/module move.
+
+## Continuation 146 — Shared Home/Main splash ownership
+
+- Removed Main bootstrap's direct dependency on Home's top-level `WELCOME_SHOWN` flag and eliminated the duplicate Main-only splash-session state.
+- Added `WelcomeSplashSession191` to `core:lifecycle` as a synchronized process-lifetime owner for distinct Home and Main admission gates; Main-first still permits Home's legacy welcome, while Home-first suppresses Main's duplicate animation.
+- Added the lifecycle unit test and `verify_welcome_splash_session191.py`. Full integrated static verification and CI are required after this change.

@@ -1,5 +1,5 @@
 package com.rabie.tv2.features.main.runtime
-import com.rabie.tv2.features.home.WELCOME_SHOWN
+import com.rabie.tv2.core.lifecycle.WelcomeSplashSession191
 
 import com.rabie.tv2.R
 
@@ -45,10 +45,6 @@ import com.rabie.tv2.features.sources.servers.MainFailover.*
 import com.rabie.tv2.features.sources.xtream.*
 import com.rabie.tv2.features.favorites.loadFavs
 import com.rabie.tv2.features.favorites.loadWatchHistory
-
-private object MainBootstrapSession191 {
-    var splashShown = false
-}
 
 /** Android startup effects; statement bodies retain their original order and catch boundaries. */
 internal fun MainBootstrap191Scope191.createBootstrap191(): ScreenBootstrap191 {
@@ -119,7 +115,7 @@ override fun floating() { with(screen) { initFloatingPermanent();
  } }
 override fun remoteFocus() { with(screen) { setupRemoteControl();
  } }
-override fun splash() { with(screen) { if (MainBootstrapSession191.splashShown || WELCOME_SHOWN) {
+override fun splash() { with(screen) { if (!WelcomeSplashSession191.claimMain()) {
 if (screenViews191.ready_splash) screenViews191.splash.setVisibility(View.GONE);
 if (screenViews191.ready_mainUI) screenViews191.mainUI.setVisibility(View.VISIBLE);
 } else {
@@ -130,7 +126,6 @@ if (!isFinishing && !isDestroyed) {
     screenViews191.splash.animate().alpha(0f).setDuration(180).withEndAction { screenViews191.splash.visibility = View.GONE }.start()
 }
 }
-MainBootstrapSession191.splashShown = true;
 }
  } }
 override fun homeIntent() { with(screen) { handleHomeIntent();

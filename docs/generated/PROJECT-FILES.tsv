@@ -365,6 +365,7 @@ core/src/main/res/drawable/premium_tile152.xml	core resources/configuration
 core/network/src/main/kotlin/com/rabie/tv2/core/network/NetworkTimeoutPolicy191.kt	core / network
 core/lifecycle/src/main/java/com/rabie/tv2/core/lifecycle/AndroidBindingContexts191.kt	core / lifecycle
 core/lifecycle/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHostContracts191.kt	core / lifecycle
+core/lifecycle/src/main/kotlin/com/rabie/tv2/core/lifecycle/WelcomeSplashSession191.kt	core / lifecycle
 feature/src/main/java/com/rabie/tv2/features/cast/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/catalogue/README.md	feature resources/configuration
 feature/src/main/java/com/rabie/tv2/features/dlna/README.md	feature resources/configuration

@@ -17,6 +17,7 @@ import com.rabie.tv2.core.common.memory.MemoryManager
 import com.rabie.tv2.navigation.ExitConfirm154
 import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
+import com.rabie.tv2.core.lifecycle.WelcomeSplashSession191
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.domain.sources.*
 /**
@@ -109,8 +110,7 @@ if (requestCode == 8801 && resultCode == RESULT_OK && data != null && data.getDa
 /** One-time splash per process session. */
 private fun showWelcomeOnce() {
 val sp = findViewById<View>(R.id.home_splash) ?: return
-if (WELCOME_SHOWN) { sp.visibility = View.GONE; return }
-WELCOME_SHOWN = true
+if (!WelcomeSplashSession191.claimHome()) { sp.visibility = View.GONE; return }
 sp.alpha = 1f
 sp.visibility = View.VISIBLE
 sp.post {
@@ -183,6 +183,3 @@ return fallback();
 }
 
 }
-
-// Stable process-session splash flag shared with main-screen startup.
-var WELCOME_SHOWN: Boolean = false
