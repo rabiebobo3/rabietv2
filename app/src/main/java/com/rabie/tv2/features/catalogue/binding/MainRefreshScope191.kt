@@ -53,6 +53,7 @@ internal interface MainRefreshScope191Actions {
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal class MainRefreshScope191(
     host: AndroidScreenHost191,
+    internal val assignedPanelServerRepository191: com.rabie.tv2.domain.sources.AssignedPanelServerRepository191,
     private val provide_catalogueRefreshState191: () -> com.rabie.tv2.domain.catalogue.CatalogueRefreshState191,
     private val provide_catalogueScreenState: () -> com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_catalogueStore191: () -> com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord>,

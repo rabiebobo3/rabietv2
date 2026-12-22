@@ -16,11 +16,7 @@ import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
 import com.rabie.tv2.domain.model.ServerRecord as Server;
-import java.io.*;
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.util.*;
-import org.json.JSONObject;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.features.main.runtime.*
@@ -163,36 +159,28 @@ internal fun MainRefreshScope191.refreshPanelThenLoad151(server:Server,generatio
     if(!synthetic && !assigned.contains(server.id)){load(server);return}
     Thread {
         try {
-            fun fetchNode(node:String, id:String):org.json.JSONObject? {
-                val path=java.net.URLEncoder.encode(id,"UTF-8")
-                val connection=java.net.URL("https://rabiepro-bb7e9-default-rtdb.firebaseio.com/"+node+"/"+path+".json").openConnection() as java.net.HttpURLConnection
-                try{
-                    connection.connectTimeout=10000;connection.readTimeout=12000;connection.useCaches=false;connection.setRequestProperty("Cache-Control","no-cache")
-                    if(connection.responseCode!=200)throw java.io.IOException("Panel HTTP error")
-                    val text=connection.inputStream.bufferedReader().use{val buffer=CharArray(65537);var size=0;while(size<buffer.size){val n=it.read(buffer,size,buffer.size-size);if(n<0)break;size+=n};if(size>65536)throw java.io.IOException("Panel response too large");String(buffer,0,size)}
-                    return if(text.trim()=="null")null else org.json.JSONObject(text)
-                }finally{connection.disconnect()}
-            }
             // Read the CURRENT account assignment, not the cached server_id from login.
             val session = getSharedPreferences("fb_session", MODE_PRIVATE)
             val user = session.getString("username", "").orEmpty().trim()
-            if (user.isBlank()) throw java.io.IOException("Missing panel account")
-            val account = fetchNode("users", user) ?: throw java.io.IOException("Panel account missing")
-            val blocked = account.optString("blocked", "").lowercase(java.util.Locale.ROOT)
-            if (blocked in setOf("true", "1")) throw java.io.IOException("Panel account blocked")
-            val remoteId = account.optString("server_id", "").trim()
-            if (remoteId.isBlank()) throw java.io.IOException("Panel assignment missing")
-            val json=fetchNode("servers", remoteId)?:if(remoteId.matches(Regex("\\d+")))fetchNode("servers", "server"+remoteId)else null
-            if(json==null)throw java.io.IOException("Panel server missing")
-            val s=Server();s.id=server.id;s.isActive="1";s.name=json.optString("name",server.name)
-            s.url=json.optString("url","").ifBlank{json.optString("portal","")}
-            s.username=json.optString("username","");s.password=json.optString("password","");s.mac=json.optString("mac","")
-            s.type=when(json.optString("type","xtream").lowercase()){"mac"->getString(R.string.server_mac);"m3u"->getString(R.string.server_m3u);"xtream"->getString(R.string.server_xtream);else->throw java.io.IOException("Unsupported panel server")}
-            if(s.url.isBlank())throw java.io.IOException("Empty panel server")
-            runOnUiThread{if(valid()) {
-                catalogueRefreshState191.panelCommit = { session.edit().putString("fb_server_id", remoteId).apply() }
-                load(s)
-            }}
+            val assigned = assignedPanelServerRepository191.fetchAssigned(user, server.name)
+            val resolvedServer = Server().apply {
+                id = server.id
+                isActive = "1"
+                name = assigned.name
+                url = assigned.url
+                username = assigned.username
+                password = assigned.password
+                mac = assigned.mac
+                type = when (assigned.protocol) {
+                    com.rabie.tv2.domain.sources.AssignedPanelServer191.Protocol.MAC -> getString(R.string.server_mac)
+                    com.rabie.tv2.domain.sources.AssignedPanelServer191.Protocol.M3U -> getString(R.string.server_m3u)
+                    com.rabie.tv2.domain.sources.AssignedPanelServer191.Protocol.XTREAM -> getString(R.string.server_xtream)
+                }
+            }
+            runOnUiThread { if (valid()) {
+                catalogueRefreshState191.panelCommit = { session.edit().putString("fb_server_id", assigned.remoteId).apply() }
+                load(resolvedServer)
+            } }
         }catch(e:Exception){runOnUiThread{if(valid())finishRefresh151(false)}}
     }.start()
 }

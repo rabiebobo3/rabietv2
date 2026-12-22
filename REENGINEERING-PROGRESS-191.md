@@ -651,3 +651,11 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Preserved pending-mode priority, current-mode retention, the supported set (`live`, `movie`, `series`, `fav`, `history`), and fallback to `live`; the app adapter still owns refresh activity guards, cleanup, queued-mode reset, UI rebuild, and `setMode` fallback behavior.
 - Added feature unit tests for priority, retention, empty/unsupported inputs and a six-check architecture guard. Integrated source verification passes all 104 audit/guard tools; architecture contracts remain at 187 checks and the Gradle graph at 24 modules / 52 edges / 0 cycles.
 - Awaiting a fresh CI run for compilation, unit tests, Debug APK, Release/R8, and Lint; local Gradle cannot run without Java.
+
+## Continuation 117 — Panel server lookup moved behind Domain/Data boundary
+
+- Added a framework-neutral Domain contract and immutable result model for resolving the current assigned panel server.
+- Moved Firebase Realtime Database HTTP/JSON lookup, blocked-account and missing-assignment validation, numeric legacy server-key fallback, protocol mapping, response-size cap, and timeout behavior into a Data repository. Main refresh keeps account-session access, UI/server model mapping, and its existing load/rollback flow.
+- Wired the repository through the Main refresh binding's explicit constructor dependency. Existing assigned-server IDs, current-account lookup (rather than stale login cache), `fb_server_id` commit timing, and unassigned-server fast path remain unchanged.
+- Added MockWebServer unit-test source covering successful field mapping, numeric-key fallback, blank account, blocked account, missing assignment, unsupported protocol, and HTTP mapping behavior; added an architecture guard and regenerated source ownership/dependency inventories.
+- Static validation: project organization audit PASS (645 files/resources), integrated source runner PASS (105 audit/guard tools), architecture contracts PASS (187), and module graph PASS (24 modules / 52 edges / 0 cycles). `git diff --check` passes. Local Java/Gradle is unavailable; these new unit tests and Android compilation still require CI.

@@ -453,6 +453,7 @@ data/src/main/java/com/rabie/tv2/data/repositories/catalogue/StoredOrderReposito
 data/src/main/java/com/rabie/tv2/data/repositories/favorites/SharedPreferencesPersonalLibraryStore191.kt	data / repositories
 data/src/main/java/com/rabie/tv2/data/repositories/home/HomeBackgroundRepository191.kt	data / repositories
 data/src/main/java/com/rabie/tv2/data/repositories/settings/SharedPreferencesSettingsRepository191.kt	data / repositories
+data/src/main/java/com/rabie/tv2/data/repositories/sources/RealtimeAssignedPanelServerRepository191.kt	data / repositories
 data/src/main/java/com/rabie/tv2/data/sources/CatalogueJson135.kt	data / sources / CatalogueJson135.kt
 data/src/main/java/com/rabie/tv2/data/sources/CatalogueReplySource.kt	data / sources / CatalogueReplySource.kt
 data/src/main/java/com/rabie/tv2/data/sources/CatalogueStringRequest.java	data / sources / CatalogueStringRequest.java
@@ -599,6 +600,7 @@ domain/src/main/kotlin/com/rabie/tv2/domain/search/CrossSourceSearchPort191.kt	d
 domain/src/main/kotlin/com/rabie/tv2/domain/search/SearchSession191.kt	domain / search
 domain/src/main/kotlin/com/rabie/tv2/domain/search/TmdbQuery191.kt	domain / search
 domain/src/main/kotlin/com/rabie/tv2/domain/settings/SettingsFeatureSession191.kt	domain / settings
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/AssignedPanelServer191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/CancellablePlaylistDownloader191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/CancellableTextRequestTransport.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/CatalogueReplySource191.kt	domain / sources

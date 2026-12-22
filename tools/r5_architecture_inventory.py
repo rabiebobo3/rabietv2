@@ -38,10 +38,14 @@ def main():
         "cast": ["domain/src/main/kotlin/com/rabie/tv2/domain/cast/CastProxySessionOwner191.kt"],
         "catalogue": ["domain/src/main/java/com/rabie/tv2/domain/catalogue/CatalogueSession158.java"],
         "guide": ["domain/src/main/java/com/rabie/tv2/domain/guide/MatchPolicy153.java"],
-        "sources": ["domain/src/main/kotlin/com/rabie/tv2/domain/sources/CloudServerCsvParser191.kt"],
+        "sources": [
+            "domain/src/main/kotlin/com/rabie/tv2/domain/sources/CloudServerCsvParser191.kt",
+            "domain/src/main/kotlin/com/rabie/tv2/domain/sources/AssignedPanelServer191.kt",
+        ],
     }
     data_feature_owners = {
         "catalogue": ["data/src/main/java/com/rabie/tv2/data/repositories/catalogue/CatalogueStore145.java"],
+        "sources": ["data/src/main/java/com/rabie/tv2/data/repositories/sources/RealtimeAssignedPanelServerRepository191.kt"],
     }
 
     test_counts = Counter()
@@ -69,7 +73,7 @@ def main():
             if domain_count:
                 owners.append(f"Domain policy/session={domain_count}")
             if data_count:
-                owners.append(f"Data persistence={data_count}")
+                owners.append(f"Data implementations={data_count}")
             suffix = "; " + ", ".join(owners) if owners else ""
             status = f"App-owned screen/Activity adapters={app_count}{suffix}; no legacy shared source"
         rows.append((package, app_count, module, status))
@@ -100,8 +104,8 @@ def main():
         f"- App source tree (including App-owned feature screens/adapters): **{len(app_files)}** files.",
         f"- Feature-specific App host/adapters: **{len(app_feature_files)}** files.",
         f"- Production Kotlin/Java files left in the legacy shared feature source tree: **{len(legacy_shared_files)}**.",
-        f"- Framework-free feature policies explicitly tracked by this inventory under Domain: **{sum((ROOT / path).is_file() for paths in domain_feature_owners.values() for path in paths)}** files.",
-        f"- Feature persistence implementations explicitly tracked by this inventory under Data: **{sum((ROOT / path).is_file() for paths in data_feature_owners.values() for path in paths)}** files.",
+        f"- Framework-free feature policies/contracts explicitly tracked by this inventory under Domain: **{sum((ROOT / path).is_file() for paths in domain_feature_owners.values() for path in paths)}** files.",
+        f"- Feature implementations explicitly tracked by this inventory under Data: **{sum((ROOT / path).is_file() for paths in data_feature_owners.values() for path in paths)}** files.",
         f"- Other non-feature sources under `feature/src/main/java/com/rabie/tv2`: **{len(nonfeature_shared)}** files.",
         f"- Main-screen composition provider references: **{len(binding_names)}**.",
         f"- Lexical dependency graph rows: **{graph_rows}** (evidence only, not compiler-resolved edges).",
