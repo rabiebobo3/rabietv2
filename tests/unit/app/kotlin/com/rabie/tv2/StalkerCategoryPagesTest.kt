@@ -3,7 +3,7 @@ package com.rabie.tv2
 import com.rabie.tv2.domain.catalogue.CataloguePageCoordinator;
 import com.rabie.tv2.domain.catalogue.CataloguePagePort;
 import com.rabie.tv2.domain.sources.SourceActivationScope;
-import com.rabie.tv2.features.catalogue.presentation.StalkerCategoryPages;
+import com.rabie.tv2.domain.sources.StalkerCategoryPages;
 import org.junit.Assert.*;
 import org.junit.Test;
 

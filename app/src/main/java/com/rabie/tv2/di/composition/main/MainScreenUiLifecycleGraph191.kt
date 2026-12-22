@@ -49,6 +49,7 @@ import com.rabie.tv2.presentation.dialogs.ScreenSettingsDialogs191
 
 import com.rabie.tv2.*
 import com.rabie.tv2.features.main.binding.MainLifecycle191Scope191Actions
+import com.rabie.tv2.features.main.binding.MainCastSessionAccess191
 import com.rabie.tv2.features.main.binding.MainUiTaskBindings191Scope191Actions
 import com.rabie.tv2.features.main.binding.MainBootstrap191Scope191Actions
 import com.rabie.tv2.features.main.binding.MainRemote191Scope191Actions
@@ -166,7 +167,7 @@ internal fun MainScreenComposition191.provideBinding_MainInput191(): MainInput19
     }
 
 internal fun MainScreenComposition191.provideBinding_MainLifecycle191(): MainLifecycle191Scope191 = bindings.get("MainLifecycle191") { MainLifecycle191Scope191(host,
-        { castOwner191 },
+        { mainCastSessionAccess191 },
         { heartbeatTaskOwner191 },
         { novaSession191 },
         { playbackResources191 },
@@ -176,6 +177,7 @@ internal fun MainScreenComposition191.provideBinding_MainLifecycle191(): MainLif
         { uiTasks191 },
         object : MainLifecycle191Scope191Actions {
             override fun cancelSourceRequests(): kotlin.Unit = binding_MainSourceCancellation191.cancelSourceRequests()
+            override fun castProxyActive(): kotlin.Boolean = com.rabie.tv2.features.cast.service.CastProxyService143.active
             override fun freezeStop9(): kotlin.Unit = binding_MainLiveRecovery.freezeStop9()
             override fun hideSystemUI(): kotlin.Unit = binding_MainUi.hideSystemUI()
             override fun invalidateSourceActivation(): kotlin.Unit = binding_MainSourceComposition191.invalidateSourceActivation()

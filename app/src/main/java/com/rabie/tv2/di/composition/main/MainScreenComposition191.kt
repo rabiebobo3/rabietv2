@@ -126,6 +126,16 @@ internal val screenRemote191 by lazy { createRemote191() }
 internal val screenInputRouter191 by lazy { createInputRouter191() }
 
 internal val screenViews191 = MainViewBindings191()
+/** Main owns only this tiny lifecycle contract; the app root adapts the Cast SDK owner. */
+internal val mainCastSessionAccess191: com.rabie.tv2.features.main.binding.MainCastSessionAccess191 by lazy {
+    val sdkOwner = castOwner191
+    object : com.rabie.tv2.features.main.binding.MainCastSessionAccess191 {
+        override val casting: Boolean get() = sdkOwner.casting
+        override val contextReady: Boolean get() = sdkOwner.contextReady
+        override val listenerReady: Boolean get() = sdkOwner.listenerReady
+        override fun close() = sdkOwner.close()
+    }
+}
 /** Narrow Source-facing surface; Catalogue presentation state remains hidden at this seam. */
 internal val sourceCatalogueAccess191: com.rabie.tv2.features.sources.binding.SourceCatalogueAccess191 by lazy {
     object : com.rabie.tv2.features.sources.binding.SourceCatalogueAccess191 {

@@ -168,7 +168,7 @@ internal fun MainScreenComposition191.provideBinding_MainDialogs(): MainDialogsS
     }
 
 internal fun MainScreenComposition191.provideBinding_MainSettingsDialogEvents191(): MainSettingsDialogEvents191Scope191 = bindings.get("MainSettingsDialogEvents191") { MainSettingsDialogEvents191Scope191(host,
-        { castOwner191 },
+        { castOwner191.casting },
         { navigationState191 },
         { playbackResources191 },
         { screenPreferences191 },

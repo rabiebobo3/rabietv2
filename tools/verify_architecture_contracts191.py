@@ -287,6 +287,18 @@ main_bootstrap_scope = read("app/src/main/java/com/rabie/tv2/features/main/bindi
 main_input_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainInput191Scope191.kt")
 main_remote_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainRemote191Scope191.kt")
 main_navigation_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainNavigationScope191.kt")
+main_lifecycle_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainLifecycle191Scope191.kt")
+main_lifecycle_runtime = read("app/src/main/java/com/rabie/tv2/features/main/runtime/MainLifecycle191.kt")
+main_settings_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainSettingsDialogEvents191Scope191.kt")
+source_stalker_scope = read("app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerSessionScope191.kt")
+check("MainCastSessionAccess191" in main_lifecycle_scope and "CastSessionOwner191" not in main_lifecycle_scope and
+      "castProxyActive()" in main_lifecycle_runtime and "CastProxyService143" not in main_lifecycle_runtime and
+      "provide_isCasting191" in main_settings_scope and "CastSessionOwner191" not in main_settings_scope,
+      "Main lifecycle consumes an App-composed Cast capability, not Cast feature implementations")
+check("com.rabie.tv2.domain.sources.StalkerScreenState191" in source_stalker_scope and
+      "features.catalogue.presentation.StalkerScreenState191" not in source_stalker_scope and
+      (ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerCategoryPages.kt").is_file(),
+      "Stalker page/session state is source-domain owned, not owned by Catalogue presentation")
 check("LoginContinuation191" not in login_presentation and "MainActivity" not in main_utils,
       "Login and Main utilities must not retain stale cross-screen/update imports")
 check("com.rabie.tv2.features.search." not in main_bootstrap and

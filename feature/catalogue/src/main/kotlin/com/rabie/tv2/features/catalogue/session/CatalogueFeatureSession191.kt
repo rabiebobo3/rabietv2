@@ -8,7 +8,7 @@ import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.search.SearchSession191
 import com.rabie.tv2.core.presentation.CatalogueScreenState
 import com.rabie.tv2.core.presentation.ScreenNavigationState191
-import com.rabie.tv2.features.catalogue.presentation.StalkerScreenState191
+import com.rabie.tv2.domain.sources.StalkerScreenState191
 
 /**
  * Owns mutable state for one Main-screen catalogue session.

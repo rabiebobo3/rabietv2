@@ -14,7 +14,7 @@ internal fun MainSettingsDialogEvents191Scope191.settingsDialogs191(): ScreenSet
     val screen = this
     return ScreenSettingsDialogs191(screen, object : SettingsDialogEvents191 {
         override val isKidsMode get() = screen.navigationState191.isKidsMode
-        override val isCasting get() = screen.castOwner191.casting
+        override val isCasting get() = screen.isCasting191
         override val kidsPin get() = screen.kidsModePin191()
         override fun select(which: Int) { with(screen) {
 

@@ -20,7 +20,6 @@ import com.rabie.tv2.domain.screen.ScreenLifecyclePort191;
 import com.rabie.tv2.domain.playback.PlaybackLifecycle191;
 import java.io.*;
 import java.util.*;
-import com.rabie.tv2.features.cast.service.CastProxyService143
 import com.rabie.tv2.features.catalogue.screen.*
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.domain.account.*
@@ -53,11 +52,11 @@ return ScreenLifecycle191(object : ScreenLifecyclePort191 {
     override var wasPlaying: Boolean
         get() = screen.playbackResources191.wasPlayB4Stop9
         set(value) { screen.playbackResources191.wasPlayB4Stop9 = value }
-    override val casting get() = screen.castOwner191.casting
-    override val castProxyActive get() = CastProxyService143.active
+    override val casting get() = screen.castSessionAccess191.casting
+    override val castProxyActive get() = screen.castProxyActive()
     override val channelReady get() = screen.playbackResources191.channelReady
-    override val castReady get() = screen.castOwner191.contextReady
-    override val castListenerReady get() = screen.castOwner191.listenerReady
+    override val castReady get() = screen.castSessionAccess191.contextReady
+    override val castListenerReady get() = screen.castSessionAccess191.listenerReady
     override var player: LifecyclePlayer191?
         get() = screen.playbackResources191.exoPlayer?.let { MediaLifecyclePlayer191(it) }
         set(value) { screen.playbackResources191.exoPlayer = (value as MediaLifecyclePlayer191?)?.value }
@@ -102,6 +101,6 @@ return ScreenLifecycle191(object : ScreenLifecyclePort191 {
     override fun clearMainCallbacks() { screen.uiTasks191.close() }
     override fun clearHeartbeatCallbacks() { screen.heartbeatTaskOwner191.close() }
     override fun destroyImages() { Glide.with(screen).onDestroy() }
-    override fun removeCastListener() { screen.castOwner191.close() }
+    override fun removeCastListener() { screen.castSessionAccess191.close() }
 })
 }

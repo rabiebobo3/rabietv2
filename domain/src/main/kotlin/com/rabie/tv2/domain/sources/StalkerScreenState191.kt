@@ -1,6 +1,6 @@
-package com.rabie.tv2.features.catalogue.presentation
-
+package com.rabie.tv2.domain.sources
 import com.rabie.tv2.domain.catalogue.CataloguePageState
+
 import java.util.Collections
 
 /** Stable paging identities for one screen; resets must mutate these same page-state objects. */

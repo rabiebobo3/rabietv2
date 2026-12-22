@@ -411,9 +411,6 @@ feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPol
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueModePolicy191.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/cache/CatalogueCachePolicy191.kt	feature / catalogue
-feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/presentation/StalkerCategoryPages.kt	feature / catalogue
-feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/presentation/StalkerPageWork.kt	feature / catalogue
-feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/presentation/StalkerScreenState191.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/screen/RefreshView156.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt	feature / catalogue
 feature/sources/src/main/kotlin/com/rabie/tv2/core/common/contracts/PortalScreenPort191.kt	feature / host-adapters
@@ -646,6 +643,7 @@ domain/src/main/kotlin/com/rabie/tv2/domain/sources/SourceRuntime191.kt	domain /
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerApiUrl.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerBootstrapCoordinator191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerCandidateTraversal191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerCategoryPages.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerContentCoordinator.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerEpisodeIdentityPolicy191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerIndexFirstCoordinator.kt	domain / sources
@@ -660,6 +658,7 @@ domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectEndpoint.kt	
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectTopUp.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCallbackOwner191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCandidates.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerScreenState191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSeasonIdentity.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerServerSelectionPolicy191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSessionCoordinator.kt	domain / sources
