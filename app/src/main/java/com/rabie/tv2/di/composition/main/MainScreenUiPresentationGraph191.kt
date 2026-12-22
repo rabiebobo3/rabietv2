@@ -177,6 +177,9 @@ internal fun MainScreenComposition191.provideBinding_MainSettingsDialogEvents191
             override fun askDownload148(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Unit = binding_MainDownloads.askDownload148(c = c)
             override fun castCurrent(): kotlin.Unit = binding_MainCast.castCurrent()
             override fun loadData(): kotlin.Unit = binding_MainM3u.loadData()
+            override fun openOfflineLibrary148(): kotlin.Unit {
+                host.context.startActivity(android.content.Intent(host.context, com.rabie.tv2.features.downloads.ui.OfflineLibraryActivity148::class.java))
+            }
             override fun showBackgroundSelector(): kotlin.Unit = binding_MainDialogs.showBackgroundSelector()
             override fun showHiddenGroupsDialog(): kotlin.Unit = binding_MainDialogs.showHiddenGroupsDialog()
             override fun showKidsPinDialog(enable: kotlin.Boolean): kotlin.Unit = binding_MainDialogs.showKidsPinDialog(enable = enable)

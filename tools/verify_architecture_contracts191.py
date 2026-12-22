@@ -263,6 +263,14 @@ check("LoginOfflineEntryAccess191" in login_presentation and
       "OfflineDownloads148" not in login_presentation and
       "LoginOfflineEntryAccess191 { entry -> OfflineDownloads148.installEntry(this, entry) }" in login_activity,
       "Login consumes a narrow offline-entry capability; LoginActivity composition binds the implementation to Downloads")
+main_settings_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainSettingsDialogEvents191Scope191.kt")
+main_ui_composition = read("app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiPresentationGraph191.kt")
+check("openOfflineLibrary148()" in main_settings and
+      "OfflineLibraryActivity148" not in main_settings and
+      "fun openOfflineLibrary148()" in main_settings_scope and
+      "override fun openOfflineLibrary148()" in main_ui_composition and
+      "features.downloads.ui.OfflineLibraryActivity148" in main_ui_composition,
+      "Main settings requests the offline library through a binding capability implemented by App composition")
 
 # 3) Domain remains framework/provider/UI independent.
 domain_sources = sources_under("domain/src/main")

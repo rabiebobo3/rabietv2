@@ -11,7 +11,6 @@ import com.rabie.tv2.application.*
 import com.rabie.tv2.features.cast.ui.*
 import com.rabie.tv2.application.composition.home.HomeActivityEntryPoint191
 import com.rabie.tv2.features.downloads.ui.*
-import com.rabie.tv2.features.downloads.ui.OfflineLibraryActivity148
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.settings.SettingsFeatureAccess191
 import com.rabie.tv2.features.main.runtime.*
@@ -32,7 +31,7 @@ else if (which == 3) showBackgroundSelector();
 else if (which == 4) showKidsPinDialog(!navigationState191.isKidsMode);
 else if (which == 5) { if (playbackResources191.channelReady) castCurrent(); else Toast.makeText(this,       "اختر قناة أولاً ثم فعل الكاست"      , Toast.LENGTH_SHORT).show(); }
 else if (which == 6) showUnifiedExitDialog();
-else if (which == 7) startActivity(android.content.Intent(this, OfflineLibraryActivity148::class.java));
+else if (which == 7) openOfflineLibrary148();
 else if (which == 8) { if(playbackResources191.channelReady) askDownload148(playbackResources191.currentCh) else Toast.makeText(this,"اختر فيلمًا أو حلقة أولًا",Toast.LENGTH_SHORT).show() }
         } }
         override fun setKidsMode(enable: Boolean) {

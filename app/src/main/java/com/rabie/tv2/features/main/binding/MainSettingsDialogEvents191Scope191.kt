@@ -21,6 +21,7 @@ internal interface MainSettingsDialogEvents191Scope191Actions {
     fun askDownload148(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Unit
     fun castCurrent(): kotlin.Unit
     fun loadData(): kotlin.Unit
+    fun openOfflineLibrary148(): kotlin.Unit
     fun showBackgroundSelector(): kotlin.Unit
     fun showHiddenGroupsDialog(): kotlin.Unit
     fun showKidsPinDialog(enable: kotlin.Boolean): kotlin.Unit
@@ -46,6 +47,7 @@ internal class MainSettingsDialogEvents191Scope191(
     internal fun askDownload148(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Unit = actions.askDownload148(c = c)
     internal fun castCurrent(): kotlin.Unit = actions.castCurrent()
     internal fun loadData(): kotlin.Unit = actions.loadData()
+    internal fun openOfflineLibrary148(): kotlin.Unit = actions.openOfflineLibrary148()
     internal fun showBackgroundSelector(): kotlin.Unit = actions.showBackgroundSelector()
     internal fun showHiddenGroupsDialog(): kotlin.Unit = actions.showHiddenGroupsDialog()
     internal fun showKidsPinDialog(enable: kotlin.Boolean): kotlin.Unit = actions.showKidsPinDialog(enable = enable)
