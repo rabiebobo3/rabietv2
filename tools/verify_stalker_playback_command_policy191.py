@@ -31,7 +31,7 @@ def main() -> None:
             and "command.startsWith(\"http\")" not in download,
             "Production adapters do not duplicate direct-command classification")
     require("recognizesLegacyDirectCommandPrefixes" in test
-            and "preservesCaseSensitivityAndRejectsNullOrOtherCommands" in test
+            and "preservesCaseSensitivityAndLegacyBroadHttpPrefix" in test
             and "resolvesLegacyFailoverFallbackAndTrimsOnlyFfmpegPayload" in test,
             "Domain tests cover direct prefixes, legacy failover normalization and case sensitivity")
     print("STALKER_PLAYBACK_COMMAND_POLICY_191_PASS")

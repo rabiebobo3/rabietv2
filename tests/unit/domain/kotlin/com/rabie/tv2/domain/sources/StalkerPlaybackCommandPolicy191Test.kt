@@ -13,10 +13,12 @@ class StalkerPlaybackCommandPolicy191Test {
         }
     }
 
-    @Test fun preservesCaseSensitivityAndRejectsNullOrOtherCommands() {
-        for (command in listOf(null, "", "null", "HTTP://host/file", "provider-command", "httpsomething")) {
+    @Test fun preservesCaseSensitivityAndLegacyBroadHttpPrefix() {
+        for (command in listOf(null, "", "null", "HTTP://host/file", "provider-command")) {
             assertFalse(command, StalkerPlaybackCommandPolicy191.isDirectPlaybackCommand(command))
         }
+        // Legacy behavior intentionally accepts any value beginning with the literal "http".
+        assertTrue("httpsomething", StalkerPlaybackCommandPolicy191.isDirectPlaybackCommand("httpsomething"))
     }
 
     @Test fun resolvesLegacyFailoverFallbackAndTrimsOnlyFfmpegPayload() {
