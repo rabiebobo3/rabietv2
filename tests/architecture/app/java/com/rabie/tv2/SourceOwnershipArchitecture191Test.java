@@ -38,7 +38,7 @@ public class SourceOwnershipArchitecture191Test {
     }
     @Test public void lifecycleStopsAllOwnedQueues() throws Exception {
         String text = source("features/main/runtime/MainLifecycle191.kt");
-        for (String call : new String[]{"sourceRequests191.stopCatalogue()", "sourceRequests191.stopPortal()", "sourceRequests191.stopPages()"})
+        for (String call : new String[]{"mainSourceRuntimeAccess191.stopCatalogue()", "mainSourceRuntimeAccess191.stopPortal()", "mainSourceRuntimeAccess191.stopPages()"})
             assertTrue(call, text.contains(call));
     }
     @Test public void cancellationUsesSameOwnerAsLoading() throws Exception {
