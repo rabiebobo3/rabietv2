@@ -17,7 +17,6 @@ import com.rabie.tv2.core.common.memory.MemoryManager
 import com.rabie.tv2.navigation.ExitConfirm154
 import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
-import com.rabie.tv2.features.downloads.core.OfflineDownloads148
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.domain.sources.*
 /**
@@ -29,6 +28,7 @@ internal class HomePresentation191(
     backgrounds: HomeBackgroundAccess191,
     internal val prayerAccess: HomePrayerAccess191,
     private val updateAccess: HomeUpdateAccess191,
+    private val offlineDownloadsAccess: HomeOfflineDownloadsAccess191,
     private val mainNavigator: HomeMainNavigator191
 ) : AndroidBindingContext191(host) {
 internal val preferences = HomePreferences191(applicationContext)
@@ -59,7 +59,7 @@ onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPress
     override fun handleOnBackPressed() { showUnifiedExitDialog() }
 })
 
-OfflineDownloads148.installEntry(this, findViewById(R.id.btn_offline_entry150));
+offlineDownloadsAccess.installEntry(this, findViewById(R.id.btn_offline_entry150));
 hideSystemUI();
 var cards: IntArray = intArrayOf(R.id.btn_home_live, R.id.btn_home_movies, R.id.btn_home_series, R.id.btn_home_account, R.id.btn_home_change, R.id.btn_home_settings, R.id.btn_home_refresh, R.id.btn_home_exit)
 for (id in cards) setupCard(id);

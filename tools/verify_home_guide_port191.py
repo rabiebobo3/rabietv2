@@ -11,7 +11,7 @@ composition = COMPOSITION.read_text(encoding="utf-8")
 presentation = PRESENTATION.read_text(encoding="utf-8")
 checks = {
     "Home Guide capability is owned by the Home feature contract": "interface HomePrayerAccess191" in port and "com.rabie.tv2.features.guide" not in port,
-    "Home screen receives the Guide capability through construction": "internal val prayerAccess: HomePrayerAccess191" in presentation and "HomePresentation191(host, access, prayerAccess, updateAccess, mainNavigator)" in composition,
+    "Home screen receives the Guide capability through construction": "internal val prayerAccess: HomePrayerAccess191" in presentation and "HomePresentation191(host, access, prayerAccess, updateAccess, offlineDownloadsAccess, mainNavigator)" in composition,
     "composition is the only Home-to-Guide PrayerManager adapter": "import com.rabie.tv2.features.guide.PrayerManager" in composition and all(f"PrayerManager.{name}" in composition for name in ("NAMES", "CITIES", "fetchMatches", "fetchWeather", "smartLocate", "compute", "setCity", "checkAndTrigger")),
     "Home feature logic no longer names PrayerManager directly": all("PrayerManager" not in p.read_text(encoding="utf-8") for p in HOME.glob("*.kt")),
     "Home app-host has no direct PrayerManager import or call": all("PrayerManager" not in line and "import com.rabie.tv2.features.guide.PrayerManager" not in line for p in HOME.glob("*.kt") for line in p.read_text(encoding="utf-8").splitlines()),

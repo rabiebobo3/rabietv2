@@ -833,3 +833,9 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Moved Home's direct use of `HomeUpdateBinding191` / `HomeUpdateState191` and update feature extensions to the App composition adapter. The adapter preserves the screen-scoped pending APK state, install permission gate, file-existence gate, clear-before-install ordering, and existing denial toast behavior.
 - Added `verify_home_updates_port191.py`; updated the Home ownership note and existing Home/Guide/navigation checks.
 - Focused Home Guide, Updates, and Main-navigation guards pass. Current project audit assigns 662 production files/resources; dependency graph scans 513 files, 582 symbols, 177 edges, and 0 ambiguous symbols. Full integrated static verification and fresh CI are pending for this continuation.
+
+## Continuation 144 — Home-to-Downloads entry capability
+
+- Added `HomeOfflineDownloadsAccess191` and routed the Home offline-library button setup through it.
+- Moved the direct `OfflineDownloads148` reference out of Home presentation logic; App composition remains responsible for mapping the Home capability to the Downloads implementation. The same context/view and click-to-open behavior are preserved.
+- Added `verify_home_downloads_port191.py`; updated Home constructor boundary guards and ownership documentation. Focused guards, full source audit and CI are pending.

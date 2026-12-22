@@ -9,6 +9,8 @@ import com.rabie.tv2.features.home.HomeMainNavigator191
 import com.rabie.tv2.features.home.HomePresentation191
 import com.rabie.tv2.features.home.HomePrayerAccess191
 import com.rabie.tv2.features.home.HomeUpdateAccess191
+import com.rabie.tv2.features.home.HomeOfflineDownloadsAccess191
+import com.rabie.tv2.features.downloads.core.OfflineDownloads148
 import com.rabie.tv2.features.updates.HomeUpdateBinding191
 import com.rabie.tv2.features.updates.HomeUpdateState191
 import com.rabie.tv2.features.updates.checkAppUpdate
@@ -72,6 +74,9 @@ internal object HomeScreenComposition191 {
                 return true
             }
         }
-        return HomePresentation191(host, access, prayerAccess, updateAccess, mainNavigator)
+        val offlineDownloadsAccess = HomeOfflineDownloadsAccess191 { context, entry ->
+            OfflineDownloads148.installEntry(context, entry)
+        }
+        return HomePresentation191(host, access, prayerAccess, updateAccess, offlineDownloadsAccess, mainNavigator)
     }
 }
