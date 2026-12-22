@@ -272,8 +272,17 @@ main_playback_composition = read("app/src/main/java/com/rabie/tv2/di/composition
 main_ui_composition = read("app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiPresentationGraph191.kt")
 guide_prayer_manager = read("app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt")
 main_utils = read("app/src/main/java/com/rabie/tv2/features/main/util/MainUtils.kt")
+main_bootstrap = read("app/src/main/java/com/rabie/tv2/features/main/runtime/MainBootstrap191.kt")
+main_input = read("app/src/main/java/com/rabie/tv2/features/main/runtime/MainInput191.kt")
+main_bootstrap_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainBootstrap191Scope191.kt")
+main_input_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainInput191Scope191.kt")
 check("LoginContinuation191" not in login_presentation and "MainActivity" not in main_utils,
       "Login and Main utilities must not retain stale cross-screen/update imports")
+check("com.rabie.tv2.features.search." not in main_bootstrap and
+      "com.rabie.tv2.features.search." not in main_input and
+      "fun setupSearch(): kotlin.Unit" in main_bootstrap_scope and
+      "fun startVoiceSearch(): kotlin.Unit" in main_input_scope,
+      "Main bootstrap/input call Search through binding actions rather than Search extensions")
 check("checkPrayer() = screen.checkPrayer191()" in main_heartbeat_player and
       "PrayerManager" not in main_heartbeat_player and
       "fun checkPrayer191(): kotlin.Unit" in main_heartbeat_scope and

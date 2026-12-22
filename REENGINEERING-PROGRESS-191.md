@@ -875,5 +875,5 @@ The production Xtream catalogue loader now admits one start per loader instance 
 ## Continuation 150 — Player heartbeat uses a Guide capability
 
 - Replaced Player watchdog's direct `PrayerManager` call with the typed `checkPrayer191()` action on `MainHeartbeat191Scope191`; App composition binds it to Guide using the same host Activity context.
-- This removes a Player → Guide implementation reference while preserving the heartbeat call and prayer-check lifecycle. Added a boundary guard.
-- Static checks pass: architecture verifier `194` checks, project audit `666` files/resources, integrated suite `129` guards, dependency graph `516` files / `584` symbols / `172` edges / `0` ambiguous. Fresh Android CI and APK artifact are required for this change.
+- Removed stale Search extension imports from Main bootstrap/input; both already invoke Search through their typed binding action surfaces. Added guards for the Search and Guide capability paths.
+- These changes remove Player → Guide and Main → Search source-level implementation references while preserving the existing callbacks. Static checks pass: architecture verifier `195` checks, project audit `666` files/resources, integrated suite `129` guards, dependency graph `516` files / `584` symbols / `172` edges / `0` ambiguous. Fresh Android CI and APK artifact are required for this change.

@@ -4,7 +4,6 @@ import com.rabie.tv2.core.lifecycle.WelcomeSplashSession191
 import com.rabie.tv2.R
 
 import com.rabie.tv2.features.main.binding.MainBootstrap191Scope191
-import com.rabie.tv2.features.search.setupSearch
 
 import android.content.Context.MODE_PRIVATE;
 import android.net.ConnectivityManager;
