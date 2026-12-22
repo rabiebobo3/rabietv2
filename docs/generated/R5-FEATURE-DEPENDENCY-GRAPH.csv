@@ -160,9 +160,8 @@ app-host:login,domain,8,app/src/main/java/com/rabie/tv2/features/login/LoginAuth
 app-host:login,feature:login,3,app/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt,LoginAuthUi191,feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthUi191.kt
 app-host:login,feature:login,3,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,LoginAuthUi191,feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthUi191.kt
 app-host:login,feature:login,3,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,LoginPreferences191,feature/login/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt
-app-host:login,feature:updates,4,app/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt,LoginContinuation191,feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt
-app-host:login,feature:updates,4,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,LoginContinuation191,feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt
-app-host:login,feature:updates,4,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,LoginUpdateState191,feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt
+app-host:login,feature:updates,3,app/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt,LoginContinuation191,feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt
+app-host:login,feature:updates,3,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,LoginUpdateState191,feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt
 app-host:login,navigation,2,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,ExitConfirm154,app/src/main/java/com/rabie/tv2/navigation/ExitConfirm154.kt
 app-host:main,app-host:cast,2,app/src/main/java/com/rabie/tv2/features/main/runtime/MainLifecycle191.kt,CastProxyService143,app/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt
 app-host:main,app-host:catalogue,19,app/src/main/java/com/rabie/tv2/features/main/navigation/MainBrowseProjection191.kt,MainBrowseProjection191Scope191,app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainBrowseProjection191Scope191.kt

@@ -266,6 +266,9 @@ check("LoginOfflineEntryAccess191" in login_presentation and
 main_settings_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainSettingsDialogEvents191Scope191.kt")
 main_ui_composition = read("app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiPresentationGraph191.kt")
 guide_prayer_manager = read("app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt")
+main_utils = read("app/src/main/java/com/rabie/tv2/features/main/util/MainUtils.kt")
+check("LoginContinuation191" not in login_presentation and "MainActivity" not in main_utils,
+      "Login and Main utilities must not retain stale cross-screen/update imports")
 check(not any(token in main_settings for token in (
           "com.rabie.tv2.features.cast.", "com.rabie.tv2.features.downloads.", "com.rabie.tv2.features.sources.")) and
       "com.rabie.tv2.features.player." not in guide_prayer_manager and
