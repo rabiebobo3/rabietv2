@@ -58,22 +58,37 @@ navigationState191.firebaseMsg = sp.getString(      "welcome_msg"      ,       "
 var pending: String? = sp.getString(      "pending_server"      ,       ""      ) ?:     ""
 if (pending == null || pending!!.isEmpty()) return;
 try { var asg0: String = SettingsFeatureAccess191.readString(screenPreferences191.settingsPref, "assigned_ids", ""); if (!asg0.isEmpty()) { sp.edit().remove("pending_server").apply(); addDebug("🔒 تجاهل سرفر دفعي — المشترك مخصص له: " + asg0); return } } catch (eA0: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eA0) }
-var o = org.json.JSONObject(pending)
-var s: Server = Server()
-var type: String = o.optString(      "type"      ,       "m3u"      )
-if (type!!.equals(      "xtream"      )) {
-s.id =       "fb_xtream"      ; s.type = getString(R.string.server_xtream);
-s.url = o.optString(      "url"      ,       ""      ); s.username = o.optString(      "username"      ,       ""      ); s.password = o.optString(      "password"      ,       ""      );
-} else if (type!!.equals(      "mac"      )) {
-s.id =       "fb_mac"      ; s.type = getString(R.string.server_mac);
-s.url = o.optString(      "url"      ,       ""      ); s.mac = o.optString(      "mac"      ,       ""      );
-if (s.url.isEmpty() && o.has(      "portal"      )) s.url = o.optString(      "portal"      ); // البوابة من اللوحة
-} else {
-s.id =       "fb_m3u"      ; s.type = getString(R.string.server_m3u);
-s.url = o.optString(      "url"      ,       ""      );
+val pendingPayload = org.json.JSONObject(pending)
+val decoded = com.rabie.tv2.domain.sources.PendingPanelServerPolicy191.decode(
+    type = pendingPayload.optString("type", "m3u"),
+    name = pendingPayload.optString("name", "سيرفر RabiePro"),
+    url = pendingPayload.optString("url", ""),
+    portal = pendingPayload.optString("portal", ""),
+    portalPresent = pendingPayload.has("portal"),
+    username = pendingPayload.optString("username", ""),
+    password = pendingPayload.optString("password", ""),
+    mac = pendingPayload.optString("mac", "")
+) ?: return
+val s: Server = Server()
+s.name = decoded.name
+s.url = decoded.url
+when (decoded.protocol) {
+    com.rabie.tv2.domain.sources.PendingPanelServer191.Protocol.XTREAM -> {
+        s.id = "fb_xtream"
+        s.type = getString(R.string.server_xtream)
+        s.username = decoded.username
+        s.password = decoded.password
+    }
+    com.rabie.tv2.domain.sources.PendingPanelServer191.Protocol.MAC -> {
+        s.id = "fb_mac"
+        s.type = getString(R.string.server_mac)
+        s.mac = decoded.mac
+    }
+    com.rabie.tv2.domain.sources.PendingPanelServer191.Protocol.M3U -> {
+        s.id = "fb_m3u"
+        s.type = getString(R.string.server_m3u)
+    }
 }
-s.name = o.optString(      "name"      ,       "سيرفر RabiePro"      );
-if (s.url == null || s.url!!.isEmpty()) return;
 var servers: MutableList<Server> = getServersList()
 var exists: Boolean = false
 for (x in servers!!) if (x.id.equals(s.id)) { x.name = s.name; x.url = s.url; x.username = s.username; x.password = s.password; x.mac = s.mac; x.isActive =       "1"      ; exists = true; }

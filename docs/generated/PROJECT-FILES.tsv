@@ -608,6 +608,7 @@ domain/src/main/kotlin/com/rabie/tv2/domain/sources/CloudServerCsvParser191.kt	d
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/LiveErrorDispatch.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/LiveLinkFlight.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/M3uRemoteDownloadRunner191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/PendingPanelServerPolicy191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/PlaylistDownloader.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/PlaylistLoadIdentity191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/PlaylistRequestOwner191.kt	domain / sources

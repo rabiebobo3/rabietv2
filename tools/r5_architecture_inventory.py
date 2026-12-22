@@ -41,6 +41,7 @@ def main():
         "sources": [
             "domain/src/main/kotlin/com/rabie/tv2/domain/sources/CloudServerCsvParser191.kt",
             "domain/src/main/kotlin/com/rabie/tv2/domain/sources/AssignedPanelServer191.kt",
+            "domain/src/main/kotlin/com/rabie/tv2/domain/sources/PendingPanelServerPolicy191.kt",
         ],
     }
     data_feature_owners = {
