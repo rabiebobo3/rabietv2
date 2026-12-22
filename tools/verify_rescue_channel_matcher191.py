@@ -8,7 +8,7 @@ checks = {
     'pure domain matcher': 'object RescueChannelMatcher191' in d and 'import android.' not in d and 'import com.google.firebase' not in d,
     'exact normalized identity': 'it == normalizedTarget' in d,
     'normalization remains shared': 'RescueNames136.normalize' in t,
-    'legacy and rescue Firebase adapters delegate matching': a.count('RescueChannelMatcher191.matches(') == 2,
+    'legacy and rescue Firebase adapters delegate matching through Domain policy': a.count('RescueChannelIdentityPolicy191.matches') == 2,
     'unit coverage for alias, substring and empty target': all(x in t for x in ['matchesPrimaryNameAndAliasAfterSharedNormalization', 'rejectsSubstringAndEmptyTarget', 'exactMatchIsIndependentOfCandidateOrder']),
 }
 for label, ok in checks.items():

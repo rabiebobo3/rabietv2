@@ -21,8 +21,9 @@ import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import java.io.*;
 import java.util.*;
 import com.rabie.tv2.core.common.ui.*
-import com.rabie.tv2.domain.compat.RescueNames136
-import com.rabie.tv2.domain.sources.RescueChannelMatcher191
+import com.rabie.tv2.domain.sources.BackupChannelIdentity191
+import com.rabie.tv2.domain.sources.PanelRescueChannelIdentity191
+import com.rabie.tv2.domain.sources.RescueChannelIdentityPolicy191
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.core.common.diagnostics.Diag
@@ -44,17 +45,23 @@ import com.rabie.tv2.features.player.commands.*
 
 internal fun MainFailoverScope191.processBackupSnap116(snapB: com.google.firebase.database.DataSnapshot) {
     try {
-        for (secS in snapB.children) {
-            for (chS in secS.children) {
+        for (section in snapB.children) {
+            for (channel in section.children) {
                 try {
-                    var keysB: StringBuilder = StringBuilder()
-                    keysB.append(normN116(chS.key ?: "")).append("|")
-                    var nmF: String? = chS.child("name").getValue(String::class.java); if (nmF != null) keysB.append(normN116(nmF)).append("|")
-                    var alF: String? = chS.child("alt").getValue(String::class.java); if (alF != null) { for (alP in alF.split("|", ",", "،")) keysB.append(normN116(alP)).append("|") }
-                    val candidatesB = keysB.toString().split('|').filter { it.isNotBlank() }
-                    if (RescueChannelMatcher191.matches(candidatesB, recoverySession191.backupName116)) {
-                        var lkS = chS.child("links")
-                        if (lkS.exists()) { for (lS in lkS.children) { var uE: String? = lS.child("url").getValue(String::class.java); if (uE == null) uE = lS.getValue(String::class.java); backupAddUrl116(uE) } }
+                    val identity = BackupChannelIdentity191(
+                        key = channel.key ?: "",
+                        name = channel.child("name").getValue(String::class.java),
+                        alternativeNames = channel.child("alt").getValue(String::class.java)
+                    )
+                    if (RescueChannelIdentityPolicy191.matchesBackupChannel(identity, recoverySession191.backupName116)) {
+                        val links = channel.child("links")
+                        if (links.exists()) {
+                            for (link in links.children) {
+                                val url = link.child("url").getValue(String::class.java)
+                                    ?: link.getValue(String::class.java)
+                                backupAddUrl116(url)
+                            }
+                        }
                     }
                 } catch (eC11: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eC11) }
             }
@@ -65,16 +72,19 @@ internal fun MainFailoverScope191.processBackupSnap116(snapB: com.google.firebas
 
 internal fun MainFailoverScope191.processRescueSnap116(snapR: com.google.firebase.database.DataSnapshot) {
     try {
-        for (secS in snapR.children) {
-            for (chS in secS.children) {
+        for (section in snapR.children) {
+            for (channel in section.children) {
                 try {
-                    var keysR: StringBuilder = StringBuilder()
-                    keysR.append(normN116(chS.key ?: "")).append("|")
-                    var nmR: String? = chS.child("name").getValue(String::class.java); if (nmR != null) keysR.append(normN116(nmR)).append("|")
-                    var alR: String? = chS.child("aliases").getValue(String::class.java); if (alR != null) { for (alP in RescueNames136.aliases(alR)) keysR.append(normN116(alP)).append("|") }
-                    val candidatesR = keysR.toString().split('|').filter { it.isNotBlank() }
-                    if (RescueChannelMatcher191.matches(candidatesR, recoverySession191.backupName116)) {
-                        for (lkK in arrayOf("l1", "l2", "l3", "l4")) { var uR: String? = chS.child(lkK).getValue(String::class.java); backupAddUrl116(uR) }
+                    val identity = PanelRescueChannelIdentity191(
+                        key = channel.key ?: "",
+                        name = channel.child("name").getValue(String::class.java),
+                        aliases = channel.child("aliases").getValue(String::class.java)
+                    )
+                    if (RescueChannelIdentityPolicy191.matchesPanelRescueChannel(identity, recoverySession191.backupName116)) {
+                        for (key in arrayOf("l1", "l2", "l3", "l4")) {
+                            val url = channel.child(key).getValue(String::class.java)
+                            backupAddUrl116(url)
+                        }
                     }
                 } catch (eC12: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eC12) }
             }

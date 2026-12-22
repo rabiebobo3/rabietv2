@@ -666,3 +666,10 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Preserved exact case-sensitive `xtream`/`mac` recognition, unknown-type M3U fallback, MAC-only `portal` fallback when the URL is empty and the field exists, empty resolved-URL rejection, and protocol-specific credential assignments.
 - Added Domain regression tests for credentials/name, MAC portal conditions, explicit URL precedence, fallback protocol, and empty URL. Added an architecture guard and regenerated inventory files.
 - Static validation: integrated runner PASS (106 Python audit/guard tools), project organization PASS (646 production files/resources), architecture contracts PASS (187), module graph PASS (24/52/0), and `git diff --check` clean. CI run `50937363010` for commit `6b57bba` passed Debug APK/standalone validation, Debug+Release unit tests, Release/R8, and Android Lint: https://github.com/rabiebobo3/rabietv2/actions/runs/50937363010. Lint reported existing warnings only; no failure.
+
+## Continuation 119 — Failover rescue identity moved to Domain
+
+- Moved key/name/alias normalization and exact identity matching for both legacy backup rows and panel rescue rows into `RescueChannelIdentityPolicy191`.
+- Kept Firebase `DataSnapshot` decoding and link extraction in the Android adapter, and preserved the existing normalized target, per-row exception isolation, link extraction only after a match, legacy URL fallback, URL ordering, and `backupAddUrl116` filtering.
+- Added Domain tests for key/name/alternative-name matching, delimiter handling, Arabic digit normalization, exact-match behavior, and blank targets; updated the existing matcher guard and added a wiring guard.
+- Static verification: integrated runner PASS (107 audit/guard tools), project organization PASS (647 production files/resources), architecture contracts PASS (187), module graph PASS (24 modules / 52 edges / 0 cycles). CI for this continuation is pending; local Java/Gradle is unavailable.
