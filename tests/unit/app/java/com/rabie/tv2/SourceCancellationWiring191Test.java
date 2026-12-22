@@ -68,7 +68,7 @@ public class SourceCancellationWiring191Test {
         }
     }
     private static String wiring() throws Exception {
-        return read(sourceFile("features/main/runtime/MainSourceCancellation191.kt"));
+        return read(sourceFile("features/sources/runtime/SourceCancellationComposition191.kt"));
     }
 
     @Test public void wiringBindsStepsInTheDocumentedOrder() throws Exception {
@@ -137,7 +137,7 @@ public class SourceCancellationWiring191Test {
             String s = read(f);
             // Interface declarations and composition delegates are not cancellation implementations.
             if (s.contains("fun MainSourceCancellation191Scope191.cancelSourceRequests(")) facades++;
-            if (!f.getName().equals("MainSourceCancellation191.kt")) {
+            if (!f.getName().equals("SourceCancellationComposition191.kt")) {
                 assertFalse(f.getName() + " duplicates the cancellation sequence",
                         s.contains("sourceRequests191.playlist.cancelCurrent()") && s.contains("searchSession191.invalidate()") && s.contains("MovieRelay172.cancelCommands()"));
             }

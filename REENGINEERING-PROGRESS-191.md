@@ -771,3 +771,9 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Extracted live mirror candidate rotation, probe query construction, and primary probe URL selection into Android-free `LiveFailoverProbePolicy191`.
 - Kept the existing behavior: advance only one mirror slot (even when it is active or has no URL), do not scan ahead, trim mirror URLs, append a unique query token correctly, prefer primary URL over MAC, and retain the legacy case-insensitive broad `http` prefix rule.
 - Updated the player recovery adapter to delegate those decisions and added Domain unit tests plus a wiring guard. The integrated static verifier passes 120 audit/guard tools and the ownership audit assigns 656 production files/resources. Local Domain JUnit execution remains unavailable in this environment; CI must compile/run the new tests.
+
+## Continuation 135 — Updated source-cancellation tests for ownership move
+
+- Latest CI run (`51045839767`) built and verified the standalone Debug APK, then exposed four JVM test failures caused by tests still opening the former `features/main/runtime/MainSourceCancellation191.kt` path after the coordinator wiring had moved to Sources runtime.
+- Updated the source-ownership, cancellation-wiring, and playlist integration tests to target `features/sources/runtime/SourceCancellationComposition191.kt`, and adjusted the unique-facade filename assertion. No production behavior changed.
+- This test-only correction is staged for a fresh CI run; the previous run's debug APK is not presented as proof of this latest commit's full validation.

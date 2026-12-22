@@ -42,7 +42,7 @@ public class SourceOwnershipArchitecture191Test {
             assertTrue(call, text.contains(call));
     }
     @Test public void cancellationUsesSameOwnerAsLoading() throws Exception {
-        String text = source("features/main/runtime/MainSourceCancellation191.kt");
+        String text = source("features/sources/runtime/SourceCancellationComposition191.kt");
         assertTrue(text.contains("sourceRequests191.cancelTagged()"));
         assertTrue(text.contains("sourceRequests191.playlist.cancelCurrent()"));
         String m3u = source("features/sources/m3u/MainM3u.kt");

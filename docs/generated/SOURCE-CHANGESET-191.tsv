@@ -1952,6 +1952,7 @@ A		domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackStartCoordinator
 A		domain/src/main/kotlin/com/rabie/tv2/domain/playback/SmartPlaybackState191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/playback/SmartQuality191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/playback/SurfaceCoordinator191.kt	production-code	addition or relocation destination; consult grouped commit context
+A		domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveFailoverProbePolicy191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveFailureBudget136.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveRecovery151.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveRecoveryWindow191.kt	production-code	addition or relocation destination; consult grouped commit context
@@ -2333,6 +2334,7 @@ A		tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/PlaybackPlayerOwner191
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/PlaybackSession191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/PlaybackStartCoordinator191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/SurfaceCoordinator191Test.kt	tests	addition or relocation destination; consult grouped commit context
+A		tests/unit/domain/kotlin/com/rabie/tv2/domain/recovery/LiveFailoverProbePolicy191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/recovery/LiveFailureBudget136Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/recovery/LiveRecovery151Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/recovery/LiveRecoveryWindow191Test.kt	tests	addition or relocation destination; consult grouped commit context
@@ -2479,6 +2481,7 @@ A		tools/verify_feature_main_import_boundary191.py	verification-tooling	addition
 A		tools/verify_feature_session_boundaries191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_home_navigation_boundary191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_home_picks_domain191.py	verification-tooling	addition or relocation destination; consult grouped commit context
+A		tools/verify_live_failover_probe_policy191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_m3u_catalogue_assembler191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_m3u_catalogue_import191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_m3u_data_boundary191.py	verification-tooling	addition or relocation destination; consult grouped commit context
@@ -2557,6 +2560,3 @@ A		tools/verify_xtream_series_info_coordinator191.py	verification-tooling	additi
 A		tools/verify_xtream_workflow_ports191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 D	workflows/build-rabie-admin.yml		other	removal or relocation origin; pair with destination/migration ledger
 D	workflows/build-rabie-tv2.yml		other	removal or relocation origin; pair with destination/migration ledger
-A		domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveFailoverProbePolicy191.kt	production-code	addition or relocation destination; consult grouped commit context
-A		tests/unit/domain/kotlin/com/rabie/tv2/domain/recovery/LiveFailoverProbePolicy191Test.kt	tests	addition or relocation destination; consult grouped commit context
-A		tools/verify_live_failover_probe_policy191.py	verification-tooling	addition or relocation destination; consult grouped commit context

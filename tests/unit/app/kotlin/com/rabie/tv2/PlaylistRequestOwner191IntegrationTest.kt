@@ -73,7 +73,7 @@ class PlaylistRequestOwner191IntegrationTest {
         assertTrue(fetch.contains("request.attachCancellation"))
         assertTrue(fetch.contains("request.isCurrent()"))
         assertTrue(fetch.contains("request.complete()"))
-        val wiring = productionFile("features/main/runtime/MainSourceCancellation191.kt").readText()
+        val wiring = productionFile("features/sources/runtime/SourceCancellationComposition191.kt").readText()
         assertFalse(activity.contains("sourceCancellation191 by lazy"))
         assertTrue(productionFile("di/composition/main/MainScreenComposition191.kt").readText().contains("private val sourceCancellation191 by lazy"))
         assertTrue(wiring.contains("SourceCancellation191("))
