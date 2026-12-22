@@ -17,13 +17,12 @@ def require(ok: bool, message: str) -> None:
 def main() -> None:
     domain, app, test = [p.read_text(encoding="utf-8") for p in (DOMAIN, APP, TEST)]
     identity = (ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerEpisodeIdentityPolicy191.kt").read_text(encoding="utf-8")
+    commands = (ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPlaybackCommandPolicy191.kt").read_text(encoding="utf-8")
     require("object StalkerEpisodeDownloadLinkPolicy148" in domain
             and "StalkerEpisodeDownloadLinkPolicy148.request(" in app,
             "Downloads adapter delegates the episode link request decision to Domain")
-    require('command.startsWith("http")' in domain
-            and 'command.startsWith("ffmpeg")' in domain
-            and 'command.startsWith("rtmp")' in domain
-            and 'command.startsWith("mms")' in domain
+    require("StalkerPlaybackCommandPolicy191.isDirectPlaybackCommand(command)" in domain
+            and all(f'command.startsWith("{prefix}")' in commands for prefix in ("http", "ffmpeg", "rtmp", "mms"))
             and "StalkerEpisodeIdentityPolicy191.parse(movieId, seasonId)" in domain
             and "movieId.substringBefore(':').trim()" in identity
             and 'ifEmpty { "1" }' in identity,

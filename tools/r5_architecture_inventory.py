@@ -47,6 +47,8 @@ def main():
             "domain/src/main/kotlin/com/rabie/tv2/domain/sources/FailoverRescueDecision191.kt",
             "domain/src/main/kotlin/com/rabie/tv2/domain/sources/RescueSourceCompletionOwner191.kt",
             "domain/src/main/kotlin/com/rabie/tv2/domain/sources/RescueLinkCollectionPolicy191.kt",
+            "domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerEpisodeIdentityPolicy191.kt",
+            "domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPlaybackCommandPolicy191.kt",
         ],
     }
     data_feature_owners = {

@@ -1,6 +1,7 @@
 package com.rabie.tv2.domain.downloads
 
 import com.rabie.tv2.domain.sources.StalkerEpisodeIdentityPolicy191
+import com.rabie.tv2.domain.sources.StalkerPlaybackCommandPolicy191
 
 /** Parameters for the legacy Stalker episode create_link request. */
 data class StalkerEpisodeDownloadLinkRequest148(
@@ -18,8 +19,8 @@ object StalkerEpisodeDownloadLinkPolicy148 {
         seasonId: String,
         streamId: String
     ): StalkerEpisodeDownloadLinkRequest148? {
-        if (streamType != "episode" || command.startsWith("http") || command.startsWith("ffmpeg") ||
-            command.startsWith("rtmp") || command.startsWith("mms") || movieId.isEmpty() || streamId.isEmpty()
+        if (streamType != "episode" || StalkerPlaybackCommandPolicy191.isDirectPlaybackCommand(command) ||
+            movieId.isEmpty() || streamId.isEmpty()
         ) return null
 
         val identity = StalkerEpisodeIdentityPolicy191.parse(movieId, seasonId)
