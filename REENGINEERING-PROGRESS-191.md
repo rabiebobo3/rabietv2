@@ -776,4 +776,10 @@ The production Xtream catalogue loader now admits one start per loader instance 
 
 - Latest CI run (`51045839767`) built and verified the standalone Debug APK, then exposed four JVM test failures caused by tests still opening the former `features/main/runtime/MainSourceCancellation191.kt` path after the coordinator wiring had moved to Sources runtime.
 - Updated the source-ownership, cancellation-wiring, and playlist integration tests to target `features/sources/runtime/SourceCancellationComposition191.kt`, and adjusted the unique-facade filename assertion. No production behavior changed.
-- This test-only correction is staged for a fresh CI run; the previous run's debug APK is not presented as proof of this latest commit's full validation.
+- Fresh CI run `51047785354` on commit `171a7d6` passed unit tests (debug + release), standalone Debug APK build/package verification, Release APK with R8, and Android Lint. This closes the stale-path failures; CI lint emitted pre-existing warnings but the workflow passed.
+
+## Continuation 136 — Stalker live route classification centralized in Domain
+
+- Added Android-free `PlaybackRoutePolicy191` and routed both initial playback and recovery reprepare through it instead of duplicating protocol/type checks in the player feature.
+- Preserved the case-sensitive `live` type check and exact `movie`/`episode` exclusions; feature code still owns player/source side effects. Added JVM route-matrix tests and a production-wiring guard.
+- Static validation and the integrated source audit are being rerun for this continuation. Android/JUnit verification is required from the next CI run.

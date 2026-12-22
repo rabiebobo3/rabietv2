@@ -2560,3 +2560,6 @@ A		tools/verify_xtream_series_info_coordinator191.py	verification-tooling	additi
 A		tools/verify_xtream_workflow_ports191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 D	workflows/build-rabie-admin.yml		other	removal or relocation origin; pair with destination/migration ledger
 D	workflows/build-rabie-tv2.yml		other	removal or relocation origin; pair with destination/migration ledger
+A		domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackRoutePolicy191.kt	production-code	addition or relocation destination; consult grouped commit context
+A		tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/PlaybackRoutePolicy191Test.kt	tests	addition or relocation destination; consult grouped commit context
+A		tools/verify_playback_route_policy191.py	verification-tooling	addition or relocation destination; consult grouped commit context
