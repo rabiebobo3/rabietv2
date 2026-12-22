@@ -329,6 +329,28 @@ check("openOfflineLibrary148()" in main_settings and
       "override fun setKidsMode191(enable: kotlin.Boolean)" in main_ui_composition,
       "Main settings uses binding capabilities for Downloads and Settings implementations owned by App composition")
 
+# Binding scopes should depend only on symbols they actually expose or use.
+stale_scope_imports: list[str] = []
+app_features_root = ROOT / "app/src/main/java/com/rabie/tv2/features"
+for scope in sources_under("app/src/main/java/com/rabie/tv2/features"):
+    if not scope.name.endswith("Scope191.kt"):
+        continue
+    original = scope.read_text(encoding="utf-8", errors="replace")
+    code = "\n".join(line for line in original.splitlines() if not re.match(r"\s*import\s", line))
+    for match in re.finditer(r"(?m)^\s*import\s+com\.rabie\.tv2\.features\.([\w.]+)\.\*\s*$", original):
+        package_dir = app_features_root / match.group(1).replace(".", "/")
+        declarations: set[str] = set()
+        if package_dir.is_dir():
+            for declaration_file in package_dir.rglob("*"):
+                if declaration_file.suffix not in {".kt", ".java"}:
+                    continue
+                declaration_text = declaration_file.read_text(encoding="utf-8", errors="replace")
+                declarations.update(re.findall(r"\b(?:fun|class|object|interface|enum\s+class|typealias|val|var)\s+([A-Za-z_]\w*)", declaration_text))
+        if declarations and not any(re.search(r"\b" + re.escape(name) + r"\b", code) for name in declarations):
+            stale_scope_imports.append(f"{scope.relative_to(ROOT)}: {match.group(0).strip()}")
+check(not stale_scope_imports,
+      "binding scopes must not keep wildcard feature imports with no referenced package symbols: " + "; ".join(stale_scope_imports[:3]))
+
 # 3) Domain remains framework/provider/UI independent.
 domain_sources = sources_under("domain/src/main")
 check(bool(domain_sources), "Domain production source set must not be empty")

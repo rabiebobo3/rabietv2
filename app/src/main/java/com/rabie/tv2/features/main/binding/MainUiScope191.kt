@@ -18,8 +18,6 @@ import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.model.ServerRecord
 import com.rabie.tv2.domain.playback.SmartPlaybackState191
 import com.rabie.tv2.features.favorites.*
-import com.rabie.tv2.features.main.navigation.*
-import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.player.player.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
 import com.rabie.tv2.features.player.recovery.*

@@ -882,4 +882,5 @@ The production Xtream catalogue loader now admits one start per loader instance 
 
 - Removed unused Favorites loader imports from Main bootstrap/runtime scopes; the existing Main bootstrap actions still dispatch to the Favorites implementation through composition.
 - Removed duplicate imports from Main Input and Remote scopes where their existing action surfaces already provide `showSettingsMenu`, navigation-order actions and Player remote-control actions. No runtime behavior changed.
-- Added guards for these seams. Architecture contracts pass `197` checks, integrated static verification passes `129` guards, and the graph remains `516` files / `584` symbols / `172` edges / `0` ambiguous. Fresh CI is pending for this scope cleanup; broader catalogue/source/player migrations remain open.
+- A package-symbol scan identified and removed 46 more unused wildcard feature imports from binding scopes across Main, Player, Sources, Catalogue, Cast and DLNA. Added a generic verifier rule to prevent wildcard imports without any referenced symbols in a binding scope.
+- Architecture contracts pass `198` checks, integrated static verification passes `129` guards, and the graph remains `516` files / `584` symbols / `172` edges / `0` ambiguous. Fresh CI is pending for this scope cleanup; broader catalogue/source/player migrations remain open.

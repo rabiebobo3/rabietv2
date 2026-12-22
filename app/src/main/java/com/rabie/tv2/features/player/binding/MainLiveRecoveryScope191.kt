@@ -14,7 +14,6 @@ import com.rabie.tv2.domain.playback.Heartbeat191
 import com.rabie.tv2.domain.playback.HeartbeatTaskOwner191
 import com.rabie.tv2.domain.screen.LiveWatch191
 import com.rabie.tv2.domain.sources.SourceRuntime191
-import com.rabie.tv2.features.player.player.MainPlayer.*
 
 /** Only actions required by MainLiveRecovery.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])

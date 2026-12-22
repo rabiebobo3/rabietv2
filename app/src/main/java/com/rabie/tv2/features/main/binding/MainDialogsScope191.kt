@@ -3,15 +3,12 @@ import com.rabie.tv2.presentation.screen.MainViewBindings191
 
 import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
-import com.rabie.tv2.features.catalogue.screen.*
 import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.features.favorites.storage.PersonalLibraryPreferences191
 import com.rabie.tv2.domain.catalogue.CatalogueStore191
 import com.rabie.tv2.domain.favorites.PersonalLibrary191
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.features.favorites.*
-import com.rabie.tv2.features.main.navigation.*
-import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState
 import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
 import com.rabie.tv2.presentation.dialogs.ScreenNavigationDialogs191
