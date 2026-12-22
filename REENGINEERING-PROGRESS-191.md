@@ -868,6 +868,6 @@ The production Xtream catalogue loader now admits one start per loader instance 
 ## Continuation 149 — Remove remaining provably unused screen imports
 
 - Source-level usage scan found and removed two exact unused imports: `LoginContinuation191` in Login presentation and `MainActivity` in Main utilities. Also removed stale Player/Playback imports from `PrayerManager` and Cast/Downloads/Sources imports from Main settings in the preceding cleanup.
-- Removed direct Downloads-package imports from Main adapter UI/scopes; the existing `canDownload148` / `askDownload148` actions remain the only UI-facing capabilities and their implementations stay in composition.
+- Removed direct Downloads-package imports from Main adapter UI/scopes; the existing `canDownload148` / `askDownload148` actions remain the only UI-facing capabilities and their implementations stay in composition. Removed redundant Cast and M3U wildcard imports from the settings binding as well.
 - Added architecture assertions against these regressions. Architecture verifier passes 193 checks, project audit assigns 666 files/resources, integrated static suite passes 129 guards, and dependency graph remains 516 files / 584 symbols / 173 edges / 0 ambiguous.
 - CI `51132475006` on commit `55fd3fe` passed the standalone Debug package build, Debug/Release unit tests, Release/R8, and Android Lint after these import/capability-boundary changes.

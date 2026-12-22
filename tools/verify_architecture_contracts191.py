@@ -287,6 +287,8 @@ check("openOfflineLibrary148()" in main_settings and
       "SettingsFeatureAccess191" not in main_settings and
       all("com.rabie.tv2.features.downloads." not in source
           for source in (main_settings, main_settings_scope, main_adapter_ui, main_adapter_scope)) and
+      "com.rabie.tv2.features.cast.ui.*" not in main_settings_scope and
+      "com.rabie.tv2.features.sources.m3u.*" not in main_settings_scope and
       "override fun kidsModePin191()" in main_ui_composition and
       "override fun setKidsMode191(enable: kotlin.Boolean)" in main_ui_composition,
       "Main settings uses binding capabilities for Downloads and Settings implementations owned by App composition")
