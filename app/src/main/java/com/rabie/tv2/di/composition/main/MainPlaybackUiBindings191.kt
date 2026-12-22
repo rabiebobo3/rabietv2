@@ -116,7 +116,7 @@ internal fun MainScreenComposition191.provideBinding_MainSurface(): MainSurfaceS
     )
     }
 internal fun MainScreenComposition191.provideBinding_MainSurfaceCoordinator191(): MainSurfaceCoordinator191Scope191 = bindings.get("MainSurfaceCoordinator191") { MainSurfaceCoordinator191Scope191(host,
-        { playbackCatalogueAccess191 },
+        { catalogueScreenState },
         { playbackResources191 },
         { recoverySession191 },
         { screenViews191 },
