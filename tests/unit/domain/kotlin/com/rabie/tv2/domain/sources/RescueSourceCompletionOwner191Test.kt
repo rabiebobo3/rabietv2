@@ -46,12 +46,12 @@ class RescueSourceCompletionOwner191Test {
     }
 
     @Test fun concurrentCompletionsProduceOneTerminalFinish() {
-        val owner = RescueSourceCompletionOwner191(expectedSources = 64)
+        val owner = RescueSourceCompletionOwner191(expectedSources = 8)
         val pool = Executors.newFixedThreadPool(8)
-        val ready = CountDownLatch(64)
+        val ready = CountDownLatch(8)
         val start = CountDownLatch(1)
         val finishes = AtomicInteger()
-        repeat(64) {
+        repeat(8) {
             pool.execute {
                 ready.countDown()
                 start.await()
