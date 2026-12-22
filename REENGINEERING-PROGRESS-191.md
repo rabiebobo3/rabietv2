@@ -871,3 +871,9 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Removed direct Downloads-package imports from Main adapter UI/scopes; the existing `canDownload148` / `askDownload148` actions remain the only UI-facing capabilities and their implementations stay in composition. Removed redundant Cast and M3U wildcard imports from the settings binding as well.
 - Added architecture assertions against these regressions. Architecture verifier passes 193 checks, project audit assigns 666 files/resources, integrated static suite passes 129 guards, and dependency graph remains 516 files / 584 symbols / 173 edges / 0 ambiguous.
 - CI `51132475006` on commit `55fd3fe` passed the standalone Debug package build, Debug/Release unit tests, Release/R8, and Android Lint after these import/capability-boundary changes.
+
+## Continuation 150 — Player heartbeat uses a Guide capability
+
+- Replaced Player watchdog's direct `PrayerManager` call with the typed `checkPrayer191()` action on `MainHeartbeat191Scope191`; App composition binds it to Guide using the same host Activity context.
+- This removes a Player → Guide implementation reference while preserving the heartbeat call and prayer-check lifecycle. Added a boundary guard.
+- Static checks pass: architecture verifier `194` checks, project audit `666` files/resources, integrated suite `129` guards, dependency graph `516` files / `584` symbols / `172` edges / `0` ambiguous. Fresh Android CI and APK artifact are required for this change.

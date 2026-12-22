@@ -5,7 +5,6 @@ import com.rabie.tv2.features.player.binding.MainHeartbeat191Scope191
 import android.view.View;
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import com.rabie.tv2.domain.playback.*;
-import com.rabie.tv2.features.guide.PrayerManager
 import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.storage.*
@@ -141,7 +140,7 @@ internal fun MainHeartbeat191Scope191.createHeartbeat191(): Heartbeat191<Ch> {
   override fun isStalkerServer() = screen.isStalkerServer()
   override fun tryReturnToPrimary() = screen.tryReturnToPrimary()
   override fun startMirrorRace() = screen.startMirrorRace()
-  override fun checkPrayer() = com.rabie.tv2.features.guide.PrayerManager.checkAndTrigger(screen)
+  override fun checkPrayer() = screen.checkPrayer191()
   override fun updateSmartHud() = screen.updateSmartHud()
   override fun updateSpeedChip() { with(screen) {
 try { var mS: androidx.media3.exoplayer.upstream.DefaultBandwidthMeter? = playbackResources191.smartMeter; var spT: android.widget.TextView? = playbackResources191.speedChip; if (mS != null && spT != null && spT.getVisibility() == View.VISIBLE) { var bps: Long = mS.getBitrateEstimate(); var txtS: String = if (bps >= 1000000) String.format(java.util.Locale.US, "📶 %.1f Mbps", bps / 1000000.0) else if (bps >= 1000) "📶 " + (bps / 1000) + " Kbps" else "📶 --"; spT.setText(txtS) } } catch (eSp: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eSp) }

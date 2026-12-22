@@ -114,6 +114,7 @@ internal fun MainScreenComposition191.provideBinding_MainHeartbeat191(): MainHea
         { sourceRuntime191 },
         object : MainHeartbeat191Scope191Actions {
             override fun addDebug(msg: kotlin.String): kotlin.Unit = binding_MainUtils.addDebug(msg = msg)
+            override fun checkPrayer191(): kotlin.Unit = com.rabie.tv2.features.guide.PrayerManager.checkAndTrigger(host.context)
             override fun applySmartQ(): kotlin.Unit = binding_MainPlayer.applySmartQ()
             override fun failoverNext(reason: kotlin.String): kotlin.Unit = binding_MainFailover.failoverNext(reason = reason)
             override fun isStalkerServer(): kotlin.Boolean = binding_MainStalkerSession.isStalkerServer()

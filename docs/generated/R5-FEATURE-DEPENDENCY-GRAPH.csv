@@ -227,7 +227,6 @@ app-host:main,presentation,63,app/src/main/java/com/rabie/tv2/features/main/bind
 app-host:main,presentation,63,app/src/main/java/com/rabie/tv2/features/main/binding/MainBootstrap191Scope191.kt,MainViewBindings191,app/src/main/java/com/rabie/tv2/presentation/screen/MainViewBindings191.kt
 app-host:main,presentation,63,app/src/main/java/com/rabie/tv2/features/main/binding/MainDialogsScope191.kt,MainViewBindings191,app/src/main/java/com/rabie/tv2/presentation/screen/MainViewBindings191.kt
 app-host:player,app-host:cast,2,app/src/main/java/com/rabie/tv2/features/player/recovery/MainLiveRecovery.kt,CastProxyService143,app/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt
-app-host:player,app-host:guide,2,app/src/main/java/com/rabie/tv2/features/player/watchdog/MainHeartbeat191.kt,PrayerManager,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt
 app-host:player,app-host:sources,6,app/src/main/java/com/rabie/tv2/features/player/binding/MainPlayerScope191.kt,SourceRequests191,app/src/main/java/com/rabie/tv2/features/sources/servers/SourceRequests191.kt
 app-host:player,app-host:sources,6,app/src/main/java/com/rabie/tv2/features/player/binding/NovaSourceAdapter191Scope191.kt,SourceRequests191,app/src/main/java/com/rabie/tv2/features/sources/servers/SourceRequests191.kt
 app-host:player,app-root,5,app/src/main/java/com/rabie/tv2/features/player/player/MainPlayer/MainPlayerResume191.kt,PremiumDialogBuilder152,app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt
@@ -428,7 +427,8 @@ di,app-host:favorites,28,app/src/main/java/com/rabie/tv2/di/composition/main/Mai
 di,app-host:favorites,28,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiLifecycleGraph191.kt,MainPersonalLibrary191Scope191Actions,app/src/main/java/com/rabie/tv2/features/favorites/binding/MainPersonalLibrary191Scope191.kt
 di,app-host:favorites,28,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiLifecycleGraph191.kt,MainPersonalLibrary191Scope191,app/src/main/java/com/rabie/tv2/features/favorites/binding/MainPersonalLibrary191Scope191.kt
 di,app-host:favorites,28,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiLifecycleGraph191.kt,PersonalLibraryComposition191Scope191,app/src/main/java/com/rabie/tv2/features/favorites/binding/PersonalLibraryComposition191Scope191.kt
-di,app-host:guide,19,app/src/main/java/com/rabie/tv2/di/composition/home/HomeScreenComposition191.kt,PrayerManager,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt
+di,app-host:guide,20,app/src/main/java/com/rabie/tv2/di/composition/home/HomeScreenComposition191.kt,PrayerManager,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt
+di,app-host:guide,20,app/src/main/java/com/rabie/tv2/di/composition/main/MainPlaybackRecoveryBindings191.kt,PrayerManager,app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt
 di,app-host:home,2,app/src/main/java/com/rabie/tv2/di/composition/home/HomeScreenComposition191.kt,HomePresentation191,app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt
 di,app-host:login,1,app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourceRuntimeGraph191.kt,LoginActivity,app/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt
 di,app-host:main,173,app/src/main/java/com/rabie/tv2/di/composition/home/HomeScreenComposition191.kt,MainActivity,app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt

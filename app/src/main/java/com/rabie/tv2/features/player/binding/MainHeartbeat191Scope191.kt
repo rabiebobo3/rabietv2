@@ -24,6 +24,7 @@ import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainHeartbeat191Scope191Actions {
     fun addDebug(msg: kotlin.String): kotlin.Unit
+    fun checkPrayer191(): kotlin.Unit
     fun applySmartQ(): kotlin.Unit
     fun failoverNext(reason: kotlin.String): kotlin.Unit
     fun isStalkerServer(): kotlin.Boolean
@@ -68,6 +69,7 @@ internal class MainHeartbeat191Scope191(
     internal val smartPlayback191: com.rabie.tv2.domain.playback.SmartPlaybackState191 get() = provide_smartPlayback191()
     internal val sourceRuntime191: com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_sourceRuntime191()
     internal fun addDebug(msg: kotlin.String): kotlin.Unit = actions.addDebug(msg = msg)
+    internal fun checkPrayer191(): kotlin.Unit = actions.checkPrayer191()
     internal fun applySmartQ(): kotlin.Unit = actions.applySmartQ()
     internal fun failoverNext(reason: kotlin.String): kotlin.Unit = actions.failoverNext(reason = reason)
     internal fun isStalkerServer(): kotlin.Boolean = actions.isStalkerServer()
