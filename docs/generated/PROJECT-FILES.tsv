@@ -605,6 +605,7 @@ domain/src/main/kotlin/com/rabie/tv2/domain/sources/CancellablePlaylistDownloade
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/CancellableTextRequestTransport.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/CatalogueReplySource191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/CloudServerCsvParser191.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/FailoverRescueDecision191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/LiveErrorDispatch.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/LiveLinkFlight.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/M3uRemoteDownloadRunner191.kt	domain / sources

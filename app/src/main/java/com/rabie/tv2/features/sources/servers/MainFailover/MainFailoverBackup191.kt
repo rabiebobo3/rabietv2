@@ -22,6 +22,8 @@ import java.io.*;
 import java.util.*;
 import com.rabie.tv2.core.common.ui.*
 import com.rabie.tv2.domain.sources.BackupChannelIdentity191
+import com.rabie.tv2.domain.sources.FailoverRescueDecision191
+import com.rabie.tv2.domain.sources.FailoverRescuePolicy191
 import com.rabie.tv2.domain.sources.PanelRescueChannelIdentity191
 import com.rabie.tv2.domain.sources.RescueChannelIdentityPolicy191
 import com.rabie.tv2.features.main.runtime.*
@@ -95,25 +97,37 @@ internal fun MainFailoverScope191.processRescueSnap116(snapR: com.google.firebas
 
 internal fun MainFailoverScope191.tryBackupForCurrent(): Boolean {
     if(primaryLive151() && !recoverySession191.liveGate151.sent){signalLive151();return true}
-    if (!playbackResources191.channelReady || getT(playbackResources191.currentCh) != "live") return false
-    val name = playbackResources191.currentCh.n ?: return false
-    if (name.isBlank()) return false
-    val key = liveKey136()
-    if (recoverySession191.backupRequestKey136 != key) {
+    val liveChannel = playbackResources191.channelReady && getT(playbackResources191.currentCh) == "live"
+    val name = if (liveChannel) playbackResources191.currentCh.n else null
+    val eligible = liveChannel && !name.isNullOrBlank()
+    val key = if (eligible) liveKey136() else ""
+    val decision = FailoverRescuePolicy191.decide(
+        eligibleLiveChannel = eligible,
+        sameRequest = eligible && recoverySession191.backupRequestKey136 == key,
+        requestBusy = recoverySession191.backupBusy116,
+        nextLinkAvailable = recoverySession191.backupIdx116 < recoverySession191.backupUrls116.size,
+        hasMatchedLinks = recoverySession191.backupUrls116.isNotEmpty()
+    )
+    if (decision.resetRequest) {
         recoverySession191.backupRequestGeneration136++
         recoverySession191.backupRequestKey136 = key
         recoverySession191.backupBusy116 = false
-        recoverySession191.backupName116 = normN116(name)
+        recoverySession191.backupName116 = normN116(name!!)
         recoverySession191.backupIdx116 = 0; recoverySession191.backupUrls116.clear()
         recoverySession191.rescuePlaybackUrl135 = ""; recoverySession191.rescuePlaybackKey135 = ""
     }
-    if (recoverySession191.backupBusy116) return true
-    if (recoverySession191.backupIdx116 < recoverySession191.backupUrls116.size) { playBackupAt116(); return true }
-    if (recoverySession191.backupUrls116.isNotEmpty()) {
-        addDebug("Rescue136: all matched rescue links attempted")
-        recoverySession191.rescuePlaybackUrl135 = ""; recoverySession191.rescuePlaybackKey135 = ""
-        return false
+    when (decision.action) {
+        FailoverRescueDecision191.Action.NOT_APPLICABLE -> return false
+        FailoverRescueDecision191.Action.REQUEST_IN_PROGRESS -> return true
+        FailoverRescueDecision191.Action.PLAY_NEXT -> { playBackupAt116(); return true }
+        FailoverRescueDecision191.Action.EXHAUSTED -> {
+            addDebug("Rescue136: all matched rescue links attempted")
+            recoverySession191.rescuePlaybackUrl135 = ""; recoverySession191.rescuePlaybackKey135 = ""
+            return false
+        }
+        FailoverRescueDecision191.Action.FETCH_LINKS -> Unit
     }
+    val targetName = name!!
     recoverySession191.backupBusy116 = true
     val generation = ++recoverySession191.backupRequestGeneration136
     val done = java.util.concurrent.atomic.AtomicBoolean(false)
@@ -130,7 +144,7 @@ internal fun MainFailoverScope191.tryBackupForCurrent(): Boolean {
         addDebug("Rescue136: panel=" + fromPanel.size + "; legacy=" + fromLegacy.size + "; unique=" + recoverySession191.backupUrls116.size)
         if (recoverySession191.backupUrls116.isNotEmpty()) playBackupAt116()
         else {
-            addDebug("Rescue136: no matching accessible links for " + name)
+            addDebug("Rescue136: no matching accessible links for " + targetName)
             if(primaryLive151() && recoverySession191.liveGate151.sent){recoverySession191.liveGate151.recovered();recoverySession191.liveRetry151=false;val now=android.os.SystemClock.elapsedRealtime();recoverySession191.liveSelectedAt151=now;recoverySession191.liveProgressAt151=now}
             uiTasks191.handler.postDelayed({ if (valid()) reprepareCurrent() }, 2000L)
         }
@@ -146,7 +160,7 @@ internal fun MainFailoverScope191.tryBackupForCurrent(): Boolean {
         remaining--
         if (remaining == 0) finish()
     }
-    addDebug("Rescue136: fetching both rescue sources for " + name)
+    addDebug("Rescue136: fetching both rescue sources for " + targetName)
     val db = com.google.firebase.database.FirebaseDatabase.getInstance()
     db.getReference("rescue/channels").get()
         .addOnSuccessListener { complete(it, true) }
