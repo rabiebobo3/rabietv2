@@ -1,4 +1,4 @@
-package com.rabie.tv2.features.main.runtime
+package com.rabie.tv2.features.sources.runtime
 
 import com.rabie.tv2.features.sources.binding.MainSourceCancellation191Scope191
 

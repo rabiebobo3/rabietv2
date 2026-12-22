@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 scope = (ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/binding/MainSourceCancellation191Scope191.kt').read_text()
-runtime = (ROOT / 'app/src/main/java/com/rabie/tv2/features/main/runtime/MainSourceCancellation191.kt').read_text()
+runtime = (ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/runtime/SourceCancellationComposition191.kt').read_text()
 composition_dir = ROOT / 'app/src/main/java/com/rabie/tv2/di/composition/main'
 composition = '\n'.join(path.read_text() for path in composition_dir.glob('MainScreen*Graph191.kt'))
 

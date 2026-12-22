@@ -109,7 +109,6 @@ app/src/main/java/com/rabie/tv2/features/main/runtime/MainLifecycle191.kt	app / 
 app/src/main/java/com/rabie/tv2/features/main/runtime/MainLiveWatch191.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/runtime/MainPortalComposition191.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/runtime/MainRemote191.kt	app / host-composition / main
-app/src/main/java/com/rabie/tv2/features/main/runtime/MainSourceCancellation191.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/runtime/MainUiTaskBindings191.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/ui/MainAdapterComposition191.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/ui/MainAdapterEvents191.kt	app / host-composition / main
@@ -184,6 +183,7 @@ app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamEpisodePort191.kt
 app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamRequestPort191.kt	app / host-composition / sources
 app/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt	app / host-composition / sources
 app/src/main/java/com/rabie/tv2/features/sources/runtime/SourceActivationComposition191.kt	app / host-composition / sources
+app/src/main/java/com/rabie/tv2/features/sources/runtime/SourceCancellationComposition191.kt	app / host-composition / sources
 app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverBackup191.kt	app / host-composition / sources
 app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt	app / host-composition / sources
 app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverServers191.kt	app / host-composition / sources

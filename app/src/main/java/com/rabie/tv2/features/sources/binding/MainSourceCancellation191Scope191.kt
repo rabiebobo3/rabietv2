@@ -6,7 +6,7 @@ import com.rabie.tv2.features.sources.servers.SourceRequests191
 import com.rabie.tv2.domain.search.SearchSession191
 import com.rabie.tv2.domain.sources.SourceCancellation191
 
-/** Only actions required by MainSourceCancellation191.kt. */
+/** Narrow host capabilities needed by the Sources cancellation composition. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainSourceCancellation191Scope191Actions {
     fun invalidateSourceActivation(): kotlin.Unit

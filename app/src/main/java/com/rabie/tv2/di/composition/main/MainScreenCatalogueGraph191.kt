@@ -1,4 +1,5 @@
 package com.rabie.tv2.di.composition.main
+import com.rabie.tv2.features.sources.runtime.cancelSourceRequests
 
 import com.rabie.tv2.features.search.cleanAllNames
 
