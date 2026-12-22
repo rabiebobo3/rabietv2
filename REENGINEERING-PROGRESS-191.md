@@ -798,5 +798,6 @@ The production Xtream catalogue loader now admits one start per loader instance 
 
 ## Continuation 139 — Source reachability verification moved into Sources
 
-- Moved the live-server verification adapter from Playback recovery into `MainServersScope191`. Both bootstrap/runtime loading and UI lifecycle retries now route through the Sources binding.
+- Moved the live-server verification adapter from Playback recovery into `MainServersScope191`. Bootstrap UI lifecycle retries now route through the Sources binding.
 - Removed navigation and server-verification dependencies plus reload/load callbacks from the player recovery scope; Sources retains the same verification lease, reload flags, catalogue reload and Firebase welcome flow. Added an ownership guard and updated scope inventory.
+- The first CI compile caught one stale `startLiveVerify` action override in the Sources graph after removing it from `MainServersScope191Actions`. Removed that obsolete override; the corrected graph is queued for a new compile/build.

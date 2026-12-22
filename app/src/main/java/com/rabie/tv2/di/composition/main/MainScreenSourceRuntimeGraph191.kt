@@ -113,7 +113,6 @@ internal fun MainScreenComposition191.provideBinding_MainServers(): MainServersS
             override fun saveCurrentPlaybackTime(): kotlin.Unit = binding_MainPlayer.saveCurrentPlaybackTime()
             override fun showLoading(show: kotlin.Boolean): kotlin.Unit = binding_MainUi.showLoading(show = show)
             override fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = binding_MainSourceComposition191.sourceActivationLease(expectedServerId = expectedServerId)
-            override fun startLiveVerify(cacheShown: kotlin.Boolean): kotlin.Unit = binding_MainServers.startLiveVerify(cacheShown = cacheShown)
         }
     )
     }
