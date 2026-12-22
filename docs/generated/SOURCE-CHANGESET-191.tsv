@@ -2455,6 +2455,7 @@ A		tools/verify_catalogue_feature_session191.py	verification-tooling	addition or
 A		tools/verify_catalogue_folder_playback_policy191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_catalogue_mode_policy191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_cloud_server_csv_boundary191.py	verification-tooling	addition or relocation destination; consult grouped commit context
+A		tools/verify_core_presentation_main_isolation191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_dlna_control_domain191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_dlna_discovery_domain191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_dlna_endpoint_domain191.py	verification-tooling	addition or relocation destination; consult grouped commit context
@@ -2556,4 +2557,6 @@ A		tools/verify_xtream_series_info_coordinator191.py	verification-tooling	additi
 A		tools/verify_xtream_workflow_ports191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 D	workflows/build-rabie-admin.yml		other	removal or relocation origin; pair with destination/migration ledger
 D	workflows/build-rabie-tv2.yml		other	removal or relocation origin; pair with destination/migration ledger
-A		tools/verify_core_presentation_main_isolation191.py	verification-tooling	addition or relocation destination; consult grouped commit context
+A		domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveFailoverProbePolicy191.kt	production-code	addition or relocation destination; consult grouped commit context
+A		tests/unit/domain/kotlin/com/rabie/tv2/domain/recovery/LiveFailoverProbePolicy191Test.kt	tests	addition or relocation destination; consult grouped commit context
+A		tools/verify_live_failover_probe_policy191.py	verification-tooling	addition or relocation destination; consult grouped commit context

@@ -586,6 +586,7 @@ domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackStartCoordinator191
 domain/src/main/kotlin/com/rabie/tv2/domain/playback/SmartPlaybackState191.kt	domain / playback
 domain/src/main/kotlin/com/rabie/tv2/domain/playback/SmartQuality191.kt	domain / playback
 domain/src/main/kotlin/com/rabie/tv2/domain/playback/SurfaceCoordinator191.kt	domain / playback
+domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveFailoverProbePolicy191.kt	domain / recovery
 domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveFailureBudget136.kt	domain / recovery
 domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveRecovery151.kt	domain / recovery
 domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveRecoveryWindow191.kt	domain / recovery
