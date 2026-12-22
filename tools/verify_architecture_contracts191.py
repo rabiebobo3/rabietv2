@@ -265,6 +265,12 @@ check("LoginOfflineEntryAccess191" in login_presentation and
       "Login consumes a narrow offline-entry capability; LoginActivity composition binds the implementation to Downloads")
 main_settings_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainSettingsDialogEvents191Scope191.kt")
 main_ui_composition = read("app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiPresentationGraph191.kt")
+guide_prayer_manager = read("app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt")
+check(not any(token in main_settings for token in (
+          "com.rabie.tv2.features.cast.", "com.rabie.tv2.features.downloads.", "com.rabie.tv2.features.sources.")) and
+      "com.rabie.tv2.features.player." not in guide_prayer_manager and
+      "com.rabie.tv2.playback.session." not in guide_prayer_manager,
+      "Main settings and Guide prayer manager must not retain stale sibling-feature imports")
 check("openOfflineLibrary148()" in main_settings and
       "OfflineLibraryActivity148" not in main_settings and
       "fun openOfflineLibrary148()" in main_settings_scope and

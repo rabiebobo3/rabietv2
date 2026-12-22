@@ -15,12 +15,6 @@ import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.storage.*
 import com.rabie.tv2.domain.guide.PrayerTimes191
-import com.rabie.tv2.features.player.player.*
-import com.rabie.tv2.features.player.engine.*
-import com.rabie.tv2.features.player.recovery.*
-import com.rabie.tv2.playback.session.*
-import com.rabie.tv2.features.player.watchdog.*
-import com.rabie.tv2.features.player.commands.*
 // ═══════ 🕌 مدير المواقيت: حساب فلكي محلي (بلا إنترنت) + أذان + موقع ═══════
 object PrayerManager {
     val NAMES = arrayOf("الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء")
