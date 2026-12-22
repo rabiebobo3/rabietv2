@@ -1558,7 +1558,6 @@ A		data/src/main/java/com/rabie/tv2/data/storage/JsonStringListCodec.kt	producti
 A		data/src/main/java/com/rabie/tv2/data/storage/PreferencesTextStore.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/portal/DiskCatalogueSnapshotStore.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/portal/LegacyVodSeriesDecoder.kt	production-code	addition or relocation destination; consult grouped commit context
-A		data/src/main/java/com/rabie/tv2/portal/MediaRequestPolicy.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/portal/NativeSeriesDecoder.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/portal/PortalCatalogueContract.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/portal/PortalCatalogueCoordinator.kt	production-code	addition or relocation destination; consult grouped commit context
@@ -2024,6 +2023,7 @@ A		domain/src/main/kotlin/com/rabie/tv2/domain/sources/XtreamLoginCoordinator191
 A		domain/src/main/kotlin/com/rabie/tv2/domain/sources/XtreamSessionState191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/storage/TextStore.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/updates/UpdatePolicy191.kt	production-code	addition or relocation destination; consult grouped commit context
+A		domain/src/main/kotlin/com/rabie/tv2/portal/MediaRequestPolicy.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/portal/PlaybackContract.kt	production-code	addition or relocation destination; consult grouped commit context
 A		feature/cast/README.md	other	addition or relocation destination; consult grouped commit context
 A		feature/cast/build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
@@ -2573,3 +2573,4 @@ A		tools/verify_xtream_series_info_coordinator191.py	verification-tooling	additi
 A		tools/verify_xtream_workflow_ports191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 D	workflows/build-rabie-admin.yml		other	removal or relocation origin; pair with destination/migration ledger
 D	workflows/build-rabie-tv2.yml		other	removal or relocation origin; pair with destination/migration ledger
+A		tests/unit/domain/kotlin/com/rabie/tv2/portal/MediaRequestPolicyTest.kt	tests	addition or relocation destination; consult grouped commit context

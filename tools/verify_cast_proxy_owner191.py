@@ -23,4 +23,5 @@ if 'sessionOwner191.cancelIfCurrent(ticket)' not in service:
 start = service[service.index('override fun onStartCommand'):service.index('private fun finishReady')]
 if start.index('if (!sessionOwner191.isCurrent(id))') > start.index('relay?.close()'):
     raise SystemExit('A stale service intent can close the replacement relay')
-print('CAST_PROXY_OWNER191_PASS: generation, callback and retiring-service ownership wired')
+assert 'import com.rabie.tv2.features.dlna' not in service, 'Cast proxy implementation must not import or control the DLNA service'
+print('CAST_PROXY_OWNER191_PASS: generation, callback and retiring-service ownership wired; no DLNA service dependency')
