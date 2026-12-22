@@ -52,7 +52,7 @@ internal fun MainStalkerCatalogueScope191.fetchStalkerLive(basePath: String, onC
                 response, basePath, genres = { catalogueStore191.stalkerGenres },
                 resolveUrl = { cmd, base, id -> extractStalkerUrl(cmd, base, id) },
                 nextOrder = { catalogueStore191.database.size },
-                allow = { ch -> current() && !(navigationState191.isKidsMode && isAdultContent(ch)) },
+                allow = { ch -> current() && !(sourceCatalogueAccess191.isKidsMode && isAdultContent(ch)) },
                 emit = { ch -> if (current()) {
                     synchronized(catalogueStore191.database) { if (current()) catalogueStore191.database.add(ch) }
                     synchronized(catalogueStore191.live) {
@@ -108,7 +108,7 @@ private fun MainStalkerCatalogueScope191.loadStalkerCategories191(
     )
 }
 
-internal fun MainStalkerCatalogueScope191.loadStalkerMoviesInCategory(categoryId: String, categoryName: String) { if (stalkerSessionState.token == null || stalkerSessionState.token.isEmpty()) { Toast.makeText(this,       "\ud83d\udd04 \u062c\u0627\u0631\u064a \u062a\u062c\u062f\u064a\u062f \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0628\u0627\u0644\u0633\u064a\u0631\u0641\u0631..."      , Toast.LENGTH_SHORT).show(); navigationState191.forceReload = true; loadData(); return; }; stalkerScreen191.movies.reset191(); startCatLoading(      "\ud83c\udfac \u062c\u0627\u0631\u064a \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0623\u0641\u0644\u0627\u0645..."      ); pumpStalkerMovies(categoryId, categoryName); }
+internal fun MainStalkerCatalogueScope191.loadStalkerMoviesInCategory(categoryId: String, categoryName: String) { if (stalkerSessionState.token == null || stalkerSessionState.token.isEmpty()) { Toast.makeText(this,       "\ud83d\udd04 \u062c\u0627\u0631\u064a \u062a\u062c\u062f\u064a\u062f \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0628\u0627\u0644\u0633\u064a\u0631\u0641\u0631..."      , Toast.LENGTH_SHORT).show(); sourceCatalogueAccess191.forceReload = true; loadData(); return; }; stalkerScreen191.movies.reset191(); startCatLoading(      "\ud83c\udfac \u062c\u0627\u0631\u064a \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0623\u0641\u0644\u0627\u0645..."      ); pumpStalkerMovies(categoryId, categoryName); }
 
 internal fun MainStalkerCatalogueScope191.pumpStalkerMovies(categoryId: String, categoryName: String) =
     legacyCategoryPages191(true, categoryId, categoryName).pump()
@@ -119,7 +119,7 @@ internal fun MainStalkerCatalogueScope191.maybeFinishStalkerMovies(categoryId: S
 internal fun MainStalkerCatalogueScope191.loadStalkerMoviesPage(categoryId: String, categoryName: String, page: Int) =
     loadStalkerCategoryPage191(true, categoryId, categoryName, page)
 
-internal fun MainStalkerCatalogueScope191.loadStalkerSeriesInCategory(categoryId: String, categoryName: String) { if (stalkerSessionState.token == null || stalkerSessionState.token.isEmpty()) { Toast.makeText(this,       "\ud83d\udd04 \u062c\u0627\u0631\u064a \u062a\u062c\u062f\u064a\u062f \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0628\u0627\u0644\u0633\u064a\u0631\u0641\u0631..."      , Toast.LENGTH_SHORT).show(); navigationState191.forceReload = true; loadData(); return; }; stalkerScreen191.series.reset191(); startCatLoading(      "\ud83d\udcfa \u062c\u0627\u0631\u064a \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0633\u0644\u0633\u0644\u0627\u062a..."      ); pumpStalkerSeries(categoryId, categoryName); }
+internal fun MainStalkerCatalogueScope191.loadStalkerSeriesInCategory(categoryId: String, categoryName: String) { if (stalkerSessionState.token == null || stalkerSessionState.token.isEmpty()) { Toast.makeText(this,       "\ud83d\udd04 \u062c\u0627\u0631\u064a \u062a\u062c\u062f\u064a\u062f \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0628\u0627\u0644\u0633\u064a\u0631\u0641\u0631..."      , Toast.LENGTH_SHORT).show(); sourceCatalogueAccess191.forceReload = true; loadData(); return; }; stalkerScreen191.series.reset191(); startCatLoading(      "\ud83d\udcfa \u062c\u0627\u0631\u064a \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0633\u0644\u0633\u0644\u0627\u062a..."      ); pumpStalkerSeries(categoryId, categoryName); }
 
 internal fun MainStalkerCatalogueScope191.pumpStalkerSeries(categoryId: String, categoryName: String) =
     legacyCategoryPages191(false, categoryId, categoryName).pump()
@@ -154,7 +154,7 @@ private fun MainStalkerCatalogueScope191.loadStalkerCategoryPage191(
             stalkerDataPort191().accept191(
                 entry, database = { catalogueStore191.database },
                 groups = { if (movies) catalogueStore191.movie else catalogueStore191.series },
-                allow = { candidate -> !(navigationState191.isKidsMode && isAdultContent(candidate)) }
+                allow = { candidate -> !(sourceCatalogueAccess191.isKidsMode && isAdultContent(candidate)) }
             )
         },
         progress = { bumpCatLoading() },

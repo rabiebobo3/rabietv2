@@ -109,8 +109,8 @@ internal fun MainStalkerSessionScope191.fetchStalkerContent(basePath: String, ma
     val port = object : com.rabie.tv2.domain.sources.StalkerContentCoordinator.Port {
         override val silent: Boolean get() = sourceRuntime191.failover.silent
         override var loaded: Boolean
-            get() = navigationState191.loadedThisSession
-            set(value) { navigationState191.loadedThisSession = value }
+            get() = sourceCatalogueAccess191.loadedThisSession
+            set(value) { sourceCatalogueAccess191.loadedThisSession = value }
         override fun setPending(count: Int) { stalkerSessionState.pendingContent.set(count) }
         override fun decrementPending(): Int = stalkerSessionState.pendingContent.decrementAndGet()
         override fun genres(base: String, done: () -> Unit) { fetchStalkerGenres(base, Runnable { done() }, current) }
@@ -182,9 +182,9 @@ internal fun MainStalkerSessionScope191.finishStalkerReconnect() {
         movies = { done -> if (current()) loadStalkerMovieCategories(stalkerSessionState.basePath, Runnable { if (current()) done() }, current) },
         series = { done -> if (current()) loadStalkerSeriesCategories(stalkerSessionState.basePath, Runnable { if (current()) done() }, current) },
         publish = { runOnUiThread { if (!current()) return@runOnUiThread; com.rabie.tv2.domain.sources.StalkerReconnectTopUp.publishTopUp191(
-            mode = { catalogueScreenState.mode }, listReady = { screenViews191.ready_rvG }, adapterReady = { screenViews191.lists.groupReady },
-            empty = { screenViews191.lists.groupAdapter.groups.isEmpty() }, markRebuild = { navigationState191.rebuildPending = true },
-            setMode = { setMode(catalogueScreenState.mode) }, save = { saveSmartCache() }
+            mode = { sourceCatalogueAccess191.mode }, listReady = { screenViews191.ready_rvG }, adapterReady = { screenViews191.lists.groupReady },
+            empty = { screenViews191.lists.groupAdapter.groups.isEmpty() }, markRebuild = { sourceCatalogueAccess191.rebuildPending = true },
+            setMode = { setMode(sourceCatalogueAccess191.mode) }, save = { saveSmartCache() }
         ) } }
     )
 }
@@ -207,7 +207,7 @@ stalkerSessionState.bootstrap191(
      uiTasks191.handler.postDelayed({ ->  if (current()) fetchStalkerMacPortal(portalUrl) }, 2000);
      }) },
     loading = { showLoading(true) },
-    clearDebug = { navigationState191.debugLog.setLength(0);
+    clearDebug = { sourceCatalogueAccess191.debugLog.setLength(0);
      Unit },
     prepare = { com.rabie.tv2.domain.sources.StalkerPortalEndpoint.prepare(portalUrl, ::parseStalkerAddress191) },
     invalid = { e -> runOnUiThread({ ->  if (!current()) return@runOnUiThread; showLoading(false);

@@ -52,11 +52,11 @@ internal fun MainPlayerScope191.formatTime(ms: Long): String { var s: Long = (ms
 
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
-internal fun MainPlayerScope191.playNext() { var i: Int = catalogueScreenState.items.indexOf(playbackResources191.currentCh); if (i != -1 && i < catalogueScreenState.items.size - 1) playChannel(catalogueScreenState.items.get(i + 1), i + 1, true); }
+internal fun MainPlayerScope191.playNext() { var i: Int = playbackCatalogueAccess191.items.indexOf(playbackResources191.currentCh); if (i != -1 && i < playbackCatalogueAccess191.items.size - 1) playChannel(playbackCatalogueAccess191.items.get(i + 1), i + 1, true); }
 
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
-internal fun MainPlayerScope191.playPrev() { var i: Int = catalogueScreenState.items.indexOf(playbackResources191.currentCh); if (i > 0) playChannel(catalogueScreenState.items.get(i - 1), i - 1, true); }
+internal fun MainPlayerScope191.playPrev() { var i: Int = playbackCatalogueAccess191.items.indexOf(playbackResources191.currentCh); if (i > 0) playChannel(playbackCatalogueAccess191.items.get(i - 1), i - 1, true); }
 
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])

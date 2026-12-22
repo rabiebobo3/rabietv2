@@ -57,7 +57,7 @@ internal fun MainXtreamScope191.fetchXtreamData(serverUrl: String, username: Str
                 }
             }
             override fun showLoading() = showLoading(true)
-            override fun clearDebug() { navigationState191.debugLog.setLength(0) }
+            override fun clearDebug() { sourceCatalogueAccess191.debugLog.setLength(0) }
             override fun configure() = configureXtream(serverUrl, username, password)
             override fun credentialsReady() = xtreamSessionState191.xtreamHost.isNotEmpty() &&
                 xtreamSessionState191.xtreamUsername.isNotEmpty() && xtreamSessionState191.xtreamPassword.isNotEmpty()
@@ -103,13 +103,13 @@ internal fun MainXtreamScope191.loadAllXtreamContent() {
         override fun categories(kind: String, response: String?) {
             xtreamCataloguePort191().categoryResponse(
                 kind, response, xtreamSessionState191, catalogueStore191,
-                catalogueReplySource191, { !navigationState191.isKidsMode || !isAdultContent(it) }
+                catalogueReplySource191, { !sourceCatalogueAccess191.isKidsMode || !isAdultContent(it) }
             )
         }
         override fun entries(kind: String, response: String?) {
             xtreamCataloguePort191().entryResponse(
                 kind, response, xtreamSessionState191, catalogueStore191,
-                catalogueReplySource191, { !navigationState191.isKidsMode || !isAdultContent(it) }
+                catalogueReplySource191, { !sourceCatalogueAccess191.isKidsMode || !isAdultContent(it) }
             )
         }
         override fun ready(kind: String) {
@@ -122,7 +122,7 @@ internal fun MainXtreamScope191.loadAllXtreamContent() {
                         synchronized(catalogueStore191.live) { for (items in catalogueSnapshot136(catalogueStore191.live).values) count += items.size }
                         showLoading(false)
                         try { saveSmartCache() } catch (_: Exception) {}
-                        navigationState191.loadedThisSession = count > 0
+                        sourceCatalogueAccess191.loadedThisSession = count > 0
                         serverVerification191.verified = count > 0; serverVerification191.lastAttemptAt = System.currentTimeMillis()
                         if (catalogueRefreshState191.active) finishRefresh151(count > 0) else setModeAfterLoad()
                     } catch (_: Exception) {}
@@ -132,7 +132,7 @@ internal fun MainXtreamScope191.loadAllXtreamContent() {
                 },
                 save = { saveSmartCache() },
                 scheduleRender = { completed ->
-                    runOnUiThread { try { if (isCurrent() && catalogueScreenState.mode == completed) renderGallery(catalogueScreenState.parentId) } catch (_: Exception) {} }
+                    runOnUiThread { try { if (isCurrent() && sourceCatalogueAccess191.mode == completed) renderGallery(sourceCatalogueAccess191.parentId) } catch (_: Exception) {} }
                 }
             )
         }
@@ -164,7 +164,7 @@ internal fun MainXtreamScope191.fetchXtreamSeriesInfo(apiBase: String, username:
                     seasonFolderId = { key -> findOrCreateXtreamSeasonFolder(
                         seriesId, parentId, genreName, coverImage, key, "الموسم " + key).id },
                     exists = { findChById(it) != null }, nextOrder = { catalogueStore191.database.size },
-                    allow = { !navigationState191.isKidsMode || !isAdultContent(it) },
+                    allow = { !sourceCatalogueAccess191.isKidsMode || !isAdultContent(it) },
                     emit = { channel -> synchronized(catalogueStore191.database) { catalogueStore191.database.add(channel) } }
                 )
             }
@@ -172,7 +172,7 @@ internal fun MainXtreamScope191.fetchXtreamSeriesInfo(apiBase: String, username:
                 runOnUiThread {
                     if (!current()) return@runOnUiThread
                     showLoading(false)
-                    if (catalogueScreenState.mode.equals("series")) renderGallery(catalogueScreenState.parentId)
+                    if (sourceCatalogueAccess191.mode.equals("series")) renderGallery(sourceCatalogueAccess191.parentId)
                 }
             }
             override fun failed(error: String?) {

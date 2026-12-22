@@ -14,7 +14,6 @@ import com.rabie.tv2.domain.sources.StalkerSessionState191
 import com.rabie.tv2.features.favorites.*
 import com.rabie.tv2.features.player.player.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
-import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
 import com.rabie.tv2.features.player.engine.*
 import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.playback.session.*
@@ -43,7 +42,7 @@ internal interface MainNovaScope191Actions {
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal class MainNovaScope191(
     host: AndroidScreenHost191,
-    private val provide_navigationState191: () -> com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191,
+    private val provide_playbackCatalogueAccess191: () -> PlaybackCatalogueAccess191,
     private val provide_novaSession191: () -> com.rabie.tv2.playback.session.MainNovaSession191,
     private val provide_playbackResources191: () -> com.rabie.tv2.playback.session.MainPlaybackResources191,
     private val provide_screenViews191: () -> com.rabie.tv2.presentation.screen.MainViewBindings191,
@@ -52,7 +51,7 @@ internal class MainNovaScope191(
     private val provide_uiTasks191: () -> com.rabie.tv2.core.common.ui.tasks.MainUiTasks191,
     private val actions: MainNovaScope191Actions
 ) : AndroidBindingContext191(host) {
-    internal val navigationState191: com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191 get() = provide_navigationState191()
+    internal val playbackCatalogueAccess191: PlaybackCatalogueAccess191 get() = provide_playbackCatalogueAccess191()
     internal val novaSession191: com.rabie.tv2.playback.session.MainNovaSession191 get() = provide_novaSession191()
     internal val playbackResources191: com.rabie.tv2.playback.session.MainPlaybackResources191 get() = provide_playbackResources191()
     internal val screenViews191: com.rabie.tv2.presentation.screen.MainViewBindings191 get() = provide_screenViews191()

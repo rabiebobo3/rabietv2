@@ -11,7 +11,7 @@ checks = {
     'episode production path delegates to Domain': 'StalkerRequestCandidates(Uri::encode).episodes(' in s,
     'legacy candidate fallback order remains tested': test.exists() and all(x in test.read_text() for x in ('treeCandidatesPreserveTypeAndParameterOrder', 'episodesWithSeasonKeepSeasonCandidateLast', 'selectedPortalEndpointIsNotTreatedAsDirectory')),
     'series response processing remains in existing data adapter': 'stalkerDataPort191().loadSeriesTree(' in s and 'stalkerDataPort191().loadEpisodeCandidates(' in s,
-    'season identity and kids policy remain adapter-owned': 'isSameMacPortalSeason' in s and 'navigationState191.isKidsMode' in s,
+    'season identity and kids policy remain adapter-owned': 'isSameMacPortalSeason' in s and 'sourceCatalogueAccess191.isKidsMode' in s,
 }
 for name, ok in checks.items(): print(('PASS' if ok else 'FAIL') + ': ' + name)
 raise SystemExit(0 if all(checks.values()) else 1)

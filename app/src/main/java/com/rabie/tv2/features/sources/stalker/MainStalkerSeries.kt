@@ -48,7 +48,7 @@ internal fun MainStalkerSeriesScope191.tryStalkerSeriesUrl(urls: MutableList<Str
         onLoaded = { runOnUiThread {
             if (!current()) return@runOnUiThread
             showLoading(false)
-            if (catalogueScreenState.mode.equals("series")) renderGallery(catalogueScreenState.parentId)
+            if (sourceCatalogueAccess191.mode.equals("series")) renderGallery(sourceCatalogueAccess191.parentId)
         } },
         onExhausted = { runOnUiThread {
             if (!current()) return@runOnUiThread
@@ -96,7 +96,7 @@ internal fun MainStalkerSeriesScope191.createStalkerEpisode(item: StalkerPayload
         item, seriesId, parentFolderId, genre, cover, seasonId, index,
         exists = { findChById(it) != null },
         nextOrder = { catalogueStore191.database.size },
-        allow = { !navigationState191.isKidsMode || !isAdultContent(it) },
+        allow = { !sourceCatalogueAccess191.isKidsMode || !isAdultContent(it) },
         emit = { channel -> synchronized(catalogueStore191.database) { catalogueStore191.database.add(channel) } }
     )
 
@@ -115,7 +115,7 @@ internal fun MainStalkerSeriesScope191.fetchStalkerEpisodesRequest(urls: Mutable
                 sameSeason = { wanted, id, sid, number -> isSameMacPortalSeason(wanted, id, sid, number) },
                 exists = { id -> findChById(id) != null },
                 createEntry = { Ch() },
-                allow = { episode -> !(navigationState191.isKidsMode && isAdultContent(episode)) },
+                allow = { episode -> !(sourceCatalogueAccess191.isKidsMode && isAdultContent(episode)) },
                 emit = { episode -> synchronized(catalogueStore191.database) { episode.order = catalogueStore191.database.size; catalogueStore191.database.add(episode) } }
             );
             val checkEpisodes = getEpisodesForParent(parentFolderId)

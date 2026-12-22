@@ -112,7 +112,7 @@ com.rabie.tv2.domain.failover.FailoverActivationCoordinator(
             catalogueStore191.stalkerGenres.clear(); catalogueStore191.stalkerMovieCategories.clear(); catalogueStore191.stalkerSeriesCategories.clear()
         }
         override fun freshLoad() {
-            navigationState191.forceReload = true; navigationState191.loadedThisSession = false; playbackResources191.skipSmartCacheOnce = true
+            sourceCatalogueAccess191.forceReload = true; sourceCatalogueAccess191.loadedThisSession = false; playbackResources191.skipSmartCacheOnce = true
         }
         override fun restoreTargetUrl(target: Server) {
             if ((target.url == null || target.url!!.trim().isEmpty()) && target.mac != null && !target.mac!!.trim().isEmpty()) {

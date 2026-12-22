@@ -135,7 +135,7 @@ internal fun MainScreenComposition191.provideBinding_MainSourceComposition191():
 internal fun MainScreenComposition191.provideBinding_MainFailover(): MainFailoverScope191 = bindings.get("MainFailover") { MainFailoverScope191(host,
         { catalogueRefreshState191 },
         { catalogueStore191 },
-        { navigationState191 },
+        { sourceCatalogueAccess191 },
         { novaSession191 },
         { playbackResources191 },
         { playbackCommands191 },

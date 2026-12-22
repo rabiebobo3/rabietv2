@@ -13,7 +13,6 @@ import com.rabie.tv2.domain.playback.SmartPlaybackState191
 import com.rabie.tv2.domain.sources.CancellablePlaylistDownloader191
 import com.rabie.tv2.domain.sources.SourceLoadCoordinator191
 import com.rabie.tv2.domain.sources.SourceRuntime191
-import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
 
 /** Only actions required by MainM3u.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
@@ -33,7 +32,7 @@ internal class MainM3uScope191(
     private val provide_playlistDownloader191: () -> com.rabie.tv2.domain.sources.CancellablePlaylistDownloader191,
     private val provide_catalogueRefreshState191: () -> com.rabie.tv2.domain.catalogue.CatalogueRefreshState191,
     private val provide_catalogueStore191: () -> com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord>,
-    private val provide_navigationState191: () -> com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191,
+    private val provide_sourceCatalogueAccess191: () -> SourceCatalogueAccess191,
     private val provide_smartPlayback191: () -> com.rabie.tv2.domain.playback.SmartPlaybackState191,
     private val provide_sourceRequests191: () -> com.rabie.tv2.features.sources.servers.SourceRequests191,
     private val provide_sourceRuntime191: () -> com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord>,
@@ -42,7 +41,7 @@ internal class MainM3uScope191(
     internal fun createPlaylistDownloader191(): com.rabie.tv2.domain.sources.CancellablePlaylistDownloader191 = provide_playlistDownloader191()
     internal val catalogueRefreshState191: com.rabie.tv2.domain.catalogue.CatalogueRefreshState191 get() = provide_catalogueRefreshState191()
     internal val catalogueStore191: com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueStore191()
-    internal val navigationState191: com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191 get() = provide_navigationState191()
+    internal val sourceCatalogueAccess191: SourceCatalogueAccess191 get() = provide_sourceCatalogueAccess191()
     internal val smartPlayback191: com.rabie.tv2.domain.playback.SmartPlaybackState191 get() = provide_smartPlayback191()
     internal val sourceRequests191: com.rabie.tv2.features.sources.servers.SourceRequests191 get() = provide_sourceRequests191()
     internal val sourceRuntime191: com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_sourceRuntime191()

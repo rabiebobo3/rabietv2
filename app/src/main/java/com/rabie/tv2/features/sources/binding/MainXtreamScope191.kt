@@ -15,8 +15,6 @@ import com.rabie.tv2.domain.sources.ServerVerification191
 import com.rabie.tv2.domain.sources.SourceRuntime191
 import com.rabie.tv2.domain.sources.XtreamSessionState191
 import com.rabie.tv2.features.sources.servers.MainFailover.*
-import com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState
-import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
 
 /** Only actions required by MainXtream.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
@@ -42,9 +40,8 @@ internal class MainXtreamScope191(
     host: AndroidScreenHost191,
     private val provide_catalogueReplySource191: () -> com.rabie.tv2.domain.sources.CatalogueReplySource191,
     private val provide_catalogueRefreshState191: () -> com.rabie.tv2.domain.catalogue.CatalogueRefreshState191,
-    private val provide_catalogueScreenState: () -> com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_catalogueStore191: () -> com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord>,
-    private val provide_navigationState191: () -> com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191,
+    private val provide_sourceCatalogueAccess191: () -> SourceCatalogueAccess191,
     private val provide_playbackResources191: () -> com.rabie.tv2.playback.session.PlaybackResourcesAccess191,
     private val provide_serverVerification191: () -> com.rabie.tv2.domain.sources.ServerVerification191,
     private val provide_sourceRequests191: () -> com.rabie.tv2.features.sources.servers.SourceRequests191,
@@ -54,9 +51,8 @@ internal class MainXtreamScope191(
 ) : AndroidBindingContext191(host) {
     internal val catalogueReplySource191: com.rabie.tv2.domain.sources.CatalogueReplySource191 get() = provide_catalogueReplySource191()
     internal val catalogueRefreshState191: com.rabie.tv2.domain.catalogue.CatalogueRefreshState191 get() = provide_catalogueRefreshState191()
-    internal val catalogueScreenState: com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueScreenState()
     internal val catalogueStore191: com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueStore191()
-    internal val navigationState191: com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191 get() = provide_navigationState191()
+    internal val sourceCatalogueAccess191: SourceCatalogueAccess191 get() = provide_sourceCatalogueAccess191()
     internal val playbackResources191: com.rabie.tv2.playback.session.PlaybackResourcesAccess191 get() = provide_playbackResources191()
     internal val serverVerification191: com.rabie.tv2.domain.sources.ServerVerification191 get() = provide_serverVerification191()
     internal val sourceRequests191: com.rabie.tv2.features.sources.servers.SourceRequests191 get() = provide_sourceRequests191()

@@ -26,8 +26,8 @@ def main() -> None:
             and "ServerVerification191" not in player_scope,
             "Playback recovery no longer owns source reachability verification")
     require("serverVerification191.start(" in source
-            and "navigationState191.forceReload = true" in source
-            and "navigationState191.loadedThisSession = false" in source
+            and "sourceCatalogueAccess191.forceReload = true" in source
+            and "sourceCatalogueAccess191.loadedThisSession = false" in source
             and "loadData()" in source
             and "maybeShowFirebaseWelcome()" in source,
             "Sources preserves verification completion behavior and reload state")

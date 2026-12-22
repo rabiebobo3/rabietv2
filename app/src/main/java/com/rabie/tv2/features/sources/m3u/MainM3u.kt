@@ -34,7 +34,7 @@ internal fun MainM3uScope191.getM3UAttr(line: String, key: String): String =
 private fun MainM3uScope191.m3uCatalogueAssembler191() =
     com.rabie.tv2.domain.catalogue.M3uCatalogueAssembler191(
         catalogueStore191,
-        { navigationState191.isKidsMode },
+        { sourceCatalogueAccess191.isKidsMode },
         { item -> isAdultContent(item) }
     )
 
@@ -58,7 +58,7 @@ internal fun MainM3uScope191.readLocalM3U(uri: Uri) {
     ).import()
     when (result) {
         is com.rabie.tv2.domain.catalogue.M3uLocalImportResult191.Imported -> {
-            navigationState191.loadedThisSession = true
+            sourceCatalogueAccess191.loadedThisSession = true
             if (catalogueRefreshState191.active) finishRefresh151(result.recordsInCatalogue > 0)
             else setModeAfterLoad()
         }
@@ -90,7 +90,7 @@ internal fun MainM3uScope191.fetchM3U(url: String) {
             try {
                 if (ownsResult) {
                     file.bufferedReader(Charsets.UTF_8).use { parseReader135(it) }
-                    navigationState191.loadedThisSession = true; smartPlayback191.m3uRetries = 0
+                    sourceCatalogueAccess191.loadedThisSession = true; smartPlayback191.m3uRetries = 0
                     if (catalogueRefreshState191.active) finishRefresh151(catalogueStore191.database.isNotEmpty()) else setModeAfterLoad()
                 }
             } finally {

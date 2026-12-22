@@ -38,7 +38,7 @@ import com.rabie.tv2.features.sources.xtream.*
 internal fun MainPlayerScope191.fetchShortEpg(c: Ch) {
 try {
 if (c == null || c.streamId == null || c.streamId.isEmpty()) return;
-if (navigationState191.epgNowCache.containsKey(c.id)) return;
+if (playbackCatalogueAccess191.epgNowCache.containsKey(c.id)) return;
 var params: MutableMap<String, String> = HashMap()
 params.put(      "stream_id"      , c.streamId);
 fetchXtreamApi(      "get_short_epg"      , params, object : XtreamCallback191 {
@@ -50,12 +50,12 @@ var next =   ""
 if (arr!!.length() > 0) now = decB64(arr!!.getJSONObject(0).optString(      "title"      ,       ""      ));
 if (arr!!.length() > 1) next = decB64(arr!!.getJSONObject(1).optString(      "title"      ,       ""      ));
 if (!now.isEmpty()) {
-navigationState191.epgNowCache.put(c.id, now);
+playbackCatalogueAccess191.epgNowCache.put(c.id, now);
 var fNow: String = now
 var fNext = next
 runOnUiThread({ ->
 try {
-if (playbackResources191.channelReady && c.id != null && c.id.equals(playbackResources191.currentCh.id) && screenViews191.ready_tDesc && catalogueScreenState.mode.equals(      "live"      )) screenViews191.tDesc.setText(c.g +       " • "       + fNow);
+if (playbackResources191.channelReady && c.id != null && c.id.equals(playbackResources191.currentCh.id) && screenViews191.ready_tDesc && playbackCatalogueAccess191.mode.equals(      "live"      )) screenViews191.tDesc.setText(c.g +       " • "       + fNow);
 Toast.makeText(this@fetchShortEpg,       "📺 الآن: "       + fNow + ((if (fNext.isEmpty())     ""     else     "\n⏭ التالي: "       + fNext)), Toast.LENGTH_LONG).show();
 } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
 });

@@ -76,7 +76,7 @@ import com.rabie.tv2.features.player.commands.*
  * Each binding keeps the exact wiring and stays one instance per screen via BindingCache191.
  */
 internal fun MainScreenComposition191.provideBinding_MainNova(): MainNovaScope191 = bindings.get("MainNova") { MainNovaScope191(host,
-        { navigationState191 },
+        { playbackCatalogueAccess191 },
         { novaSession191 },
         { playbackResources191 },
         { screenViews191 },
@@ -101,9 +101,8 @@ internal fun MainScreenComposition191.provideBinding_MainNova(): MainNovaScope19
     )
     }
 internal fun MainScreenComposition191.provideBinding_MainPlayer(): MainPlayerScope191 = bindings.get("MainPlayer") { MainPlayerScope191(host,
-        { catalogueScreenState },
         { freezeGuard191 },
-        { navigationState191 },
+        { playbackCatalogueAccess191 },
         { novaLinkFlight9 },
         { novaSession191 },
         { playbackLinkCache191 },
@@ -241,7 +240,7 @@ internal fun MainScreenComposition191.provideBinding_NovaSourceAdapter191(): Nov
     )
     }
 internal fun MainScreenComposition191.provideBinding_PlaybackStartAdapter191(): PlaybackStartAdapter191Scope191 = bindings.get("PlaybackStartAdapter191") { PlaybackStartAdapter191Scope191(host,
-        { navigationState191 },
+        { playbackCatalogueAccess191 },
         { novaSession191 },
         { playbackResources191 },
         { playbackCommands191 },

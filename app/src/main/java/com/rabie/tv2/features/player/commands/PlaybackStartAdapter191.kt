@@ -30,7 +30,7 @@ internal fun PlaybackStartAdapter191Scope191.createPlaybackStart191(): PlaybackS
     })
     var commandTicket: PlaybackCommandOwner191.Ticket? = null
     return PlaybackStartCoordinator191(object : PlaybackStartCoordinator191.Port<ChannelRecord> {
-        override fun assign(channel: ChannelRecord) { commandTicket = engine.select(channel.id); screen.playbackResources191.currentCh = channel; screen.navigationState191.sideExpandId = null; screen.playbackResources191.lastPlayedChannelId = channel.id }
+        override fun assign(channel: ChannelRecord) { commandTicket = engine.select(channel.id); screen.playbackResources191.currentCh = channel; screen.playbackCatalogueAccess191.sideExpandId = null; screen.playbackResources191.lastPlayedChannelId = channel.id }
         override fun resetNova() { with(screen) { novaSession191.novaOn9 = false; novaStopGuard9(); novaSession191.oldFailN9 = 0; novaSession191.oldReportShown9 = false; novaSession191.oldLastErr9 = "" } }
         override fun inspectOrigin(channel: ChannelRecord) {
             try { android.net.Uri.parse(channel.u).host } catch (e: Exception) { error(e) }

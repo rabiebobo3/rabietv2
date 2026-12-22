@@ -26,9 +26,9 @@ internal fun SourceLoadAdapter191Scope191.createSourceLoader191(): SourceLoadCoo
     )
     return SourceLoadCoordinator191(object : SourceLoadCoordinator191.Port {
         override var forceReload: Boolean
-            get() = screen.navigationState191.forceReload
-            set(value) { screen.navigationState191.forceReload = value }
-        override val loadedThisSession get() = screen.navigationState191.loadedThisSession
+            get() = screen.sourceCatalogueAccess191.forceReload
+            set(value) { screen.sourceCatalogueAccess191.forceReload = value }
+        override val loadedThisSession get() = screen.sourceCatalogueAccess191.loadedThisSession
         override val activeServerId get() = screen.sourceRuntime191.activeServerId
         override fun servers(): List<ServerRecord> = screen.getServersList()
         override fun kind(server: ServerRecord): SourceLoadCoordinator191.Kind = when (server.type) {

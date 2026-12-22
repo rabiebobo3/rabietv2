@@ -7,6 +7,7 @@ ADAPTER = ROOT / 'data/src/main/java/com/rabie/tv2/data/repositories/settings/Sh
 ACCESS = ROOT / 'feature/settings/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt'
 BOOTSTRAP = ROOT / 'app/src/main/java/com/rabie/tv2/features/main/runtime/MainBootstrap191.kt'
 EVENTS = ROOT / 'app/src/main/java/com/rabie/tv2/features/main/ui/MainSettingsDialogEvents191.kt'
+SETTINGS_COMPOSITION = ROOT / 'app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiPresentationGraph191.kt'
 LIBRARY = ROOT / 'app/src/main/java/com/rabie/tv2/features/downloads/ui/OfflineLibraryPresentation191.kt'
 PLAYER = ROOT / 'app/src/main/java/com/rabie/tv2/features/downloads/ui/OfflinePlayerPresentation191.kt'
 DOMAIN_TEST = ROOT / 'tests/unit/domain/kotlin/com/rabie/tv2/domain/settings/SettingsFeatureSession191Test.kt'
@@ -16,7 +17,7 @@ def read(path):
     return path.read_text() if path.exists() else ''
 
 domain, adapter, access = read(DOMAIN), read(ADAPTER), read(ACCESS)
-bootstrap, events, library, player = map(read, (BOOTSTRAP, EVENTS, LIBRARY, PLAYER))
+bootstrap, events, library, player, settings_composition = map(read, (BOOTSTRAP, EVENTS, LIBRARY, PLAYER, SETTINGS_COMPOSITION))
 checks = {
     'Settings is a real included Gradle feature module with executable owner and focused test': 'feature:settings' in read(ROOT/'settings.gradle') and (ROOT/'feature/settings/build.gradle').is_file() and (ROOT/'feature/settings/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt').is_file() and (ROOT/'tests/unit/features/settings/kotlin/com/rabie/tv2/core/settings/SettingsFeatureAccess191Test.kt').is_file() and 'tests/unit/features/settings/kotlin' in read(ROOT/'feature/settings/build.gradle') and "api project(':domain')" in read(ROOT/'feature/settings/build.gradle') and "project(':feature:settings')" in read(ROOT/'app/build.gradle') and "project(':feature:settings')" in read(ROOT/'feature/home/build.gradle'),
     'Core no longer owns Settings access or HomePicks persistence; HomePicks is owned by Home feature': not (ROOT/'core/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt').exists() and not (ROOT/'core/src/main/java/com/rabie/tv2/core/storage/HomePicksPreferences191.kt').exists() and (ROOT/'feature/home/src/main/java/com/rabie/tv2/core/storage/HomePicksPreferences191.kt').is_file(),
@@ -26,7 +27,7 @@ checks = {
     'data adapter owns typed legacy preference access': 'SharedPreferences' in adapter and 'KEY_KIDS_MODE = "kids_mode"' in adapter and 'preferences.all' in adapter and 'putStringSet' in adapter and 'registerOnSharedPreferenceChangeListener' in adapter,
     'legacy preference file retained at composition boundary': 'getSharedPreferences("app_settings"' in access,
     'Main bootstrap reads through settings session': 'SettingsFeatureAccess191.from(screenPreferences191.settingsPref).refresh()' in bootstrap,
-    'settings dialog writes through settings session': 'SettingsFeatureAccess191.from(screen.screenPreferences191.settingsPref).setKidsModeEnabled(enable)' in events,
+    'settings dialog writes through a Main capability bound to the Settings session': 'screen.setKidsMode191(enable)' in events and 'SettingsFeatureAccess191.from(screenPreferences191.settingsPref).setKidsModeEnabled(enable)' in settings_composition,
     'offline library guard uses settings feature': 'SettingsFeatureAccess191.from(this).refresh().kidsModeEnabled' in library,
     'offline player guard uses settings feature': 'SettingsFeatureAccess191.from(this).refresh().kidsModeEnabled' in player,
     'old direct kids-mode reads and writes removed from production': all('getBoolean("kids_mode"' not in p.read_text() and 'putBoolean("kids_mode"' not in p.read_text() for p in (ROOT/'app/src/main').rglob('*.kt')),

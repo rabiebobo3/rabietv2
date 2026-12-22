@@ -118,7 +118,7 @@ internal fun MainScreenComposition191.provideBinding_MainStalker(): MainStalkerS
 
 internal fun MainScreenComposition191.provideBinding_MainStalkerCatalogue(): MainStalkerCatalogueScope191 = bindings.get("MainStalkerCatalogue") { MainStalkerCatalogueScope191(host,
         { catalogueStore191 },
-        { navigationState191 },
+        { sourceCatalogueAccess191 },
         { sourceRequestsProvider },
         { sourceRuntime191 },
         { stalkerScreen191 },
@@ -155,9 +155,8 @@ internal fun MainScreenComposition191.provideBinding_MainStalkerLiveGroups(): Ma
     }
 
 internal fun MainScreenComposition191.provideBinding_MainStalkerSeries(): MainStalkerSeriesScope191 = bindings.get("MainStalkerSeries") { MainStalkerSeriesScope191(host,
-        { catalogueScreenState },
         { catalogueStore191 },
-        { navigationState191 },
+        { sourceCatalogueAccess191 },
         { sourceRequestsProvider },
         { sourceRuntime191 },
         { stalkerSessionState },
@@ -177,9 +176,8 @@ internal fun MainScreenComposition191.provideBinding_MainStalkerSeries(): MainSt
     }
 
 internal fun MainScreenComposition191.provideBinding_MainStalkerSession(): MainStalkerSessionScope191 = bindings.get("MainStalkerSession") { MainStalkerSessionScope191(host,
-        { catalogueScreenState },
         { catalogueStore191 },
-        { navigationState191 },
+        { sourceCatalogueAccess191 },
         { screenViews191 },
         { sourceRequestsProvider },
         { sourceRuntime191 },

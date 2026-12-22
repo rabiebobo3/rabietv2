@@ -71,7 +71,7 @@ novaSession191.novaPosI9 = pos
 try {
 novaSession191.novaPhase9 = "بدء تشغيل: " + (if (c.n != null) c.n else "")
 playbackResources191.currentCh = c
-navigationState191.sideExpandId = null
+playbackCatalogueAccess191.sideExpandId = null
 playbackResources191.lastPlayedChannelId = c.id
 addToWatchHistory(c)
 updateFloatingPermanent()

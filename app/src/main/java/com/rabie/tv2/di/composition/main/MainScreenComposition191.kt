@@ -124,6 +124,56 @@ internal val screenRemote191 by lazy { createRemote191() }
 internal val screenInputRouter191 by lazy { createInputRouter191() }
 
 internal val screenViews191 = MainViewBindings191()
+/** Narrow Source-facing surface; Catalogue presentation state remains hidden at this seam. */
+internal val sourceCatalogueAccess191: com.rabie.tv2.features.sources.binding.SourceCatalogueAccess191 by lazy {
+    object : com.rabie.tv2.features.sources.binding.SourceCatalogueAccess191 {
+        override var mode: String
+            get() = catalogueScreenState.mode
+            set(value) { catalogueScreenState.mode = value }
+        override var parentId: String
+            get() = catalogueScreenState.parentId
+            set(value) { catalogueScreenState.parentId = value }
+        override var debugLog: StringBuilder
+            get() = navigationState191.debugLog
+            set(value) { navigationState191.debugLog = value }
+        override var firebaseMsg: String
+            get() = navigationState191.firebaseMsg
+            set(value) { navigationState191.firebaseMsg = value }
+        override var forceReload: Boolean
+            get() = navigationState191.forceReload
+            set(value) { navigationState191.forceReload = value }
+        override var isKidsMode: Boolean
+            get() = navigationState191.isKidsMode
+            set(value) { navigationState191.isKidsMode = value }
+        override var loadedThisSession: Boolean
+            get() = navigationState191.loadedThisSession
+            set(value) { navigationState191.loadedThisSession = value }
+        override var rebuildPending: Boolean
+            get() = navigationState191.rebuildPending
+            set(value) { navigationState191.rebuildPending = value }
+    }
+}
+/** Narrow Player-facing surface; Player does not own or import Catalogue presentation state. */
+internal val playbackCatalogueAccess191: com.rabie.tv2.features.player.binding.PlaybackCatalogueAccess191 by lazy {
+    object : com.rabie.tv2.features.player.binding.PlaybackCatalogueAccess191 {
+        override val items: MutableList<com.rabie.tv2.domain.model.ChannelRecord>
+            get() = catalogueScreenState.items
+        override var mode: String
+            get() = catalogueScreenState.mode
+            set(value) { catalogueScreenState.mode = value }
+        override var isKidsMode: Boolean
+            get() = navigationState191.isKidsMode
+            set(value) { navigationState191.isKidsMode = value }
+        override val epgNowCache: MutableMap<String, String>
+            get() = navigationState191.epgNowCache
+        override var sideExpandId: String?
+            get() = navigationState191.sideExpandId
+            set(value) { navigationState191.sideExpandId = value }
+        override var loadedThisSession: Boolean
+            get() = navigationState191.loadedThisSession
+            set(value) { navigationState191.loadedThisSession = value }
+    }
+}
 private val featureSessions191: MainFeatureSessions191 = MainFeatureSessions191(
     saveFavorites = { saveFavs() },
     saveWatchHistory = { saveWatchHistory() },

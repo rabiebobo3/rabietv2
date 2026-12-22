@@ -96,7 +96,7 @@ import com.rabie.tv2.features.player.commands.*
 
 internal fun MainScreenComposition191.provideBinding_MainServers(): MainServersScope191 = bindings.get("MainServers") { MainServersScope191(host,
         { catalogueStore191 },
-        { navigationState191 },
+        { sourceCatalogueAccess191 },
         { playbackResources191 },
         { screenPreferences191 },
         { serverScreen191 },
@@ -124,7 +124,7 @@ internal fun MainScreenComposition191.provideBinding_MainServers(): MainServersS
 
 internal fun MainScreenComposition191.provideBinding_SourceLoadAdapter191(): SourceLoadAdapter191Scope191 = bindings.get("SourceLoadAdapter191") { SourceLoadAdapter191Scope191(host,
         { catalogueStore191 },
-        { navigationState191 },
+        { sourceCatalogueAccess191 },
         { smartPlayback191 },
         { sourceRuntime191 },
         { stalkerScreen191 },

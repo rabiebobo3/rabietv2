@@ -15,7 +15,7 @@ checks = {
     'success completion stays in finally and source guarded': 'finally {\n                            if (current.getAsBoolean()) onComplete.run();' in dom,
     'error callback claims same owner': 'current.getAsBoolean() && terminal.claim()) onComplete.run()' in dom,
     'dispatch failure claims owner, accepted-callback exceptions propagate': 'if (terminal.claim())' in dom and 'throw dispatchFailure;' in dom,
-    'kids policy remains enforced in app decode lambda': 'navigationState191.isKidsMode && isAdultContent(ch)' in body,
+    'kids policy remains enforced in app decode lambda': 'sourceCatalogueAccess191.isKidsMode && isAdultContent(ch)' in body,
     'database insertion remains source guarded': 'if (current()) catalogueStore191.database.add(ch)' in body,
     'live group insertion remains source guarded': 'if (current()) catalogueStore191.live.getOrPut(ch.g)' in body,
     'decode failure still routed to diagnostics': 'Diag.swallowed(e)' in body,

@@ -48,7 +48,7 @@ import com.rabie.tv2.core.settings.SettingsFeatureAccess191
 internal fun MainServersScope191.applyPendingFirebaseServer() {
 try {
 var sp: SharedPreferences = getSharedPreferences(      "fb_session"      , MODE_PRIVATE)
-navigationState191.firebaseMsg = sp.getString(      "welcome_msg"      ,       ""      ) ?:     ""    ;
+sourceCatalogueAccess191.firebaseMsg = sp.getString(      "welcome_msg"      ,       ""      ) ?:     ""    ;
 var pending: String? = sp.getString(      "pending_server"      ,       ""      ) ?:     ""
 if (pending == null || pending!!.isEmpty()) return;
 try { var asg0: String = SettingsFeatureAccess191.readString(screenPreferences191.settingsPref, "assigned_ids", ""); if (!asg0.isEmpty()) { sp.edit().remove("pending_server").apply(); addDebug("🔒 تجاهل سرفر دفعي — المشترك مخصص له: " + asg0); return } } catch (eA0: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eA0) }
@@ -91,7 +91,7 @@ for (x in servers!!) x.isActive =(if (x.id.equals(s.id))     "1"     else     "0
 sourceRuntime191.activeServerId = s.id;
 saveServersList(servers);
 SettingsFeatureAccess191.write(screenPreferences191.serverPref, "active_server", com.rabie.tv2.domain.settings.SettingValue191.Text(sourceRuntime191.activeServerId));
-navigationState191.forceReload = true;
+sourceCatalogueAccess191.forceReload = true;
 try { java.io.File(getFilesDir(),       "smart_cache_"       + sourceRuntime191.activeServerId +       ".json"      ).delete(); } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
 try { java.io.File(getFilesDir(),       "smart_cache_default.json"      ).delete(); } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
 sp.edit().remove(      "pending_server"      ).apply();
@@ -101,9 +101,9 @@ Toast.makeText(this,       "🔑 تم تفعيل: "       + s.name, Toast.LENGTH
 
 internal fun MainServersScope191.maybeShowFirebaseWelcome() {
 try {
-if (navigationState191.firebaseMsg == null || navigationState191.firebaseMsg.isEmpty()) return;
-var m: String = navigationState191.firebaseMsg
-navigationState191.firebaseMsg =       ""      ;
+if (sourceCatalogueAccess191.firebaseMsg == null || sourceCatalogueAccess191.firebaseMsg.isEmpty()) return;
+var m: String = sourceCatalogueAccess191.firebaseMsg
+sourceCatalogueAccess191.firebaseMsg =       ""      ;
 getSharedPreferences(      "fb_session"      , MODE_PRIVATE).edit().remove(      "welcome_msg"      ).apply();
 PremiumDialogBuilder152(this)
 .setTitle(      "✨ رسالة من Rabie Pro"      )
@@ -114,9 +114,9 @@ PremiumDialogBuilder152(this)
 }
 
 internal fun MainServersScope191.startLiveVerify(cacheShown: Boolean) {
-    serverVerification191.start(isFinishing || isDestroyed, cacheShown, navigationState191.loadedThisSession, System.currentTimeMillis()) {
-        navigationState191.forceReload = true
-        navigationState191.loadedThisSession = false
+    serverVerification191.start(isFinishing || isDestroyed, cacheShown, sourceCatalogueAccess191.loadedThisSession, System.currentTimeMillis()) {
+        sourceCatalogueAccess191.forceReload = true
+        sourceCatalogueAccess191.loadedThisSession = false
         loadData()
         maybeShowFirebaseWelcome()
     }

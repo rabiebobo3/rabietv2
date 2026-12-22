@@ -19,7 +19,7 @@ checks = {
  'request owned by source lease and per-kind page lease': 'val current = { source() && pageLease() }' in body and 'sourceActivationLease(sourceRuntime191.activeServerId)' in body and 'state.lease()' in body,
  'transport is scoped by the same ownership predicate': 'ScopedTextTransport191(legacyStalkerText191(), current)' in body,
  'portal type comes from domain kind, no inline vod/series literals': 'kind.portalType()' in body and '"vod"' not in body and '"series"' not in body,
- 'kids policy preserved': 'navigationState191.isKidsMode && isAdultContent(candidate)' in body,
+ 'kids policy preserved through the Sources catalogue capability': 'sourceCatalogueAccess191.isKidsMode && isAdultContent(candidate)' in body,
  'movies and series keep separate stores/state': 'stalkerScreen191.movies' in body and 'stalkerScreen191.series' in body and 'catalogueStore191.movie else catalogueStore191.series' in body,
  'finish completes state then re-pumps only if still current': body.index('state.complete191(stop)') < body.index('if (!current()) return@runOnUiThread'),
  'pump targets the matching kind': 'pumpStalkerMovies(categoryId, categoryName) else pumpStalkerSeries(categoryId, categoryName)' in body,

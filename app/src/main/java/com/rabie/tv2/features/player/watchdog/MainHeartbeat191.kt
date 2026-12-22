@@ -118,7 +118,7 @@ internal fun MainHeartbeat191Scope191.createHeartbeat191(): Heartbeat191<Ch> {
    get() = screen.smartPlayback191.watchdogArmed
    set(value) { screen.smartPlayback191.watchdogArmed = value }
   override val loadedThisSession: Boolean
-   get() = screen.navigationState191.loadedThisSession
+   get() = screen.playbackCatalogueAccess191.loadedThisSession
   override var watchdogT: Long
    get() = screen.smartPlayback191.watchdogT
    set(value) { screen.smartPlayback191.watchdogT = value }

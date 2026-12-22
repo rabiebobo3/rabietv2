@@ -105,7 +105,7 @@ internal fun MainScreenComposition191.provideBinding_MainHeartbeat191(): MainHea
         { catalogueRefreshState191 },
         { catalogueStore191 },
         { heartbeatTaskOwner191 },
-        { navigationState191 },
+        { playbackCatalogueAccess191 },
         { novaSession191 },
         { playbackLinkCache191 },
         { playbackResources191 },

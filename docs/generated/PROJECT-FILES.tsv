@@ -136,6 +136,7 @@ app/src/main/java/com/rabie/tv2/features/player/binding/Media3PreparationAdapter
 app/src/main/java/com/rabie/tv2/features/player/binding/NovaMedia3Adapter191Scope191.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/player/binding/NovaRecoveryAdapter191Scope191.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/player/binding/NovaSourceAdapter191Scope191.kt	app / host-composition / player
+app/src/main/java/com/rabie/tv2/features/player/binding/PlaybackCatalogueAccess191.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/player/binding/PlaybackStartAdapter191Scope191.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/player/commands/PlaybackStartAdapter191.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/player/engine/Media3PreparationAdapter191.kt	app / host-composition / player
@@ -172,6 +173,7 @@ app/src/main/java/com/rabie/tv2/features/sources/binding/MainStalkerSessionScope
 app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187CatalogueScope191.kt	app / host-composition / sources
 app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePlaybackScope191.kt	app / host-composition / sources
 app/src/main/java/com/rabie/tv2/features/sources/binding/MainXtreamScope191.kt	app / host-composition / sources
+app/src/main/java/com/rabie/tv2/features/sources/binding/SourceCatalogueAccess191.kt	app / host-composition / sources
 app/src/main/java/com/rabie/tv2/features/sources/binding/SourceLoadAdapter191Scope191.kt	app / host-composition / sources
 app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerCatalogueDataPort191.kt	app / host-composition / sources
 app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerDataPort191.kt	app / host-composition / sources

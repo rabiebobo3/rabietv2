@@ -116,7 +116,7 @@ internal fun MainScreenComposition191.provideBinding_MainSurface(): MainSurfaceS
     )
     }
 internal fun MainScreenComposition191.provideBinding_MainSurfaceCoordinator191(): MainSurfaceCoordinator191Scope191 = bindings.get("MainSurfaceCoordinator191") { MainSurfaceCoordinator191Scope191(host,
-        { catalogueScreenState },
+        { playbackCatalogueAccess191 },
         { playbackResources191 },
         { recoverySession191 },
         { screenViews191 },
@@ -137,7 +137,7 @@ internal fun MainScreenComposition191.provideBinding_MainSurfaceCoordinator191()
     )
     }
 internal fun MainScreenComposition191.provideBinding_MainQualityTools(): MainQualityToolsScope191 = bindings.get("MainQualityTools") { MainQualityToolsScope191(host,
-        { catalogueScreenState },
+        { playbackCatalogueAccess191 },
         { catalogueStore191 },
         { playbackResources191 },
         { recoverySession191 },

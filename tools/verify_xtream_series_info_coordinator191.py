@@ -13,7 +13,7 @@ checks = {
     'error callback is one-shot and current-only': 'port.failed(message)' in coord and 'terminal.compareAndSet(false, true)' in coord,
     'synchronous dispatch exception has one failure path': 'catch (failure: Exception)' in coord and 'port.failed(failure.message)' in coord,
     'production entry point delegates orchestration': 'XtreamSeriesInfoCoordinator191(' in main and ').load(seriesId)' in main,
-    'episode parser, kids filter, season folders and insertion remain wired': all(x in main for x in ['xtreamEpisodePort191().readEpisodes(', 'findOrCreateXtreamSeasonFolder(', 'navigationState191.isKidsMode', 'catalogueStore191.database.add(channel)']),
+    'episode parser, kids filter, season folders and insertion remain wired': all(x in main for x in ['xtreamEpisodePort191().readEpisodes(', 'findOrCreateXtreamSeasonFolder(', 'sourceCatalogueAccess191.isKidsMode', 'catalogueStore191.database.add(channel)']),
     'tests cover ordering, duplicates, replacement, stale and dispatch failure': all(x in test for x in ['ownsRequestImportAndCompletionOrder', 'duplicateSuccessAndErrorCallbacksHaveOneTerminalWinner', 'newerSeriesLoadInvalidatesOlderCoordinatorRequest', 'staleResponsesCannotImportOrCompleteOrFail', 'synchronousDispatchFailureUsesOneFailureOutcome']),
 }
 for label, ok in checks.items(): print(('PASS' if ok else 'FAIL') + ': ' + label)
