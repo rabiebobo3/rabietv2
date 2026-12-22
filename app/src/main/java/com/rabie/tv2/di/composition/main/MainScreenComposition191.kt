@@ -44,6 +44,8 @@ import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.features.player.watchdog.*
 import com.rabie.tv2.features.player.watchdog.AndroidHeartbeatTaskScheduler191
 import com.rabie.tv2.features.sources.servers.SourceRequests191
+import com.rabie.tv2.features.sources.runtime.createUltimate187Host191
+import com.rabie.tv2.features.sources.runtime.ultimate187Snapshot191
 import com.rabie.tv2.core.common.concurrency.CoalescingTask
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.storage.ScreenPreferences191
@@ -193,6 +195,31 @@ internal val mainSourceRuntimeAccess191: com.rabie.tv2.features.main.binding.Mai
         override fun stopCatalogue() = sourceRequests191.stopCatalogue()
         override fun stopPortal() = sourceRequests191.stopPortal()
         override fun stopPages() = sourceRequests191.stopPages()
+    }
+}
+
+/** Player-facing adapter for request identity and portal resolution, owned by Sources. */
+internal val playbackSourceRuntimeAccess191: com.rabie.tv2.features.player.binding.PlaybackSourceRuntimeAccess191 by lazy {
+    object : com.rabie.tv2.features.player.binding.PlaybackSourceRuntimeAccess191 {
+        override val requestQueue: com.android.volley.RequestQueue get() = sourceRequests191.requestQueue
+        override val requestTag: Any get() = sourceRequests191.requestTag
+        override val generations: com.rabie.tv2.domain.sources.RequestGenerations191 get() = sourceRequests191.generations
+        override fun prepareUltimateLive191(
+            itemId: String, command: String, title: String, logo: String,
+            valid: () -> Boolean, local: (String) -> Unit, failed: () -> Unit
+        ) {
+            val requests = sourceRequests191
+            val portal = requests.ultimate187Host ?: binding_MainPortalComposition191.createUltimate187Host191().also {
+                requests.ultimate187Host = it
+            }
+            portal.sync(binding_MainPortalComposition191.ultimate187Snapshot191())
+            portal.prepareLive(
+                com.rabie.tv2.portal.PortalItem(itemId, com.rabie.tv2.portal.PortalMediaKind.LIVE, command),
+                title, logo, valid,
+                local = { media -> local(media.url) },
+                failed = { _ -> failed() }
+            )
+        }
     }
 }
 

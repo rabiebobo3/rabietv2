@@ -139,6 +139,7 @@ app/src/main/java/com/rabie/tv2/features/player/binding/NovaMedia3Adapter191Scop
 app/src/main/java/com/rabie/tv2/features/player/binding/NovaRecoveryAdapter191Scope191.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/player/binding/NovaSourceAdapter191Scope191.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/player/binding/PlaybackCatalogueAccess191.kt	app / host-composition / player
+app/src/main/java/com/rabie/tv2/features/player/binding/PlaybackSourceRuntimeAccess191.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/player/binding/PlaybackStartAdapter191Scope191.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/player/commands/PlaybackStartAdapter191.kt	app / host-composition / player
 app/src/main/java/com/rabie/tv2/features/player/engine/Media3PreparationAdapter191.kt	app / host-composition / player

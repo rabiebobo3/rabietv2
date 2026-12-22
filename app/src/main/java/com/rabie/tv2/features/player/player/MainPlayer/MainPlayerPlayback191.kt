@@ -51,9 +51,9 @@ internal fun MainPlayerScope191.playSmart(ch: Ch, pos: Int, dbl: Boolean) { reco
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal fun MainPlayerScope191.playChannel(c: Ch, pos: Int, doubleClick: Boolean) {
-val selection191 = sourceRequests191.generations.issuePortalPlayback()
+val selection191 = playbackSourceRuntimeAccess191.generations.issuePortalPlayback()
 val source191 = sourceActivationLease(sourceRuntime191.activeServerId)
-val current191 = { source191() && sourceRequests191.generations.isPortalPlaybackCurrent(selection191) }
+val current191 = { source191() && playbackSourceRuntimeAccess191.generations.isPortalPlaybackCurrent(selection191) }
 acquireSmartLocks();
 if (c == null || c.u == null || c.u.isEmpty()) { Toast.makeText(this,       "❌ لا يوجد رابط"      , Toast.LENGTH_SHORT).show(); return; }
 if (playbackCatalogueAccess191.isKidsMode && isAdultContent(c)) { Toast.makeText(this,       "🔒 محجوب في وضع الأطفال"      , Toast.LENGTH_SHORT).show(); return; }

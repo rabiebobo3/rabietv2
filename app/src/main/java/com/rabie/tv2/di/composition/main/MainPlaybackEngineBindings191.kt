@@ -1,6 +1,4 @@
 package com.rabie.tv2.di.composition.main
-import com.rabie.tv2.features.sources.runtime.createUltimate187Host191
-import com.rabie.tv2.features.sources.runtime.ultimate187Snapshot191
 
 import com.rabie.tv2.features.sources.runtime.sourceActivationLease
 
@@ -42,7 +40,6 @@ import com.rabie.tv2.features.player.binding.NovaRecoveryAdapter191Scope191
 import com.rabie.tv2.features.player.binding.NovaSourceAdapter191Scope191
 import com.rabie.tv2.features.player.binding.PlaybackStartAdapter191Scope191
 import com.rabie.tv2.application.*
-import com.rabie.tv2.core.common.contracts.PortalScreenSnapshot191
 import com.rabie.tv2.core.common.contracts.XtreamCallback191
 import com.rabie.tv2.core.common.ui.BindingCache191
 import com.rabie.tv2.features.cast.ui.*
@@ -51,7 +48,6 @@ import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.features.sources.servers.*
 import com.rabie.tv2.features.sources.stalker.*
-import com.rabie.tv2.features.sources.stalker.Ultimate187Host
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.model.ServerRecord
 import com.rabie.tv2.domain.playback.PlaybackStartCoordinator191
@@ -111,7 +107,7 @@ internal fun MainScreenComposition191.provideBinding_MainPlayer(): MainPlayerSco
         { screenPreferences191 },
         { screenViews191 },
         { smartPlayback191 },
-        { sourceRequestsProvider },
+        { playbackSourceRuntimeAccess191 },
         { sourceRuntime191 },
         { uiTasks191 },
         object : MainPlayerScope191Actions {
@@ -217,7 +213,7 @@ internal fun MainScreenComposition191.provideBinding_NovaSourceAdapter191(): Nov
         { novaSession191 },
         { screenPreferences191 },
         { searchSession191 },
-        { sourceRequestsProvider },
+        { playbackSourceRuntimeAccess191 },
         { sourceRuntime191 },
         { stalkerSessionState },
         object : NovaSourceAdapter191Scope191Actions {
@@ -228,14 +224,13 @@ internal fun MainScreenComposition191.provideBinding_NovaSourceAdapter191(): Nov
                 { error -> com.rabie.tv2.core.common.diagnostics.Diag.swallowed(error) }
             )
             override fun cleanChName(raw: kotlin.String): kotlin.String = binding_MainSearch.cleanChName(raw = raw)
-            override fun createUltimate187Host191(): com.rabie.tv2.features.sources.stalker.Ultimate187Host = binding_MainPortalComposition191.createUltimate187Host191()
+            override fun prepareUltimateLive191(itemId: kotlin.String, command: kotlin.String, title: kotlin.String, logo: kotlin.String, valid: () -> kotlin.Boolean, local: (kotlin.String) -> kotlin.Unit, failed: () -> kotlin.Unit): kotlin.Unit = playbackSourceRuntimeAccess191.prepareUltimateLive191(itemId, command, title, logo, valid, local, failed)
             override fun getServersList(): kotlin.collections.MutableList<com.rabie.tv2.domain.model.ServerRecord> = binding_MainServers.getServersList()
             override fun novaFail9(msg: kotlin.String): kotlin.Unit = binding_NovaRecoveryAdapter191.novaFail9(msg = msg)
             override fun novaResolve9(): kotlin.Unit = binding_MainNova.novaResolve9()
             override fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = binding_MainSourceComposition191.sourceActivationLease(expectedServerId = expectedServerId)
             override fun swapStreamFmt(u: kotlin.String): kotlin.String = binding_MainPlayer.swapStreamFmt(u = u)
             override fun ultimate187Headers(url: kotlin.String): kotlin.collections.Map<kotlin.String, kotlin.String>? = binding_MainUltimate187Catalogue.ultimate187Headers(url = url)
-            override fun ultimate187Snapshot191(): com.rabie.tv2.core.common.contracts.PortalScreenSnapshot191 = binding_MainPortalComposition191.ultimate187Snapshot191()
         }
     )
     }

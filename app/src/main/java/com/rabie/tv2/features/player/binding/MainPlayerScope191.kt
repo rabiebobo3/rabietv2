@@ -7,7 +7,6 @@ import com.rabie.tv2.presentation.screen.MainViewBindings191
 import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
 import com.rabie.tv2.playback.session.MainPlaybackResources191
-import com.rabie.tv2.features.sources.servers.SourceRequests191
 import com.rabie.tv2.core.common.contracts.XtreamCallback191
 import com.rabie.tv2.application.*
 import com.rabie.tv2.features.sources.stalker.*
@@ -71,7 +70,7 @@ internal class MainPlayerScope191(
     private val provide_screenPreferences191: () -> com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord>,
     private val provide_screenViews191: () -> com.rabie.tv2.presentation.screen.MainViewBindings191,
     private val provide_smartPlayback191: () -> com.rabie.tv2.domain.playback.SmartPlaybackState191,
-    private val provide_sourceRequests191: () -> com.rabie.tv2.features.sources.servers.SourceRequests191,
+    private val provide_playbackSourceRuntimeAccess191: () -> PlaybackSourceRuntimeAccess191,
     private val provide_sourceRuntime191: () -> com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord>,
     private val provide_uiTasks191: () -> com.rabie.tv2.core.common.ui.tasks.MainUiTasks191,
     private val actions: MainPlayerScope191Actions
@@ -86,7 +85,7 @@ internal class MainPlayerScope191(
     internal val screenPreferences191: com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_screenPreferences191()
     internal val screenViews191: com.rabie.tv2.presentation.screen.MainViewBindings191 get() = provide_screenViews191()
     internal val smartPlayback191: com.rabie.tv2.domain.playback.SmartPlaybackState191 get() = provide_smartPlayback191()
-    internal val sourceRequests191: com.rabie.tv2.features.sources.servers.SourceRequests191 get() = provide_sourceRequests191()
+    internal val playbackSourceRuntimeAccess191: PlaybackSourceRuntimeAccess191 get() = provide_playbackSourceRuntimeAccess191()
     internal val sourceRuntime191: com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_sourceRuntime191()
     internal val uiTasks191: com.rabie.tv2.core.common.ui.tasks.MainUiTasks191 get() = provide_uiTasks191()
     internal fun addDebug(msg: kotlin.String): kotlin.Unit = actions.addDebug(msg = msg)

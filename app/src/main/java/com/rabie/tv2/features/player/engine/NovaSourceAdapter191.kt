@@ -20,15 +20,11 @@ import java.net.URL;
 import java.util.*;
 import org.json.JSONObject;
 import com.rabie.tv2.core.common.memory.*
-import com.rabie.tv2.features.sources.servers.*
-import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.storage.*
 import com.rabie.tv2.domain.search.*
 import com.rabie.tv2.domain.sources.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
-import com.rabie.tv2.portal.PortalItem
-import com.rabie.tv2.portal.PortalMediaKind
 import com.rabie.tv2.presentation.adapters.*
 
 // Nova adapter boundary: NovaSourceAdapter191. Existing provider/playback order retained.
@@ -104,22 +100,19 @@ internal fun NovaSourceAdapter191Scope191.novaFetchLink9(c: Ch, quiet: Boolean) 
         val valid = { activation() && selection == novaSession191.novaSeq9 && novaSession191.novaOn9 && novaSession191.novaCh9 === c }
         novaSession191.novaRefillBusy9 = false
         novaSession191.novaPhase9 = "طلب رابط جديد للقناة المختارة…"
-        val host = sourceRequests191.ultimate187Host ?: createUltimate187Host191().also { sourceRequests191.ultimate187Host = it }
-        host.sync(ultimate187Snapshot191())
         val command = (if (!c.cmd.isNullOrEmpty()) c.cmd else c.u).orEmpty()
         // Stopping the local decoder for Cast advances novaSeq9; it does not
         // select another channel. Keep media ownership separate from that player epoch.
-        val mediaSelection = sourceRequests191.generations.issuePortalPlayback()
-        val mediaValid = { activation() && sourceRequests191.generations.isPortalPlaybackCurrent(mediaSelection) && novaSession191.novaCh9 === c && !isFinishing && !isDestroyed }
-        host.prepareLive(com.rabie.tv2.portal.PortalItem(c.id, com.rabie.tv2.portal.PortalMediaKind.LIVE, command),
-            c.n, c.l, mediaValid,
-            local = { media ->
+        val mediaSelection = playbackSourceRuntimeAccess191.generations.issuePortalPlayback()
+        val mediaValid = { activation() && playbackSourceRuntimeAccess191.generations.isPortalPlaybackCurrent(mediaSelection) && novaSession191.novaCh9 === c && !isFinishing && !isDestroyed }
+        playbackSourceRuntimeAccess191.prepareUltimateLive191(c.id, command, c.n, c.l, mediaValid,
+            local = { mediaUrl ->
                 novaLinkFlight9.finish(selection)
                 if (valid()) {
                     // Keep the established player/rescue state machine. Only resolution
                     // and accepted media credentials are owned by the shared187 host.
-                    novaBuildQueries9(media.url)
-                    try { fetchNovaServerInfo9(media.url) } catch (_: Exception) {}
+                    novaBuildQueries9(mediaUrl)
+                    try { fetchNovaServerInfo9(mediaUrl) } catch (_: Exception) {}
                     novaSession191.novaPhase9 = "تحضير البث (مصدر 1/" + novaSession191.novaQ9.size + ")"
                     novaSession191.novaCand9 = 0
                     novaResolve9()
@@ -165,8 +158,8 @@ if (ui != null) { var ed: Long = ui.optLong("exp_date", 0L); if (ed > 0) novaSes
 } catch (e2: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e2) }
 }, Response.ErrorListener { }) { override fun getHeaders(): Map<String, String> { var h: MutableMap<String, String> = HashMap(stalkerSessionState.headers); h.put("Cookie", stalkerSessionState.cookie); return h } }
 rq.setRetryPolicy(DefaultRetryPolicy(8000, 0, 1f))
-rq.setTag(sourceRequests191.requestTag)
-sourceRequests191.requestQueue.add(rq)
+rq.setTag(playbackSourceRuntimeAccess191.requestTag)
+playbackSourceRuntimeAccess191.requestQueue.add(rq)
 } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
 }
 
