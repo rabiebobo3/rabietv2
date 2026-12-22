@@ -38,6 +38,7 @@ def main():
         "cast": ["domain/src/main/kotlin/com/rabie/tv2/domain/cast/CastProxySessionOwner191.kt"],
         "catalogue": ["domain/src/main/java/com/rabie/tv2/domain/catalogue/CatalogueSession158.java"],
         "guide": ["domain/src/main/java/com/rabie/tv2/domain/guide/MatchPolicy153.java"],
+        "downloads": ["domain/src/main/kotlin/com/rabie/tv2/domain/downloads/StalkerEpisodeDownloadLinkPolicy148.kt"],
         "sources": [
             "domain/src/main/kotlin/com/rabie/tv2/domain/sources/CloudServerCsvParser191.kt",
             "domain/src/main/kotlin/com/rabie/tv2/domain/sources/AssignedPanelServer191.kt",

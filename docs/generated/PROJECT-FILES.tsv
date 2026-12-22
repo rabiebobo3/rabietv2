@@ -552,6 +552,7 @@ domain/src/main/kotlin/com/rabie/tv2/domain/downloads/OfflineLibraryStatusFormat
 domain/src/main/kotlin/com/rabie/tv2/domain/downloads/OfflinePlaybackFormat191.kt	domain / downloads
 domain/src/main/kotlin/com/rabie/tv2/domain/downloads/OfflinePolicy148.kt	domain / downloads
 domain/src/main/kotlin/com/rabie/tv2/domain/downloads/OfflinePreflightPolicy191.kt	domain / downloads
+domain/src/main/kotlin/com/rabie/tv2/domain/downloads/StalkerEpisodeDownloadLinkPolicy148.kt	domain / downloads
 domain/src/main/kotlin/com/rabie/tv2/domain/failover/FailoverActivationCoordinator.kt	domain / failover
 domain/src/main/kotlin/com/rabie/tv2/domain/failover/FailoverChannelMatcher191.kt	domain / failover
 domain/src/main/kotlin/com/rabie/tv2/domain/failover/FailoverPlaybackAdapter191.kt	domain / failover

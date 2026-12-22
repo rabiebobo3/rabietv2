@@ -24,6 +24,7 @@ import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.features.downloads.core.OfflineDownloads148
 import com.rabie.tv2.domain.downloads.OfflinePolicy148
+import com.rabie.tv2.domain.downloads.StalkerEpisodeDownloadLinkPolicy148
 import com.rabie.tv2.features.sources.stalker.*
 
 // ═══════════════════════════════════════════════════════════════════
@@ -57,12 +58,15 @@ internal fun MainDownloadsScope191.resolveDownload148(c: Ch) {
     if(stalkerSessionState.basePath.isEmpty() || stalkerSessionState.token.isEmpty()){Toast.makeText(this,"اتصل بالبوابة وافتح الفيلم أو الحلقة أولًا لتجديد الجلسة",Toast.LENGTH_LONG).show();return}
     var command148=c.u
     var extra148=""
-    if(c.streamType == "episode" && !command148.startsWith("http") && !command148.startsWith("ffmpeg") && !command148.startsWith("rtmp") && !command148.startsWith("mms") && c.movieId.isNotEmpty() && c.streamId.isNotEmpty()) {
-        val series148=c.movieId.substringBefore(':').trim()
-        val season148=c.seasonId.substringAfterLast(':').trim().ifEmpty{"1"}
+    val episodeLinkRequest148 = StalkerEpisodeDownloadLinkPolicy148.request(
+        c.streamType, command148, c.movieId, c.seasonId, c.streamId
+    )
+    if (episodeLinkRequest148 != null) {
+        val series148=episodeLinkRequest148.seriesId
+        val season148=episodeLinkRequest148.seasonNumber
         val obj148=org.json.JSONObject().put("series_id",series148.toIntOrNull()?:series148).put("season_num",season148.toIntOrNull()?:season148).put("type","series")
         command148=android.util.Base64.encodeToString(obj148.toString().toByteArray(Charsets.UTF_8),android.util.Base64.NO_WRAP)
-        extra148="&series="+Uri.encode(c.streamId)
+        extra148="&series="+Uri.encode(episodeLinkRequest148.streamId)
     }
     if(command148.isEmpty()){Toast.makeText(this,"افتح الحلقة عبر الإنترنت أولًا ثم أعد محاولة التنزيل",Toast.LENGTH_LONG).show();return}
     val url148=stalkerSessionState.basePath+"/server/load.php?action=create_link&type=vod&cmd="+Uri.encode(command148)+extra148+"&JsHttpRequest=1-xml"

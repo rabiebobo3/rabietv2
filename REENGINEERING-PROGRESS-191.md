@@ -693,4 +693,11 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Extracted the rescue-link acceptance predicate from the Android adapter into `RescueLinkCollectionPolicy191`; the adapter retains mutable-list ownership and diagnostics.
 - Preserved the exact existing case-sensitive `startsWith("http")` check and exact-string duplicate suppression, including legacy edge semantics.
 - Added Domain unit cases for null/unsupported schemes, HTTP and HTTPS, case sensitivity, exact duplicates, slash variants, and the existing broad `http` prefix behavior; added a wiring/compatibility guard and regenerated the ownership inventory.
-- Integrated source verification passes 110 Python audit/guard tools; project organization audit assigns 650 production files/resources; architecture contracts pass 187 checks; module graph is 24 modules / 52 edges / 0 cycles; `git diff --check` passes. Gradle/Android CI for this continuation has not run yet.
+- Integrated source verification passes 110 Python audit/guard tools; project organization audit assigns 650 production files/resources; architecture contracts pass 187 checks; module graph is 24 modules / 52 edges / 0 cycles; `git diff --check` passes. CI run `51017886246` for commit `d6a9008` began and is being superseded by the follow-up source change below; final Gradle/Android result is not yet known.
+
+## Continuation 123 — Stalker episode download request decision moved to Domain
+
+- Moved the decision and identity mapping for Stalker `create_link` lookups from the Downloads Android adapter into `StalkerEpisodeDownloadLinkPolicy148`.
+- Preserved exact command-prefix/case checks, episode-only behavior, the `movieId` series extraction, last-colon season extraction, blank-season fallback, and raw stream ID. JSON creation, Base64 and Android URI encoding, network, UI, source guards, and download enqueue remain in the adapter.
+- Added Domain tests for request mapping, blank-season behavior, direct-command bypass and incomplete inputs; added a production-wiring guard and listed the new policy in the ownership inventory.
+- Integrated static verification passes 111 audit/guard tools; organization audit assigns 651 production files/resources; architecture contracts pass 187; module graph is 24 modules / 52 edges / 0 cycles; `git diff --check` passes. Local Gradle/Android build is unavailable; CI for the combined update is pending.
