@@ -27,7 +27,6 @@ import com.rabie.tv2.domain.cast.CastSwitchPolicy191
 import com.rabie.tv2.domain.cast.LiveCastSourcePolicy191
 import com.rabie.tv2.features.cast.live.LiveCast142
 import com.rabie.tv2.features.cast.service.CastProxyService143
-import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.core.common.diagnostics.Diag
@@ -45,7 +44,7 @@ import com.rabie.tv2.features.player.commands.*
 
 // ═══════════════════════════════════════════════════════════════════
 // MainCast.kt — Chromecast: الاتصال والتشغيل على الشاشة
-// (دوال امتداد على MainActivity: نُقلت حرفياً من MainActivity.kt بلا تغيير في المنطق)
+// Screen operations are bound through MainCastScope191; notification targets stay in Cast services.
 // ═══════════════════════════════════════════════════════════════════
 
 /** SDK session is authoritative; cached Activity flags may lag after suspension/recreation. */

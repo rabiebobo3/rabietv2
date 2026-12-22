@@ -636,4 +636,11 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Moved the download eligibility rule (`movie`, `episode`, non-root series, and favorite exclusion) from the Android-facing downloads adapter into `OfflinePolicy148` in Domain.
 - Added regression coverage for each eligibility case and extended the downloads architecture guard to enforce delegation and test presence.
 - Removed the unused direct `MainActivity` import and corrected the stale comment in `MainDownloads.kt`; cross-feature Main imports now total 199 (six explicit).
-- Focused checks pass: offline boundary (20), Home navigation boundary (5), and architecture contracts (187). Integrated static checks must be rerun after the change; Gradle validation remains pending for the next CI run.
+- Focused checks pass: offline boundary (20), Home navigation boundary (5), and architecture contracts (187). CI run `50928321542` passed debug APK, standalone-package validation, debug+release unit tests, Release/R8, and Android Lint.
+
+## Continuation 115 — Remove stale Activity coupling from scoped screen adapters
+
+- Removed unused direct `MainActivity` imports from Cast UI, DLNA UI, and Search adapters; updated their old comments to accurately identify the feature-scoped binding contracts.
+- Added a guard confirming those screen adapters stay Activity-independent while Cast/DLNA notification services preserve their existing Main activity targets.
+- Remaining cross-feature Main imports reduced from 199 to 196 (explicit imports: 6 to 3). Focused ownership checks pass (5 screen-boundary, 15 search ownership, 54 binding contracts), and the integrated static runner passes all 103 audit/guard tools.
+- These source-only deletions still need a fresh Gradle/Android CI run; local Java/Gradle execution is unavailable.

@@ -23,7 +23,6 @@ import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.features.dlna.movie.*
 import com.rabie.tv2.features.dlna.movie.MovieRelay172
-import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.updates.*
 import com.rabie.tv2.core.common.diagnostics.Diag
@@ -42,7 +41,7 @@ import com.rabie.tv2.features.player.commands.*
 
 // ═══════════════════════════════════════════════════════════════════
 // MainDlna.kt — DLNA: البث إلى التلفاز عبر الشبكة المحلية
-// (دوال امتداد على MainActivity: نُقلت حرفياً من MainActivity.kt بلا تغيير في المنطق)
+// Screen operations are bound through MainDlnaScope191; notification targets stay in the DLNA service.
 // ═══════════════════════════════════════════════════════════════════
 
 internal fun MainDlnaScope191.dlnaSaveLast(nm: String, absOrBase: String, ctrlPart: String, svc: String) { try { SettingsFeatureAccess191.write(screenPreferences191.settingsPref, "dlna_last_name", com.rabie.tv2.domain.settings.SettingValue191.Text(nm)); SettingsFeatureAccess191.write(screenPreferences191.settingsPref, "dlna_last_abs", com.rabie.tv2.domain.settings.SettingValue191.Text(absOrBase + ctrlPart)); SettingsFeatureAccess191.write(screenPreferences191.settingsPref, "dlna_last_svc", com.rabie.tv2.domain.settings.SettingValue191.Text(svc)) } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) } }

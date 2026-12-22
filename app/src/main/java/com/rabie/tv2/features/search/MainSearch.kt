@@ -23,7 +23,6 @@ import java.util.*;
 import org.json.JSONObject;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.memory.*
-import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.features.sources.stalker.*
@@ -38,7 +37,7 @@ import com.rabie.tv2.features.player.player.MainPlayer.*
 
 // ═══════════════════════════════════════════════════════════════════
 // MainSearch.kt — البحث (نصي وصوتي) وتطبيع الأسماء
-// (دوال امتداد على MainActivity: نُقلت حرفياً من MainActivity.kt بلا تغيير في المنطق)
+// Search UI and actions are bound through the feature-owned MainSearchScope191 contract.
 // ═══════════════════════════════════════════════════════════════════
 
 internal fun MainSearchScope191.setupSearch() {
