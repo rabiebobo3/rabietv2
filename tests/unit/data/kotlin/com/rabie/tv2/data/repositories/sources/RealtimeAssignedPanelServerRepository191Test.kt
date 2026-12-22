@@ -43,6 +43,7 @@ class RealtimeAssignedPanelServerRepository191Test {
             val result = repository(server).fetchAssigned("user", "Legacy name")
             assertEquals("Legacy name", result.name)
             assertEquals(AssignedPanelServer191.Protocol.M3U, result.protocol)
+            assertEquals("/users/user.json", server.takeRequest(2, TimeUnit.SECONDS)!!.path)
             assertEquals("/servers/42.json", server.takeRequest(2, TimeUnit.SECONDS)!!.path)
             assertEquals("/servers/server42.json", server.takeRequest(2, TimeUnit.SECONDS)!!.path)
         } finally { server.shutdown() }
