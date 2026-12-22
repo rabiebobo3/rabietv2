@@ -23,7 +23,6 @@ import com.rabie.tv2.presentation.adapters.CatalogueGroupAdapter191
 import com.rabie.tv2.presentation.adapters.CatalogueItemAdapter191
 import com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState
 import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
-import com.rabie.tv2.features.player.player.MainPlayer.showOverlay
 
 /** Only actions required by MainNavigation.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])

@@ -876,4 +876,10 @@ The production Xtream catalogue loader now admits one start per loader instance 
 
 - Replaced Player watchdog's direct `PrayerManager` call with the typed `checkPrayer191()` action on `MainHeartbeat191Scope191`; App composition binds it to Guide using the same host Activity context.
 - Removed stale Search extension imports from Main bootstrap/input; both already invoke Search through their typed binding action surfaces. Added guards for the Search and Guide capability paths.
-- These changes remove Player → Guide and Main → Search source-level implementation references while preserving the existing callbacks. Static checks pass: architecture verifier `195` checks, project audit `666` files/resources, integrated suite `129` guards, dependency graph `516` files / `584` symbols / `172` edges / `0` ambiguous. Fresh Android CI and APK artifact are required for this change.
+- These changes remove Player → Guide and Main → Search source-level implementation references while preserving the existing callbacks. Static checks passed: architecture verifier `195` checks, project audit `666` files/resources, integrated suite `129` guards, dependency graph `516` files / `584` symbols / `172` edges / `0` ambiguous. CI `51141525141` for commit `3daaff8` passed Debug APK, unit tests, Release/R8 and Lint; its APK artifact is available on the run.
+
+## Continuation 151 — Main bootstrap and remote scope imports narrowed
+
+- Removed unused Favorites loader imports from Main bootstrap/runtime scopes; the existing Main bootstrap actions still dispatch to the Favorites implementation through composition.
+- Removed duplicate imports from Main Input and Remote scopes where their existing action surfaces already provide `showSettingsMenu`, navigation-order actions and Player remote-control actions. No runtime behavior changed.
+- Added guards for these seams. Architecture contracts pass `197` checks, integrated static verification passes `129` guards, and the graph remains `516` files / `584` symbols / `172` edges / `0` ambiguous. Fresh CI is pending for this scope cleanup; broader catalogue/source/player migrations remain open.

@@ -26,8 +26,6 @@ import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.features.sources.servers.MainFailover.*
 import com.rabie.tv2.features.sources.xtream.*
 import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
-import com.rabie.tv2.features.favorites.loadFavs
-import com.rabie.tv2.features.favorites.loadWatchHistory
 
 /** Only actions required by MainBootstrap191.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])

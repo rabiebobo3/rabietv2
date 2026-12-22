@@ -13,7 +13,6 @@ import com.rabie.tv2.domain.search.SearchSession191
 import com.rabie.tv2.features.main.navigation.*
 import com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState
 import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
-import com.rabie.tv2.features.main.ui.showSettingsMenu
 
 /** Only actions required by MainInput191.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])

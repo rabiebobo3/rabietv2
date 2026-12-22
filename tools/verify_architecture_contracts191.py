@@ -276,6 +276,8 @@ main_bootstrap = read("app/src/main/java/com/rabie/tv2/features/main/runtime/Mai
 main_input = read("app/src/main/java/com/rabie/tv2/features/main/runtime/MainInput191.kt")
 main_bootstrap_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainBootstrap191Scope191.kt")
 main_input_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainInput191Scope191.kt")
+main_remote_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainRemote191Scope191.kt")
+catalogue_navigation_scope = read("app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainNavigationScope191.kt")
 check("LoginContinuation191" not in login_presentation and "MainActivity" not in main_utils,
       "Login and Main utilities must not retain stale cross-screen/update imports")
 check("com.rabie.tv2.features.search." not in main_bootstrap and
@@ -283,6 +285,23 @@ check("com.rabie.tv2.features.search." not in main_bootstrap and
       "fun setupSearch(): kotlin.Unit" in main_bootstrap_scope and
       "fun startVoiceSearch(): kotlin.Unit" in main_input_scope,
       "Main bootstrap/input call Search through binding actions rather than Search extensions")
+check("features.favorites.loadFavs" not in main_bootstrap and
+      "features.favorites.loadWatchHistory" not in main_bootstrap and
+      "features.favorites.loadFavs" not in main_bootstrap_scope and
+      "features.favorites.loadWatchHistory" not in main_bootstrap_scope and
+      "fun loadFavs(): kotlin.Unit" in main_bootstrap_scope and
+      "fun loadWatchHistory(): kotlin.Unit" in main_bootstrap_scope,
+      "Main bootstrap routes Favorites/History through existing composition actions")
+check("features.main.ui.showSettingsMenu" not in main_input_scope and
+      all(symbol not in main_remote_scope for symbol in (
+          "features.catalogue.screen.saveCustomOrder", "features.catalogue.screen.saveGroupOrder",
+          "features.main.navigation.moveListFocus", "features.main.ui.MainUi.hideSidePanelFull",
+          "features.main.ui.MainUi.showSidePanelFull", "features.main.ui.showSettingsMenu",
+          "features.main.ui.toggleFull", "features.player.player.MainPlayer.seek",
+          "features.player.player.MainPlayer.showOverlay", "features.player.player.MainPlayer.togglePlay")) and
+      "features.player.player.MainPlayer.showOverlay" not in catalogue_navigation_scope and
+      all(f"fun {name}" in main_remote_scope for name in ("saveCustomOrder", "saveGroupOrder", "seek", "showOverlay", "showSettingsMenu", "showSidePanelFull", "togglePlay")),
+      "Main Remote and Input scopes expose typed actions instead of importing duplicate feature extensions")
 check("checkPrayer() = screen.checkPrayer191()" in main_heartbeat_player and
       "PrayerManager" not in main_heartbeat_player and
       "fun checkPrayer191(): kotlin.Unit" in main_heartbeat_scope and

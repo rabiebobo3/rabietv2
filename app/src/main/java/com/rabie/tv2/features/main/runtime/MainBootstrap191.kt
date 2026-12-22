@@ -42,8 +42,6 @@ import com.rabie.tv2.features.player.player.MainPlayer.*
 import com.rabie.tv2.features.player.recovery.*
 import com.rabie.tv2.features.sources.servers.MainFailover.*
 import com.rabie.tv2.features.sources.xtream.*
-import com.rabie.tv2.features.favorites.loadFavs
-import com.rabie.tv2.features.favorites.loadWatchHistory
 
 /** Android startup effects; statement bodies retain their original order and catch boundaries. */
 internal fun MainBootstrap191Scope191.createBootstrap191(): ScreenBootstrap191 {
