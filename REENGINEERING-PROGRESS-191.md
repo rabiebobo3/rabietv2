@@ -783,3 +783,9 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Added Android-free `PlaybackRoutePolicy191` and routed both initial playback and recovery reprepare through it instead of duplicating protocol/type checks in the player feature.
 - Preserved the case-sensitive `live` type check and exact `movie`/`episode` exclusions; feature code still owns player/source side effects. Added JVM route-matrix tests and a production-wiring guard.
 - Static validation and the integrated source audit are being rerun for this continuation. Android/JUnit verification is required from the next CI run.
+
+## Continuation 137 — Active Stalker server matching moved into Domain
+
+- Added `StalkerServerSelectionPolicy191` to own exact active-server id and legacy localized protocol-label matching, replacing the source feature's inline server-list loop.
+- Kept the adapter's early empty-id return and pass-through of the existing `R.string.server_mac` label, preserving legacy storage/localization semantics. Added Domain tests for exact/case-sensitive matching, duplicate records, and empty ids, plus a production-wiring guard.
+- The previous commit (`95c3a19`) passed CI including Debug, Unit tests, Release/R8 and Lint. This continuation needs a fresh CI build/test run after commit.

@@ -649,6 +649,7 @@ domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectTopUp.kt	dom
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCallbackOwner191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCandidates.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSeasonIdentity.kt	domain / sources
+domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerServerSelectionPolicy191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerSessionCoordinator.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/TextRequestTransport.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/XtreamApiAddress.kt	domain / sources

@@ -1947,6 +1947,7 @@ A		domain/src/main/kotlin/com/rabie/tv2/domain/playback/MovieCastCoordinator191.
 A		domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackCommandOwner191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackLinkCache191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackPlayerOwner191.kt	production-code	addition or relocation destination; consult grouped commit context
+A		domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackRoutePolicy191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackSession191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackStartCoordinator191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/playback/SmartPlaybackState191.kt	production-code	addition or relocation destination; consult grouped commit context
@@ -2331,6 +2332,7 @@ A		tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/MovieCastCoordinator19
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/PlaybackCommandOwner191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/PlaybackLinkCache191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/PlaybackPlayerOwner191Test.kt	tests	addition or relocation destination; consult grouped commit context
+A		tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/PlaybackRoutePolicy191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/PlaybackSession191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/PlaybackStartCoordinator191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/SurfaceCoordinator191Test.kt	tests	addition or relocation destination; consult grouped commit context
@@ -2504,6 +2506,7 @@ A		tools/verify_playback_feature_session191.py	verification-tooling	addition or 
 A		tools/verify_playback_player_owner191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_playback_recovery_delivery191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_playback_recovery_wiring191.py	verification-tooling	addition or relocation destination; consult grouped commit context
+A		tools/verify_playback_route_policy191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_playback_start_command_ownership191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_playback_surface_owner191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_portal_composition_ownership191.py	verification-tooling	addition or relocation destination; consult grouped commit context
@@ -2560,6 +2563,6 @@ A		tools/verify_xtream_series_info_coordinator191.py	verification-tooling	additi
 A		tools/verify_xtream_workflow_ports191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 D	workflows/build-rabie-admin.yml		other	removal or relocation origin; pair with destination/migration ledger
 D	workflows/build-rabie-tv2.yml		other	removal or relocation origin; pair with destination/migration ledger
-A		domain/src/main/kotlin/com/rabie/tv2/domain/playback/PlaybackRoutePolicy191.kt	production-code	addition or relocation destination; consult grouped commit context
-A		tests/unit/domain/kotlin/com/rabie/tv2/domain/playback/PlaybackRoutePolicy191Test.kt	tests	addition or relocation destination; consult grouped commit context
-A		tools/verify_playback_route_policy191.py	verification-tooling	addition or relocation destination; consult grouped commit context
+A		domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerServerSelectionPolicy191.kt	production-code	addition or relocation destination; consult grouped commit context
+A		tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerServerSelectionPolicy191Test.kt	tests	addition or relocation destination; consult grouped commit context
+A		tools/verify_stalker_server_selection_policy191.py	verification-tooling	addition or relocation destination; consult grouped commit context

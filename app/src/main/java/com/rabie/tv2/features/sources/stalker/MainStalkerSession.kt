@@ -19,6 +19,7 @@ import com.rabie.tv2.domain.sources.StalkerContentCoordinator
 import com.rabie.tv2.domain.sources.StalkerPortalEndpoint
 import com.rabie.tv2.domain.sources.StalkerReconnectTopUp
 import com.rabie.tv2.domain.sources.TextRequestTransport
+import com.rabie.tv2.domain.sources.StalkerServerSelectionPolicy191
 import com.rabie.tv2.features.player.player.*
 import com.rabie.tv2.features.sources.m3u.*
 import com.rabie.tv2.features.sources.servers.MainFailover.*
@@ -51,10 +52,15 @@ internal fun parseStalkerAddress191(input: String): com.rabie.tv2.domain.sources
     }
 }
 
-internal fun MainStalkerSessionScope191.isStalkerServer(): Boolean { if (sourceRuntime191.activeServerId.isEmpty()) return false;
-     for (s in getServersList()) if (s.id.equals(sourceRuntime191.activeServerId) && s.type!!.equals(getString(R.string.server_mac))) return true;
-     return false;
-     }
+internal fun MainStalkerSessionScope191.isStalkerServer(): Boolean {
+    val activeServerId = sourceRuntime191.activeServerId
+    if (activeServerId.isEmpty()) return false
+    return StalkerServerSelectionPolicy191.isActiveStalkerServer(
+        activeServerId,
+        getServersList(),
+        getString(R.string.server_mac)
+    )
+}
 
 internal fun MainStalkerSessionScope191.performHandshake(base: String, mac: String, attempt: Int) {
     val sourceCurrent = sourceActivationLease(sourceRuntime191.activeServerId)
