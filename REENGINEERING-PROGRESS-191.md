@@ -822,7 +822,7 @@ The production Xtream catalogue loader now admits one start per loader instance 
 ## Continuation 142 — Home-to-Guide capability boundary
 
 - Added `HomePrayerAccess191` to `:feature:home` as a narrow Home-facing contract for prayer timing/location/weather and match fetches.
-- Injected the existing `PrayerManager` implementation only from `HomeScreenComposition191`; Home's UI/workflow classes now depend on the Home contract rather than importing the Guide runtime singleton. The shared `PremiumMatchRow152` presentation component remains a deliberate feature-module dependency.
+- Injected the existing `PrayerManager` implementation only from `HomeScreenComposition191`; Home's UI/workflow classes now depend on the Home contract rather than importing the Guide runtime singleton. The match-row UI was subsequently reassigned to Home because it has no other feature consumer; its shared style drawable moved to Core UI.
 - Preserved the existing computation, persistence, network request, callback, and UI behavior by delegating each method/property through the app composition adapter.
 - Added `verify_home_guide_port191.py`; updated the Home navigation guard and module ownership documentation. Focused Home Guide guard, Home navigation guard, architecture guards, package guard, project inventory, and `git diff --check` pass. Inventory assigns 661 production files/resources; current graph has 512 files, 581 symbols, 177 edges, and zero ambiguous symbols.
 - CI for the previous source commit `be700ab` passed Debug APK, Debug/Release unit tests, Release/R8, and Lint. This continuation is newer and still requires fresh CI; no local Java runtime is available in this sandbox.
@@ -839,3 +839,9 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Added `HomeOfflineDownloadsAccess191` and routed the Home offline-library button setup through it.
 - Moved the direct `OfflineDownloads148` reference out of Home presentation logic; App composition remains responsible for mapping the Home capability to the Downloads implementation. The same context/view and click-to-open behavior are preserved.
 - Added `verify_home_downloads_port191.py`; updated Home constructor boundary guards and ownership documentation. Focused guards, full source audit and CI are pending.
+
+## Continuation 145 — Match-row and shared tile ownership correction
+
+- Moved `PremiumMatchRow152` from Guide to Home: repository search showed Home is its sole feature consumer, so Guide no longer owns unrelated Home presentation.
+- Moved the reusable `premium_tile152` drawable into Core UI because it is also used by Core's dialog styling and App layouts. Updated the row and dialog builder to reference the correct module-owned resources; visual content and formatter behavior are unchanged.
+- Updated architecture/ownership guards and module documentation. The lexical graph falls from 176 to 174 owner edges (514 files, 583 symbols, 0 ambiguous); the architecture verifier now passes 188 checks. Full integrated sweep and fresh CI are required for the latest resource/module move.

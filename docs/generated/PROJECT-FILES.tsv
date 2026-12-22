@@ -361,6 +361,7 @@ core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateIdentityPolicy.java
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateInput.java	core / settings
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdatePackageVerifier.java	core / settings
 core/src/main/java/com/rabie/tv2/core/storage/ScreenPreferences191.kt	core / storage
+core/src/main/res/drawable/premium_tile152.xml	core resources/configuration
 core/network/src/main/kotlin/com/rabie/tv2/core/network/NetworkTimeoutPolicy191.kt	core / network
 core/lifecycle/src/main/java/com/rabie/tv2/core/lifecycle/AndroidBindingContexts191.kt	core / lifecycle
 core/lifecycle/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHostContracts191.kt	core / lifecycle
@@ -385,6 +386,7 @@ feature/home/src/main/AndroidManifest.xml	feature resources/configuration
 feature/home/src/main/java/com/rabie/tv2/core/storage/HomePicksPreferences191.kt	feature / host-adapters
 feature/home/src/main/java/com/rabie/tv2/features/home/HomeBackgroundAccess191.kt	feature / home
 feature/home/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt	feature / home
+feature/home/src/main/java/com/rabie/tv2/features/home/PremiumMatchRow152.kt	feature / home
 feature/home/src/main/kotlin/com/rabie/tv2/features/home/HomeMainNavigation191.kt	feature / home
 feature/home/src/main/kotlin/com/rabie/tv2/features/home/HomeOfflineDownloadsAccess191.kt	feature / home
 feature/home/src/main/kotlin/com/rabie/tv2/features/home/HomePrayerAccess191.kt	feature / home
@@ -394,9 +396,7 @@ feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthUi191.kt	featu
 feature/login/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt	feature / login
 feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt	feature / updates
 feature/guide/src/main/AndroidManifest.xml	feature resources/configuration
-feature/guide/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt	feature / guide
 feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191.kt	feature / guide
-feature/guide/src/main/res/drawable/premium_tile152.xml	feature resources/configuration
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueModePolicy191.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/cache/CatalogueCachePolicy191.kt	feature / catalogue

@@ -54,12 +54,19 @@ settings = read("settings.gradle")
 for module in ("':app'", "':core'", "':core:network'", "':core:lifecycle'", "':data'", "':domain'", "':playback'", "':feature:live'", "':feature:movies'", "':feature:series'", "':feature:home'", "':feature:login'", "':feature:updates'", "':feature:guide'", "':feature:playback'", "':feature:downloads'", "':feature:favorites'", "':feature:search'", "':feature:dlna'"):
     check(module in settings, f"required Gradle module missing: {module}")
 guide_gradle = read("feature/guide/build.gradle")
-guide_widget = ROOT / "feature/guide/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt"
+guide_policy = ROOT / "feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191.kt"
+home_gradle = read("feature/home/build.gradle")
+home_widget = ROOT / "feature/home/src/main/java/com/rabie/tv2/features/home/PremiumMatchRow152.kt"
 check("implementation project(':domain')" in guide_gradle and
-      "implementation project(':feature:guide')" in app_gradle and guide_widget.is_file() and
-      "com.rabie.tv2.feature.guide.R.drawable.premium_tile152" in read("app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt") and
-      not (ROOT / "app/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt").exists(),
-      "Guide presentation owner and its inward Domain dependency must be composed by App")
+      "implementation project(':feature:guide')" in app_gradle and guide_policy.is_file(),
+      "Guide prayer presentation policy is feature-owned and composed by App")
+check("implementation project(':core')" in home_gradle and home_widget.is_file() and
+      "import com.rabie.tv2.core.R" in home_widget.read_text(encoding="utf-8") and
+      (ROOT / "core/src/main/res/drawable/premium_tile152.xml").is_file() and
+      "com.rabie.tv2.core.R.drawable.premium_tile152" in read("app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt") and
+      not (ROOT / "feature/guide/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt").exists() and
+      not (ROOT / "feature/guide/src/main/res/drawable/premium_tile152.xml").exists(),
+      "Home owns the match-row UI; shared premium tile styling is owned by Core UI")
 dlna_media_owner = ROOT / "feature/dlna/src/main/java/com/rabie/tv2/features/dlna/media/DlnaMediaHttp191.kt"
 dlna_media_test = ROOT / "tests/unit/features/dlna/java/com/rabie/tv2/features/dlna/media/DlnaMediaHttp191Test.java"
 check(dlna_media_owner.is_file() and dlna_media_test.is_file() and
