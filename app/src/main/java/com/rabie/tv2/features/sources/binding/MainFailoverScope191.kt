@@ -16,6 +16,8 @@ import com.rabie.tv2.domain.catalogue.CatalogueStore191
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.model.ServerRecord
 import com.rabie.tv2.domain.sources.SourceRuntime191
+import com.rabie.tv2.domain.sources.ServerReachabilityProbe191
+import com.rabie.tv2.domain.playback.SmartPlaybackState191
 import com.rabie.tv2.domain.sources.StalkerSessionState191
 import com.rabie.tv2.domain.playback.PlaybackCommandOwner191
 import com.rabie.tv2.features.player.player.*
@@ -48,6 +50,7 @@ internal interface MainFailoverScope191Actions {
     fun primaryLive151(): kotlin.Boolean
     fun reprepareCurrent(): kotlin.Unit
     fun saveServersList(list: kotlin.collections.MutableList<com.rabie.tv2.domain.model.ServerRecord>): kotlin.Unit
+    fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean
     fun showLoading(show: kotlin.Boolean): kotlin.Unit
     fun signalLive151(): kotlin.Unit
     fun signalLive151(started: kotlin.Long): kotlin.Unit
@@ -67,6 +70,8 @@ internal class MainFailoverScope191(
     private val provide_screenPreferences191: () -> com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord>,
     private val provide_screenViews191: () -> com.rabie.tv2.presentation.screen.MainViewBindings191,
     private val provide_sourceRuntime191: () -> com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord>,
+    private val provide_serverReachabilityProbe191: () -> com.rabie.tv2.domain.sources.ServerReachabilityProbe191,
+    private val provide_smartPlayback191: () -> com.rabie.tv2.domain.playback.SmartPlaybackState191,
     private val provide_stalkerSessionState: () -> com.rabie.tv2.domain.sources.StalkerSessionState191,
     private val provide_uiTasks191: () -> com.rabie.tv2.core.common.ui.tasks.MainUiTasks191,
     private val actions: MainFailoverScope191Actions
@@ -81,6 +86,8 @@ internal class MainFailoverScope191(
     internal val screenPreferences191: com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_screenPreferences191()
     internal val screenViews191: com.rabie.tv2.presentation.screen.MainViewBindings191 get() = provide_screenViews191()
     internal val sourceRuntime191: com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_sourceRuntime191()
+    internal val serverReachabilityProbe191: com.rabie.tv2.domain.sources.ServerReachabilityProbe191 get() = provide_serverReachabilityProbe191()
+    internal val smartPlayback191: com.rabie.tv2.domain.playback.SmartPlaybackState191 get() = provide_smartPlayback191()
     internal val stalkerSessionState: com.rabie.tv2.domain.sources.StalkerSessionState191 get() = provide_stalkerSessionState()
     internal val uiTasks191: com.rabie.tv2.core.common.ui.tasks.MainUiTasks191 get() = provide_uiTasks191()
     internal fun activateServerForFailover(server: com.rabie.tv2.domain.model.ServerRecord, scopeReady: (() -> kotlin.Boolean) -> kotlin.Unit): kotlin.Unit = actions.activateServerForFailover(server = server, scopeReady = scopeReady)
@@ -100,6 +107,7 @@ internal class MainFailoverScope191(
     internal fun primaryLive151(): kotlin.Boolean = actions.primaryLive151()
     internal fun reprepareCurrent(): kotlin.Unit = actions.reprepareCurrent()
     internal fun saveServersList(list: kotlin.collections.MutableList<com.rabie.tv2.domain.model.ServerRecord>): kotlin.Unit = actions.saveServersList(list = list)
+    internal fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = actions.sourceActivationLease(expectedServerId = expectedServerId)
     internal fun showLoading(show: kotlin.Boolean): kotlin.Unit = actions.showLoading(show = show)
     internal fun signalLive151(): kotlin.Unit = actions.signalLive151()
     internal fun signalLive151(started: kotlin.Long): kotlin.Unit = actions.signalLive151(started = started)

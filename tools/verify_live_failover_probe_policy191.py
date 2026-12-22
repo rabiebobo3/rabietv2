@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveFailoverProbePolicy191.kt"
-ADAPTER = ROOT / "app/src/main/java/com/rabie/tv2/features/player/recovery/MainLiveRecovery.kt"
+ADAPTER = ROOT / "app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt"
 TEST = ROOT / "tests/unit/domain/kotlin/com/rabie/tv2/domain/recovery/LiveFailoverProbePolicy191Test.kt"
 
 
@@ -25,7 +25,7 @@ def main() -> None:
             and "LiveFailoverProbePolicy191.primaryProbeUrl(primary)" in adapter
             and "smart_race_" not in adapter
             and 'startsWith("http", ignoreCase = true)' not in adapter,
-            "Live recovery adapter delegates probe selection and URL rules")
+            "Sources failover adapter delegates probe selection and URL rules")
     require("mirrorSelectionAdvancesOneSlotAndBuildsUniqueQueryWithoutChangingExistingQuery" in test
             and "mirrorIndexAdvancesEvenWhenSlotIsActiveOrHasNoAddressAndDoesNotScanAhead" in test
             and "primaryProbePrefersUrlThenMacAndPreservesBroadHttpPrefixRule" in test,

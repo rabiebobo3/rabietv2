@@ -31,6 +31,7 @@ import com.rabie.tv2.domain.failover.FailoverReadinessPoller
 import com.rabie.tv2.domain.failover.FailoverRetryGate
 import com.rabie.tv2.domain.failover.FailoverTargetSelector
 import com.rabie.tv2.domain.failover.FailoverPlaybackAdapter191
+import com.rabie.tv2.domain.recovery.LiveFailoverProbePolicy191
 import com.rabie.tv2.domain.playback.PlaybackCommandOwner191
 import com.rabie.tv2.features.player.player.MainPlayer.*
 import com.rabie.tv2.core.common.ui.getT
@@ -196,3 +197,44 @@ else { failoverNext("القناة غير موجودة على البديل"); }
 // 📡 قنوات MAC المباشرة: طلب create_link إلزامي (روابط البوابات الصارمة موقّعة لحظياً)
 
 internal fun MainFailoverScope191.stalkerFallback(c: Ch, pos: Int, doubleClick: Boolean) { try { val fb = com.rabie.tv2.domain.sources.StalkerPlaybackCommandPolicy191.failoverFallbackUrl(c.cmd, c.u); if (fb != null) { var pc: Ch = Ch(); pc.n = c.n; pc.u = fb; pc.cmd = c.cmd; pc.g = c.g; pc.l = c.l; pc.id = c.id; pc.pid = c.pid; pc.isF = c.isF; pc.streamType = c.streamType; pc.streamId = c.streamId; playChannel(pc, pos, doubleClick) } else { try { Toast.makeText(this, "⏳ البوابة لم تجهز رابط القناة — أعد المحاولة", Toast.LENGTH_SHORT).show() } catch (eT9: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eT9) }; try { showLoading(false) } catch (eL9: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eL9) } } } catch (e9: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e9) } }
+
+/** Background mirror probing belongs to Sources; Playback only requests the probe operation. */
+internal fun MainFailoverScope191.startMirrorRace() {
+    try {
+        val selection = LiveFailoverProbePolicy191.nextMirror(
+            sourceRuntime191.failover.servers,
+            sourceRuntime191.activeServerId,
+            smartPlayback191.smartMirrorIdx,
+            System.currentTimeMillis()
+        ) ?: return
+        smartPlayback191.smartMirrorIdx = selection.nextIndex
+        val candidate = selection.server ?: return
+        val url = selection.probeUrl ?: return
+        val isCurrent = sourceActivationLease(sourceRuntime191.activeServerId)
+        serverReachabilityProbe191.probe(url, "HEAD", 5000, 5000) { code ->
+            uiTasks191.handler.post {
+                if (!isCurrent()) return@post
+                addDebug("سباق المرايا: " + candidate.name + " → " + (code?.toString() ?: "فشل"))
+            }
+        }
+    } catch (error: Exception) { Diag.swallowed(error) }
+}
+
+internal fun MainFailoverScope191.tryReturnToPrimary() {
+    try {
+        val failover = sourceRuntime191.failover
+        if (failover.index <= 0 || failover.busy || failover.servers.isEmpty()) return
+        val primary = failover.servers[0]
+        if (primary.id == sourceRuntime191.activeServerId) return
+        val url = LiveFailoverProbePolicy191.primaryProbeUrl(primary) ?: return
+        val isCurrent = sourceActivationLease(sourceRuntime191.activeServerId)
+        serverReachabilityProbe191.probe(url, "GET", 4000, 4000) { code ->
+            if (code == null || code <= 0) return@probe
+            uiTasks191.handler.post {
+                if (isCurrent() && !isFinishing && !isDestroyed) {
+                    failoverTo(0, "رجوع تلقائي للسيرفر الأساسي")
+                }
+            }
+        }
+    } catch (error: Exception) { Diag.swallowed(error) }
+}

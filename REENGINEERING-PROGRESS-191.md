@@ -789,3 +789,9 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Added `StalkerServerSelectionPolicy191` to own exact active-server id and legacy localized protocol-label matching, replacing the source feature's inline server-list loop.
 - Kept the adapter's early empty-id return and pass-through of the existing `R.string.server_mac` label, preserving legacy storage/localization semantics. Added Domain tests for exact/case-sensitive matching, duplicate records, and empty ids, plus a production-wiring guard.
 - The previous commit (`95c3a19`) passed CI including Debug, Unit tests, Release/R8 and Lint. This continuation needs a fresh CI build/test run after commit.
+
+## Continuation 138 — Live failover probes moved from Playback to Sources
+
+- Moved mirror-race and return-to-primary probe orchestration out of `features/player/recovery` into the existing Sources failover adapter. Playback heartbeat now requests those actions through the Sources failover binding at the App composition edge.
+- Removed the reachability-probe and smart-mirror-index dependencies from the live-recovery scope; Sources now owns the probe contract injection, mirror index, source lease, and failover transition. Data still owns the HTTP probe transport and SourceFeatureSession its lifetime.
+- Preserved the request methods/timeouts, one-slot mirror selection, debug reporting, source-lease stale callback suppression, primary-return gates, UI-thread dispatch, and exact failover label. Updated scope inventory and boundary guard.

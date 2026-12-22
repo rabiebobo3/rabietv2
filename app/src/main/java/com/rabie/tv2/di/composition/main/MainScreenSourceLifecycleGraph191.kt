@@ -56,6 +56,7 @@ import com.rabie.tv2.features.sources.binding.MainFailoverScope191Actions
 import com.rabie.tv2.features.sources.binding.MainSourceCancellation191Scope191Actions
 
 import com.rabie.tv2.features.sources.binding.MainFailoverScope191
+import com.rabie.tv2.features.sources.runtime.sourceActivationLease
 import com.rabie.tv2.features.sources.binding.MainPortalComposition191Scope191
 import com.rabie.tv2.features.sources.binding.MainSourceCancellation191Scope191
 import com.rabie.tv2.features.sources.binding.MainSourceComposition191Scope191
@@ -142,6 +143,8 @@ internal fun MainScreenComposition191.provideBinding_MainFailover(): MainFailove
         { screenPreferences191 },
         { screenViews191 },
         { sourceRuntime191 },
+        { serverReachabilityProbe191 },
+        { smartPlayback191 },
         { stalkerSessionState },
         { uiTasks191 },
         object : MainFailoverScope191Actions {
@@ -162,6 +165,7 @@ internal fun MainScreenComposition191.provideBinding_MainFailover(): MainFailove
             override fun primaryLive151(): kotlin.Boolean = binding_MainLiveRecovery.primaryLive151()
             override fun reprepareCurrent(): kotlin.Unit = binding_MainPlayer.reprepareCurrent()
             override fun saveServersList(list: kotlin.collections.MutableList<com.rabie.tv2.domain.model.ServerRecord>): kotlin.Unit = binding_MainServers.saveServersList(list = list)
+            override fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = binding_MainSourceComposition191.sourceActivationLease(expectedServerId = expectedServerId)
             override fun showLoading(show: kotlin.Boolean): kotlin.Unit = binding_MainUi.showLoading(show = show)
             override fun signalLive151(): kotlin.Unit = binding_MainLiveRecovery.signalLive151()
             override fun signalLive151(started: kotlin.Long): kotlin.Unit = binding_MainLiveRecovery.signalLive151(started = started)

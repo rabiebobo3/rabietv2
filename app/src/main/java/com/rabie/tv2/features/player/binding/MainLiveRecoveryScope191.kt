@@ -12,10 +12,8 @@ import com.rabie.tv2.domain.model.ServerRecord
 import com.rabie.tv2.domain.playback.FreezeGuard191
 import com.rabie.tv2.domain.playback.Heartbeat191
 import com.rabie.tv2.domain.playback.HeartbeatTaskOwner191
-import com.rabie.tv2.domain.playback.SmartPlaybackState191
 import com.rabie.tv2.domain.screen.LiveWatch191
 import com.rabie.tv2.domain.sources.ServerVerification191
-import com.rabie.tv2.domain.sources.ServerReachabilityProbe191
 import com.rabie.tv2.domain.sources.SourceRuntime191
 import com.rabie.tv2.features.player.player.MainPlayer.*
 import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
@@ -23,9 +21,7 @@ import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
 /** Only actions required by MainLiveRecovery.kt. */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainLiveRecoveryScope191Actions {
-    fun sourceActivationLease(expectedServerId: String): () -> Boolean
     fun addDebug(msg: kotlin.String): kotlin.Unit
-    fun failoverTo(idx: kotlin.Int, label: kotlin.String): kotlin.Unit
     fun loadData(): kotlin.Unit
     fun maybeShowFirebaseWelcome(): kotlin.Unit
     fun reprepareCurrent(): kotlin.Unit
@@ -46,8 +42,6 @@ internal class MainLiveRecoveryScope191(
     private val provide_recoverySession191: () -> com.rabie.tv2.playback.session.MainRecoverySession191,
     private val provide_recoveryWatch191: () -> com.rabie.tv2.domain.screen.LiveWatch191,
     private val provide_serverVerification191: () -> com.rabie.tv2.domain.sources.ServerVerification191,
-    private val provide_serverReachabilityProbe191: () -> com.rabie.tv2.domain.sources.ServerReachabilityProbe191,
-    private val provide_smartPlayback191: () -> com.rabie.tv2.domain.playback.SmartPlaybackState191,
     private val provide_sourceRuntime191: () -> com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord>,
     private val provide_uiTasks191: () -> com.rabie.tv2.core.common.ui.tasks.MainUiTasks191,
     private val actions: MainLiveRecoveryScope191Actions
@@ -61,13 +55,9 @@ internal class MainLiveRecoveryScope191(
     internal val recoverySession191: com.rabie.tv2.playback.session.MainRecoverySession191 get() = provide_recoverySession191()
     internal val recoveryWatch191: com.rabie.tv2.domain.screen.LiveWatch191 get() = provide_recoveryWatch191()
     internal val serverVerification191: com.rabie.tv2.domain.sources.ServerVerification191 get() = provide_serverVerification191()
-    internal val serverReachabilityProbe191: com.rabie.tv2.domain.sources.ServerReachabilityProbe191 get() = provide_serverReachabilityProbe191()
-    internal val smartPlayback191: com.rabie.tv2.domain.playback.SmartPlaybackState191 get() = provide_smartPlayback191()
     internal val sourceRuntime191: com.rabie.tv2.domain.sources.SourceRuntime191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_sourceRuntime191()
     internal val uiTasks191: com.rabie.tv2.core.common.ui.tasks.MainUiTasks191 get() = provide_uiTasks191()
-    internal fun sourceActivationLease(expectedServerId: String): () -> Boolean = actions.sourceActivationLease(expectedServerId)
     internal fun addDebug(msg: kotlin.String): kotlin.Unit = actions.addDebug(msg = msg)
-    internal fun failoverTo(idx: kotlin.Int, label: kotlin.String): kotlin.Unit = actions.failoverTo(idx = idx, label = label)
     internal fun loadData(): kotlin.Unit = actions.loadData()
     internal fun maybeShowFirebaseWelcome(): kotlin.Unit = actions.maybeShowFirebaseWelcome()
     internal fun reprepareCurrent(): kotlin.Unit = actions.reprepareCurrent()

@@ -36,7 +36,7 @@ def main() -> None:
             and "sourceRuntime191.activationScope.invalidate()" in source
             and "sourceRuntime191.failover.activationStarted(ownedByFailover)" in source,
             "Generation, lifecycle, cancellation and failover ownership behavior is preserved")
-    require(len(lease_callers) == 7
+    require(len(lease_callers) == 8
             and all("import com.rabie.tv2.features.sources.runtime.sourceActivationLease" in text
                     for text in lease_callers),
             "All source lease composition call sites import the Sources owner")

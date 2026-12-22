@@ -81,14 +81,10 @@ internal fun MainScreenComposition191.provideBinding_MainLiveRecovery(): MainLiv
         { recoverySession191 },
         { recoveryWatch191 },
         { serverVerification191 },
-        { serverReachabilityProbe191 },
-        { smartPlayback191 },
         { sourceRuntime191 },
         { uiTasks191 },
         object : MainLiveRecoveryScope191Actions {
-            override fun sourceActivationLease(expectedServerId: String): () -> Boolean = binding_MainSourceComposition191.sourceActivationLease(expectedServerId)
             override fun addDebug(msg: kotlin.String): kotlin.Unit = binding_MainUtils.addDebug(msg = msg)
-            override fun failoverTo(idx: kotlin.Int, label: kotlin.String): kotlin.Unit = binding_MainFailover.failoverTo(idx = idx, label = label)
             override fun loadData(): kotlin.Unit = binding_MainM3u.loadData()
             override fun maybeShowFirebaseWelcome(): kotlin.Unit = binding_MainServers.maybeShowFirebaseWelcome()
             override fun reprepareCurrent(): kotlin.Unit = binding_MainPlayer.reprepareCurrent()
@@ -133,9 +129,9 @@ internal fun MainScreenComposition191.provideBinding_MainHeartbeat191(): MainHea
             override fun reprepareCurrent(): kotlin.Unit = binding_MainPlayer.reprepareCurrent()
             override fun showLoading(show: kotlin.Boolean): kotlin.Unit = binding_MainUi.showLoading(show = show)
             override fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = binding_MainSourceComposition191.sourceActivationLease(expectedServerId = expectedServerId)
-            override fun startMirrorRace(): kotlin.Unit = binding_MainLiveRecovery.startMirrorRace()
+            override fun startMirrorRace(): kotlin.Unit = binding_MainFailover.startMirrorRace()
             override fun swapStreamFmt(u: kotlin.String): kotlin.String = binding_MainPlayer.swapStreamFmt(u = u)
-            override fun tryReturnToPrimary(): kotlin.Unit = binding_MainLiveRecovery.tryReturnToPrimary()
+            override fun tryReturnToPrimary(): kotlin.Unit = binding_MainFailover.tryReturnToPrimary()
             override fun updateSmartHud(): kotlin.Unit = binding_MainPlayer.updateSmartHud()
         }
     )

@@ -1,7 +1,5 @@
 package com.rabie.tv2.features.player.recovery
 
-import com.rabie.tv2.domain.model.ServerRecord as Server;
-
 import com.rabie.tv2.features.player.binding.MainLiveRecoveryScope191
 
 import android.os.*;
@@ -20,7 +18,6 @@ import com.rabie.tv2.features.cast.service.CastProxyService143
 import com.rabie.tv2.features.login.*
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.domain.account.*
-import com.rabie.tv2.domain.recovery.LiveFailoverProbePolicy191
 import com.rabie.tv2.features.player.player.MainPlayer.*
 import com.rabie.tv2.core.common.ui.getT
 
@@ -132,45 +129,6 @@ internal fun MainLiveRecoveryScope191.freezeStop9() { try { recoverySession191.f
 
 internal fun MainLiveRecoveryScope191.freezeCheck9() = freezeGuard191.check()
 
-internal fun MainLiveRecoveryScope191.startMirrorRace() {
-    try {
-        val selection = LiveFailoverProbePolicy191.nextMirror(
-            sourceRuntime191.failover.servers,
-            sourceRuntime191.activeServerId,
-            smartPlayback191.smartMirrorIdx,
-            System.currentTimeMillis()
-        ) ?: return
-        smartPlayback191.smartMirrorIdx = selection.nextIndex
-        val candidate = selection.server ?: return
-        val url = selection.probeUrl ?: return
-        val isCurrent = sourceActivationLease(sourceRuntime191.activeServerId)
-        serverReachabilityProbe191.probe(url, "HEAD", 5000, 5000) { code ->
-            uiTasks191.handler.post {
-                if (!isCurrent()) return@post
-                addDebug("سباق المرايا: " + candidate.name + " → " + (code?.toString() ?: "فشل"))
-            }
-        }
-    } catch (error: Exception) { Diag.swallowed(error) }
-}
-
-internal fun MainLiveRecoveryScope191.tryReturnToPrimary() {
-    try {
-        val failover = sourceRuntime191.failover
-        if (failover.index <= 0 || failover.busy || failover.servers.isEmpty()) return
-        val primary = failover.servers[0]
-        if (primary.id == sourceRuntime191.activeServerId) return
-        val url = LiveFailoverProbePolicy191.primaryProbeUrl(primary) ?: return
-        val isCurrent = sourceActivationLease(sourceRuntime191.activeServerId)
-        serverReachabilityProbe191.probe(url, "GET", 4000, 4000) { code ->
-            if (code == null || code <= 0) return@probe
-            uiTasks191.handler.post {
-                if (isCurrent() && !isFinishing && !isDestroyed) {
-                    failoverTo(0, "رجوع تلقائي للسيرفر الأساسي")
-                }
-            }
-        }
-    } catch (error: Exception) { Diag.swallowed(error) }
-}
 // ═══════ نهاية محرك التبديل ═══════
 
 internal fun MainLiveRecoveryScope191.stopHeartbeat() { heartbeatTaskOwner191.stop(); recoverySession191.bufferingStartTime = 0; }
