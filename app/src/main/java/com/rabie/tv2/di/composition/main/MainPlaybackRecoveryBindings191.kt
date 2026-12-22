@@ -76,17 +76,13 @@ internal fun MainScreenComposition191.provideBinding_MainLiveRecovery(): MainLiv
         { freezeGuard191 },
         { heartbeatCoordinator191 },
         { heartbeatTaskOwner191 },
-        { navigationState191 },
         { playbackResources191 },
         { recoverySession191 },
         { recoveryWatch191 },
-        { serverVerification191 },
         { sourceRuntime191 },
         { uiTasks191 },
         object : MainLiveRecoveryScope191Actions {
             override fun addDebug(msg: kotlin.String): kotlin.Unit = binding_MainUtils.addDebug(msg = msg)
-            override fun loadData(): kotlin.Unit = binding_MainM3u.loadData()
-            override fun maybeShowFirebaseWelcome(): kotlin.Unit = binding_MainServers.maybeShowFirebaseWelcome()
             override fun reprepareCurrent(): kotlin.Unit = binding_MainPlayer.reprepareCurrent()
             override fun showLoading(show: kotlin.Boolean): kotlin.Unit = binding_MainUi.showLoading(show = show)
             override fun tryBackupForCurrent(): kotlin.Boolean = binding_MainFailover.tryBackupForCurrent()

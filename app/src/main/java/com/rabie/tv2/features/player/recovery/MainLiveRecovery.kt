@@ -97,17 +97,6 @@ heartbeatTaskOwner191.start { heartbeatCoordinator191.create() }
 // التبديل: عند خطأ تشغيل متكرر أو تقطيع 45 ثانية → السيرفر التالي + استئناف نفس المحتوى
 // الرجوع: كل 10 دقائق فحص السيرفر الأساسي؛ إن كان حياً يرجع إليه تلقائياً
 
-/** Compatibility entrypoint. The real source loader owns authentication and errors.
- * A guessed portal.php preflight must not gate server/load.php or discard good cache. */
-internal fun MainLiveRecoveryScope191.startLiveVerify(cacheShown: Boolean) {
-    serverVerification191.start(isFinishing || isDestroyed, cacheShown, navigationState191.loadedThisSession, System.currentTimeMillis()) {
-        navigationState191.forceReload = true
-        navigationState191.loadedThisSession = false
-        loadData()
-        maybeShowFirebaseWelcome()
-    }
-}
-
 internal fun MainLiveRecoveryScope191.isLive(): Boolean { try { if (playbackResources191.channelReady) { var t: String = getT(playbackResources191.currentCh); return t != null && t.equals("live") } } catch (eIL: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eIL) }; return true }
 
 internal fun MainLiveRecoveryScope191.freezeStart9() {

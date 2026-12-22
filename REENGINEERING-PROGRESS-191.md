@@ -795,3 +795,8 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Moved mirror-race and return-to-primary probe orchestration out of `features/player/recovery` into the existing Sources failover adapter. Playback heartbeat now requests those actions through the Sources failover binding at the App composition edge.
 - Removed the reachability-probe and smart-mirror-index dependencies from the live-recovery scope; Sources now owns the probe contract injection, mirror index, source lease, and failover transition. Data still owns the HTTP probe transport and SourceFeatureSession its lifetime.
 - Preserved the request methods/timeouts, one-slot mirror selection, debug reporting, source-lease stale callback suppression, primary-return gates, UI-thread dispatch, and exact failover label. Updated scope inventory and boundary guard.
+
+## Continuation 139 — Source reachability verification moved into Sources
+
+- Moved the live-server verification adapter from Playback recovery into `MainServersScope191`. Both bootstrap/runtime loading and UI lifecycle retries now route through the Sources binding.
+- Removed navigation and server-verification dependencies plus reload/load callbacks from the player recovery scope; Sources retains the same verification lease, reload flags, catalogue reload and Firebase welcome flow. Added an ownership guard and updated scope inventory.

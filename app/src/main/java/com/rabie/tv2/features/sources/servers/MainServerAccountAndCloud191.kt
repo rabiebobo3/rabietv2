@@ -115,6 +115,15 @@ PremiumDialogBuilder152(this)
 } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
 }
 
+internal fun MainServersScope191.startLiveVerify(cacheShown: Boolean) {
+    serverVerification191.start(isFinishing || isDestroyed, cacheShown, navigationState191.loadedThisSession, System.currentTimeMillis()) {
+        navigationState191.forceReload = true
+        navigationState191.loadedThisSession = false
+        loadData()
+        maybeShowFirebaseWelcome()
+    }
+}
+
 internal fun MainServersScope191.logoutToLogin() {
 try {
 try { saveCurrentPlaybackTime(); } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }

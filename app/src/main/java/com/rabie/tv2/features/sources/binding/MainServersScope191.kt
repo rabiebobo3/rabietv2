@@ -31,7 +31,6 @@ internal interface MainServersScope191Actions {
     fun saveCurrentPlaybackTime(): kotlin.Unit
     fun showLoading(show: kotlin.Boolean): kotlin.Unit
     fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean
-    fun startLiveVerify(cacheShown: kotlin.Boolean): kotlin.Unit
 }
 
 /** Explicit per-binding dependencies; no Activity, composition root or whole-screen facade. */
@@ -64,5 +63,4 @@ internal class MainServersScope191(
     internal fun saveCurrentPlaybackTime(): kotlin.Unit = actions.saveCurrentPlaybackTime()
     internal fun showLoading(show: kotlin.Boolean): kotlin.Unit = actions.showLoading(show = show)
     internal fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = actions.sourceActivationLease(expectedServerId = expectedServerId)
-    internal fun startLiveVerify(cacheShown: kotlin.Boolean): kotlin.Unit = actions.startLiveVerify(cacheShown = cacheShown)
 }

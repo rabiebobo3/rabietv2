@@ -140,7 +140,7 @@ internal fun MainScreenComposition191.provideBinding_MainBootstrap191(): MainBoo
             override fun setupSearch(): kotlin.Unit = binding_MainSearch.setupSearch()
             override fun setupSmallPlayerFocus(): kotlin.Unit = binding_MainUi.setupSmallPlayerFocus()
             override fun startHeartbeat(): kotlin.Unit = binding_MainLiveRecovery.startHeartbeat()
-            override fun startLiveVerify(cacheShown: kotlin.Boolean): kotlin.Unit = binding_MainLiveRecovery.startLiveVerify(cacheShown = cacheShown)
+            override fun startLiveVerify(cacheShown: kotlin.Boolean): kotlin.Unit = binding_MainServers.startLiveVerify(cacheShown = cacheShown)
             override fun startSplashAnimation(): kotlin.Unit = binding_MainUi.startSplashAnimation()
             override fun traceNavigation158(event: kotlin.String): kotlin.Unit = binding_MainCatalogueSession158.traceNavigation158(event = event)
             override fun updateProgress(): kotlin.Unit = binding_MainPlayer.updateProgress()
