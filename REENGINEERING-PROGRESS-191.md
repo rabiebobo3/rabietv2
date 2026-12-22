@@ -684,4 +684,13 @@ The production Xtream catalogue loader now admits one start per loader instance 
 
 - Moved completion counting, stale-result admission, and timeout-vs-final-result arbitration for the parallel panel and legacy rescue lookups into synchronized Domain owner `RescueSourceCompletionOwner191`.
 - Kept Firebase reads, decoding, request validity, playback, and final side effects in the App adapter; failed lookups still count as completed sources, and only one terminal result/timeout can finish.
-- Added five tests, including concurrent terminal delivery. Integrated static runner PASS (109 audit/guard tools), project organization PASS (649 production files/resources), architecture contracts PASS (187), module graph PASS (24 modules / 52 edges / 0 cycles), and `git diff --check` clean. CI validation is pending.
+- Added five tests, including concurrent terminal delivery. The first CI run failed because the concurrency test waited for 64 tasks while only 8 worker threads could reach the barrier; the barrier was corrected and covered by commit `81b720e`.
+- CI run `50958860015` passed Debug APK/standalone verification, Debug+Release unit tests, Release/R8, and Android Lint: https://github.com/rabiebobo3/rabietv2/actions/runs/50958860015. Debug and release APK artifacts were uploaded; local retrieval failed with blob-storage EOF, so no APK was saved in the workspace.
+- Current static verification passes 110 audit/guard tools, project organization audit (650 production files/resources), architecture contracts (187 checks), and Gradle module graph (24 modules / 52 edges / 0 cycles). This does not close the wider reengineering scope.
+
+## Continuation 122 — Rescue link collection policy moved to Domain
+
+- Extracted the rescue-link acceptance predicate from the Android adapter into `RescueLinkCollectionPolicy191`; the adapter retains mutable-list ownership and diagnostics.
+- Preserved the exact existing case-sensitive `startsWith("http")` check and exact-string duplicate suppression, including legacy edge semantics.
+- Added Domain unit cases for null/unsupported schemes, HTTP and HTTPS, case sensitivity, exact duplicates, slash variants, and the existing broad `http` prefix behavior; added a wiring/compatibility guard and regenerated the ownership inventory.
+- Integrated source verification passes 110 Python audit/guard tools; project organization audit assigns 650 production files/resources; architecture contracts pass 187 checks; module graph is 24 modules / 52 edges / 0 cycles; `git diff --check` passes. Gradle/Android CI for this continuation has not run yet.

@@ -28,6 +28,7 @@ import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.sources.m3u.*
 
 import com.rabie.tv2.core.settings.SettingsFeatureAccess191
+import com.rabie.tv2.domain.sources.RescueLinkCollectionPolicy191
 // ═══════════════════════════════════════════════════════════════════
 // MainFailover.kt — السيرفرات الاحتياطية والتحويل عند الفشل
 // (دوال امتداد على MainActivity: نُقلت حرفياً من MainActivity.kt بلا تغيير في المنطق)
@@ -38,7 +39,7 @@ internal fun MainFailoverScope191.inlinePanelServer(raw: String) { try { if (!ra
 
 
 internal fun MainFailoverScope191.backupAddUrl116(uE: String?) {
-    try { if (uE != null && uE.startsWith("http") && !recoverySession191.backupUrls116.contains(uE)) recoverySession191.backupUrls116.add(uE) } catch (eA16: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eA16) }
+    try { if (RescueLinkCollectionPolicy191.shouldAdd(uE, recoverySession191.backupUrls116)) recoverySession191.backupUrls116.add(uE!!) } catch (eA16: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eA16) }
 }
 
 
