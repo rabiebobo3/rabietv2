@@ -37,7 +37,7 @@ class RescueChannelIdentityPolicy191Test {
             BackupChannelIdentity191("", "", ""), ""
         ))
         assertFalse(RescueChannelIdentityPolicy191.matchesPanelRescueChannel(
-            PanelRescueChannelIdentityPolicy191("", null, null), ""
+            PanelRescueChannelIdentity191("", null, null), ""
         ))
     }
 }
