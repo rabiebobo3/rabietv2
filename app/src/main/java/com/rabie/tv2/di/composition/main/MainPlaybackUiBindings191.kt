@@ -1,5 +1,7 @@
 package com.rabie.tv2.di.composition.main
 
+import com.rabie.tv2.features.sources.runtime.sourceActivationLease
+
 import com.rabie.tv2.features.player.binding.NovaRecoveryAdapter191Scope191Actions
 import com.rabie.tv2.features.player.binding.MainLiveRecoveryScope191Actions
 import com.rabie.tv2.features.player.binding.MainNovaScope191Actions

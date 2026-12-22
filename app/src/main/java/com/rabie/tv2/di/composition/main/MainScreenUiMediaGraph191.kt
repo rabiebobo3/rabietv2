@@ -1,5 +1,7 @@
 package com.rabie.tv2.di.composition.main
 
+import com.rabie.tv2.features.sources.runtime.sourceActivationLease
+
 import com.rabie.tv2.features.catalogue.binding.MainBrowseProjection191Scope191Actions
 import com.rabie.tv2.features.catalogue.binding.MainNavigationScope191Actions
 import com.rabie.tv2.features.search.binding.MainSearchScope191Actions

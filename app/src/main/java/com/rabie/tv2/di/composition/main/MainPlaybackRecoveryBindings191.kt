@@ -1,5 +1,7 @@
 package com.rabie.tv2.di.composition.main
 
+import com.rabie.tv2.features.sources.runtime.sourceActivationLease
+
 import com.rabie.tv2.features.dlna.binding.MainMediaHttp187Scope191Actions
 import com.rabie.tv2.features.dlna.binding.MainMovieDlna174Scope191Actions
 import com.rabie.tv2.features.player.binding.MainQualityToolsScope191Actions
