@@ -35,6 +35,7 @@ internal interface MainStalkerScope191Actions {
     fun reconnectStalkerIfNeeded(force: kotlin.Boolean): kotlin.Unit
     fun showLoading(show: kotlin.Boolean): kotlin.Unit
     fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean
+    fun stalkerDataPort191(): com.rabie.tv2.features.sources.binding.StalkerSeriesWorkflowPort191
 }
 
 /** Explicit per-binding dependencies; no Activity, composition root or whole-screen facade. */
@@ -66,4 +67,5 @@ internal class MainStalkerScope191(
     internal fun reconnectStalkerIfNeeded(force: kotlin.Boolean): kotlin.Unit = actions.reconnectStalkerIfNeeded(force = force)
     internal fun showLoading(show: kotlin.Boolean): kotlin.Unit = actions.showLoading(show = show)
     internal fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = actions.sourceActivationLease(expectedServerId = expectedServerId)
+    internal fun stalkerDataPort191(): com.rabie.tv2.features.sources.binding.StalkerSeriesWorkflowPort191 = actions.stalkerDataPort191()
 }

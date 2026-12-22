@@ -111,9 +111,9 @@ internal fun MainScreenComposition191.provideBinding_MainServers(): MainServersS
             override fun failoverActivationStarted(ownedByFailover: kotlin.Boolean): kotlin.Unit = binding_MainSourceComposition191.failoverActivationStarted(ownedByFailover = ownedByFailover)
             override fun loadData(): kotlin.Unit = binding_MainM3u.loadData()
             override fun launchLoginTask(): kotlin.Unit {
-                val intent = android.content.Intent(this@MainScreenComposition191, com.rabie.tv2.features.login.LoginActivity::class.java)
+                val intent = android.content.Intent(host.context, com.rabie.tv2.features.login.LoginActivity::class.java)
                 intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                this@MainScreenComposition191.startActivity(intent)
+                host.context.startActivity(intent)
             }
             override fun saveCurrentPlaybackTime(): kotlin.Unit = binding_MainPlayer.saveCurrentPlaybackTime()
             override fun showLoading(show: kotlin.Boolean): kotlin.Unit = binding_MainUi.showLoading(show = show)

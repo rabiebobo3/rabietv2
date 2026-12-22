@@ -111,6 +111,7 @@ internal fun MainScreenComposition191.provideBinding_MainStalker(): MainStalkerS
             override fun reconnectStalkerIfNeeded(force: kotlin.Boolean): kotlin.Unit = binding_MainStalkerSession.reconnectStalkerIfNeeded(force = force)
             override fun showLoading(show: kotlin.Boolean): kotlin.Unit = binding_MainUi.showLoading(show = show)
             override fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = binding_MainSourceComposition191.sourceActivationLease(expectedServerId = expectedServerId)
+            override fun stalkerDataPort191(): com.rabie.tv2.features.sources.binding.StalkerSeriesWorkflowPort191 = StalkerDataPortAdapter191(sourceRequestsProvider)
         }
     )
     }
