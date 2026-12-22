@@ -850,4 +850,4 @@ The production Xtream catalogue loader now admits one start per loader instance 
 
 - Removed Main bootstrap's direct dependency on Home's top-level `WELCOME_SHOWN` flag and eliminated the duplicate Main-only splash-session state.
 - Added `WelcomeSplashSession191` to `core:lifecycle` as a synchronized process-lifetime owner for distinct Home and Main admission gates; Main-first still permits Home's legacy welcome, while Home-first suppresses Main's duplicate animation.
-- Added the lifecycle unit test and `verify_welcome_splash_session191.py`. Full integrated static verification and CI are required after this change.
+- Added lifecycle unit tests for both Home-first and Main-first entry order, plus `verify_welcome_splash_session191.py`. Static verification passed. The first CI attempt (`51107190044`) caught a Kotlin expression-body issue after removing the duplicate state assignment; added an explicit `Unit` result to keep splash presentation behavior unchanged. A fresh CI run is required.
