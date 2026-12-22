@@ -3,12 +3,10 @@ package com.rabie.tv2.features.catalogue.binding
 import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
 import com.rabie.tv2.features.catalogue.screen.*
-import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.domain.catalogue.CatalogueStore191
 import com.rabie.tv2.domain.favorites.PersonalLibrary191
 import com.rabie.tv2.domain.model.ChannelRecord
-import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
 
 /** Only actions required by MainBrowseProjection191.kt. */

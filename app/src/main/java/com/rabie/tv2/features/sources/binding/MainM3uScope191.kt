@@ -5,8 +5,6 @@ import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
 import com.rabie.tv2.features.sources.servers.SourceRequests191
 import com.rabie.tv2.application.*
 import com.rabie.tv2.features.catalogue.screen.*
-import com.rabie.tv2.features.main.runtime.*
-import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.features.sources.servers.*
 import com.rabie.tv2.domain.catalogue.CatalogueRefreshState191
 import com.rabie.tv2.domain.catalogue.CatalogueStore191
@@ -16,7 +14,6 @@ import com.rabie.tv2.domain.playback.SmartPlaybackState191
 import com.rabie.tv2.domain.sources.CancellablePlaylistDownloader191
 import com.rabie.tv2.domain.sources.SourceLoadCoordinator191
 import com.rabie.tv2.domain.sources.SourceRuntime191
-import com.rabie.tv2.features.main.ui.MainUi.*
 import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
 
 /** Only actions required by MainM3u.kt. */

@@ -12,8 +12,6 @@ import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.model.ServerRecord
 import com.rabie.tv2.domain.sources.SourceRuntime191
 import com.rabie.tv2.domain.sources.StalkerSessionState191
-import com.rabie.tv2.features.main.navigation.*
-import com.rabie.tv2.features.main.ui.MainUi.*
 import com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState
 
 /** Only actions required by MainCatalogueSession158.kt. */

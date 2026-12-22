@@ -8,7 +8,6 @@ import com.rabie.tv2.playback.session.PlaybackResourcesAccess191
 import com.rabie.tv2.features.sources.servers.SourceRequests191
 import com.rabie.tv2.application.*
 import com.rabie.tv2.features.catalogue.screen.*
-import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.sources.servers.*
 import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.core.storage.ScreenPreferences191
@@ -20,9 +19,6 @@ import com.rabie.tv2.domain.playback.SmartPlaybackState191
 import com.rabie.tv2.domain.sources.SourceRuntime191
 import com.rabie.tv2.domain.sources.StalkerSessionState191
 import com.rabie.tv2.domain.sources.XtreamSessionState191
-import com.rabie.tv2.features.main.navigation.*
-import com.rabie.tv2.features.main.ui.MainUi.*
-import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.sources.m3u.*
 import com.rabie.tv2.features.catalogue.presentation.CatalogueScreenState
 import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191

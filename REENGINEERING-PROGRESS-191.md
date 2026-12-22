@@ -742,3 +742,9 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Extracted the protocol decision for opened catalogue folders to `CatalogueFolderPlaybackPolicy191`. Main navigation now dispatches the result through its existing Xtream/Stalker adapters; it retains navigation history, rendering, loading state, server credentials/URL handling, callbacks, and UI behavior.
 - Preserved Xtream parent selection for season folders, Stalker season-ID fallback to the current channel ID, session-readiness checks, series-tree routing, and unknown/empty-input no-op behavior. Added Domain route-matrix tests, a production-wiring guard, and registered the policy in the feature ownership inventory.
 - Integrated static verification passes 116 audit/guard tools; organization audit assigns 654 production files/resources; module graph remains 24 modules / 52 edges / 0 cycles. JUnit/Android compilation cannot be run locally because Java/Gradle are absent; CI is needed for compiler/test confirmation.
+
+## Continuation 130 — Feature binding contracts isolated from Main implementations
+
+- Removed 81 stale `features.main.*` imports from 29 feature binding contracts. These contracts are now self-contained against Domain, core lifecycle, data-independent types and their feature-owned ports; implementation extensions remain behind the existing App composition wiring.
+- Added `verify_feature_binding_main_isolation191.py`, covering all 40 feature binding contracts, and the integrated runner includes it automatically. The lexical Main-import count falls from 194 to 113 (heuristic only; not a full dependency graph).
+- Integrated static verification passes 117 audit/guard tools; full architecture contracts and compile remain subject to CI. No runtime behavior or binding signatures changed.

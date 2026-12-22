@@ -12,7 +12,6 @@ import com.rabie.tv2.domain.model.ServerRecord
 import com.rabie.tv2.domain.sources.SourceRuntime191
 import com.rabie.tv2.domain.sources.StalkerSessionState191
 import com.rabie.tv2.features.favorites.*
-import com.rabie.tv2.features.main.ui.MainUi.*
 import com.rabie.tv2.features.player.player.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
 import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
