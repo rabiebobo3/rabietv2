@@ -36,7 +36,10 @@ def main():
     packages = sorted(set(package_counts) | feature_module_dirs)
     domain_feature_owners = {
         "cast": ["domain/src/main/kotlin/com/rabie/tv2/domain/cast/CastProxySessionOwner191.kt"],
-        "catalogue": ["domain/src/main/java/com/rabie/tv2/domain/catalogue/CatalogueSession158.java"],
+        "catalogue": [
+            "domain/src/main/java/com/rabie/tv2/domain/catalogue/CatalogueSession158.java",
+            "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueFolderPlaybackPolicy191.kt",
+        ],
         "guide": ["domain/src/main/java/com/rabie/tv2/domain/guide/MatchPolicy153.java"],
         "downloads": ["domain/src/main/kotlin/com/rabie/tv2/domain/downloads/StalkerEpisodeDownloadLinkPolicy148.kt"],
         "sources": [

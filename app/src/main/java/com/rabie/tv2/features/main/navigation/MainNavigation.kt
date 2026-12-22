@@ -111,7 +111,52 @@ internal fun MainNavigationScope191.hasChildren(id: String): Boolean { if (id ==
 
 internal fun MainNavigationScope191.findChById(id: String): Ch? { if (id == null || id!!.isEmpty()) return null; synchronized (catalogueStore191.database) { for (c in databaseSnapshot136()) if (id!!.equals(c.id)) return c; }; return null; }
 
-internal fun MainNavigationScope191.openFolder(c: Ch) { if (c == null || c.id == null) return; if (      "fav"      .equals(catalogueScreenState.mode) ||       "history"      .equals(catalogueScreenState.mode)) setMode((if (getT(c).equals(      "movie"      ))     "movie"     else     "series"    )); catalogueScreenState.category =(if (c.g != null) c.g else catalogueScreenState.category); catalogueScreenState.history.push((if (c.pid == null)     "root"     else c.pid)); renderGallery(c.id); if (hasChildren(c.id)) return; var server: Server? = getActiveServer(); if (server == null || server.type == null) return; var seriesId: String = getSeriesId(c); if (server.type!!.equals(getString(R.string.server_xtream))) { if (seriesId.isEmpty()) return; showLoading(true); var apiBase: String = (if (server.url!!.endsWith(      "/"      )) server.url else server.url +       "/"    ); var parentId: String = (if (    "season"      .equals(c.streamType)) ((if (c.pid != null) c.pid else c.id)) else c.id); fetchXtreamSeriesInfo(apiBase, server.username, server.password, seriesId, parentId, c.g, c.l); } else if (server.type!!.equals(getString(R.string.server_mac))) { if (stalkerSessionState.basePath == null || stalkerSessionState.basePath.isEmpty() || seriesId.isEmpty()) return; showLoading(true); if (      "season"      .equals(c.streamType)) { var seasonId: String = (if ((c.streamId != null && !c.streamId.isEmpty())) c.streamId else c.id); fetchStalkerEpisodes(seriesId, seasonId, c.id, c.g, c.l, c.n, { ->  runOnUiThread({ ->  showLoading(false); if (catalogueScreenState.mode.equals(      "series"      )) renderGallery(c.id); }) }); } else fetchStalkerSeriesTree(seriesId, c.id, c.g, c.l, c.n); } }
+internal fun MainNavigationScope191.openFolder(c: Ch) {
+    if (c == null || c.id == null) return
+    if ("fav".equals(catalogueScreenState.mode) || "history".equals(catalogueScreenState.mode)) {
+        setMode(if (getT(c).equals("movie")) "movie" else "series")
+    }
+    catalogueScreenState.category = if (c.g != null) c.g else catalogueScreenState.category
+    catalogueScreenState.history.push(if (c.pid == null) "root" else c.pid)
+    renderGallery(c.id)
+    if (hasChildren(c.id)) return
+
+    val server = getActiveServer() ?: return
+    if (server.type == null) return
+    val seriesId = getSeriesId(c)
+    val action = com.rabie.tv2.domain.catalogue.CatalogueFolderPlaybackPolicy191.decide(
+        serverType = server.type,
+        xtreamType = getString(R.string.server_xtream),
+        stalkerType = getString(R.string.server_mac),
+        stalkerSessionReady = stalkerSessionState.basePath != null && !stalkerSessionState.basePath.isEmpty(),
+        seriesId = seriesId,
+        channelId = c.id,
+        parentId = c.pid,
+        streamType = c.streamType,
+        streamId = c.streamId
+    )
+    when (action) {
+        is com.rabie.tv2.domain.catalogue.CatalogueFolderPlaybackAction191.XtreamSeriesInfo -> {
+            showLoading(true)
+            val apiBase = if (server.url!!.endsWith("/")) server.url else server.url + "/"
+            fetchXtreamSeriesInfo(apiBase, server.username, server.password, action.seriesId, action.parentId, c.g, c.l)
+        }
+        is com.rabie.tv2.domain.catalogue.CatalogueFolderPlaybackAction191.StalkerEpisodes -> {
+            showLoading(true)
+            fetchStalkerEpisodes(action.seriesId, action.seasonId, c.id, c.g, c.l, c.n, {
+                runOnUiThread {
+                    showLoading(false)
+                    if (catalogueScreenState.mode.equals("series")) renderGallery(c.id)
+                }
+            })
+        }
+        is com.rabie.tv2.domain.catalogue.CatalogueFolderPlaybackAction191.StalkerSeriesTree -> {
+            showLoading(true)
+            fetchStalkerSeriesTree(action.seriesId, c.id, c.g, c.l, c.n)
+        }
+        com.rabie.tv2.domain.catalogue.CatalogueFolderPlaybackAction191.None -> Unit
+    }
+}
 
 
 internal fun MainNavigationScope191.moveListFocus(rv: RecyclerView, dir: Int): Boolean { try { if (rv == null || rv.getAdapter()!! == null) return false; var f: View = rv.getFocusedChild(); if (f == null) return false; var pos: Int = rv.getChildAdapterPosition(f); if (pos == RecyclerView.NO_POSITION) return false; var target: Int = pos + dir; var count: Int = rv.getAdapter()!!.getItemCount(); if (target < 0 || target >= count) return false; var vh: RecyclerView.ViewHolder? = rv.findViewHolderForAdapterPosition(target); if (vh != null) { vh.itemView.requestFocus(); } else { rv.scrollToPosition(target); var ft: Int = target; rv.postDelayed({ ->  try { var v2: RecyclerView.ViewHolder? = rv.findViewHolderForAdapterPosition(ft); if (v2 != null) v2.itemView.requestFocus(); } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) } }, 90); }; return true; } catch (e: Exception) { return false; } }

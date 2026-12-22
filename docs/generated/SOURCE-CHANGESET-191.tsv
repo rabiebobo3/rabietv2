@@ -2003,6 +2003,7 @@ A		domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerLiveFirstCoordinat
 A		domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerLiveGroupRefreshOwnership191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPageBoundary.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPlaybackCommand.kt	production-code	addition or relocation destination; consult grouped commit context
+A		domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPlaybackCommandPolicy191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPortalEndpoint.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectCoordinator191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectEndpoint.kt	production-code	addition or relocation destination; consult grouped commit context
@@ -2369,6 +2370,7 @@ A		tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerLiveCatalogueLoa
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerLiveFirstCoordinatorTest.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerLiveGroupRefreshOwnership191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerPageBoundary191Test.kt	tests	addition or relocation destination; consult grouped commit context
+A		tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerPlaybackCommandPolicy191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectCoordinator191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerReconnectTopUpOwnership191Test.kt	tests	addition or relocation destination; consult grouped commit context
 A		tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerRequestCallbackOwner191Test.kt	tests	addition or relocation destination; consult grouped commit context
@@ -2533,6 +2535,7 @@ A		tools/verify_stalker_live_group_refresh_ownership191.py	verification-tooling	
 A		tools/verify_stalker_live_groups_boundary191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_stalker_page_boundary_wiring191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_stalker_page_callback_ownership191.py	verification-tooling	addition or relocation destination; consult grouped commit context
+A		tools/verify_stalker_playback_command_policy191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_stalker_reconnect_coordinator191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_stalker_series_candidates_wiring191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 A		tools/verify_stalker_session_attempt_owner191.py	verification-tooling	addition or relocation destination; consult grouped commit context
@@ -2547,6 +2550,6 @@ A		tools/verify_xtream_series_info_coordinator191.py	verification-tooling	additi
 A		tools/verify_xtream_workflow_ports191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 D	workflows/build-rabie-admin.yml		other	removal or relocation origin; pair with destination/migration ledger
 D	workflows/build-rabie-tv2.yml		other	removal or relocation origin; pair with destination/migration ledger
-A		domain/src/main/kotlin/com/rabie/tv2/domain/sources/StalkerPlaybackCommandPolicy191.kt	production-code	addition or relocation destination; consult grouped commit context
-A		tests/unit/domain/kotlin/com/rabie/tv2/domain/sources/StalkerPlaybackCommandPolicy191Test.kt	tests	addition or relocation destination; consult grouped commit context
-A		tools/verify_stalker_playback_command_policy191.py	verification-tooling	addition or relocation destination; consult grouped commit context
+A		domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueFolderPlaybackPolicy191.kt	production-code	addition or relocation destination; consult grouped commit context
+A		tests/unit/domain/kotlin/com/rabie/tv2/domain/catalogue/CatalogueFolderPlaybackPolicy191Test.kt	tests	addition or relocation destination; consult grouped commit context
+A		tools/verify_catalogue_folder_playback_policy191.py	verification-tooling	addition or relocation destination; consult grouped commit context

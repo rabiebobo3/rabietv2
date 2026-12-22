@@ -525,6 +525,7 @@ domain/src/main/kotlin/com/rabie/tv2/domain/account/SubscriptionExpiry191.kt	dom
 domain/src/main/kotlin/com/rabie/tv2/domain/cast/CastProxySessionOwner191.kt	domain / cast
 domain/src/main/kotlin/com/rabie/tv2/domain/cast/LiveCastUrlPlanner191.kt	domain / cast
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueBrowseProjection191.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueFolderPlaybackPolicy191.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueNameCleaning191.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CataloguePageCoordinator.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191.kt	domain / catalogue
