@@ -85,6 +85,7 @@ app/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt	app / host-compo
 app/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/login/LoginAuthProviders191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/login/LoginNotifications191.kt	app / host-composition / login
+app/src/main/java/com/rabie/tv2/features/login/LoginOfflineEntryAccess191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/README.md	app resources/configuration

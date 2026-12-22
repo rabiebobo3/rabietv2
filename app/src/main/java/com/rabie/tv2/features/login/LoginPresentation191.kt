@@ -28,7 +28,6 @@ import com.rabie.tv2.navigation.ExitConfirm154
 import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
 import com.rabie.tv2.application.composition.home.HomeActivityEntryPoint191
-import com.rabie.tv2.features.downloads.core.OfflineDownloads148
 import com.rabie.tv2.features.updates.*
 import com.rabie.tv2.features.updates.LoginUpdateBinding191
 import com.rabie.tv2.features.updates.LoginUpdateState191
@@ -39,7 +38,10 @@ import com.rabie.tv2.core.storage.*
 
 
 /** Screen-local presentation. Other features receive only their dedicated state/contracts. */
-internal class LoginPresentation191(host: AndroidScreenHost191) : AndroidBindingContext191(host) {
+internal class LoginPresentation191(
+    host: AndroidScreenHost191,
+    private val offlineEntryAccess191: LoginOfflineEntryAccess191,
+) : AndroidBindingContext191(host) {
 
 private val updateState191 = LoginUpdateState191()
 private val updates191 by lazy { LoginUpdateBinding191(host, updateState191, { authState191.db }) }
@@ -88,7 +90,7 @@ onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPress
     override fun handleOnBackPressed() { showUnifiedExitDialog() }
 })
 
-OfflineDownloads148.installEntry(this, findViewById(R.id.btn_offline_entry150));
+offlineEntryAccess191.installEntry(findViewById(R.id.btn_offline_entry150));
 hideSystemUI();
 authState191.prefs = prefs;
 authState191.db = LoginAuthProviders191.database()

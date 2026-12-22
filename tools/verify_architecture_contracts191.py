@@ -248,6 +248,7 @@ for module in ("live", "movies", "series", "playback", "history", "settings", "d
 main_navigation = read("app/src/main/java/com/rabie/tv2/features/main/navigation/MainNavigation.kt")
 main_settings = read("app/src/main/java/com/rabie/tv2/features/main/ui/MainSettingsDialogEvents191.kt")
 login_presentation = read("app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt")
+login_activity = read("app/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt")
 home_entrypoint = read("app/src/main/java/com/rabie/tv2/application/composition/home/HomeActivityEntryPoint191.kt")
 check("HomeActivityEntryPoint191.open(this, reuseExisting = true)" in main_navigation and
       "HomeActivityEntryPoint191.open(this, openRowsPicker = true, reuseExisting = true)" in main_settings and
@@ -258,6 +259,10 @@ check("HomeActivityEntryPoint191.open(this, reuseExisting = true)" in main_navig
       "Intent.FLAG_ACTIVITY_REORDER_TO_FRONT" in home_entrypoint and
       'intent.putExtra("open_rows_picker", true)' in home_entrypoint,
       "Cross-screen navigation to Home must pass through App composition and preserve each launch mode/row-picker contract")
+check("LoginOfflineEntryAccess191" in login_presentation and
+      "OfflineDownloads148" not in login_presentation and
+      "LoginOfflineEntryAccess191 { entry -> OfflineDownloads148.installEntry(this, entry) }" in login_activity,
+      "Login consumes a narrow offline-entry capability; LoginActivity composition binds the implementation to Downloads")
 
 # 3) Domain remains framework/provider/UI independent.
 domain_sources = sources_under("domain/src/main")
