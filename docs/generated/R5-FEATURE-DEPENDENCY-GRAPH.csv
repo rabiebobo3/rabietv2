@@ -148,10 +148,10 @@ app-host:home,feature:home,16,app/src/main/java/com/rabie/tv2/features/home/Home
 app-host:home,navigation,2,app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt,ExitConfirm154,app/src/main/java/com/rabie/tv2/navigation/ExitConfirm154.kt
 app-host:home,presentation,2,app/src/main/java/com/rabie/tv2/features/home/HomeRows191.kt,HomeRowRenderer191,app/src/main/java/com/rabie/tv2/presentation/home/HomeRowRenderer191.kt
 app-host:login,app-host:downloads,2,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,OfflineDownloads148,app/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloads148.kt
-app-host:login,app-host:home,2,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,HomeActivity,app/src/main/java/com/rabie/tv2/features/home/HomeActivity.kt
 app-host:login,app-host:updates,2,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,LoginUpdateBinding191,app/src/main/java/com/rabie/tv2/features/updates/UpdateBindings191.kt
 app-host:login,app-root,2,app/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt,AndroidCompatActivityHost191,app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidActivityHost191.kt
-app-host:login,application,2,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,CrashGuard,app/src/main/java/com/rabie/tv2/application/CrashGuard.kt
+app-host:login,application,4,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,CrashGuard,app/src/main/java/com/rabie/tv2/application/CrashGuard.kt
+app-host:login,application,4,app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,HomeActivityEntryPoint191,app/src/main/java/com/rabie/tv2/application/composition/home/HomeActivityEntryPoint191.kt
 app-host:login,core,19,app/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt,Diag,core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java
 app-host:login,core,19,app/src/main/java/com/rabie/tv2/features/login/LoginAuthProviders191.kt,Diag,core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java
 app-host:login,core,19,app/src/main/java/com/rabie/tv2/features/login/LoginNotifications191.kt,Diag,core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java

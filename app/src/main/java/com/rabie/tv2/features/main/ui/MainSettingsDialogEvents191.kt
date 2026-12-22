@@ -25,7 +25,7 @@ internal fun MainSettingsDialogEvents191Scope191.settingsDialogs191(): ScreenSet
         override val kidsPin get() = KidsModeDefaults191.DEFAULT_PIN
         override fun select(which: Int) { with(screen) {
 
-if (which == 0) { try { HomeActivityEntryPoint191.open(this, openRowsPicker = true) } catch (eH: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eH) } }
+if (which == 0) { try { HomeActivityEntryPoint191.open(this, openRowsPicker = true, reuseExisting = true) } catch (eH: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eH) } }
 else if (which == 1) showManageContentDialog();
 else if (which == 2) showHiddenGroupsDialog();
 else if (which == 3) showBackgroundSelector();

@@ -257,7 +257,7 @@ if (catalogueRefreshState191.active || navigationState191.refreshSettling156) {
 }
 traceRefresh156("home_explicit")
 try {
-HomeActivityEntryPoint191.open(this)
+HomeActivityEntryPoint191.open(this, reuseExisting = true)
 try { overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out); } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
 } catch (e: Exception) { Toast.makeText(this, "تعذّر فتح الرئيسية — بقيت في الشاشة الحالية", Toast.LENGTH_SHORT).show() }
 }

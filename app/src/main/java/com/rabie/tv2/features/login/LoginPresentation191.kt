@@ -27,7 +27,7 @@ import com.rabie.tv2.application.CrashGuard
 import com.rabie.tv2.navigation.ExitConfirm154
 import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
-import com.rabie.tv2.features.home.HomeActivity
+import com.rabie.tv2.application.composition.home.HomeActivityEntryPoint191
 import com.rabie.tv2.features.downloads.core.OfflineDownloads148
 import com.rabie.tv2.features.updates.*
 import com.rabie.tv2.features.updates.LoginUpdateBinding191
@@ -61,7 +61,7 @@ private val authUi191 = object : LoginAuthUi191 {
     }
     override fun requestNotificationPermission() { notify191.install(); if (notify191.needsPrompt()) requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 101) }
     override fun navigateHome() {
-        try { startActivity(Intent(this@LoginPresentation191, HomeActivity::class.java)); overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out); finish() }
+        try { HomeActivityEntryPoint191.open(this@LoginPresentation191); overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out); finish() }
         catch (e: Exception) { Toast.makeText(this@LoginPresentation191, "❌ خطأ: " + e.message, Toast.LENGTH_SHORT).show() }
     }
 }
