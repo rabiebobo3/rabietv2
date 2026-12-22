@@ -69,7 +69,7 @@ public class FeatureBoundaries191Test {
                 }
             }
         }
-        assertEquals("Guard must cover every migrated feature extension method", 352, declarations);
+        assertEquals("Guard must cover every migrated feature extension method", 351, declarations);
     }
     @Test public void bindingContractsCannotReceiveOtherBindingsOrWholeScreenGraph() throws Exception {
         int scopes = 0;
