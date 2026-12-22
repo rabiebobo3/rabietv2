@@ -9,7 +9,7 @@ import com.rabie.tv2.presentation.dialogs.ScreenSettingsDialogs191;
 import com.rabie.tv2.presentation.dialogs.SettingsDialogEvents191;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.features.cast.ui.*
-import com.rabie.tv2.features.home.HomeActivity
+import com.rabie.tv2.application.composition.home.HomeActivityEntryPoint191
 import com.rabie.tv2.features.downloads.ui.*
 import com.rabie.tv2.features.downloads.ui.OfflineLibraryActivity148
 import com.rabie.tv2.core.common.diagnostics.Diag
@@ -25,7 +25,7 @@ internal fun MainSettingsDialogEvents191Scope191.settingsDialogs191(): ScreenSet
         override val kidsPin get() = KidsModeDefaults191.DEFAULT_PIN
         override fun select(which: Int) { with(screen) {
 
-if (which == 0) { try { var ih: android.content.Intent = android.content.Intent(this, com.rabie.tv2.features.home.HomeActivity::class.java); ih.putExtra("open_rows_picker", true); ih.addFlags(android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP); startActivity(ih); } catch (eH: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eH) } }
+if (which == 0) { try { HomeActivityEntryPoint191.open(this, openRowsPicker = true) } catch (eH: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eH) } }
 else if (which == 1) showManageContentDialog();
 else if (which == 2) showHiddenGroupsDialog();
 else if (which == 3) showBackgroundSelector();

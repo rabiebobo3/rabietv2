@@ -168,15 +168,15 @@ app-host:main,app-host:cast,2,app/src/main/java/com/rabie/tv2/features/main/runt
 app-host:main,app-host:catalogue,19,app/src/main/java/com/rabie/tv2/features/main/navigation/MainBrowseProjection191.kt,MainBrowseProjection191Scope191,app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainBrowseProjection191Scope191.kt
 app-host:main,app-host:catalogue,19,app/src/main/java/com/rabie/tv2/features/main/navigation/MainNavigation.kt,MainNavigationScope191,app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainNavigationScope191.kt
 app-host:main,app-host:downloads,2,app/src/main/java/com/rabie/tv2/features/main/ui/MainSettingsDialogEvents191.kt,OfflineLibraryActivity148,app/src/main/java/com/rabie/tv2/features/downloads/ui/OfflineLibraryActivity148.kt
-app-host:main,app-host:home,4,app/src/main/java/com/rabie/tv2/features/main/navigation/MainNavigation.kt,HomeActivity,app/src/main/java/com/rabie/tv2/features/home/HomeActivity.kt
-app-host:main,app-host:home,4,app/src/main/java/com/rabie/tv2/features/main/ui/MainSettingsDialogEvents191.kt,HomeActivity,app/src/main/java/com/rabie/tv2/features/home/HomeActivity.kt
 app-host:main,app-host:sources,9,app/src/main/java/com/rabie/tv2/features/main/binding/MainBootstrap191Scope191.kt,ServerScreenResources191,app/src/main/java/com/rabie/tv2/features/sources/servers/ServerScreenResources191.kt
 app-host:main,app-host:sources,9,app/src/main/java/com/rabie/tv2/features/main/binding/MainBootstrap191Scope191.kt,SourceRequests191,app/src/main/java/com/rabie/tv2/features/sources/servers/SourceRequests191.kt
 app-host:main,app-host:sources,9,app/src/main/java/com/rabie/tv2/features/main/binding/MainLifecycle191Scope191.kt,SourceRequests191,app/src/main/java/com/rabie/tv2/features/sources/servers/SourceRequests191.kt
 app-host:main,app-root,9,app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt,AndroidCompatActivityHost191,app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidActivityHost191.kt
 app-host:main,app-root,9,app/src/main/java/com/rabie/tv2/features/main/ui/MainAdapterEvents191.kt,PremiumDialogBuilder152,app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt
 app-host:main,app-root,9,app/src/main/java/com/rabie/tv2/features/main/ui/MainDialogs.kt,PremiumDialogBuilder152,app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt
-app-host:main,application,2,app/src/main/java/com/rabie/tv2/features/main/runtime/MainBootstrap191.kt,CrashGuard,app/src/main/java/com/rabie/tv2/application/CrashGuard.kt
+app-host:main,application,6,app/src/main/java/com/rabie/tv2/features/main/navigation/MainNavigation.kt,HomeActivityEntryPoint191,app/src/main/java/com/rabie/tv2/application/composition/home/HomeActivityEntryPoint191.kt
+app-host:main,application,6,app/src/main/java/com/rabie/tv2/features/main/runtime/MainBootstrap191.kt,CrashGuard,app/src/main/java/com/rabie/tv2/application/CrashGuard.kt
+app-host:main,application,6,app/src/main/java/com/rabie/tv2/features/main/ui/MainSettingsDialogEvents191.kt,HomeActivityEntryPoint191,app/src/main/java/com/rabie/tv2/application/composition/home/HomeActivityEntryPoint191.kt
 app-host:main,compat,2,app/src/main/java/com/rabie/tv2/features/main/navigation/MainBrowseProjection191.kt,OrderPolicy156,app/src/main/java/com/rabie/tv2/compat/catalogue/OrderPolicy156.java
 app-host:main,core,142,app/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterEvents191Scope191.kt,MainUiTasks191,core/src/main/java/com/rabie/tv2/core/common/ui/tasks/MainUiTasks191.kt
 app-host:main,core,142,app/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterEvents191Scope191.kt,ScreenPreferences191,core/src/main/java/com/rabie/tv2/core/storage/ScreenPreferences191.kt
@@ -370,6 +370,7 @@ app-root,core,4,app/src/main/java/com/rabie/tv2/core/storage/FirebaseValues191.k
 app-root,data,4,app/src/main/java/com/rabie/tv2/RabieTV2Application.kt,StalkerResponseDecoder,data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerResponseDecoder.kt
 app-root,data,4,app/src/main/java/com/rabie/tv2/RabieTV2Application.kt,SharedPreferencesSettingsRepository191,data/src/main/java/com/rabie/tv2/data/repositories/settings/SharedPreferencesSettingsRepository191.kt
 app-root,feature:settings,2,app/src/main/java/com/rabie/tv2/RabieTV2Application.kt,SettingsFeatureAccess191,feature/settings/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt
+application,app-host:home,2,app/src/main/java/com/rabie/tv2/application/composition/home/HomeActivityEntryPoint191.kt,HomeActivity,app/src/main/java/com/rabie/tv2/features/home/HomeActivity.kt
 application,app-host:login,2,app/src/main/java/com/rabie/tv2/application/MyFirebaseMessagingService.kt,LoginActivity,app/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt
 application,app-host:main,3,app/src/main/java/com/rabie/tv2/application/composition/main/MainActivityEntryPoint191.kt,MainActivity,app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt
 application,app-root,2,app/src/main/java/com/rabie/tv2/application/CrashReportActivity.kt,AndroidActivityHost191,app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidActivityHost191.kt

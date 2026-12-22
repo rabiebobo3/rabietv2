@@ -244,6 +244,18 @@ for module in ("live", "movies", "series", "playback", "history", "settings", "d
     check(f"implementation project(':feature:{module}')" in app_gradle,
           f"App must compose the {module} feature module")
 
+# Cross-screen navigation is routed through App composition, not feature-to-feature imports.
+main_navigation = read("app/src/main/java/com/rabie/tv2/features/main/navigation/MainNavigation.kt")
+main_settings = read("app/src/main/java/com/rabie/tv2/features/main/ui/MainSettingsDialogEvents191.kt")
+home_entrypoint = read("app/src/main/java/com/rabie/tv2/application/composition/home/HomeActivityEntryPoint191.kt")
+check("HomeActivityEntryPoint191.open(this)" in main_navigation and
+      "HomeActivityEntryPoint191.open(this, openRowsPicker = true)" in main_settings and
+      "import com.rabie.tv2.features.home.HomeActivity" not in main_navigation and
+      "import com.rabie.tv2.features.home.HomeActivity" not in main_settings and
+      "Intent.FLAG_ACTIVITY_REORDER_TO_FRONT" in home_entrypoint and
+      'intent.putExtra("open_rows_picker", true)' in home_entrypoint,
+      "Main-to-Home navigation must pass through App composition and preserve row-picker/reorder semantics")
+
 # 3) Domain remains framework/provider/UI independent.
 domain_sources = sources_under("domain/src/main")
 check(bool(domain_sources), "Domain production source set must not be empty")

@@ -5,7 +5,6 @@ import com.rabie.tv2.R
 import com.rabie.tv2.features.catalogue.binding.MainNavigationScope191
 
 import android.content.Context.INPUT_METHOD_SERVICE;
-import android.content.Intent;
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -24,7 +23,7 @@ import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.navigation.BackRoute154
 import com.rabie.tv2.features.catalogue.screen.*
-import com.rabie.tv2.features.home.HomeActivity
+import com.rabie.tv2.application.composition.home.HomeActivityEntryPoint191
 import com.rabie.tv2.features.main.MainActivity
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.main.ui.*
@@ -258,9 +257,7 @@ if (catalogueRefreshState191.active || navigationState191.refreshSettling156) {
 }
 traceRefresh156("home_explicit")
 try {
-var h: Intent = Intent(this, HomeActivity::class.java)
-h.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP);
-startActivity(h);
+HomeActivityEntryPoint191.open(this)
 try { overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out); } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
 } catch (e: Exception) { Toast.makeText(this, "تعذّر فتح الرئيسية — بقيت في الشاشة الحالية", Toast.LENGTH_SHORT).show() }
 }
