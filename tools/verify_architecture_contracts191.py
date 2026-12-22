@@ -264,6 +264,8 @@ check("LoginOfflineEntryAccess191" in login_presentation and
       "LoginOfflineEntryAccess191 { entry -> OfflineDownloads148.installEntry(this, entry) }" in login_activity,
       "Login consumes a narrow offline-entry capability; LoginActivity composition binds the implementation to Downloads")
 main_settings_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainSettingsDialogEvents191Scope191.kt")
+main_adapter_ui = read("app/src/main/java/com/rabie/tv2/features/main/ui/MainAdapterEvents191.kt")
+main_adapter_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterEvents191Scope191.kt")
 main_ui_composition = read("app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiPresentationGraph191.kt")
 guide_prayer_manager = read("app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt")
 main_utils = read("app/src/main/java/com/rabie/tv2/features/main/util/MainUtils.kt")
@@ -283,6 +285,8 @@ check("openOfflineLibrary148()" in main_settings and
       "screen.setKidsMode191(enable)" in main_settings and
       "KidsModeDefaults191" not in main_settings and
       "SettingsFeatureAccess191" not in main_settings and
+      all("com.rabie.tv2.features.downloads." not in source
+          for source in (main_settings, main_settings_scope, main_adapter_ui, main_adapter_scope)) and
       "override fun kidsModePin191()" in main_ui_composition and
       "override fun setKidsMode191(enable: kotlin.Boolean)" in main_ui_composition,
       "Main settings uses binding capabilities for Downloads and Settings implementations owned by App composition")
