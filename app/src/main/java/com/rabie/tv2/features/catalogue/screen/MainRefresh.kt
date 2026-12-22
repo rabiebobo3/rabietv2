@@ -37,6 +37,7 @@ import com.rabie.tv2.features.sources.m3u.*
 import com.rabie.tv2.core.common.ui.rvOf
 
 import com.rabie.tv2.core.settings.SettingsFeatureAccess191
+import com.rabie.tv2.features.catalogue.CatalogueModePolicy191
 // ═══════════════════════════════════════════════════════════════════
 // MainRefresh.kt — تحديث بيانات السيرفر وحفظ/استعادة سياق التصفح (إصلاح v156/v151)
 // (دوال امتداد على نطاقات ربط الكتالوج؛ لا تعتمد على Activity مباشرة)
@@ -44,15 +45,20 @@ import com.rabie.tv2.core.settings.SettingsFeatureAccess191
 
 internal fun MainRefreshScope191.setModeAfterLoad() { if (catalogueRefreshState191.active) return; try { cleanAllNames() } catch (eC0: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eC0) };
 try { exportHomeSummary(); } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
-// تحديث صامت: البيانات تجدد بالخلفية دون إعادة رسم — فوكسك يبقى مكانه
-var m: String? = null
-if (navigationState191.pendingHomeMode != null && !navigationState191.pendingHomeMode.isEmpty()) m = navigationState191.pendingHomeMode;
-else if (catalogueScreenState.mode != null && !catalogueScreenState.mode.isEmpty()) m = catalogueScreenState.mode; // لا قفز للقنوات: ثبّت الوضع الحالي
-else m =       "live"      ;
-if (m !in listOf("live", "movie", "series", "fav", "history")) m = "live";
-navigationState191.pendingHomeMode =       ""      ;
-navigationState191.rebuildPending = true;
-try { setMode(m); } catch (e: Exception) { try { setMode(      "live"      ); } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) } }
+// Silent refresh keeps the queued or currently selected catalogue mode.
+val mode191 = CatalogueModePolicy191.afterLoad(
+    pendingMode = navigationState191.pendingHomeMode,
+    currentMode = catalogueScreenState.mode
+)
+navigationState191.pendingHomeMode = ""
+navigationState191.rebuildPending = true
+try {
+    setMode(mode191)
+} catch (e: Exception) {
+    try { setMode("live") } catch (fallbackError: Exception) {
+        com.rabie.tv2.core.common.diagnostics.Diag.swallowed(fallbackError)
+    }
+}
 }
 
 internal fun MainRefreshScope191.traceRefresh156(event: String) {

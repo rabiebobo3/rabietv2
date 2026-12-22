@@ -393,6 +393,7 @@ feature/guide/src/main/java/com/rabie/tv2/features/guide/PremiumMatchRow152.kt	f
 feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191.kt	feature / guide
 feature/guide/src/main/res/drawable/premium_tile152.xml	feature resources/configuration
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191.kt	feature / catalogue
+feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueModePolicy191.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/cache/CatalogueCachePolicy191.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/presentation/CatalogueScreenState.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/presentation/ScreenNavigationState191.kt	feature / catalogue

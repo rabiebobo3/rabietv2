@@ -643,4 +643,11 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Removed unused direct `MainActivity` imports from Cast UI, DLNA UI, and Search adapters; updated their old comments to accurately identify the feature-scoped binding contracts.
 - Added a guard confirming those screen adapters stay Activity-independent while Cast/DLNA notification services preserve their existing Main activity targets.
 - Remaining cross-feature Main imports reduced from 199 to 196 (explicit imports: 6 to 3). Focused ownership checks pass (5 screen-boundary, 15 search ownership, 54 binding contracts), and the integrated static runner passes all 103 audit/guard tools.
-- These source-only deletions still need a fresh Gradle/Android CI run; local Java/Gradle execution is unavailable.
+- The Gradle/Android CI run for `0c13052` had started its debug build; the next pushed increment requires its own full validation. Local Java/Gradle execution is unavailable.
+
+## Continuation 116 — Catalogue mode selection moved to the owning feature
+
+- Extracted the post-load mode decision from the Main refresh adapter into pure-JVM `:feature:catalogue` policy `CatalogueModePolicy191`.
+- Preserved pending-mode priority, current-mode retention, the supported set (`live`, `movie`, `series`, `fav`, `history`), and fallback to `live`; the app adapter still owns refresh activity guards, cleanup, queued-mode reset, UI rebuild, and `setMode` fallback behavior.
+- Added feature unit tests for priority, retention, empty/unsupported inputs and a six-check architecture guard. Integrated source verification passes all 104 audit/guard tools; architecture contracts remain at 187 checks and the Gradle graph at 24 modules / 52 edges / 0 cycles.
+- Awaiting a fresh CI run for compilation, unit tests, Debug APK, Release/R8, and Lint; local Gradle cannot run without Java.
