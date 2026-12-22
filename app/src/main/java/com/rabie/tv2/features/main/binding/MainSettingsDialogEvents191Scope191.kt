@@ -18,6 +18,8 @@ import com.rabie.tv2.features.catalogue.presentation.ScreenNavigationState191
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal interface MainSettingsDialogEvents191Scope191Actions {
     fun animateDialogShow(d: android.app.Dialog): kotlin.Unit
+    fun kidsModePin191(): kotlin.String
+    fun setKidsMode191(enable: kotlin.Boolean): kotlin.Unit
     fun askDownload148(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Unit
     fun castCurrent(): kotlin.Unit
     fun loadData(): kotlin.Unit
@@ -44,6 +46,8 @@ internal class MainSettingsDialogEvents191Scope191(
     internal val playbackResources191: com.rabie.tv2.playback.session.PlaybackResourcesAccess191 get() = provide_playbackResources191()
     internal val screenPreferences191: com.rabie.tv2.core.storage.ScreenPreferences191<com.rabie.tv2.domain.model.ServerRecord> get() = provide_screenPreferences191()
     internal fun animateDialogShow(d: android.app.Dialog): kotlin.Unit = actions.animateDialogShow(d = d)
+    internal fun kidsModePin191(): kotlin.String = actions.kidsModePin191()
+    internal fun setKidsMode191(enable: kotlin.Boolean): kotlin.Unit = actions.setKidsMode191(enable = enable)
     internal fun askDownload148(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Unit = actions.askDownload148(c = c)
     internal fun castCurrent(): kotlin.Unit = actions.castCurrent()
     internal fun loadData(): kotlin.Unit = actions.loadData()

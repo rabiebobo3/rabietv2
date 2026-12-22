@@ -269,8 +269,14 @@ check("openOfflineLibrary148()" in main_settings and
       "OfflineLibraryActivity148" not in main_settings and
       "fun openOfflineLibrary148()" in main_settings_scope and
       "override fun openOfflineLibrary148()" in main_ui_composition and
-      "features.downloads.ui.OfflineLibraryActivity148" in main_ui_composition,
-      "Main settings requests the offline library through a binding capability implemented by App composition")
+      "features.downloads.ui.OfflineLibraryActivity148" in main_ui_composition and
+      "screen.kidsModePin191()" in main_settings and
+      "screen.setKidsMode191(enable)" in main_settings and
+      "KidsModeDefaults191" not in main_settings and
+      "SettingsFeatureAccess191" not in main_settings and
+      "override fun kidsModePin191()" in main_ui_composition and
+      "override fun setKidsMode191(enable: kotlin.Boolean)" in main_ui_composition,
+      "Main settings uses binding capabilities for Downloads and Settings implementations owned by App composition")
 
 # 3) Domain remains framework/provider/UI independent.
 domain_sources = sources_under("domain/src/main")

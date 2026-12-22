@@ -174,6 +174,10 @@ internal fun MainScreenComposition191.provideBinding_MainSettingsDialogEvents191
         { screenPreferences191 },
         object : MainSettingsDialogEvents191Scope191Actions {
             override fun animateDialogShow(d: android.app.Dialog): kotlin.Unit = binding_MainDialogs.animateDialogShow(d = d)
+            override fun kidsModePin191(): kotlin.String = com.rabie.tv2.features.settings.KidsModeDefaults191.DEFAULT_PIN
+            override fun setKidsMode191(enable: kotlin.Boolean): kotlin.Unit {
+                com.rabie.tv2.core.settings.SettingsFeatureAccess191.from(screenPreferences191.settingsPref).setKidsModeEnabled(enable)
+            }
             override fun askDownload148(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Unit = binding_MainDownloads.askDownload148(c = c)
             override fun castCurrent(): kotlin.Unit = binding_MainCast.castCurrent()
             override fun loadData(): kotlin.Unit = binding_MainM3u.loadData()

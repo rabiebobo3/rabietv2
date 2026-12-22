@@ -1,6 +1,4 @@
 package com.rabie.tv2.features.main.ui
-import com.rabie.tv2.features.settings.KidsModeDefaults191
-
 import com.rabie.tv2.features.main.binding.MainSettingsDialogEvents191Scope191
 
 import android.widget.Toast;
@@ -12,7 +10,6 @@ import com.rabie.tv2.features.cast.ui.*
 import com.rabie.tv2.application.composition.home.HomeActivityEntryPoint191
 import com.rabie.tv2.features.downloads.ui.*
 import com.rabie.tv2.core.common.diagnostics.Diag
-import com.rabie.tv2.core.settings.SettingsFeatureAccess191
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.sources.m3u.*
 
@@ -21,7 +18,7 @@ internal fun MainSettingsDialogEvents191Scope191.settingsDialogs191(): ScreenSet
     return ScreenSettingsDialogs191(screen, object : SettingsDialogEvents191 {
         override val isKidsMode get() = screen.navigationState191.isKidsMode
         override val isCasting get() = screen.castOwner191.casting
-        override val kidsPin get() = KidsModeDefaults191.DEFAULT_PIN
+        override val kidsPin get() = screen.kidsModePin191()
         override fun select(which: Int) { with(screen) {
 
 if (which == 0) { try { HomeActivityEntryPoint191.open(this, openRowsPicker = true, reuseExisting = true) } catch (eH: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eH) } }
@@ -36,7 +33,7 @@ else if (which == 8) { if(playbackResources191.channelReady) askDownload148(play
         } }
         override fun setKidsMode(enable: Boolean) {
             screen.navigationState191.isKidsMode = enable
-            com.rabie.tv2.core.settings.SettingsFeatureAccess191.from(screen.screenPreferences191.settingsPref).setKidsModeEnabled(enable)
+            screen.setKidsMode191(enable)
         }
         override fun reloadData() { screen.loadData() }
         override fun beforeShow(dialog: AlertDialog) { screen.animateDialogShow(dialog) }
