@@ -61,4 +61,4 @@ bash tools/verify_r5_integrated_source.sh
 - إبقاء العقد التجميعي للتوافق عند composition boundary فقط.
 - توثيق مراجعة ملكية Player وربط Surface وتنسيق Failover دون تغيير سلوكها.
 
-هذه الدفعة لم تُبنَ ولم تُختبر بواسطة Gradle. لا تزال إزالة Android `RequestQueue` و`org.json` من واجهات Stalker، وفحوص Android الكاملة، واختبارات مستقبلات Cast/DLNA الفعلية، ضمن الأعمال غير المكتملة.
+هذه الدفعة لم تُبنَ ولم تُختبر بواسطة Gradle عند تسجيلها. تحديث متابعة لاحق: نقلت متابعة 140 تنفيذ الوصول إلى Data خلف `CancellableTextRequestTransport`، وأزالت `org.json` وVolley من عقود/تنفيذ Stalker feature عبر `StalkerPayload191`، مع إبقاء المحللات في Data. كما نقلت عقد Portal المشترك إلى Domain. لا يغطي نجاح CI السابق هذه التغييرات الجديدة؛ يلزم تشغيل CI جديد بعد الدفع. تبقى حواف composition والتكامل الفعلي مع مستقبلات Cast/DLNA قيد المراجعة/القبول.

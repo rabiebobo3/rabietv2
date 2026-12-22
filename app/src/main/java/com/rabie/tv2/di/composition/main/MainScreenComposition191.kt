@@ -14,6 +14,7 @@ import com.rabie.tv2.features.catalogue.session.CatalogueFeatureSession191
 import com.rabie.tv2.features.dlna.session.DlnaFeatureSession191
 import com.rabie.tv2.features.playback.session.PlaybackFeatureSession191
 import com.rabie.tv2.features.sources.session.SourceFeatureSession191
+import com.rabie.tv2.data.sources.HttpServerReachabilityProbe191
 
 import com.rabie.tv2.*
 import com.rabie.tv2.presentation.screen.MainViewBindings191
@@ -127,6 +128,7 @@ private val featureSessions191: MainFeatureSessions191 = MainFeatureSessions191(
     saveFavorites = { saveFavs() },
     saveWatchHistory = { saveWatchHistory() },
     diagnostics = { error -> com.rabie.tv2.core.common.diagnostics.Diag.swallowed(error) },
+    reachabilityProbe = HttpServerReachabilityProbe191(),
     onSourceChanged = { session ->
         // Invalidate dependent work before exposing the new source identity.
         catalogueScreenState.clearSearch()

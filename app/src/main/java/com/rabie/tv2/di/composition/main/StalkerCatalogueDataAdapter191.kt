@@ -22,12 +22,12 @@ internal class StalkerCatalogueDataAdapter191 : StalkerCatalogueDataPort191 {
     override fun decodeLive(response: String, basePath: String, genres: () -> Map<String, String>, resolveUrl: (String, String, String) -> String, nextOrder: () -> Int, allow: (ChannelRecord) -> Boolean, emit: (ChannelRecord) -> Unit) =
         StalkerLiveRepository.decode191(response, basePath, genres, { ChannelRecord() }, resolveUrl, nextOrder, allow, emit)
 
-    override fun loadPage191(url: String, transport: TextRequestTransport, accept: (JSONObject) -> Boolean, progress: () -> Unit, finish: (Boolean) -> Unit) =
-        StalkerPageRepository.loadPage191(url, transport, accept, progress, finish)
+    override fun loadPage191(url: String, transport: TextRequestTransport, accept: (StalkerPayload191) -> Boolean, progress: () -> Unit, finish: (Boolean) -> Unit) =
+        StalkerPageRepository.loadPage191(url, transport, { item -> accept(StalkerPayload191(item.toString())) }, progress, finish)
 
-    override fun mapMovie191(item: JSONObject, categoryName: String, createEntry: () -> ChannelRecord): ChannelRecord = StalkerPageRepository.mapMovie191(item, categoryName, createEntry)
+    override fun mapMovie191(item: StalkerPayload191, categoryName: String, createEntry: () -> ChannelRecord): ChannelRecord = StalkerPageRepository.mapMovie191(JSONObject(item.serialized), categoryName, createEntry)
 
-    override fun mapSeries191(item: JSONObject, categoryId: String, categoryName: String, createEntry: () -> ChannelRecord): ChannelRecord = StalkerPageRepository.mapSeries191(item, categoryId, categoryName, createEntry)
+    override fun mapSeries191(item: StalkerPayload191, categoryId: String, categoryName: String, createEntry: () -> ChannelRecord): ChannelRecord = StalkerPageRepository.mapSeries191(JSONObject(item.serialized), categoryId, categoryName, createEntry)
 
     override fun accept191(entry: ChannelRecord, database: () -> MutableList<ChannelRecord>, groups: () -> MutableMap<String, MutableList<ChannelRecord>>, allow: (ChannelRecord) -> Boolean): Boolean =
         StalkerPageRepository.accept191(entry, database, groups, allow)

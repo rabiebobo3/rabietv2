@@ -28,6 +28,7 @@ internal interface MainServersScope191Actions {
     fun databaseSnapshot136(): kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord>
     fun failoverActivationStarted(ownedByFailover: kotlin.Boolean): kotlin.Unit
     fun loadData(): kotlin.Unit
+    fun launchLoginTask(): kotlin.Unit
     fun saveCurrentPlaybackTime(): kotlin.Unit
     fun showLoading(show: kotlin.Boolean): kotlin.Unit
     fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean
@@ -60,6 +61,7 @@ internal class MainServersScope191(
     internal fun databaseSnapshot136(): kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord> = actions.databaseSnapshot136()
     internal fun failoverActivationStarted(ownedByFailover: kotlin.Boolean): kotlin.Unit = actions.failoverActivationStarted(ownedByFailover = ownedByFailover)
     internal fun loadData(): kotlin.Unit = actions.loadData()
+    internal fun launchLoginTask(): kotlin.Unit = actions.launchLoginTask()
     internal fun saveCurrentPlaybackTime(): kotlin.Unit = actions.saveCurrentPlaybackTime()
     internal fun showLoading(show: kotlin.Boolean): kotlin.Unit = actions.showLoading(show = show)
     internal fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = actions.sourceActivationLease(expectedServerId = expectedServerId)

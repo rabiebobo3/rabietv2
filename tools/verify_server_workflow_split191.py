@@ -18,4 +18,7 @@ for name in ('getFileName', 'showServerForm', 'showServerManager'):
 for name in ('getServersList', 'saveServersList', 'activateServer', 'activateServerForFailover', 'deleteServer'):
     assert f'MainServersScope191.{name}' in core, f'{name} remains part of server persistence/activation workflow'
     assert f'MainServersScope191.{name}' not in management, f'{name} must not be implemented in presentation file'
-print('SERVER_WORKFLOW_SPLIT_191_PASS: account/cloud, management UI and persistence/activation separated; compatibility extensions retained')
+assert 'launchLoginTask()' in account_cloud and 'LoginActivity' not in account_cloud, 'login destination is delegated instead of importing the login feature'
+assert 'LoginActivity::class.java' in (ROOT / 'app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourceRuntimeGraph191.kt').read_text(), 'composition retains the login destination'
+assert 'FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK' in (ROOT / 'app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenSourceRuntimeGraph191.kt').read_text(), 'logout task-stack behavior is retained'
+print('SERVER_WORKFLOW_SPLIT_191_PASS: account/cloud, management UI and persistence/activation separated; login routed through composition; compatibility extensions retained')

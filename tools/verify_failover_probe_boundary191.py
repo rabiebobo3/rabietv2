@@ -22,7 +22,7 @@ checks = {
     "Sources failover binding owns the probe contract and smart index": all(token in SOURCE_SCOPE.read_text() for token in ("ServerReachabilityProbe191", "SmartPlaybackState191")),
     "Sources failover adapter owns mirror and primary probes": all(token in SOURCE_ADAPTER.read_text() for token in ("startMirrorRace()", "tryReturnToPrimary()", "serverReachabilityProbe191.probe")),
     "both probes validate the source lease before effects": SOURCE_ADAPTER.read_text().count("if (!isCurrent()) return@post") >= 1 and "if (isCurrent() && !isFinishing && !isDestroyed)" in SOURCE_ADAPTER.read_text(),
-    "source session owns probe lifetime and Data transport": all(token in SOURCE_SESSION.read_text() for token in ("ServerScreenResources191()", "HttpServerReachabilityProbe191()", "override fun close()")) and DATA_ADAPTER.exists() and DATA_TEST.exists(),
+    "Sources session owns the injected probe lifetime; Data supplies its implementation": all(token in SOURCE_SESSION.read_text() for token in ("val reachabilityProbe: ServerReachabilityProbe191", "override fun close()")) and "HttpServerReachabilityProbe191()" in (ROOT / "app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt").read_text() and DATA_ADAPTER.exists() and DATA_TEST.exists(),
     "composition injects probe into the Sources binding": "sourceFeatureSession191.reachabilityProbe" in COMPOSITION.read_text() and "{ serverReachabilityProbe191 }" in SOURCE_GRAPH.read_text(),
     "playback heartbeat dispatches probe requests through Sources": "binding_MainFailover.startMirrorRace()" in PLAYBACK_GRAPH.read_text() and "binding_MainFailover.tryReturnToPrimary()" in PLAYBACK_GRAPH.read_text(),
 }

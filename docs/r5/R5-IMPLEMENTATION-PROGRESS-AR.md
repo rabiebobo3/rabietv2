@@ -57,3 +57,12 @@
 ## ثوابت يجب الحفاظ عليها
 
 `applicationId/package = com.rabie.tv2`، `versionCode = 191`، `versionName` الحالي، شهادة التوقيع الأصلية، مفاتيح التخزين وقواعد البيانات، وظائف الهاتف وAndroid TV، DLNA وCast، وعدم نشر OTA.
+
+## تحديث متابعة ما بعد دفعات R5
+
+- أُزيلت تبعية Xtream/Stalker المباشرة إلى Data من ملفات الميزة. Stalker payloads أصبحت غلافاً معتماً عبر العقود، بينما يملك Data JSON/Volley adapters، ويصدر Stalker create-link طلبه عبر عقد نقل قابل للإلغاء.
+- نقلت متابعة 140 عقد Portal المحايد (الوجهة، نوع الوسيط، مفتاح الجلسة، handoff وتصفية headers) إلى Domain، وأُزيلت تبعية Sources session إلى تنفيذ HTTP في Data بحقن probe من composition.
+- نُقلت adapters سياق Android المشتركة إلى `core:lifecycle`، وعُزل destination تسجيل الخروج من Sources إلى Main composition مع الحفاظ على flags القديمة.
+- ينجح الحارس الساكن لتحاذي package/path على 20 source roots التي يغطيها، وتظهر خريطة الاعتماد الآن 179 حافة/511 ملفاً/579 رمزاً بلا غموض (قبل دمج تغييرات Continuation 140).
+- **النطاق البنيوي الأوسع ليس كله مغلقاً بعد**: بقيت روابط تشغيل مقصودة/قديمة بين App-host features (مثل Sources وCatalogue وPlayback/Cast/DLNA)، وتقليل surface `MainScreenComposition191` يحتاج دفعات مراجعة منفصلة كي لا تتغير callbacks أو ترتيب التشغيل. لم يُجر قبول جهاز/مزوّد أو Cast/DLNA حقيقي.
+- نتائج CI الناجحة السابقة تخص commit أقدم؛ لا تُعد دليلاً على تغييرات Continuation 140. يجب أن ينجح CI جديد (Debug، كل unit tests، Release/R8، Lint) قبل اعتماد هذه الدفعة. يجب حفظ أرشيف المصدر المحدث منفصلاً عن ملفات ZIP/SHA القديمة.

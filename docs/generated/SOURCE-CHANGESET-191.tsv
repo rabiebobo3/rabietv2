@@ -1060,7 +1060,6 @@ A		app/src/main/java/com/rabie/tv2/castproxy/TsWindow143.java	production-code	ad
 A		app/src/main/java/com/rabie/tv2/compat/catalogue/OrderPolicy156.java	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidActivityHost191.kt	production-code	addition or relocation destination; consult grouped commit context
-A		app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHost191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/core/storage/FirebaseValues191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/di/composition/home/HomeScreenComposition191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		app/src/main/java/com/rabie/tv2/di/composition/main/BoundedHurlStack135.java	production-code	addition or relocation destination; consult grouped commit context
@@ -1487,6 +1486,7 @@ A		app/tv/res/xml/network_security_config.xml	other	addition or relocation desti
 A		build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
 A		core/build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
 A		core/lifecycle/build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
+A		core/lifecycle/src/main/java/com/rabie/tv2/core/lifecycle/AndroidBindingContexts191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		core/lifecycle/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHostContracts191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		core/network/build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
 A		core/network/src/main/kotlin/com/rabie/tv2/core/network/NetworkTimeoutPolicy191.kt	production-code	addition or relocation destination; consult grouped commit context
@@ -1558,7 +1558,6 @@ A		data/src/main/java/com/rabie/tv2/portal/DiskCatalogueSnapshotStore.kt	product
 A		data/src/main/java/com/rabie/tv2/portal/LegacyVodSeriesDecoder.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/portal/MediaRequestPolicy.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/portal/NativeSeriesDecoder.kt	production-code	addition or relocation destination; consult grouped commit context
-A		data/src/main/java/com/rabie/tv2/portal/PlaybackContract.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/portal/PortalCatalogueContract.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/portal/PortalCatalogueCoordinator.kt	production-code	addition or relocation destination; consult grouped commit context
 A		data/src/main/java/com/rabie/tv2/portal/PortalHttp.kt	production-code	addition or relocation destination; consult grouped commit context
@@ -2023,6 +2022,7 @@ A		domain/src/main/kotlin/com/rabie/tv2/domain/sources/XtreamLoginCoordinator191
 A		domain/src/main/kotlin/com/rabie/tv2/domain/sources/XtreamSessionState191.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/storage/TextStore.kt	production-code	addition or relocation destination; consult grouped commit context
 A		domain/src/main/kotlin/com/rabie/tv2/domain/updates/UpdatePolicy191.kt	production-code	addition or relocation destination; consult grouped commit context
+A		domain/src/main/kotlin/com/rabie/tv2/portal/PlaybackContract.kt	production-code	addition or relocation destination; consult grouped commit context
 A		feature/cast/README.md	other	addition or relocation destination; consult grouped commit context
 A		feature/cast/build.gradle	build-configuration	addition or relocation destination; consult grouped commit context
 A		feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/live/LiveCast142.kt	production-code	addition or relocation destination; consult grouped commit context
@@ -2567,3 +2567,9 @@ A		tools/verify_xtream_series_info_coordinator191.py	verification-tooling	additi
 A		tools/verify_xtream_workflow_ports191.py	verification-tooling	addition or relocation destination; consult grouped commit context
 D	workflows/build-rabie-admin.yml		other	removal or relocation origin; pair with destination/migration ledger
 D	workflows/build-rabie-tv2.yml		other	removal or relocation origin; pair with destination/migration ledger
+A		app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerPayload191.kt	production-code	addition or relocation destination; consult grouped commit context
+A		data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerEpisodeCommandEncoder191.kt	production-code	addition or relocation destination; consult grouped commit context
+A		tests/unit/data/kotlin/com/rabie/tv2/data/sources/stalker/StalkerEpisodeCommandEncoder191Test.kt	tests	addition or relocation destination; consult grouped commit context
+A		tests/unit/domain/kotlin/com/rabie/tv2/portal/PlaybackContractTest.kt	tests	addition or relocation destination; consult grouped commit context
+A		tools/verify_android_host_context_owner191.py	verification-tooling	addition or relocation destination; consult grouped commit context
+A		tools/verify_portal_contract_domain191.py	verification-tooling	addition or relocation destination; consult grouped commit context

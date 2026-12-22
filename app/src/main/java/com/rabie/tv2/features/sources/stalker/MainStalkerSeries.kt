@@ -9,14 +9,11 @@ import android.widget.*;
 import androidx.media3.common.*;
 import androidx.media3.exoplayer.*;
 import androidx.recyclerview.widget.*;
-import com.android.volley.*;
-import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import java.io.*;
 import java.util.*;
-import org.json.JSONArray;
-import org.json.JSONObject;
+import com.rabie.tv2.features.sources.binding.StalkerPayload191
 import com.rabie.tv2.application.*
 import com.rabie.tv2.domain.sources.*
 import com.rabie.tv2.domain.sources.ScopedTextTransport191
@@ -61,7 +58,7 @@ internal fun MainStalkerSeriesScope191.tryStalkerSeriesUrl(urls: MutableList<Str
     )
 }
 
-internal fun MainStalkerSeriesScope191.processStalkerSeriesItems(items: JSONArray, seriesId: String, parentId: String, genreName: String, coverImage: String, seriesName: String, onDone: Runnable): Int =
+internal fun MainStalkerSeriesScope191.processStalkerSeriesItems(items: List<StalkerPayload191>, seriesId: String, parentId: String, genreName: String, coverImage: String, seriesName: String, onDone: Runnable): Int =
     stalkerDataPort191().processSeries(
         items,
         resolveFolder = { id, name, number, explicit, index ->
@@ -88,12 +85,12 @@ internal fun MainStalkerSeriesScope191.findOrCreateStalkerSeasonFolder(seriesId:
         emit = { folder -> synchronized(catalogueStore191.database) { catalogueStore191.database.add(folder) } }
     )
 
-internal fun MainStalkerSeriesScope191.addStalkerEpisodesFromArray(arr: JSONArray, seriesId: String, parentFolderId: String, genre: String, cover: String, seasonId: String): Int =
+internal fun MainStalkerSeriesScope191.addStalkerEpisodesFromArray(arr: List<StalkerPayload191>, seriesId: String, parentFolderId: String, genre: String, cover: String, seasonId: String): Int =
     stalkerDataPort191().addEpisodes(arr) { item, index ->
         createStalkerEpisode(item, seriesId, parentFolderId, genre, cover, seasonId, index)
     }
 
-internal fun MainStalkerSeriesScope191.createStalkerEpisode(item: JSONObject, seriesId: String, parentFolderId: String,
+internal fun MainStalkerSeriesScope191.createStalkerEpisode(item: StalkerPayload191, seriesId: String, parentFolderId: String,
     genre: String, cover: String, seasonId: String, index: Int): Boolean =
     stalkerDataPort191().addEpisode({ Ch() },
         item, seriesId, parentFolderId, genre, cover, seasonId, index,
@@ -113,7 +110,7 @@ internal fun MainStalkerSeriesScope191.fetchStalkerEpisodesRequest(urls: Mutable
     }
     stalkerDataPort191().loadEpisodeCandidates(
         urls, index, transport,
-        process = process@{ response -> var data: JSONArray? = stalkerDataPort191().decodeSeasonRows(response); if (data == null) { return@process false; }; val foundSeason = stalkerDataPort191().mapSeasonRows(
+        process = process@{ response -> var data: List<StalkerPayload191>? = stalkerDataPort191().decodeSeasonRows(response); if (data == null) { return@process false; }; val foundSeason = stalkerDataPort191().mapSeasonRows(
                 data, seriesId, seasonId, parentFolderId, genre, cover,
                 sameSeason = { wanted, id, sid, number -> isSameMacPortalSeason(wanted, id, sid, number) },
                 exists = { id -> findChById(id) != null },
@@ -135,10 +132,6 @@ internal fun MainStalkerSeriesScope191.isSameMacPortalSeason(wantedSeasonId: Str
 internal fun MainStalkerSeriesScope191.finishEpisodesLoad(parentFolderId: String, onDone: Runnable) { val current = sourceActivationLease(sourceRuntime191.activeServerId); if (onDone != null) runOnUiThread { if (current()) onDone.run() }; }
 
 internal fun MainStalkerSeriesScope191.getEpisodesForParent(parentId: String): MutableList<Ch> { var episodes: MutableList<Ch> = ArrayList(); if (parentId == null || parentId.isEmpty()) return episodes; synchronized (catalogueStore191.database) { for (c in databaseSnapshot136()) if (parentId.equals(c.pid) &&       "episode"      .equals(c.streamType) && !c.isDeleted) episodes.add(c); }; return episodes; }
-
-/** Response parsing belongs to data; keep the191 call contract and exact decoder. */
-internal fun MainStalkerSeriesScope191.extractStalkerArray(response: String): JSONArray? =
-    stalkerDataPort191().extractArray(response)
 
 internal fun MainStalkerSeriesScope191.extractStalkerUrl(cmd: String, base: String, streamId: String): String =
     stalkerDataPort191().extractUrl(cmd, base, streamId)

@@ -8,9 +8,9 @@ composition = read('app/src/main/java/com/rabie/tv2/di/composition/main/MainScre
 checks = {
     'one screen owner constructs all five feature sessions': all(x in owner for x in [
         'CatalogueFeatureSession191(', 'PlaybackFeatureSession191()', 'DlnaFeatureSession191(diagnostics)',
-        'CastFeatureSession191()', 'SourceFeatureSession191(onSourceChanged)']),
+        'CastFeatureSession191()', 'SourceFeatureSession191(onSourceChanged, reachabilityProbe)']),
     'composition injects persistence and source invalidation callbacks': all(x in composition for x in [
-        'saveFavorites = { saveFavs() }', 'saveWatchHistory = { saveWatchHistory() }',
+        'saveFavorites = { saveFavs() }', 'saveWatchHistory = { saveWatchHistory() }', 'reachabilityProbe = HttpServerReachabilityProbe191()',
         'catalogueScreenState.clearSearch()', 'cancelSourceRequests()', 'searchSession191.invalidate()',
         'dlnaControl191.cancelCommand()', 'session.verification.sourceChanged()']),
     'compatibility accessors delegate to the aggregate owner': all(x in composition for x in [

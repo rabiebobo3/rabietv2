@@ -18,6 +18,9 @@ internal class StalkerHttpTransportAdapter191(private val requests: SourceReques
     override fun portalTransport(tag: Any, timeoutMillis: Int, headers: () -> Map<String, String>): TextRequestTransport =
         generationBound(VolleyStalkerTransport(requests.portalRequestQueue, tag, timeoutMillis, headers))
 
+    override fun cancellableTransport(tag: Any, timeoutMillis: Int, headers: () -> Map<String, String>): CancellableTextRequestTransport =
+        VolleyStalkerTransport(requests.requestQueue, tag, timeoutMillis, headers)
+
     /** Drops both success and error callbacks once the source generation has been revoked. */
     private fun generationBound(delegate: TextRequestTransport): TextRequestTransport =
         object : TextRequestTransport {

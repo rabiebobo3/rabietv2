@@ -374,7 +374,6 @@ for test in (
 composition_root = ROOT / "app/src/main/java/com/rabie/tv2/di/composition"
 app_adapter_allowlist = {
     "app/src/main/java/com/rabie/tv2/RabieTV2Application.kt",
-    "app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
 }
 actual_data_references: set[str] = set()
 source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "core/network/src/main/kotlin/com/rabie/tv2", "core/lifecycle/src/main/java/com/rabie/tv2", "feature/cast/src/main/kotlin/com/rabie/tv2", "feature/catalogue/src/main/kotlin/com/rabie/tv2", "feature/sources/src/main/kotlin/com/rabie/tv2", "feature/guide/src/main/java/com/rabie/tv2", "feature/guide/src/main/kotlin/com/rabie/tv2", "feature/home/src/main/java/com/rabie/tv2", "feature/home/src/main/kotlin/com/rabie/tv2", "feature/login/src/main/java/com/rabie/tv2", "feature/login/src/main/kotlin/com/rabie/tv2", "feature/updates/src/main/kotlin/com/rabie/tv2", "feature/playback/src/main/java/com/rabie/tv2", "feature/history/src/main/kotlin/com/rabie/tv2", "feature/settings/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")

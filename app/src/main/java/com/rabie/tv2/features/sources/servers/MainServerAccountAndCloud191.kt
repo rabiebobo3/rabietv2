@@ -16,7 +16,6 @@ import com.rabie.tv2.features.sources.binding.MainServersScope191
 
 import android.content.Context.MODE_PRIVATE;
 import android.content.DialogInterface;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.*;
 import android.view.*;
@@ -38,7 +37,6 @@ import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.core.common.ui.PremiumDialogBuilder152
 import com.rabie.tv2.features.catalogue.screen.*
-import com.rabie.tv2.features.login.LoginActivity
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.features.player.player.MainPlayer.*
 import com.rabie.tv2.features.player.recovery.*
@@ -128,9 +126,7 @@ internal fun MainServersScope191.logoutToLogin() {
 try {
 try { saveCurrentPlaybackTime(); } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
 getSharedPreferences(      "fb_session"      , MODE_PRIVATE).edit().clear().apply();
-var i: Intent = Intent(this, LoginActivity::class.java)
-i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK);
-startActivity(i);
+launchLoginTask();
 finishAffinity();
 } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
 }

@@ -7,6 +7,7 @@ enum class PlaybackDestination { LOCAL, CAST, DLNA }
 enum class PortalMediaKind { LIVE, MOVIE, EPISODE }
 
 data class SessionKey(val source: String, val api: String, val mac: String)
+
 data class SessionLease(val key: SessionKey, val revision: Long)
 
 class ResolvedMedia internal constructor(
