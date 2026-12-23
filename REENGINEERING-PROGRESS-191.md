@@ -986,5 +986,5 @@ The production Xtream catalogue loader now admits one start per loader instance 
 ## Continuation 165 — Main and DLNA feature boundary
 
 - Repository-wide sweep found unused Sources-package wildcards in Main and DLNA. Verified there were no corresponding Sources-owned type references in these files, then removed 28 unused imports (24 Main, 4 DLNA).
-- Expanded the independent isolation guard to seven adjacent feature areas: Player, Catalogue, Search, Cast, Downloads, DLNA and Main. All are now free of direct `features.sources` package references; capability/actions remain bound through their existing explicit seams.
+- Expanded the independent isolation guard across every sibling feature directory other than Sources, including Player, Catalogue, Search, Cast, Downloads, DLNA and Main. All scanned non-Sources feature production files are free of direct `features.sources` package references; capability/actions remain bound through their existing explicit seams.
 - Integrated static suite remains **140** tools PASS; architecture contracts **204** PASS; local type-import audit **1,971 / 529** PASS; Gradle graph **24 modules / 49 edges / 0 cycles / 0 forbidden production edges** PASS; source diff whitespace PASS. No compilation/build claim.
