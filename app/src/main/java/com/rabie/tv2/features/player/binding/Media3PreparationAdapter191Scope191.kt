@@ -3,7 +3,6 @@ package com.rabie.tv2.features.player.binding
 import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
 import com.rabie.tv2.playback.session.MainPlaybackResources191
-import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.domain.sources.StalkerSessionState191
 
 /** Only actions required by Media3PreparationAdapter191.kt. */

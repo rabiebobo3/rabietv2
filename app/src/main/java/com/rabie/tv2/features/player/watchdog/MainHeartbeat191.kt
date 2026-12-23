@@ -5,7 +5,6 @@ import com.rabie.tv2.features.player.binding.MainHeartbeat191Scope191
 import android.view.View;
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import com.rabie.tv2.domain.playback.*;
-import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.storage.*
 import com.rabie.tv2.domain.account.*

@@ -968,3 +968,11 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - The existing local `app/build/outputs/apk/debug/app-debug.apk` was inspected and rejected as stale: embedded Gradle output metadata reports `versionCode=134`, `versionName=6.1-clean`, not the current 191 source identity. Its SHA-256 is `8624856d615d19cdd5e4764cbc3d9c06d2958c2aeadd040eadc34e0ecdcae2af`; it was not copied or modified.
 - Integrated static suite: **139** tools PASS; architecture contracts **204** PASS; module graph **24 / 49 / 0 cycles / 0 forbidden production edges** PASS; source whitespace check PASS; existing ZIP SHA-256 checks PASS.
 - Attempted local build with `./gradlew -PciStandalone=true :app:assembleDebug`; it exits before Gradle starts because neither `java` nor `JAVA_HOME` exists. No Android SDK tools are installed. GitHub Actions run `51300883867` also failed before starting its job because account billing/spending-limit is blocked. No fresh APK can truthfully be delivered until one of these build environments is restored.
+
+## Continuation 163 — Player/Sources import boundary closure
+
+- Audited the remaining 21 Player imports from Sources across 14 files. No Player production file referenced a Sources-owned type, and no Sources source declared extensions whose receiver was a Player binding scope; the active operations were already exposed as Player binding actions/capabilities.
+- Removed those 21 unused direct feature-package imports. Player now has **zero** `com.rabie.tv2.features.sources.*` references in its production tree; domain source state and the explicit `PlaybackSourceRuntimeAccess191` port remain intact.
+- Added `verify_player_source_import_isolation191.py` to prevent direct imports/qualified references from returning and require the existing Core callback + Player capability wiring.
+- Verification: integrated source suite **140** Python tools PASS; architecture contracts **204** PASS; Player/Sources guard **4/4**; project-local type-import audit **1,971 imports / 529 files PASS**; Gradle graph **24 modules / 49 edges / 0 cycles / 0 forbidden edges**; `git diff --check` PASS.
+- No Android compile/APK claim: local build still stops before Gradle because Java/JDK is absent; the checked-in-workspace APK was version 134, not 191; latest known Actions failure is the billing/spending-limit block.

@@ -17,7 +17,6 @@ import com.rabie.tv2.core.storage.*
 import com.rabie.tv2.features.favorites.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
 import com.rabie.tv2.features.player.recovery.*
-import com.rabie.tv2.features.sources.m3u.*
 import com.rabie.tv2.core.common.ui.getT
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
