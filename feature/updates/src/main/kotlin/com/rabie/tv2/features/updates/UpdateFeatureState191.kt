@@ -1,9 +1,6 @@
 package com.rabie.tv2.features.updates
 
-/** Update-flow continuation contract, independent of Activities and Android views. */
-fun interface LoginContinuation191 {
-    fun run()
-}
+typealias LoginContinuation191 = com.rabie.tv2.domain.workflow.Continuation191
 
 /** Home update state belongs to one screen opening, not the process or Activity type. */
 class HomeUpdateState191 {

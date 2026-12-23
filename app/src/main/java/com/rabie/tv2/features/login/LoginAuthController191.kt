@@ -8,7 +8,7 @@ import com.google.firebase.database.DataSnapshot
 import java.util.Locale
 import java.util.UUID
 
-import com.rabie.tv2.features.updates.LoginContinuation191 as Next
+private typealias Next = com.rabie.tv2.domain.workflow.Continuation191
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.storage.*
 import com.rabie.tv2.domain.account.AccountAdmission191

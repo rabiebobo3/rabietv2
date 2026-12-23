@@ -7,6 +7,7 @@ app/src/main/java/com/rabie/tv2/application/CrashReportPresentation191.kt	app / 
 app/src/main/java/com/rabie/tv2/application/MyFirebaseMessagingService.kt	app / application
 app/src/main/java/com/rabie/tv2/application/SourceRequestAccess191.kt	app / application
 app/src/main/java/com/rabie/tv2/application/composition/home/HomeActivityEntryPoint191.kt	app / application
+app/src/main/java/com/rabie/tv2/application/composition/login/LoginScreenComposition191.kt	app / application
 app/src/main/java/com/rabie/tv2/application/composition/main/MainActivityEntryPoint191.kt	app / application
 app/src/main/java/com/rabie/tv2/castproxy/CastRelay143.java	app / castproxy
 app/src/main/java/com/rabie/tv2/castproxy/TsWindow143.java	app / castproxy
@@ -87,6 +88,7 @@ app/src/main/java/com/rabie/tv2/features/login/LoginAuthProviders191.kt	app / ho
 app/src/main/java/com/rabie/tv2/features/login/LoginNotifications191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/login/LoginOfflineEntryAccess191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt	app / host-composition / login
+app/src/main/java/com/rabie/tv2/features/login/LoginUpdateResultFactory191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/README.md	app resources/configuration
 app/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterComposition191Scope191.kt	app / host-composition / main
@@ -668,5 +670,6 @@ domain/src/main/kotlin/com/rabie/tv2/domain/sources/XtreamLoginCoordinator191.kt
 domain/src/main/kotlin/com/rabie/tv2/domain/sources/XtreamSessionState191.kt	domain / sources
 domain/src/main/kotlin/com/rabie/tv2/domain/storage/TextStore.kt	domain / storage
 domain/src/main/kotlin/com/rabie/tv2/domain/updates/UpdatePolicy191.kt	domain / updates
+domain/src/main/kotlin/com/rabie/tv2/domain/workflow/Continuation191.kt	domain / workflow
 domain/src/main/kotlin/com/rabie/tv2/portal/MediaRequestPolicy.kt	domain / shared
 domain/src/main/kotlin/com/rabie/tv2/portal/PlaybackContract.kt	domain / shared

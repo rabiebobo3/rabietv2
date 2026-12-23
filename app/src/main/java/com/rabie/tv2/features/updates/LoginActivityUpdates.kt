@@ -11,7 +11,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
-import com.rabie.tv2.features.updates.LoginContinuation191 as Next;
+private typealias Next = Runnable;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.core.common.ui.PremiumDialogBuilder152

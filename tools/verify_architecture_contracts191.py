@@ -257,6 +257,7 @@ for module in ("live", "movies", "series", "playback", "history", "settings", "d
 main_navigation = read("app/src/main/java/com/rabie/tv2/features/main/navigation/MainNavigation.kt")
 main_settings = read("app/src/main/java/com/rabie/tv2/features/main/ui/MainSettingsDialogEvents191.kt")
 login_presentation = read("app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt")
+login_auth_controller = read("app/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt")
 login_activity = read("app/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt")
 home_entrypoint = read("app/src/main/java/com/rabie/tv2/application/composition/home/HomeActivityEntryPoint191.kt")
 check("HomeActivityEntryPoint191.open(this, reuseExisting = true)" in main_navigation and
@@ -268,10 +269,17 @@ check("HomeActivityEntryPoint191.open(this, reuseExisting = true)" in main_navig
       "Intent.FLAG_ACTIVITY_REORDER_TO_FRONT" in home_entrypoint and
       'intent.putExtra("open_rows_picker", true)' in home_entrypoint,
       "Cross-screen navigation to Home must pass through App composition and preserve each launch mode/row-picker contract")
+login_composition = read("app/src/main/java/com/rabie/tv2/application/composition/login/LoginScreenComposition191.kt")
 check("LoginOfflineEntryAccess191" in login_presentation and
-      "OfflineDownloads148" not in login_presentation and
-      "LoginOfflineEntryAccess191 { entry -> OfflineDownloads148.installEntry(this, entry) }" in login_activity,
-      "Login consumes a narrow offline-entry capability; LoginActivity composition binds the implementation to Downloads")
+      "OfflineDownloads148" not in login_presentation and "OfflineDownloads148" not in login_activity and
+      "LoginScreenComposition191.offlineEntryAccess(this)" in login_activity and
+      "OfflineDownloads148.installEntry(context, entry)" in login_composition and
+      "LoginUpdateBinding191" not in login_presentation and "features.updates" not in login_presentation and
+      "LoginUpdateResultFactory191" in login_presentation and
+      "LoginUpdateBinding191" in login_composition and
+      "features.updates" not in login_auth_controller and
+      "domain.workflow.Continuation191" in login_auth_controller,
+      "Login depends on narrow offline/update ports; App composition binds Downloads and Updates implementations")
 main_settings_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainSettingsDialogEvents191Scope191.kt")
 main_adapter_ui = read("app/src/main/java/com/rabie/tv2/features/main/ui/MainAdapterEvents191.kt")
 main_adapter_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterEvents191Scope191.kt")

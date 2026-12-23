@@ -4,14 +4,15 @@ import android.os.Bundle
 import android.content.Intent
 import android.view.KeyEvent
 import com.rabie.tv2.core.lifecycle.AndroidCompatActivityHost191
-import com.rabie.tv2.features.downloads.core.OfflineDownloads148
+import com.rabie.tv2.application.composition.login.LoginScreenComposition191
 
 /** Framework entry point only; presentation and feature state are not exposed. */
 class LoginActivity : androidx.appcompat.app.AppCompatActivity() {
     private val screen by lazy {
         LoginPresentation191(
             AndroidCompatActivityHost191(this),
-            LoginOfflineEntryAccess191 { entry -> OfflineDownloads148.installEntry(this, entry) },
+            LoginScreenComposition191.offlineEntryAccess(this),
+            LoginScreenComposition191.updateResultFactory191(),
         )
     }
     override fun onCreate(savedInstanceState: Bundle?) { screen.onCreate(savedInstanceState) { super.onCreate(savedInstanceState) } }

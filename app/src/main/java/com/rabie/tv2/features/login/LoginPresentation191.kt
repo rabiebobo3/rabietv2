@@ -27,9 +27,6 @@ import com.rabie.tv2.navigation.ExitConfirm154
 import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
 import com.rabie.tv2.application.composition.home.HomeActivityEntryPoint191
-import com.rabie.tv2.features.updates.*
-import com.rabie.tv2.features.updates.LoginUpdateBinding191
-import com.rabie.tv2.features.updates.LoginUpdateState191
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.storage.*
 
@@ -40,10 +37,10 @@ import com.rabie.tv2.core.storage.*
 internal class LoginPresentation191(
     host: AndroidScreenHost191,
     private val offlineEntryAccess191: LoginOfflineEntryAccess191,
+    private val updateResultFactory191: LoginUpdateResultFactory191,
 ) : AndroidBindingContext191(host) {
 
-private val updateState191 = LoginUpdateState191()
-private val updates191 by lazy { LoginUpdateBinding191(host, updateState191, { authState191.db }) }
+private val updates191 by lazy { updateResultFactory191.create(host) { authState191.db } }
 private val notify191 = LoginNotifications191(applicationContext)
 private val authState191 = LoginAuthState191()
 private val authUi191 = object : LoginAuthUi191 {
@@ -166,6 +163,6 @@ return fallback();
 
  fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?, callSuper: () -> Unit) {
 callSuper();
-updates191.result191(requestCode)
+updates191(requestCode)
 }
 }
