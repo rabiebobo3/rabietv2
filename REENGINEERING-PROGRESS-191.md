@@ -988,3 +988,9 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Repository-wide sweep found unused Sources-package wildcards in Main and DLNA. Verified there were no corresponding Sources-owned type references in these files, then removed 28 unused imports (24 Main, 4 DLNA).
 - Expanded the independent isolation guard across every sibling feature directory other than Sources, including Player, Catalogue, Search, Cast, Downloads, DLNA and Main. All scanned non-Sources feature production files are free of direct `features.sources` package references; capability/actions remain bound through their existing explicit seams.
 - Integrated static suite remains **140** tools PASS; architecture contracts **204** PASS; local type-import audit **1,971 / 529** PASS; Gradle graph **24 modules / 49 edges / 0 cycles / 0 forbidden production edges** PASS; source diff whitespace PASS. No compilation/build claim.
+
+## Continuation 166 — Current verification and CI availability
+
+- Generalized the Sources-boundary guard to discover every non-Sources feature directory dynamically (**12 directories** currently), rather than maintaining a hand-picked list. All pass with zero direct `features.sources` references.
+- Latest tracked source state is commit `39d9862` on `arena/c2a1f0c0-rabietv2`, pushed to origin. Static suite: **140** tools PASS; architecture contracts **204** PASS; local imports **1,971 / 529** PASS; Gradle boundary graph **24 / 49 / 0 cycles / 0 prohibited edges** PASS; ZIP SHA-256 PASS.
+- GitHub Actions for `aea49f5` did trigger, but run `51302449414` failed before build job startup because GitHub reports failed recent payments or a spending-limit restriction. No run for `39d9862` appeared in the queried recent runs. This remains infrastructure-blocked; no APK is available from the final source.
