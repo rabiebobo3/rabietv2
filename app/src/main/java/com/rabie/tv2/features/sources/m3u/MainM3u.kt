@@ -12,7 +12,6 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import java.io.*;
 import java.util.*;
 import com.rabie.tv2.application.*
@@ -28,19 +27,12 @@ import com.rabie.tv2.domain.catalogue.M3uPlaylistParser
 // (دوال امتداد على MainActivity: نُقلت حرفياً من MainActivity.kt بلا تغيير في المنطق)
 // ═══════════════════════════════════════════════════════════════════
 
-internal fun MainM3uScope191.getM3UAttr(line: String, key: String): String =
-    com.rabie.tv2.domain.catalogue.M3uPlaylistParser().attribute(line, key)
-
 private fun MainM3uScope191.m3uCatalogueAssembler191() =
     com.rabie.tv2.domain.catalogue.M3uCatalogueAssembler191(
         catalogueStore191,
         { sourceCatalogueAccess191.isKidsMode },
         { item -> isAdultContent(item) }
     )
-
-internal fun MainM3uScope191.addM3UItem(c: Ch) {
-    m3uCatalogueAssembler191().add(c)
-}
 
 internal fun MainM3uScope191.loadData() = createSourceLoader191().load()
 

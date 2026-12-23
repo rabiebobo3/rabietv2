@@ -933,3 +933,10 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - حُدّث فحص DLNA المركز، توثيق الحدود، سجل التغييرات، جرد الملفات ورسم الاعتماديات. لا تغير في سلوك Portal أو DLNA أو Guide.
 - نتيجة التحقق: الفحص المتكامل `bash tools/verify_r5_integrated_source.sh` مرّ بكامل 133 حارسًا؛ عقود المعمارية 204، فحص الحزم 21 جذر مصدر، Portal، Player→Sources، Stalker ports وDLNA boundary كلها تمر؛ `git diff --check` نظيف. مراجعة تبعيات جميع الوحدات feature لم تجد اعتماد مشروع مباشرًا غير مستخدم آخر وفق تحليل imports المحافظ.
 - لم يُشغّل Gradle/Robolectric بسبب غياب Java؛ فهذه نتائج ساكنة فقط ولا تثبت الترجمة. ملفات ZIP/SHA-256 غير المتتبعة بقيت كما هي.
+
+## Continuation 158 — إزالة مسارات Firebase/CSV غير المستدعاة من Servers
+
+- راجعت كل مراجع الإنتاج لـ`fetchCloudServers` و`parseCsvAndDisplayCloud` و`fbStr`؛ لم توجد أي استدعاءات، بينما `showCloudServersDialog` الفعلي يعرض رسالة ثابتة فقط. حُذفت محولات Firebase/CSV الميتة (أكثر من 100 سطر) من `MainServerAccountAndCloud191.kt` وإزالة الاستيرادات المرتبطة، دون تغيير السلوك القابل للوصول.
+- بقي محلل CSV المحايد واختبارات CSV في Domain. عُدّل الحارس ليؤكد بقاء اختبارات المحلل وعدم عودة جسر UI/Firebase غير الموصول، وحُدّث جرد دوال Main وتحقق فصل Server workflows.
+- أظهرت مراجعة مراجع الإنتاج أيضاً أن `logoutToLogin` و`showAccountCheckDialog` ودالتي M3U `getM3UAttr`/`addM3UItem` لا مستهلك لها؛ حُذفت، وأزيلت Actions الخاصة بإطلاق Login وحفظ موضع التشغيل التي لم يعد لها مستهلك. عُدّل scope inventory وحارس Server workflow لتثبيت عدم عودة هذه المسارات اليتيمة.
+- اجتازت الحراس المركزة ثم المجموعة المتكاملة كاملة (133 حارسًا)، عقود المعمارية 204، فحص الحزم 21 جذر مصدر، وفحص تقسيم Screen Graph 38 مزودًا/10 ملفات؛ الرسم lexical هبط من 149 إلى 148 حافة، صفر التباس، و`git diff --check` نظيف. هذه نتائج ساكنة؛ لا ترجمة Android/Robolectric بسبب Java المفقود.

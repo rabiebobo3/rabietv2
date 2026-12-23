@@ -110,12 +110,6 @@ internal fun MainScreenComposition191.provideBinding_MainServers(): MainServersS
             override fun databaseSnapshot136(): kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord> = binding_MainUtils.databaseSnapshot136()
             override fun failoverActivationStarted(ownedByFailover: kotlin.Boolean): kotlin.Unit = binding_MainSourceComposition191.failoverActivationStarted(ownedByFailover = ownedByFailover)
             override fun loadData(): kotlin.Unit = binding_MainM3u.loadData()
-            override fun launchLoginTask(): kotlin.Unit {
-                val intent = android.content.Intent(host.context, com.rabie.tv2.features.login.LoginActivity::class.java)
-                intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                host.context.startActivity(intent)
-            }
-            override fun saveCurrentPlaybackTime(): kotlin.Unit = binding_MainPlayer.saveCurrentPlaybackTime()
             override fun showLoading(show: kotlin.Boolean): kotlin.Unit = binding_MainUi.showLoading(show = show)
             override fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = binding_MainSourceComposition191.sourceActivationLease(expectedServerId = expectedServerId)
         }
