@@ -35,7 +35,7 @@ internal fun MainCatalogueSession158Scope191.requestStalkerCatalogue158(mode: St
     ) && catalogueScreenState.mode == mode && catalogueScreenState.category == categoryName
     fun resume158() {
         if (!valid158()) return
-        val existing = com.rabie.tv2.features.catalogue.CatalogueContentDispatch191.groups(mode, catalogueStore191)[categoryName]
+        val existing = com.rabie.tv2.application.composition.catalogue.CatalogueContentComposition191.groups(mode, catalogueStore191)[categoryName]
         if (mode == "live") { openStalkerLiveGroup186(categoryName); return }
         if (!existing.isNullOrEmpty()) {
             showLoading(false)

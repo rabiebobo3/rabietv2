@@ -87,7 +87,7 @@ catalogueScreenState.beginSearch(catalogueScreenState.items)
 val coordinator = SearchFeatureCoordinator191<Ch>(searchSession191) {
     com.rabie.tv2.core.common.diagnostics.Diag.swallowed(it)
 }
-val target = com.rabie.tv2.features.catalogue.CatalogueContentDispatch191.groups(catalogueScreenState.mode, catalogueStore191)
+val target = com.rabie.tv2.application.composition.catalogue.CatalogueContentComposition191.groups(catalogueScreenState.mode, catalogueStore191)
 val source = coordinator.source(catalogueScreenState.mode, personalLibrary191.favList, personalLibrary191.watchHistory,
     if (catalogueScreenState.mode == "fav" || catalogueScreenState.mode == "history") emptyList() else catalogueSnapshot136(target).values.toList(),
     if (catalogueScreenState.mode == "fav" || catalogueScreenState.mode == "history") emptyList() else databaseSnapshot136())

@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse, collections, csv, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FEATURE_MODULES = ("live", "movies", "series", "home", "login", "updates", "guide", "catalogue", "sources", "cast", "playback", "history", "settings", "downloads", "favorites", "search", "dlna")
+FEATURE_MODULES = ("live", "movies", "series", "home", "login", "updates", "guide", "catalogue", "sources", "cast", "playback", "history", "downloads", "favorites", "search", "dlna")
 APP_AREAS = [ROOT / f"{area}/src/main/java/com/rabie/tv2" for area in ("app", "core", "feature", "playback")] + [
     ROOT / f"feature/{module}/src/main/{source_set}/com/rabie/tv2"
     for module in FEATURE_MODULES for source_set in ("java", "kotlin")
@@ -28,7 +28,7 @@ def owner(path: pathlib.Path) -> str:
     parts = path.relative_to(ROOT).parts
     area = parts[0]
     if area == "feature":
-        module_names = {"live", "movies", "series", "home", "login", "updates", "guide", "catalogue", "sources", "cast", "playback", "history", "settings", "downloads", "favorites", "search", "dlna"}
+        module_names = {"live", "movies", "series", "home", "login", "updates", "guide", "catalogue", "sources", "cast", "playback", "history", "downloads", "favorites", "search", "dlna"}
         if len(parts) > 1 and parts[1] in module_names:
             return "feature:" + parts[1]
         if len(parts) > 8 and parts[7] == "features":
@@ -134,6 +134,18 @@ def main():
                 if len(evidence[(own, target_owner)]) < 8:
                     decl_file = sorted(x[0] for x in candidates)[0]
                     evidence[(own, target_owner)].append((str(p.relative_to(ROOT)), symbol, str(decl_file.relative_to(ROOT))))
+    forbidden = []
+    for source_owner, target_owner in edges:
+        if source_owner.startswith("feature:") and target_owner.startswith("feature:") and source_owner != target_owner:
+            forbidden.append((source_owner, target_owner, "feature-to-feature"))
+        elif source_owner.startswith("app-host:") and target_owner.startswith("app-host:") and source_owner != target_owner:
+            forbidden.append((source_owner, target_owner, "host-to-sibling-host"))
+        elif source_owner.startswith("app-host:") and target_owner.startswith("feature:") and target_owner != "feature:" + source_owner.split(":", 1)[1]:
+            forbidden.append((source_owner, target_owner, "host-to-sibling-feature"))
+    if forbidden:
+        for source_owner, target_owner, kind in sorted(set(forbidden)):
+            print(f"R5_DEPENDENCY_GRAPH_FAIL {kind}: {source_owner} -> {target_owner}", file=sys.stderr)
+        return 1
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="", encoding="utf-8") as f:

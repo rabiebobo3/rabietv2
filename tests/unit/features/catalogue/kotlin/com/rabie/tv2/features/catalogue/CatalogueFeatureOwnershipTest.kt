@@ -18,23 +18,8 @@ class CatalogueFeatureOwnershipTest {
 
         assertNotSame(first.store, second.store)
         assertNotSame(first.screen, second.screen)
-        assertSame(first.store.live, CatalogueContentDispatch191.groups("live", first.store))
-        assertSame(channel, CatalogueContentDispatch191.groups("live", first.store)["News"]!!.single())
+        assertSame(channel, first.store.live["News"]!!.single())
         assertTrue(second.screen.items.isEmpty())
     }
 
-    @Test fun contentDispatcherSelectsFeatureOwnedPartitions() {
-        val store = CatalogueFeatureSession191({}, {}, {}).store
-        val movie = ChannelRecord()
-        val series = ChannelRecord()
-        store.movie["Films"] = mutableListOf(movie)
-        store.series["Drama"] = mutableListOf(series)
-
-        assertTrue(CatalogueContentDispatch191.isContentMode("live"))
-        assertTrue(CatalogueContentDispatch191.isContentMode("movie"))
-        assertTrue(CatalogueContentDispatch191.isContentMode("series"))
-        assertEquals("Films", CatalogueContentDispatch191.groups("movie", store).keys.single())
-        assertEquals("Drama", CatalogueContentDispatch191.groups("series", store).keys.single())
-        assertTrue(!CatalogueContentDispatch191.isContentMode("settings"))
-    }
 }

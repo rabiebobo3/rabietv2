@@ -40,7 +40,6 @@ cd "$ROOT"
   :feature:guide:check \
   :feature:playback:testDebugUnitTest \
   :feature:history:testDebugUnitTest \
-  :feature:settings:testDebugUnitTest \
   :feature:dlna:testDebugUnitTest \
   :feature:downloads:testDebugUnitTest \
   :feature:favorites:testDebugUnitTest \

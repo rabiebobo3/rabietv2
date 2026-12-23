@@ -13,8 +13,5 @@ sourceSets.test.java.srcDirs = ['../../tests/unit/features/catalogue/java']
 dependencies {
     implementation project(':core:screen-state')
     implementation project(':domain')
-    implementation project(':feature:live')
-    implementation project(':feature:movies')
-    implementation project(':feature:series')
     testImplementation libs.junit
 }

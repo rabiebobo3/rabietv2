@@ -108,7 +108,6 @@ dependencies {
     implementation project(':feature:playback')
     implementation project(':feature:history')
     implementation project(':feature:favorites')
-    implementation project(':feature:settings')
     implementation project(':feature:search')
     implementation project(':feature:dlna')
     implementation project(':playback')

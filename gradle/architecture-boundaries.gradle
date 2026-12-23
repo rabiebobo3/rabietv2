@@ -318,7 +318,7 @@ tasks.register('verifyFeatureSessionOwnership') {
         ['tests/unit/data/java/com/rabie/tv2/data/repositories/catalogue/CatalogueStore145Test.java',
          'tests/unit/app/kotlin/com/rabie/tv2/SourceFeatureSession191Test.kt',
          'tests/unit/app/kotlin/com/rabie/tv2/CatalogueFeatureSession191Test.kt',
-         'tests/unit/features/catalogue/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191Test.kt',
+         'tests/unit/app/kotlin/com/rabie/tv2/application/composition/catalogue/CatalogueContentDispatch191Test.kt',
          'tests/unit/features/catalogue/kotlin/com/rabie/tv2/features/catalogue/CatalogueFeatureOwnershipTest.kt',
          'tests/unit/features/sources/kotlin/com/rabie/tv2/features/sources/SourceProtocolFeatureSession191Test.kt',
          'tests/unit/features/playback/kotlin/com/rabie/tv2/PlaybackFeatureSession191Test.kt',
@@ -466,10 +466,9 @@ tasks.register('verifyFinalModuleLayout191') {
         def playbackBuild = rootProject.file('playback/build.gradle').getText('UTF-8')
         def playbackFeatureBuild = rootProject.file('feature/playback/build.gradle').getText('UTF-8')
         def historyBuild = rootProject.file('feature/history/build.gradle').getText('UTF-8')
-        def settingsFeatureBuild = rootProject.file('feature/settings/build.gradle').getText('UTF-8')
         def dataBuild = rootProject.file('data/build.gradle').getText('UTF-8')
         def settings = rootProject.file('settings.gradle').getText('UTF-8')
-        ["':core:network'", "':core:lifecycle'", "':feature:playback'", "':feature:history'", "':feature:settings'"].each { module ->
+        ["':core:network'", "':core:lifecycle'", "':feature:playback'", "':feature:history'"].each { module ->
             if (!settings.contains(module)) throw new GradleException('Final module is not included: ' + module)
         }
         if (appBuild.contains('../playback/src/main/java')) {
@@ -501,11 +500,11 @@ tasks.register('verifyFinalModuleLayout191') {
             !appBuild.contains("implementation project(':feature:history')")) {
             throw new GradleException('History feature session/tests are not included and composed by App')
         }
-        if (!settingsFeatureBuild.contains("api project(':domain')") ||
-            !rootProject.file('feature/settings/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt').isFile() ||
-            !rootProject.file('tests/unit/features/settings/kotlin/com/rabie/tv2/core/settings/SettingsFeatureAccess191Test.kt').isFile() ||
-            !appBuild.contains("implementation project(':feature:settings')")) {
-            throw new GradleException('Settings access boundary/tests are not owned and composed by :feature:settings')
+        if (!rootProject.file('core/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt').isFile() ||
+            !rootProject.file('core/src/main/java/com/rabie/tv2/core/settings/KidsModeDefaults191.kt').isFile() ||
+            !rootProject.file('tests/unit/core/kotlin/com/rabie/tv2/core/settings/SettingsFeatureAccess191Test.kt').isFile() ||
+            !appBuild.contains("implementation project(':core')") || settings.contains("':feature:settings'")) {
+            throw new GradleException('Shared Settings access must be owned by Core, tested there, and composed by App')
         }
         if (!rootProject.file('core/lifecycle/src/main/java/com/rabie/tv2/core/lifecycle/AndroidScreenHostContracts191.kt').isFile() ||
             !appBuild.contains("implementation project(':core:lifecycle')")) {
@@ -515,7 +514,7 @@ tasks.register('verifyFinalModuleLayout191') {
             !dataBuild.contains("implementation project(':core:network')")) {
             throw new GradleException('Core Network policy is missing or not consumed by Data')
         }
-        logger.lifecycle('Final module layout: App host adapters; Core Network/Lifecycle; Playback; Player feature PASS')
+        logger.lifecycle('Final module layout: App host adapters; Core Network/Lifecycle/Settings; Playback; Player feature PASS')
     }
 }
 tasks.named('preBuild') { dependsOn 'verifyFinalModuleLayout191' }

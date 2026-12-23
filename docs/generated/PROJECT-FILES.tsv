@@ -6,6 +6,7 @@ app/src/main/java/com/rabie/tv2/application/CrashReportActivity.kt	app / applica
 app/src/main/java/com/rabie/tv2/application/CrashReportPresentation191.kt	app / application
 app/src/main/java/com/rabie/tv2/application/MyFirebaseMessagingService.kt	app / application
 app/src/main/java/com/rabie/tv2/application/SourceRequestAccess191.kt	app / application
+app/src/main/java/com/rabie/tv2/application/composition/catalogue/CatalogueContentComposition191.kt	app / application
 app/src/main/java/com/rabie/tv2/application/composition/home/HomeActivityEntryPoint191.kt	app / application
 app/src/main/java/com/rabie/tv2/application/composition/login/LoginScreenComposition191.kt	app / application
 app/src/main/java/com/rabie/tv2/application/composition/main/MainActivityEntryPoint191.kt	app / application
@@ -100,6 +101,7 @@ app/src/main/java/com/rabie/tv2/features/main/binding/MainInput191Scope191.kt	ap
 app/src/main/java/com/rabie/tv2/features/main/binding/MainLifecycle191Scope191.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/binding/MainLiveWatch191Scope191.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/binding/MainNavigationScope191.kt	app / host-composition / main
+app/src/main/java/com/rabie/tv2/features/main/binding/MainPersonalLibraryAccess191.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/binding/MainRemote191Scope191.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/binding/MainSettingsDialogEvents191Scope191.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/binding/MainSourceRuntimeAccess191.kt	app / host-composition / main
@@ -366,6 +368,8 @@ core/src/main/java/com/rabie/tv2/core/common/ui/ScreenRecordUtilities191.kt	core
 core/src/main/java/com/rabie/tv2/core/common/ui/ScreenViewUtilities191.kt	core / common
 core/src/main/java/com/rabie/tv2/core/common/ui/tasks/MainUiTasks191.kt	core / common
 core/src/main/java/com/rabie/tv2/core/database/README.md	core resources/configuration
+core/src/main/java/com/rabie/tv2/core/settings/KidsModeDefaults191.kt	core / settings
+core/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt	core / settings
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateArchive.java	core / settings
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateIdentityPolicy.java	core / settings
 core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateInput.java	core / settings
@@ -396,7 +400,6 @@ feature/live/src/main/kotlin/com/rabie/tv2/features/live/LiveCatalogueFeature191
 feature/movies/src/main/kotlin/com/rabie/tv2/features/movies/MoviesCatalogueFeature191.kt	feature / movies
 feature/series/src/main/kotlin/com/rabie/tv2/features/series/SeriesCatalogueFeature191.kt	feature / series
 feature/home/src/main/AndroidManifest.xml	feature resources/configuration
-feature/home/src/main/java/com/rabie/tv2/core/storage/HomePicksPreferences191.kt	feature / host-adapters
 feature/home/src/main/java/com/rabie/tv2/features/home/HomeBackgroundAccess191.kt	feature / home
 feature/home/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt	feature / home
 feature/home/src/main/java/com/rabie/tv2/features/home/PremiumMatchRow152.kt	feature / home
@@ -410,7 +413,6 @@ feature/login/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt	
 feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt	feature / updates
 feature/guide/src/main/AndroidManifest.xml	feature resources/configuration
 feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191.kt	feature / guide
-feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueModePolicy191.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/cache/CatalogueCachePolicy191.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/screen/RefreshView156.kt	feature / catalogue
@@ -429,9 +431,8 @@ feature/history/src/main/kotlin/com/rabie/tv2/features/history/session/WatchHist
 feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadManagerGateway148.kt	feature / downloads
 feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloadPreflight148.kt	feature / downloads
 feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineRecordStore148.kt	feature / downloads
+feature/favorites/src/main/java/com/rabie/tv2/core/storage/HomePicksPreferences191.kt	feature / host-adapters
 feature/favorites/src/main/java/com/rabie/tv2/features/favorites/storage/PersonalLibraryPreferences191.kt	feature / favorites
-feature/settings/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt	feature / host-adapters
-feature/settings/src/main/kotlin/com/rabie/tv2/features/settings/KidsModeDefaults191.kt	feature / settings
 feature/search/src/main/kotlin/com/rabie/tv2/features/search/SearchFeatureCoordinator191.kt	feature / search
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControl161.java	feature / dlna
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/control/DlnaControlTransport191.java	feature / dlna

@@ -907,3 +907,13 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Main/Sources, Catalogue/Sources and Player/Sources implementation edges are now all absent in the lexical feature graph. Current graph: `521` files / `589` symbols / `166` edges / `0` ambiguous; Player-to-Sources owner edges: `0`.
 - Focused capability guards pass (5 Player checks, 8 Catalogue-state checks, 5 Main-source checks); architecture verifier `198`, integrated static suite `133`, project audit `671`, and `git diff --check` pass.
 - GitHub Actions remains blocked: the latest check (`51175543739`) failed before starting because of the repository account payment/spending-limit notice (the same blocker affected `51168611105`). This code batch needs a fresh build after billing is restored; no local Android runtime/SDK is available.
+
+## Continuation 155 — إزالة آخر اقترانات الوحدات الشقيقة
+
+- أُزيلت وحدة `:feature:settings` التي كانت تعمل كواجهة إعدادات مشتركة عابرة للميزات؛ أصبحت `SettingsFeatureAccess191` و`KidsModeDefaults191` في `:core` مع الاختبارات في مهام Core، وظل Domain مالك الجلسة والعقد وData مالك SharedPreferences. أزيل اعتماد App وHome على وحدة Settings من ملفات Gradle وسير CI.
+- انتقلت `HomePicksPreferences191` من ملكية Home إلى Favorites لأنها تُستهلك في سير Favorites، وأضاف Favorites اعتماد Core المباشر اللازم لبوابة Shared Settings. بقيت مفاتيح `picks` و`picks_str` وسلوك المزامنة بين الصيغتين دون تغيير.
+- نُقل dispatch بين Live/Movies/Series إلى App composition واختباراته إلى App؛ حُذفت اعتمادات Catalogue على وحدات المحتوى، وأصبحت App هي موضع تركيب هذه الميزات.
+- أزيل النوع الملموس `PersonalLibraryPreferences191` من عقد Main عبر منفذ `MainPersonalLibraryAccess191` ضيق تنفذه App composition، مع إبقاء واجهة Favorites مستقلة.
+- أضيف فشل صريح في محلل الرسم عند ظهور Feature→Feature أو Host→Host شقيق أو Host→Feature شقيق. الرسم الحالي: 525 ملفًا، 596 رمزًا، 148 حافة مرئية إجمالًا، صفر التباس؛ لا توجد أي حافة من الأنواع المحظورة. تدقيق الملكية: 675 ملف إنتاج/مورد.
+- اجتاز التحقق المتكامل 133 حارسًا ساكنًا، وعقود البنية 203 فحوص، واختبار حواجز Settings 33 فحصًا، وفحص الحزم 21 جذرًا، و`git diff --check`.
+- لم يُنفذ Gradle/Android/Robolectric/R8/Lint أو استخراج APK: Java غير متاح محليًا، وقيود الفوترة في GitHub Actions ما زالت عائقًا معروفًا. لذلك لا يُدعى تحقق Android لهذه الدفعة ولا يوجد APK حديث منها.

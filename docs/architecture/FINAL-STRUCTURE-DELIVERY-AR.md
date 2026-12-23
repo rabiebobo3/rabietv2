@@ -1,5 +1,12 @@
 # تسليم متابعة الهيكلة — RabieTV2
 
+## متابعة الحدود بعد التسليم السابق
+
+- أصبحت بوابة Settings المشتركة و`KidsModeDefaults191` في `:core` واختباراتها في Core؛ أزيلت وحدة `:feature:settings` التي كانت مجرد بوابة مشتركة، لا ميزة مستقلة.
+- انتقلت `HomePicksPreferences191` إلى Favorites، وانتقل توجيه live/movie/series إلى App composition؛ أزيلت تبعيات Catalogue المباشرة على وحدات المحتوى.
+- Main يستهلك عقد مكتبة Favorites المحلي عبر واجهة Main ضيقة، وApp composition يربط التنفيذ؛ لم يعد Main يعتمد على نوع المفضلة مباشرة.
+- فحص الرسم الحالي لا يجد حواف اعتماد مباشرة بين ميزات App-host الشقيقة أو بين وحدات Feature المختلفة. هذا إثبات ساكن فقط؛ لا يُغني عن بناء Android.
+
 ## الحالة التنفيذية
 
 تُستكمل الهيكلة على الفرع النشط `arena/c2a1f0c0-rabietv2` انطلاقاً من الأساس `c31dd9f`. أدوات البناء وسير GitHub Actions محفوظة. كل نقل ملكية يُرفق بتحديث الجرد وحواجز التحقق، ولا يُنقل أي اعتماد Android إلى Domain لمجرد إكمال شكل الوحدة.
@@ -10,7 +17,7 @@
 - الأساس: `:core`, `:core:network`, `:core:lifecycle`
 - المجال والبيانات: `:domain`, `:data`
 - التشغيل: `:playback`
-- الميزات ذات وحدات Gradle: `:feature:live`, `:feature:movies`, `:feature:series`, `:feature:home`, `:feature:login`, `:feature:updates`, `:feature:guide`, `:feature:catalogue`, `:feature:sources`, `:feature:cast`, `:feature:playback`, `:feature:history`, `:feature:settings`, `:feature:favorites`, `:feature:search`, `:feature:downloads`, و`:feature:dlna`.
+- الميزات ذات وحدات Gradle: `:feature:live`, `:feature:movies`, `:feature:series`, `:feature:home`, `:feature:login`, `:feature:updates`, `:feature:guide`, `:feature:catalogue`, `:feature:sources`, `:feature:cast`, `:feature:playback`, `:feature:history`, `:feature:favorites`, `:feature:search`, `:feature:downloads`, و`:feature:dlna`.
 
 ## ما تغيّر في هذه المتابعة
 
@@ -21,10 +28,10 @@
 5. أُنشئت `:core:network` لسياسة تطبيع مهلات الشبكة، وربطت بها أداة فحص الوصول HTTP في Data. لا تنقل هذه السياسة تنفيذ Volley أو بروتوكولات M3U/Xtream/Stalker خارج مالكها في Data.
 6. أُضيف حارس Gradle `verifyFinalModuleLayout191` لمنع رجوع مصدر Playback إلى source set الخاص بـApp، والتحقق من ملكية player/network/lifecycle والاختبارات.
 7. حُدّثت جردات المشروع وحواجز التحقق لتشمل الوحدات الجديدة. جرد المصدر الحالي يعيّن 638 ملف إنتاج/مورد، ولا توجد ملفات إنتاج متبقية في جذر `feature/src/main` القديم.
-8. نُقلت حالة الفهرس والعرض والـdispatch الخاصة بـCatalogue إلى `:feature:catalogue`، وتُنقل اختبارات dispatch والملكية معه؛ تبقى موائمات Activity وواجهات binding في App.
+8. نُقلت حالة الفهرس والعرض إلى `:feature:catalogue`؛ توجيه live/movie/series العابر للميزات يملكه App composition مع اختباره، ولا يعتمد Catalogue مباشرة على وحدات المحتوى.
 9. أُنشئت `:feature:sources` لملكية حالة البروتوكولات وتفعيل المصدر، وأُبقيت طوابير Volley وحوارات Android في موائمات App. ونُقل مالك جلسة Cast SDK وجلسة الميزة إلى `:feature:cast`، مع إبقاء جسور الشاشة والخدمة ضمن App.
 10. أُنشئت `:feature:guide` لسياسات عرض الصلاة والموقع والطقس. صفّ `PremiumMatchRow152` نُقل إلى `:feature:home` لأنه مستهلك Home الوحيد، وسياسة التنسيق بقيت في Domain؛ أما مورد `premium_tile152` المشترك فنُقل إلى Core UI.
-11. أُنشئت `:feature:home` لنقل مالك تفضيلات Home ولقطة الحساب مع اختبارات Robolectric؛ وأُنشئت `:feature:login` لنقل مالك تفضيلات جلسة Login واختبار حفظها ومسحها. تبقى الواجهات ومتكاملات Firebase/Activity في App.
+11. أُنشئت `:feature:home` لنقل تفضيلات Home ولقطة الحساب مع اختبارات Robolectric؛ وأُنشئت `:feature:login` لنقل تفضيلات جلسة Login واختبار حفظها ومسحها. إدارة Home picks تخدم Favorites وتملكها الآن وحدة Favorites؛ تبقى الواجهات ومتكاملات Firebase/Activity في App.
 12. أُنشئت `:feature:updates` كـKotlin/JVM لوضع حالتي Home/Login وعقد الاستمرار المطبوع، مع اختبار انحدار مستقل. بقيت روابط النوافذ وتدفقات Firebase/التنزيل المضيفة في App.
 13. جُمعت إصدارات اعتماديات التطبيق والوحدات في `gradle/libs.versions.toml` بدل تكرار أرقامها داخل ملفات Gradle؛ بقيت إصدارات Gradle وAndroid/Kotlin plugins الحالية دون استبدال.
 14. نُقلت ملفات Kotlin الأربعة التي كانت موضوعة تحت `domain/src/main/java` إلى جذر Kotlin المطابق، وأُضيف حاجز يمنع عودة خلط Java/Kotlin.

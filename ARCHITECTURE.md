@@ -1,6 +1,6 @@
 # RabieTV2 — هيكلة المشروع
 
-> **آخر متابعة للهيكلة:** أصبحت جلسات `:feature:history`, `:feature:settings`, و`:feature:playback` وحدات فعلية متصلة بالتركيب، كما فُصل تخزين Favorites إلى Domain/Feature/Data. ما زالت موائمات وشاشات كثيرة في App، وبناء Android لهذه التغييرات لم يُتحقق منه محلياً لغياب JDK. راجع [التدقيق المعماري](docs/architecture/FINAL-ARCHITECTURE-AUDIT-191-AR.md) للحالة والقيود.
+> **آخر متابعة للهيكلة:** أصبحت جلسات `:feature:history` و`:feature:playback` وحدات فعلية متصلة بالتركيب؛ بوابة Settings المشتركة في `:core`، وجذر App يركّب توجيه Catalogue بين ميزاته بدل اعتماد Feature على Feature. ما زالت موائمات وشاشات كثيرة في App، والتحقق الثابت لا يغني عن Android build. راجع [التدقيق المعماري](docs/architecture/FINAL-ARCHITECTURE-AUDIT-191-AR.md) للحالة والقيود.
 
 > المرجع التنفيذي الشامل للحدود والملكية وخطوات التحقق: [REORGANIZATION-MASTER-191-AR.md](docs/architecture/REORGANIZATION-MASTER-191-AR.md).
 

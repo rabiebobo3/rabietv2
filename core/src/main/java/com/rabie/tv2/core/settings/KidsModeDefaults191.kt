@@ -1,4 +1,4 @@
-package com.rabie.tv2.features.settings
+package com.rabie.tv2.core.settings
 
 /** Legacy Kids Mode prompt defaults, owned by Settings. */
 object KidsModeDefaults191 {

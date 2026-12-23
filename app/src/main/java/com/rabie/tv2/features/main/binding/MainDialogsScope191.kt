@@ -4,11 +4,9 @@ import com.rabie.tv2.presentation.screen.MainViewBindings191
 import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
 import com.rabie.tv2.features.main.ui.*
-import com.rabie.tv2.features.favorites.storage.PersonalLibraryPreferences191
 import com.rabie.tv2.domain.catalogue.CatalogueStore191
 import com.rabie.tv2.domain.favorites.PersonalLibrary191
 import com.rabie.tv2.domain.model.ChannelRecord
-import com.rabie.tv2.features.favorites.*
 import com.rabie.tv2.core.presentation.CatalogueScreenState
 import com.rabie.tv2.core.presentation.ScreenNavigationState191
 import com.rabie.tv2.presentation.dialogs.ScreenNavigationDialogs191
@@ -19,7 +17,7 @@ import com.rabie.tv2.presentation.dialogs.ScreenSettingsDialogs191
 internal interface MainDialogsScope191Actions {
     fun addDebug(msg: kotlin.String): kotlin.Unit
     fun databaseSnapshot136(): kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord>
-    fun libraryPreferences191(): com.rabie.tv2.features.favorites.storage.PersonalLibraryPreferences191<com.rabie.tv2.domain.model.ChannelRecord>
+    fun libraryPreferences191(): MainPersonalLibraryAccess191
     fun saveSmartCache(): kotlin.Unit
     fun setMode(m: kotlin.String): kotlin.Unit
     fun settingsDialogs191(): com.rabie.tv2.presentation.dialogs.ScreenSettingsDialogs191
@@ -45,7 +43,7 @@ internal class MainDialogsScope191(
     internal val screenViews191: com.rabie.tv2.presentation.screen.MainViewBindings191 get() = provide_screenViews191()
     internal fun addDebug(msg: kotlin.String): kotlin.Unit = actions.addDebug(msg = msg)
     internal fun databaseSnapshot136(): kotlin.collections.List<com.rabie.tv2.domain.model.ChannelRecord> = actions.databaseSnapshot136()
-    internal fun libraryPreferences191(): com.rabie.tv2.features.favorites.storage.PersonalLibraryPreferences191<com.rabie.tv2.domain.model.ChannelRecord> = actions.libraryPreferences191()
+    internal fun libraryPreferences191(): MainPersonalLibraryAccess191 = actions.libraryPreferences191()
     internal fun saveSmartCache(): kotlin.Unit = actions.saveSmartCache()
     internal fun setMode(m: kotlin.String): kotlin.Unit = actions.setMode(m = m)
     internal fun settingsDialogs191(): com.rabie.tv2.presentation.dialogs.ScreenSettingsDialogs191 = actions.settingsDialogs191()

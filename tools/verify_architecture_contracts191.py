@@ -135,7 +135,7 @@ check("implementation project(':feature:home')" in app_gradle and
       "implementation project(':core')" in read("feature/home/build.gradle") and
       "implementation project(':domain')" in read("feature/home/build.gradle") and
       "tests/unit/features/home/kotlin" in read("feature/home/build.gradle") and home_owner.is_file() and
-      (ROOT / "tests/unit/features/home/kotlin/com/rabie/tv2/features/home/HomePreferences191Test.kt").is_file() and
+      (ROOT / "tests/unit/app/kotlin/com/rabie/tv2/features/home/HomePreferences191Test.kt").is_file() and
       not (ROOT / "app/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt").exists(),
       "Home preferences and account snapshot must be owned/tested in :feature:home")
 check("implementation project(':feature:login')" in app_gradle and
@@ -238,20 +238,25 @@ check("implementation project(':data')" in app_gradle and "implementation projec
       "App must compose Data and Domain")
 core_gradle = read("core/build.gradle")
 check("project(':domain')" in core_gradle and "project(':data')" not in core_gradle and
-      "../core/src/main/java" not in app_gradle,
-      "Core is a separate module that depends inward on Domain only")
+      "../core/src/main/java" not in app_gradle and
+      (ROOT / "core/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt").is_file() and
+      "feature:settings" not in read("settings.gradle"),
+      "Core is a separate module for shared capabilities, depends inward on Domain, and no standalone Settings module remains")
 for source in sources_under("core/src/main"):
     text = source.read_text(encoding="utf-8", errors="replace")
     if re.search(r"(?m)^\s*import\s+com\.rabie\.tv2\.(?:application|data|features|portal)\.", text):
         errors.append(f"Core has an outer-layer dependency: {source.relative_to(ROOT)}")
 check("implementation project(':app')" not in read("data/build.gradle"),
       "Data must never depend on App")
-for module in ("live", "movies", "series", "playback", "history", "settings", "downloads", "favorites", "search"):
+for module in ("live", "movies", "series", "playback", "history", "downloads", "favorites", "search"):
     feature_gradle = read(f"feature/{module}/build.gradle")
     check("project(':domain')" in feature_gradle,
           f"{module} feature module must depend on Domain")
     check(f"implementation project(':feature:{module}')" in app_gradle,
           f"App must compose the {module} feature module")
+check(all(not re.search(r"project\(['\"]:feature:", p.read_text(encoding="utf-8"))
+          for p in (ROOT / "feature").glob("*/build.gradle")),
+      "Feature Gradle modules must not depend on sibling feature modules")
 
 # Cross-screen navigation is routed through App composition, not feature-to-feature imports.
 main_navigation = read("app/src/main/java/com/rabie/tv2/features/main/navigation/MainNavigation.kt")
@@ -281,6 +286,7 @@ check("LoginOfflineEntryAccess191" in login_presentation and
       "domain.workflow.Continuation191" in login_auth_controller,
       "Login depends on narrow offline/update ports; App composition binds Downloads and Updates implementations")
 main_settings_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainSettingsDialogEvents191Scope191.kt")
+main_dialogs_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainDialogsScope191.kt")
 main_adapter_ui = read("app/src/main/java/com/rabie/tv2/features/main/ui/MainAdapterEvents191.kt")
 main_adapter_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterEvents191Scope191.kt")
 main_heartbeat_player = read("app/src/main/java/com/rabie/tv2/features/player/watchdog/MainHeartbeat191.kt")
@@ -355,8 +361,11 @@ check("openOfflineLibrary148()" in main_settings and
       "com.rabie.tv2.features.cast.ui.*" not in main_settings_scope and
       "com.rabie.tv2.features.sources.m3u.*" not in main_settings_scope and
       "override fun kidsModePin191()" in main_ui_composition and
-      "override fun setKidsMode191(enable: kotlin.Boolean)" in main_ui_composition,
-      "Main settings uses binding capabilities for Downloads and Settings implementations owned by App composition")
+      "override fun setKidsMode191(enable: kotlin.Boolean)" in main_ui_composition and
+      "MainPersonalLibraryAccess191" in main_dialogs_scope and
+      "features.favorites" not in main_dialogs_scope and
+      "MainPersonalLibraryAccess191" in read("app/src/main/java/com/rabie/tv2/di/composition/main/PersonalLibraryComposition191.kt"),
+      "Main settings uses binding capabilities for Downloads, Settings and Favorites implementations owned by App composition")
 
 # Binding scopes should depend only on symbols they actually expose or use.
 stale_scope_imports: list[str] = []
@@ -424,7 +433,7 @@ check(not list(domain_java_root.rglob("*.kt")) and not list(domain_kotlin_root.r
 
 # Android minSdk is 23; java.util.function is not available until API 24 without core-library desugaring.
 all_production_sources = [
-    p for root in ("app/src/main", "core/src/main", "core/network/src/main", "core/lifecycle/src/main", "core/screen-state/src/main", "data/src/main", "domain/src/main", "feature/src/main", "feature/cast/src/main", "feature/catalogue/src/main", "feature/sources/src/main", "feature/home/src/main", "feature/login/src/main", "feature/updates/src/main", "feature/guide/src/main", "feature/playback/src/main", "feature/history/src/main", "feature/settings/src/main", "feature/dlna/src/main", "playback/src/main")
+    p for root in ("app/src/main", "core/src/main", "core/network/src/main", "core/lifecycle/src/main", "core/screen-state/src/main", "data/src/main", "domain/src/main", "feature/src/main", "feature/cast/src/main", "feature/catalogue/src/main", "feature/sources/src/main", "feature/home/src/main", "feature/login/src/main", "feature/updates/src/main", "feature/guide/src/main", "feature/playback/src/main", "feature/history/src/main", "feature/favorites/src/main", "feature/dlna/src/main", "playback/src/main")
     for p in sources_under(root)
 ]
 for source in all_production_sources:
@@ -519,7 +528,7 @@ app_adapter_allowlist = {
     "app/src/main/java/com/rabie/tv2/RabieTV2Application.kt",
 }
 actual_data_references: set[str] = set()
-source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "core/network/src/main/kotlin/com/rabie/tv2", "core/lifecycle/src/main/java/com/rabie/tv2", "core/screen-state/src/main/kotlin/com/rabie/tv2", "feature/cast/src/main/kotlin/com/rabie/tv2", "feature/catalogue/src/main/kotlin/com/rabie/tv2", "feature/sources/src/main/kotlin/com/rabie/tv2", "feature/guide/src/main/java/com/rabie/tv2", "feature/guide/src/main/kotlin/com/rabie/tv2", "feature/home/src/main/java/com/rabie/tv2", "feature/home/src/main/kotlin/com/rabie/tv2", "feature/login/src/main/java/com/rabie/tv2", "feature/login/src/main/kotlin/com/rabie/tv2", "feature/updates/src/main/kotlin/com/rabie/tv2", "feature/playback/src/main/java/com/rabie/tv2", "feature/history/src/main/kotlin/com/rabie/tv2", "feature/settings/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
+source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "core/network/src/main/kotlin/com/rabie/tv2", "core/lifecycle/src/main/java/com/rabie/tv2", "core/screen-state/src/main/kotlin/com/rabie/tv2", "feature/cast/src/main/kotlin/com/rabie/tv2", "feature/catalogue/src/main/kotlin/com/rabie/tv2", "feature/sources/src/main/kotlin/com/rabie/tv2", "feature/guide/src/main/java/com/rabie/tv2", "feature/guide/src/main/kotlin/com/rabie/tv2", "feature/home/src/main/java/com/rabie/tv2", "feature/home/src/main/kotlin/com/rabie/tv2", "feature/login/src/main/java/com/rabie/tv2", "feature/login/src/main/kotlin/com/rabie/tv2", "feature/updates/src/main/kotlin/com/rabie/tv2", "feature/playback/src/main/java/com/rabie/tv2", "feature/history/src/main/kotlin/com/rabie/tv2", "feature/favorites/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
 for root in source_roots:
     for source in sources_under(root):
         rel = source.relative_to(ROOT).as_posix()
@@ -609,15 +618,16 @@ check("tests/unit/features/downloads/kotlin" in read("feature/downloads/build.gr
       (ROOT / "tests/unit/features/downloads/kotlin/com/rabie/tv2/features/downloads/core/OfflineDownloadManagerAdapter148Test.kt").is_file() and
       (ROOT / "tests/unit/features/downloads/kotlin/com/rabie/tv2/OfflineDownloadPreflight148Test.kt").is_file(),
       "downloads feature regression tests must execute from the downloads Gradle module")
-check((ROOT / "feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191.kt").is_file(),
-      "shared catalogue dispatch must be owned by the catalogue feature module")
-check((ROOT / "tests/unit/features/catalogue/kotlin/com/rabie/tv2/features/catalogue/CatalogueContentDispatch191Test.kt").is_file(),
-      "catalogue module must own content dispatch regression tests")
-check("project(':feature:catalogue')" in app_gradle and
-      "project(':feature:live')" in read("feature/catalogue/build.gradle") and
-      "project(':feature:movies')" in read("feature/catalogue/build.gradle") and
-      "project(':feature:series')" in read("feature/catalogue/build.gradle"),
-      "catalogue feature must compose live/movie/series owners through inward module dependencies")
+check((ROOT / "app/src/main/java/com/rabie/tv2/application/composition/catalogue/CatalogueContentComposition191.kt").is_file(),
+      "cross-feature catalogue dispatch must be owned by App composition")
+check((ROOT / "tests/unit/app/kotlin/com/rabie/tv2/application/composition/catalogue/CatalogueContentDispatch191Test.kt").is_file(),
+      "App composition must own catalogue dispatch regression tests")
+check("CatalogueContentDispatch191" not in read("feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt"),
+      "Catalogue feature must not own a cross-feature dispatcher")
+check(all(f"implementation project(':feature:{module}')" in app_gradle for module in ("catalogue", "live", "movies", "series")) and
+      all(f"{owner}CatalogueFeature191" in read("app/src/main/java/com/rabie/tv2/application/composition/catalogue/CatalogueContentComposition191.kt") for owner in ("Live", "Movies", "Series")) and
+      all(f"project(':feature:{module}')" not in read("feature/catalogue/build.gradle") for module in ("live", "movies", "series")),
+      "App composition dispatches content modes; Catalogue module has no feature-to-feature dependencies")
 check((ROOT / "tests/integration/app/kotlin/com/rabie/tv2/history/WatchHistoryIntegration191Test.kt").is_file(),
       "cross-layer integration test must exist")
 check("../tests/integration/app/kotlin" in app_gradle,
@@ -657,7 +667,8 @@ required_paths = (
     "domain/src/main/java/com/rabie/tv2/domain/sources/SourceRequestCoordinator191.java",
     "feature/playback/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt",
     "feature/history/src/main/kotlin/com/rabie/tv2/features/history/session/WatchHistoryFeatureSession191.kt",
-    "feature/settings/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt",
+    "core/src/main/java/com/rabie/tv2/core/settings/SettingsFeatureAccess191.kt",
+    "core/src/main/java/com/rabie/tv2/core/settings/KidsModeDefaults191.kt",
     "app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
     "feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/session/SourceProtocolFeatureSession191.kt",
     "feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt",

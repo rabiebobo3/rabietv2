@@ -53,6 +53,7 @@ import com.rabie.tv2.features.cast.binding.MainCastScope191
 import com.rabie.tv2.features.dlna.binding.MainDlnaScope191
 import com.rabie.tv2.features.favorites.binding.MainPersonalLibrary191Scope191
 import com.rabie.tv2.features.favorites.binding.PersonalLibraryComposition191Scope191
+import com.rabie.tv2.features.favorites.storage.PersonalLibraryPreferences191
 import com.rabie.tv2.features.downloads.binding.MainDownloadsScope191
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.ui.BindingCache191
@@ -65,7 +66,6 @@ import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.features.downloads.ui.*
 import com.rabie.tv2.features.sources.servers.*
 import com.rabie.tv2.features.sources.stalker.*
-import com.rabie.tv2.features.favorites.storage.PersonalLibraryPreferences191
 import com.rabie.tv2.data.sources.*
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.features.favorites.*

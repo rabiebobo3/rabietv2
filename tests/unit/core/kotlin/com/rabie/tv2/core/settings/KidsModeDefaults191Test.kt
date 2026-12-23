@@ -1,4 +1,4 @@
-package com.rabie.tv2.features.settings
+package com.rabie.tv2.core.settings
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
