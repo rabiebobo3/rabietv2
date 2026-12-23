@@ -976,3 +976,9 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Added `verify_player_source_import_isolation191.py` to prevent direct imports/qualified references from returning and require the existing Core callback + Player capability wiring.
 - Verification: integrated source suite **140** Python tools PASS; architecture contracts **204** PASS; Player/Sources guard **4/4**; project-local type-import audit **1,971 imports / 529 files PASS**; Gradle graph **24 modules / 49 edges / 0 cycles / 0 forbidden edges**; `git diff --check` PASS.
 - No Android compile/APK claim: local build still stops before Gradle because Java/JDK is absent; the checked-in-workspace APK was version 134, not 191; latest known Actions failure is the billing/spending-limit block.
+
+## Continuation 164 — Extend Sources boundary to adjacent features
+
+- Follow-up audit found unused Sources-package wildcard imports remaining in Catalogue, Search, Cast and Downloads. Inspected matching source type references before removal; none were consumed by the feature files, and the operations required at runtime already flow through their binding action ports.
+- Removed 17 more imports across 14 files in Catalogue (10), Search (2), Cast (3) and Downloads (2). Generalized the feature-isolation guard to cover Player, Catalogue, Search, Cast and Downloads, all with zero direct Sources package references.
+- Re-ran integrated static verification: **140** tools PASS; architecture contracts **204** PASS; feature isolation **4/4**; local type-import audit **1,971 / 529**; Gradle graph **24 / 49 / 0 cycles / 0 forbidden edges**; `git diff --check` PASS. Runtime behavior still requires compilation/tests when a valid Android toolchain is available.

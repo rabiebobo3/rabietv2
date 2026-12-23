@@ -9,7 +9,7 @@
 - تحليل الرموز المعجمي: **525** ملف مصدر، **596** رمزاً، **146** حافة عابرة للملكية، **0** التباس؛ ليس تحليلاً محلولاً للمترجم.
 - اجتاز التحقق الساكن المتكامل **140** أداة/حارس، وعقود المعمارية **204** فحوص. لا تعوّض هذه النتائج Gradle/Android/JUnit/Robolectric/Lint/R8 أو اختبار جهاز.
 - استدعاءات ترتيب الكتالوج تستعمل `domain.catalogue.OrderPolicy` مباشرة؛ أزيلت واجهة App `OrderPolicy156` واختبار التكافؤ الخاص بها، مع إبقاء اختبارات السياسة والانحدار. كما وُحّد نوع callback الخاص بـXtream على عقد Core الموجود بدلاً من استيراد حزمة Sources غير المالكة له.
-- لا توجد إحالات إنتاجية مباشرة إلى Data خارج جذور App composition؛ `RabieTV2Application` يفوض تسجيل المحولات إلى `application/composition/ApplicationStartupComposition191`. كما أزيلت إحالات حزم Sources غير المستخدمة من Player؛ عمليات المصدر اللازمة متاحة عبر binding actions، ويمنع حارس مستقل رجوع الاستيراد المباشر.
+- لا توجد إحالات إنتاجية مباشرة إلى Data خارج جذور App composition؛ `RabieTV2Application` يفوض تسجيل المحولات إلى `application/composition/ApplicationStartupComposition191`. كما أزيلت إحالات حزم Sources غير المستخدمة من Player وCatalogue وSearch وCast وDownloads؛ عمليات المصدر اللازمة متاحة عبر binding actions، ويمنع حارس مستقل رجوع الاستيراد المباشر.
 - لا يوجد APK حديث من هذا الفرع: البيئة المحلية بلا JDK/Android SDK، وتشغيل Actions للـcommit `9795a11` لم يبدأ بسبب إشعار فوترة/حد إنفاق الحساب. الملف الموجود محلياً `app/build/outputs/apk/debug/app-debug.apk` قديم (`versionCode=134`, `versionName=6.1-clean`) وليس نسخة الهيكلة `191`؛ لم أعدّله أو أقدمه كإنجاز.
 
 ## النتيجة المختصرة
