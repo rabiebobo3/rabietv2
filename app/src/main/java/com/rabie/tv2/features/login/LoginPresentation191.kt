@@ -40,7 +40,7 @@ internal class LoginPresentation191(
     private val updateResultFactory191: LoginUpdateResultFactory191,
 ) : AndroidBindingContext191(host) {
 
-private val updates191 by lazy { updateResultFactory191.create(host) { authState191.db } }
+private val updates191 by lazy { updateResultFactory191.create(host) { authState191.database() } }
 private val notify191 = LoginNotifications191(applicationContext)
 private val authState191 = LoginAuthState191()
 private val authUi191 = object : LoginAuthUi191 {
@@ -88,8 +88,7 @@ onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPress
 
 offlineEntryAccess191.installEntry(findViewById(R.id.btn_offline_entry150));
 hideSystemUI();
-authState191.prefs = prefs;
-authState191.db = LoginAuthProviders191.database()
+authState191.configure(prefs, LoginAuthProviders191.database(), ::firebaseString191)
 edtUser = findViewById(R.id.edt_login_user);
 edtPass = findViewById(R.id.edt_login_pass);
 btnEye = findViewById(R.id.btn_eye);

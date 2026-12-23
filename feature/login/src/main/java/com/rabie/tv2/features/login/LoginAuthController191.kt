@@ -9,14 +9,27 @@ import java.util.Locale
 import java.util.UUID
 
 private typealias Next = com.rabie.tv2.domain.workflow.Continuation191
-import com.rabie.tv2.core.common.diagnostics.Diag
-import com.rabie.tv2.core.storage.*
-import com.rabie.tv2.domain.account.AccountAdmission191
-import com.rabie.tv2.domain.sources.*
 /** Screen-independent login/session state. Views are never stored here. */
-internal class LoginAuthState191 {
+class LoginAuthState191 {
     internal lateinit var prefs: SharedPreferences
     internal var db: DatabaseReference? = null
+    private var snapshotText191: (DataSnapshot) -> String = { snapshot ->
+        try { snapshot.getValue()?.toString()?.trim().orEmpty() } catch (_: Exception) { "" }
+    }
+
+    /** App composition supplies the legacy Firebase value normalization adapter. */
+    fun configure(
+        preferences: SharedPreferences,
+        database: DatabaseReference?,
+        snapshotText: (DataSnapshot) -> String
+    ) {
+        prefs = preferences
+        db = database
+        snapshotText191 = snapshotText
+    }
+
+    fun database(): DatabaseReference? = db
+    internal fun text(snapshot: DataSnapshot): String = snapshotText191(snapshot)
     internal var busy = false
     internal var done = false
     internal var loginPass = ""
@@ -25,8 +38,8 @@ internal class LoginAuthState191 {
 }
 
 /** Firebase admission, session token, server binding and watchdog policy. */
-internal class LoginAuthController191(private val state: LoginAuthState191, private val ui: LoginAuthUi191) {
-internal fun doLogin() {
+class LoginAuthController191(private val state: LoginAuthState191, private val ui: LoginAuthUi191) {
+fun doLogin() {
 if (state.busy) return;
 var user: String = ui.credentials().first
 var pass: String = ui.credentials().second
@@ -43,10 +56,10 @@ state.db!!.child(      "users"      ).child(user).get()
 if (state.done) return@addOnSuccessListener; state.done = true; stopWatchdog();
 try {
 if (snap == null || !snap.exists()) { fail(      "❌ اسم المستخدم غير موجود"      ); return@addOnSuccessListener; }
-var dbPass: String = firebaseString191(snap.child(      "password"      ))
-var blockedS: String = firebaseString191(snap.child(      "blocked"      )).toLowerCase(Locale.US)
-var expiry: String = firebaseString191(snap.child(      "expiry"      ))
-var serverId: String = firebaseString191(snap.child(      "server_id"      ))
+var dbPass: String = state.text(snap.child(      "password"      ))
+var blockedS: String = state.text(snap.child(      "blocked"      )).toLowerCase(Locale.US)
+var expiry: String = state.text(snap.child(      "expiry"      ))
+var serverId: String = state.text(snap.child(      "server_id"      ))
 val rejection = com.rabie.tv2.domain.account.AccountAdmission191.login(dbPass, pass, blockedS, expiry)
 if (rejection != null) {
     fail(when (rejection) {
@@ -67,7 +80,7 @@ fetchServerAndProceed(user, serverId, token);
 } catch (e: Exception) { state.done = true; stopWatchdog(); fail(      "⚠️ "       + e.message); }
 }
 
-internal fun revalidateSession() {
+fun revalidateSession() {
 // فحص الحساب في كل فتح للتطبيق: حظر/انتهاء/حذف/كلمة مرور/استخدام على جهاز آخر
 var u: String? = state.prefs.getString(      "username"      ,       ""      ) ?:     ""
 if (u!!.isEmpty() || state.db == null) { ui.navigateHome(); return; }
@@ -80,9 +93,9 @@ state.db!!.child(      "users"      ).child(u).get()
 if (state.done) return@addOnSuccessListener; state.done = true; stopWatchdog();
 try {
 if (snap == null || !snap.exists()) { endSession(      "⛔ الحساب لم يعد موجوداً في قاعدة البيانات"      ); return@addOnSuccessListener; }
-var b: String = firebaseString191(snap.child(      "blocked"      )).toLowerCase(Locale.US)
-var ex: String = firebaseString191(snap.child(      "expiry"      ))
-var p: String = firebaseString191(snap.child(      "password"      ))
+var b: String = state.text(snap.child(      "blocked"      )).toLowerCase(Locale.US)
+var ex: String = state.text(snap.child(      "expiry"      ))
+var p: String = state.text(snap.child(      "password"      ))
 val saved = state.prefs.getString("password", "") ?: ""
 val rejection = com.rabie.tv2.domain.account.AccountAdmission191.session(p, saved, b, ex)
 if (rejection != null) {
@@ -93,7 +106,7 @@ if (rejection != null) {
     })
     return@addOnSuccessListener
 }
-var sid: String = firebaseString191(snap.child(      "server_id"      ))
+var sid: String = state.text(snap.child(      "server_id"      ))
 refreshBindingAndCheckToken(u, sid);
 } catch (e: Exception) { ui.navigateHome(); }
 })
@@ -106,7 +119,7 @@ private fun checkSessionToken(u: String) {
 try {
 state.db!!.child(      "sessions"      ).child(u).get()
 .addOnSuccessListener({ s ->
-var remote: String = firebaseString191(s)
+var remote: String = state.text(s)
 var local: String? = state.prefs.getString(      "session_token"      ,       ""      ) ?:     ""
 if (!remote.isEmpty() && !local!!.isEmpty() && !remote.equals(local)) { endSession(      "👥 هذا الحساب مفتوح على جهاز آخر"      ); return@addOnSuccessListener; }
 if (remote.isEmpty() && !local!!.isEmpty()) { try { state.db!!.child(      "sessions"      ).child(u).setValue(local); } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) } }
@@ -160,7 +173,7 @@ state.prefs.edit().putString(      "fb_server_id"      ,       ""      ).apply()
 try {
 state.db!!.child(      "settings"      ).child(      "m3u_url"      ).get().addOnSuccessListener({ s ->
 try {
-var m3u: String = firebaseString191(s)
+var m3u: String = state.text(s)
 if (!m3u.isEmpty()) {
 var o = org.json.JSONObject()
 o.put(      "type"      ,       "m3u"      ); o.put(      "url"      , m3u); o.put(      "name"      ,       "قائمة RabiePro"      );
@@ -176,21 +189,21 @@ resolveAndFetch(sid, { ->  checkSessionToken(u) });
 }
 
 private fun savePendingServer(s: DataSnapshot, serverId: String) {
-var type: String = firebaseString191(s.child(      "type"      ))
+var type: String = state.text(s.child(      "type"      ))
 var o = org.json.JSONObject()
-o.put(      "name"      ,(if (!firebaseString191(s.child(      "name"      )).isEmpty()) firebaseString191(s.child(      "name"      )) else     "سيرفر RabiePro"    ));
+o.put(      "name"      ,(if (!state.text(s.child(      "name"      )).isEmpty()) state.text(s.child(      "name"      )) else     "سيرفر RabiePro"    ));
 if (type.equals(      "xtream"      , ignoreCase = true)) {
 o.put(      "type"      ,       "xtream"      );
-o.put(      "url"      , firebaseString191(s.child(      "url"      )));
-o.put(      "username"      , firebaseString191(s.child(      "username"      )));
-o.put(      "password"      , firebaseString191(s.child(      "password"      )));
+o.put(      "url"      , state.text(s.child(      "url"      )));
+o.put(      "username"      , state.text(s.child(      "username"      )));
+o.put(      "password"      , state.text(s.child(      "password"      )));
 } else if (type.equals(      "mac"      , ignoreCase = true)) {
 o.put(      "type"      ,       "mac"      );
-o.put(      "url"      , firebaseString191(s.child(      "portal"      )));
-o.put(      "mac"      , firebaseString191(s.child(      "mac"      )));
+o.put(      "url"      , state.text(s.child(      "portal"      )));
+o.put(      "mac"      , state.text(s.child(      "mac"      )));
 } else {
 o.put(      "type"      ,       "m3u"      );
-o.put(      "url"      , firebaseString191(s.child(      "url"      )));
+o.put(      "url"      , state.text(s.child(      "url"      )));
 }
 state.prefs.edit().putString(      "pending_server"      , o.toString()).apply();
 }
@@ -200,8 +213,8 @@ try {
 state.db!!.child(      "settings"      ).get().addOnSuccessListener({ s ->
 try {
 if (s != null && s.exists()) {
-var msg: String = firebaseString191(s.child(      "msg"      ))
-var m3u: String = firebaseString191(s.child(      "m3u_url"      ))
+var msg: String = state.text(s.child(      "msg"      ))
+var m3u: String = state.text(s.child(      "m3u_url"      ))
 if (!msg.isEmpty()) state.prefs.edit().putString(      "welcome_msg"      , msg).apply();
 if (state.prefs.getString(      "pending_server"      ,       ""      )!!.isEmpty() && state.prefs.getString(      "fb_server_id"      ,       ""      )!!.isEmpty() && !m3u.isEmpty()) {
 var o = org.json.JSONObject()

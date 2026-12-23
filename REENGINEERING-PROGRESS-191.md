@@ -917,3 +917,11 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - أضيف فشل صريح في محلل الرسم عند ظهور Feature→Feature أو Host→Host شقيق أو Host→Feature شقيق. الرسم الحالي: 525 ملفًا، 596 رمزًا، 148 حافة مرئية إجمالًا، صفر التباس؛ لا توجد أي حافة من الأنواع المحظورة. تدقيق الملكية: 675 ملف إنتاج/مورد.
 - اجتاز التحقق المتكامل 133 حارسًا ساكنًا، وعقود البنية 203 فحوص، واختبار حواجز Settings 33 فحصًا، وفحص الحزم 21 جذرًا، و`git diff --check`.
 - لم يُنفذ Gradle/Android/Robolectric/R8/Lint أو استخراج APK: Java غير متاح محليًا، وقيود الفوترة في GitHub Actions ما زالت عائقًا معروفًا. لذلك لا يُدعى تحقق Android لهذه الدفعة ولا يوجد APK حديث منها.
+
+## Continuation 156 — نقل منطق مصادقة Login إلى الميزة المالكة
+
+- نُقل `LoginAuthController191` وحالة المصادقة/watchdog من App host إلى `:feature:login`؛ الوحدة تملك الآن التحقق من الاعتماد، جلسة Firebase، استعادة الجلسة وربط إعدادات السيرفر، لا تفضيلات الدخول فقط.
+- أصبح `LoginAuthState191.configure` يستقبل SharedPreferences وFirebase DatabaseReference وقارئ DataSnapshot كنقاط حقن؛ App يمرر موائم `firebaseString191` القديم ويحافظ على تطبيع القيم، بينما لا يستورد التنفيذ الجديد `application` أو يعتمد على Activity/View.
+- أضيفت تبعيات Login الواضحة إلى Core وDomain وFirebase Database، ونُقل اختبار رفض بيانات الدخول الفارغة إلى اختبارات الوحدة الخاصة بالميزة؛ بقي Home navigation والواجهة وتهيئة Firebase في App composition.
+- حُدّثت حواجز Gradle/المصدر لتفرض ملكية Login في الوحدة واختبارها، مع إبقاء العقدة المشتركة للواجهة.
+- التحقق الساكن المتكامل مرّ (133 حارسًا)؛ عقود المعمارية 204 checks؛ وفحص الحزم 21 source roots. لا يوجد تحقق Android محلي لغياب JDK/SDK، وCI ما زال غير متاح كما سجل سابقًا.

@@ -84,7 +84,6 @@ app/src/main/java/com/rabie/tv2/features/home/HomePrayer191.kt	app / host-compos
 app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt	app / host-composition / home
 app/src/main/java/com/rabie/tv2/features/home/HomeRows191.kt	app / host-composition / home
 app/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt	app / host-composition / login
-app/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/login/LoginAuthProviders191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/login/LoginNotifications191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/login/LoginOfflineEntryAccess191.kt	app / host-composition / login
@@ -408,6 +407,7 @@ feature/home/src/main/kotlin/com/rabie/tv2/features/home/HomeOfflineDownloadsAcc
 feature/home/src/main/kotlin/com/rabie/tv2/features/home/HomePrayerAccess191.kt	feature / home
 feature/home/src/main/kotlin/com/rabie/tv2/features/home/HomeUpdateAccess191.kt	feature / home
 feature/login/src/main/AndroidManifest.xml	feature resources/configuration
+feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt	feature / login
 feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthUi191.kt	feature / login
 feature/login/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt	feature / login
 feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt	feature / updates

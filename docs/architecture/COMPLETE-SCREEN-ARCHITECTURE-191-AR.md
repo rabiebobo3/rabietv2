@@ -38,7 +38,7 @@
 
 لم تتوقف إعادة الهيكلة عند الرئيسية: نقاط دخول Android الخمس (Home، Login، OfflinePlayer، OfflineLibrary، CrashReport) أصبحت غلافًا يسجّل نوع `Activity` الأصلي ويفوّض دورة الحياة/الإدخال/النتائج فقط إلى `HomePresentation191` و`LoginPresentation191` و`OfflinePlayerPresentation191` و`OfflineLibraryPresentation191` و`CrashReportPresentation191`. لا منطق ميزة ولا حالة داخل صنف Activity.
 
-- **المصادقة والجلسة**: `LoginAuthState191` حالة فقط، `LoginAuthController191` منطق Firebase/الرمز/الخادم/watchdog بلا أي `Activity` أو `View`، و`LoginAuthUi191` هو المنفذ الوحيد للعودة إلى الشاشة (بيانات الدخول، الخطأ، الانتقال، الإذن).
+- **المصادقة والجلسة**: `LoginAuthState191` و`LoginAuthController191` مملوكان لـ`:feature:login`؛ يتلقيان قارئ قيمة Firebase عبر composition ولا يعتمدان على `Activity` أو `View`. `LoginAuthUi191` هو منفذ الشاشة الوحيد للبيانات والأخطاء والانتقال والإذن.
 - **التحديثات**: `HomeUpdateState191`/`LoginUpdateState191` و`HomeUpdateBinding191`/`LoginUpdateBinding191` بتبعيات صريحة فقط؛ معالجة رمزَي 7001/7002 انتقلت إلى `result191`، و`LoginContinuation191` بديل مستقل عن `LoginActivity.Next`.
 - **offline**: `OfflineDownloads148.installEntry(Context, View?)` و`OfflineStyle149.immersive(Window)` لم يعودا يطلبان `Activity`.
 - **الجسر**: `AndroidWindowHost191` قدرات نافذة مشتركة، `AndroidScreenHost191` يضيف دورة الحياة/النتائج، `AndroidBindingContext191`/`AndroidWindowContext191` سياقات قراءة، و`AndroidActivityHost191`/`AndroidCompatActivityHost191` محوّلان وحيدان يملكان الإطار. القيم الافتراضية وترتيب الاستدعاءات محفوظة.
@@ -59,7 +59,7 @@
 | `HomePreferences191` | مالك مفاتيح `home_ui`/`fb_session` والملفات | 29 |
 
 - لا `FirebaseDatabase` ولا `getSharedPreferences` في أي ملف رئيسية خارج المالكين المذكورين، ولا اعتماد على `HomeActivity`.
-- الدخول: `LoginPresentation191` (158) للربط، `LoginAuthController191` (265) للمنطق، `LoginPreferences191` مالك التفضيلات، `LoginAuthProviders191` المالك الوحيد لفتح Firebase/الإشعارات، `LoginNotifications191` للإشعارات.
+- الدخول: `LoginPresentation191` للربط في App؛ `LoginAuthController191` و`LoginPreferences191` في `:feature:login`، و`LoginAuthProviders191` في App هو المالك الوحيد لفتح Firebase/الإشعارات، مع `LoginNotifications191` للإشعارات.
 - التحديثات: `LoginUpdateState191.pendingNext` أصبح `LoginContinuation191?` صريحًا بدل `Any?`، و`LoginActivity.Next` حُذف.
 - بوابة جديدة `verifyFeatureOwnership`: سقف أسطر لكل شاشة (220 لملف التركيب، 320 للتحديثات)، ومنع Firebase/التفضيلات المباشرة خارج المالكين، ومنع `Any?` في التتابع، ووجود المالكين السبعة.
 

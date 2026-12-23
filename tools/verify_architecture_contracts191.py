@@ -141,8 +141,11 @@ check("implementation project(':feature:home')" in app_gradle and
 check("implementation project(':feature:login')" in app_gradle and
       "tests/unit/features/login/kotlin" in read("feature/login/build.gradle") and login_owner.is_file() and
       (ROOT / "tests/unit/features/login/kotlin/com/rabie/tv2/features/login/LoginPreferences191Test.kt").is_file() and
-      not (ROOT / "app/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt").exists(),
-      "Login session preferences must be owned/tested in :feature:login")
+      (ROOT / "feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt").is_file() and
+      (ROOT / "tests/unit/features/login/kotlin/com/rabie/tv2/features/login/LoginAuthController191Test.kt").is_file() and
+      not (ROOT / "app/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt").exists() and
+      not (ROOT / "app/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt").exists(),
+      "Login preferences and authentication workflow/tests must be owned by :feature:login")
 favorite_port = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/favorites/PersonalLibraryPersistence191.kt"
 favorite_facade = ROOT / "feature/favorites/src/main/java/com/rabie/tv2/features/favorites/storage/PersonalLibraryPreferences191.kt"
 favorite_store = ROOT / "data/src/main/java/com/rabie/tv2/data/repositories/favorites/SharedPreferencesPersonalLibraryStore191.kt"
@@ -262,7 +265,7 @@ check(all(not re.search(r"project\(['\"]:feature:", p.read_text(encoding="utf-8"
 main_navigation = read("app/src/main/java/com/rabie/tv2/features/main/navigation/MainNavigation.kt")
 main_settings = read("app/src/main/java/com/rabie/tv2/features/main/ui/MainSettingsDialogEvents191.kt")
 login_presentation = read("app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt")
-login_auth_controller = read("app/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt")
+login_auth_controller = read("feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt")
 login_activity = read("app/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt")
 home_entrypoint = read("app/src/main/java/com/rabie/tv2/application/composition/home/HomeActivityEntryPoint191.kt")
 check("HomeActivityEntryPoint191.open(this, reuseExisting = true)" in main_navigation and
@@ -283,8 +286,13 @@ check("LoginOfflineEntryAccess191" in login_presentation and
       "LoginUpdateResultFactory191" in login_presentation and
       "LoginUpdateBinding191" in login_composition and
       "features.updates" not in login_auth_controller and
-      "domain.workflow.Continuation191" in login_auth_controller,
-      "Login depends on narrow offline/update ports; App composition binds Downloads and Updates implementations")
+      "domain.workflow.Continuation191" in login_auth_controller and
+      not (ROOT / "app/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt").exists() and
+      "implementation project(':domain')" in read("feature/login/build.gradle") and
+      "implementation project(':core')" in read("feature/login/build.gradle") and
+      "authState191.configure(prefs, LoginAuthProviders191.database(), ::firebaseString191)" in login_presentation and
+      "authState191.database()" in login_presentation,
+      "Login auth orchestration is feature-owned; App composes its Firebase normalization, Home, Downloads and Updates ports")
 main_settings_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainSettingsDialogEvents191Scope191.kt")
 main_dialogs_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainDialogsScope191.kt")
 main_adapter_ui = read("app/src/main/java/com/rabie/tv2/features/main/ui/MainAdapterEvents191.kt")
@@ -687,6 +695,7 @@ required_paths = (
     "app/src/main/java/com/rabie/tv2/di/composition/home/HomeScreenComposition191.kt",
     "feature/home/src/main/java/com/rabie/tv2/features/home/HomeBackgroundAccess191.kt",
     "feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthUi191.kt",
+    "feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt",
 )
 for path in required_paths:
     check((ROOT / path).is_file(), f"critical architecture owner missing: {path}")

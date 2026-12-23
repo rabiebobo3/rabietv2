@@ -2,7 +2,6 @@ package com.rabie.tv2
 
 import android.content.Context
 import android.content.Intent
-import android.content.SharedPreferences
 import android.os.Looper
 import android.view.View
 import android.view.Window
@@ -26,9 +25,6 @@ import com.rabie.tv2.features.home.HomeMatches191
 import com.rabie.tv2.features.home.HomePrayer191
 import com.rabie.tv2.features.home.HomeRows191
 import com.rabie.tv2.features.login.*
-import com.rabie.tv2.features.login.LoginAuthController191
-import com.rabie.tv2.features.login.LoginAuthState191
-import com.rabie.tv2.features.login.LoginAuthUi191
 import com.rabie.tv2.features.login.LoginNotifications191
 import com.rabie.tv2.features.main.runtime.*
 import com.rabie.tv2.features.updates.*
@@ -62,30 +58,6 @@ class AuthUpdateSeparation191Test {
         override fun requestPermissions(permissions: Array<String>, requestCode: Int) {}
         override fun <I, O> registerForActivityResult(contract: androidx.activity.result.contract.ActivityResultContract<I, O>, callback: androidx.activity.result.ActivityResultCallback<O>) = error("Regression contract")
         override fun enterPictureInPictureMode(parameters: android.app.PictureInPictureParams) = true
-    }
-
-    private class Recorder : LoginAuthUi191 {
-        val errors = mutableListOf<String>() ; val busy = mutableListOf<Boolean>() ; var home = 0 ; var auth: String? = null ; var rejected: Pair<String, String?>? = null
-        var supplied: Pair<String, String>? = null
-        override fun credentials(): Pair<String, String> = supplied ?: Pair("", "")
-        override fun busyChanged(busy: Boolean) { this.busy.add(busy) }
-        override fun error(message: String) { errors.add(message) }
-        override fun authenticated(message: String) { auth = message }
-        override fun sessionRejected(message: String, restoreUser: String?) { rejected = Pair(message, restoreUser) }
-        override fun navigateHome() { home++ }
-        override fun requestNotificationPermission() {}
-    }
-
-    @Test fun missingCredentialsAreRejectedWithoutNetwork() {
-        val prefs: SharedPreferences = RuntimeEnvironment.getApplication().getSharedPreferences("fb_session", Context.MODE_PRIVATE)
-        val state = LoginAuthState191().also { it.prefs = prefs }
-        val ui = Recorder()
-        LoginAuthController191(state, ui).doLogin()
-        // Empty credentials fail before any Firebase/database path is touched.
-        assertEquals(1, ui.errors.size)
-        assertFalse(state.busy); assertEquals(0, ui.busy.size)
-        assertNull(ui.auth)
-        assertEquals(0, ui.home)
     }
 
     @Test fun homeOwnersAreSeparatedAndPreferPreferencesWallet() {

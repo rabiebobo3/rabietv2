@@ -36,7 +36,7 @@
 13. جُمعت إصدارات اعتماديات التطبيق والوحدات في `gradle/libs.versions.toml` بدل تكرار أرقامها داخل ملفات Gradle؛ بقيت إصدارات Gradle وAndroid/Kotlin plugins الحالية دون استبدال.
 14. نُقلت ملفات Kotlin الأربعة التي كانت موضوعة تحت `domain/src/main/java` إلى جذر Kotlin المطابق، وأُضيف حاجز يمنع عودة خلط Java/Kotlin.
 15. نُقل مخطط رابط Cast الحي مع اختبارات الانحدار إلى `:feature:cast`؛ نُقل نموذجا `RefreshView156` و`ServerItem` إلى `:feature:catalogue` و`:feature:sources` مع اختبارات مملوكة للوحدات.
-16. نُقلت واجهتا القدرات المحايدتان للمنصة `HomeBackgroundAccess191` و`LoginAuthUi191` إلى وحدتي Home وLogin. بقي تنفيذ الملفات/التنزيل وFirebase وتدفق تسجيل الدخول المضيف في App.
+16. نُقلت واجهتا القدرات `HomeBackgroundAccess191` و`LoginAuthUi191` إلى الوحدات المالكة؛ نقلت متابعةً لاحقة `LoginAuthController191` وحالة المصادقة إلى `:feature:login` مع قارئ قيم Firebase محقون، وبقي ربط الواجهة ومصدر Firebase في App.
 17. نُقلت طبقة فتح وسائط DLNA وإعادة التوجيه مع اختبارات HTTP إلى `:feature:dlna`، وأصبحت الوحدة تعتمد على سياسة Domain وسياسة رؤوس Data؛ بقي ربط الشاشة/الجلسة في App.
 18. وُسعت `:feature:sources` لتملك مضيف Portal المحايد للوجهة ومنفذ الشاشة، مع اختبار جلسة مستقل. بقيت طوابير Volley وموارد Android وربط مشغل التطبيق في App.
 19. اكتملت ملكية DLNA في `:feature:dlna` بنقل تنسيق إرسال الأفلام، مرحّلتي HTTP، جلسة المرحّل، ومحوّل XML واختبار ملكية موارد المرحّل؛ يحتفظ App بربط Activity والشاشة والخدمة.
