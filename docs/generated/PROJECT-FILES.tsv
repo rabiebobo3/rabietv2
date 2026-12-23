@@ -417,9 +417,9 @@ feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueMode
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/cache/CatalogueCachePolicy191.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/screen/RefreshView156.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt	feature / catalogue
-feature/sources/src/main/kotlin/com/rabie/tv2/core/common/contracts/PortalScreenPort191.kt	feature / host-adapters
 feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/servers/ServerItem.kt	feature / sources
 feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/session/SourceProtocolFeatureSession191.kt	feature / sources
+feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/PortalScreenPort191.kt	feature / sources
 feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/StalkerPagingPolicy191.kt	feature / sources
 feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt	feature / sources
 feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/xtream/XtreamCachePolicy191.kt	feature / sources

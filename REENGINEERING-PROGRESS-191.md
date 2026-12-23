@@ -925,3 +925,11 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - أضيفت تبعيات Login الواضحة إلى Core وDomain وFirebase Database، ونُقل اختبار رفض بيانات الدخول الفارغة إلى اختبارات الوحدة الخاصة بالميزة؛ بقي Home navigation والواجهة وتهيئة Firebase في App composition.
 - حُدّثت حواجز Gradle/المصدر لتفرض ملكية Login في الوحدة واختبارها، مع إبقاء العقدة المشتركة للواجهة.
 - التحقق الساكن المتكامل مرّ (133 حارسًا)؛ عقود المعمارية 204 checks؛ وفحص الحزم 21 source roots. لا يوجد تحقق Android محلي لغياب JDK/SDK، وCI ما زال غير متاح كما سجل سابقًا.
+
+## Continuation 157 — ضبط ملكية عقد Portal وإزالة تبعيات وحدات غير مستخدمة
+
+- نُقل `PortalScreenPort191` ولقطة حالته من الحزمة المسماة `core.common.contracts` إلى `features.sources.stalker` داخل `:feature:sources`؛ تم تحديث جميع مستهلكي App/DI واختبارات JVM وAndroid، مع إبقاء جهة التركيب الوحيدة في App كما هي.
+- حُذفت التبعيات الإنتاجية غير المستخدمة `:data` من `:feature:sources` و`:feature:dlna` و`:domain` من `:feature:guide`؛ مراجعة imports تؤكد أن مصادر Guide لا تستورد Domain، ومصادر Sources لا تستورد Data. صارت حواجز المعمارية تثبت عدم عودتها.
+- حُدّث فحص DLNA المركز، توثيق الحدود، سجل التغييرات، جرد الملفات ورسم الاعتماديات. لا تغير في سلوك Portal أو DLNA أو Guide.
+- نتيجة التحقق: الفحص المتكامل `bash tools/verify_r5_integrated_source.sh` مرّ بكامل 133 حارسًا؛ عقود المعمارية 204، فحص الحزم 21 جذر مصدر، Portal، Player→Sources، Stalker ports وDLNA boundary كلها تمر؛ `git diff --check` نظيف. مراجعة تبعيات جميع الوحدات feature لم تجد اعتماد مشروع مباشرًا غير مستخدم آخر وفق تحليل imports المحافظ.
+- لم يُشغّل Gradle/Robolectric بسبب غياب Java؛ فهذه نتائج ساكنة فقط ولا تثبت الترجمة. ملفات ZIP/SHA-256 غير المتتبعة بقيت كما هي.

@@ -1,4 +1,4 @@
-package com.rabie.tv2.core.common.contracts
+package com.rabie.tv2.features.sources.stalker
 
 import com.rabie.tv2.portal.*
 

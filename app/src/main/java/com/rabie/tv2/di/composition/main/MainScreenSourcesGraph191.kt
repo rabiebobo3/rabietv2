@@ -36,7 +36,7 @@ import com.rabie.tv2.features.sources.binding.MainStalkerSessionScope191
 import com.rabie.tv2.features.sources.binding.MainUltimate187CatalogueScope191
 import com.rabie.tv2.features.sources.binding.MainUltimate187MoviePlaybackScope191
 import com.rabie.tv2.features.sources.binding.SourceLoadAdapter191Scope191
-import com.rabie.tv2.core.common.contracts.PortalScreenSnapshot191
+import com.rabie.tv2.features.sources.stalker.PortalScreenSnapshot191
 import com.rabie.tv2.features.sources.stalker.Ultimate187Host
 import com.rabie.tv2.data.repositories.catalogue.FileSmartCacheRepository
 import com.rabie.tv2.data.repositories.catalogue.GsonSmartCacheCodec

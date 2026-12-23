@@ -66,7 +66,7 @@ guide_gradle = read("feature/guide/build.gradle")
 guide_policy = ROOT / "feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191.kt"
 home_gradle = read("feature/home/build.gradle")
 home_widget = ROOT / "feature/home/src/main/java/com/rabie/tv2/features/home/PremiumMatchRow152.kt"
-check("implementation project(':domain')" in guide_gradle and
+check("project(':domain')" not in guide_gradle and
       "implementation project(':feature:guide')" in app_gradle and guide_policy.is_file(),
       "Guide prayer presentation policy is feature-owned and composed by App")
 check("implementation project(':core')" in home_gradle and home_widget.is_file() and
@@ -79,7 +79,7 @@ check("implementation project(':core')" in home_gradle and home_widget.is_file()
 dlna_media_owner = ROOT / "feature/dlna/src/main/java/com/rabie/tv2/features/dlna/media/DlnaMediaHttp191.kt"
 dlna_media_test = ROOT / "tests/unit/features/dlna/java/com/rabie/tv2/features/dlna/media/DlnaMediaHttp191Test.java"
 check(dlna_media_owner.is_file() and dlna_media_test.is_file() and
-      "project(':data')" in read("feature/dlna/build.gradle") and
+      "implementation project(':data')" not in read("feature/dlna/build.gradle") and
       not (ROOT / "app/src/main/java/com/rabie/tv2/features/dlna/media/DlnaMediaHttp191.kt").exists(),
       "DLNA HTTP/redirect implementation and regression suite must be feature-owned")
 dlna_movie_root = "feature/dlna/src/main/java/com/rabie/tv2/features/dlna/movie"
@@ -111,9 +111,12 @@ check(refresh_snapshot.is_file() and refresh_snapshot_test.is_file() and
       "pure Catalogue and Sources models and tests must be owned by their feature modules")
 sources_gradle = read("feature/sources/build.gradle")
 sources_host = ROOT / "feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt"
-sources_port = ROOT / "feature/sources/src/main/kotlin/com/rabie/tv2/core/common/contracts/PortalScreenPort191.kt"
+sources_port = ROOT / "feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/PortalScreenPort191.kt"
 sources_host_test = ROOT / "tests/unit/features/sources/kotlin/com/rabie/tv2/features/sources/stalker/Ultimate187Host191Test.kt"
-check("com.android.library" in sources_gradle and "api project(':data')" in sources_gradle and
+sources_main_files = list((ROOT / "feature/sources/src/main").rglob("*.kt")) + list((ROOT / "feature/sources/src/main").rglob("*.java"))
+check("com.android.library" in sources_gradle and
+      not re.search(r"(?m)^\s*(?:api|implementation)\s+project\(['\"]:data['\"]\)", sources_gradle) and
+      all("com.rabie.tv2.data." not in p.read_text(encoding="utf-8") for p in sources_main_files) and
       "api project(':domain')" in sources_gradle and sources_host.is_file() and
       sources_port.is_file() and sources_host_test.is_file() and
       "android." not in sources_host.read_text(encoding="utf-8") and
@@ -680,7 +683,7 @@ required_paths = (
     "app/src/main/java/com/rabie/tv2/features/sources/session/SourceFeatureSession191.kt",
     "feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/session/SourceProtocolFeatureSession191.kt",
     "feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt",
-    "feature/sources/src/main/kotlin/com/rabie/tv2/core/common/contracts/PortalScreenPort191.kt",
+    "feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/PortalScreenPort191.kt",
     "feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt",
     "feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt",
     "feature/dlna/src/main/java/com/rabie/tv2/features/dlna/session/DlnaFeatureSession191.kt",

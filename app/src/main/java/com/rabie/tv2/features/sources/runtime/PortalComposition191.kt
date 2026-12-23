@@ -4,8 +4,8 @@ import com.rabie.tv2.features.sources.binding.MainPortalComposition191Scope191
 
 import com.rabie.tv2.portal.*
 import java.lang.ref.WeakReference
-import com.rabie.tv2.core.common.contracts.PortalScreenPort191
-import com.rabie.tv2.core.common.contracts.PortalScreenSnapshot191
+import com.rabie.tv2.features.sources.stalker.PortalScreenPort191
+import com.rabie.tv2.features.sources.stalker.PortalScreenSnapshot191
 import com.rabie.tv2.features.cast.ui.*
 import com.rabie.tv2.features.dlna.live.*
 import com.rabie.tv2.features.dlna.movie.*

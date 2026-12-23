@@ -7,7 +7,7 @@ import com.rabie.tv2.presentation.screen.MainViewBindings191
 import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
 import com.rabie.tv2.playback.session.MainPlaybackResources191
-import com.rabie.tv2.core.common.contracts.XtreamCallback191
+import com.rabie.tv2.features.sources.stalker.XtreamCallback191
 import com.rabie.tv2.application.*
 import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.core.storage.ScreenPreferences191
@@ -37,7 +37,7 @@ internal interface MainPlayerScope191Actions {
     fun createMedia3Preparation191(): com.rabie.tv2.playback.engine.Media3Preparation191
     fun createPlaybackStart191(): com.rabie.tv2.domain.playback.PlaybackStartCoordinator191<com.rabie.tv2.domain.model.ChannelRecord>
     fun failoverNext(reason: kotlin.String): kotlin.Unit
-    fun fetchXtreamApi(action: kotlin.String?, params: kotlin.collections.MutableMap<kotlin.String, kotlin.String>?, callback: com.rabie.tv2.core.common.contracts.XtreamCallback191): kotlin.Unit
+    fun fetchXtreamApi(action: kotlin.String?, params: kotlin.collections.MutableMap<kotlin.String, kotlin.String>?, callback: com.rabie.tv2.features.sources.stalker.XtreamCallback191): kotlin.Unit
     fun handleLiveError136(): kotlin.Boolean
     fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean
     fun isStalkerServer(): kotlin.Boolean
@@ -93,7 +93,7 @@ internal class MainPlayerScope191(
     internal fun createMedia3Preparation191(): com.rabie.tv2.playback.engine.Media3Preparation191 = actions.createMedia3Preparation191()
     internal fun createPlaybackStart191(): com.rabie.tv2.domain.playback.PlaybackStartCoordinator191<com.rabie.tv2.domain.model.ChannelRecord> = actions.createPlaybackStart191()
     internal fun failoverNext(reason: kotlin.String): kotlin.Unit = actions.failoverNext(reason = reason)
-    internal fun fetchXtreamApi(action: kotlin.String?, params: kotlin.collections.MutableMap<kotlin.String, kotlin.String>?, callback: com.rabie.tv2.core.common.contracts.XtreamCallback191): kotlin.Unit = actions.fetchXtreamApi(action = action, params = params, callback = callback)
+    internal fun fetchXtreamApi(action: kotlin.String?, params: kotlin.collections.MutableMap<kotlin.String, kotlin.String>?, callback: com.rabie.tv2.features.sources.stalker.XtreamCallback191): kotlin.Unit = actions.fetchXtreamApi(action = action, params = params, callback = callback)
     internal fun handleLiveError136(): kotlin.Boolean = actions.handleLiveError136()
     internal fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean = actions.isAdultContent(c = c)
     internal fun isStalkerServer(): kotlin.Boolean = actions.isStalkerServer()

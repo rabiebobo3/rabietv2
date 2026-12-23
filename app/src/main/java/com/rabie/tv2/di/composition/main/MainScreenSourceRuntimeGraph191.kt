@@ -60,7 +60,7 @@ import com.rabie.tv2.features.sources.binding.MainUltimate187CatalogueScope191
 import com.rabie.tv2.features.sources.binding.MainUltimate187MoviePlaybackScope191
 import com.rabie.tv2.features.sources.binding.SourceLoadAdapter191Scope191
 import com.rabie.tv2.application.*
-import com.rabie.tv2.core.common.contracts.PortalScreenSnapshot191
+import com.rabie.tv2.features.sources.stalker.PortalScreenSnapshot191
 import com.rabie.tv2.core.common.ui.BindingCache191
 import com.rabie.tv2.features.cast.ui.*
 import com.rabie.tv2.features.catalogue.screen.*
@@ -163,7 +163,7 @@ internal fun MainScreenComposition191.provideBinding_MainUltimate187MoviePlaybac
             override fun showLoading(show: kotlin.Boolean): kotlin.Unit = binding_MainUi.showLoading(show = show)
             override fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = binding_MainSourceComposition191.sourceActivationLease(expectedServerId = expectedServerId)
             override fun ultimate187Key(): com.rabie.tv2.portal.SessionKey = binding_MainUltimate187Catalogue.ultimate187Key()
-            override fun ultimate187Snapshot191(): com.rabie.tv2.core.common.contracts.PortalScreenSnapshot191 = binding_MainPortalComposition191.ultimate187Snapshot191()
+            override fun ultimate187Snapshot191(): com.rabie.tv2.features.sources.stalker.PortalScreenSnapshot191 = binding_MainPortalComposition191.ultimate187Snapshot191()
         }
     )
     }

@@ -2,7 +2,7 @@ package com.rabie.tv2.features.sources.binding
 
 import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
-import com.rabie.tv2.core.common.contracts.PortalScreenSnapshot191
+import com.rabie.tv2.features.sources.stalker.PortalScreenSnapshot191
 import com.rabie.tv2.features.sources.servers.SourceRequests191
 import com.rabie.tv2.features.sources.stalker.Ultimate187Host
 import com.rabie.tv2.application.*
@@ -23,7 +23,7 @@ internal interface MainUltimate187MoviePlaybackScope191Actions {
     fun showLoading(show: kotlin.Boolean): kotlin.Unit
     fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean
     fun ultimate187Key(): com.rabie.tv2.portal.SessionKey
-    fun ultimate187Snapshot191(): com.rabie.tv2.core.common.contracts.PortalScreenSnapshot191
+    fun ultimate187Snapshot191(): com.rabie.tv2.features.sources.stalker.PortalScreenSnapshot191
 }
 
 /** Explicit per-binding dependencies; no Activity, composition root or whole-screen facade. */
@@ -44,5 +44,5 @@ internal class MainUltimate187MoviePlaybackScope191(
     internal fun showLoading(show: kotlin.Boolean): kotlin.Unit = actions.showLoading(show = show)
     internal fun sourceActivationLease(expectedServerId: kotlin.String): () -> kotlin.Boolean = actions.sourceActivationLease(expectedServerId = expectedServerId)
     internal fun ultimate187Key(): com.rabie.tv2.portal.SessionKey = actions.ultimate187Key()
-    internal fun ultimate187Snapshot191(): com.rabie.tv2.core.common.contracts.PortalScreenSnapshot191 = actions.ultimate187Snapshot191()
+    internal fun ultimate187Snapshot191(): com.rabie.tv2.features.sources.stalker.PortalScreenSnapshot191 = actions.ultimate187Snapshot191()
 }

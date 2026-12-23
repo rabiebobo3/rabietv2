@@ -21,7 +21,6 @@ android {
 }
 
 dependencies {
-    api project(':data')
     api project(':domain')
     testImplementation libs.junit
 }

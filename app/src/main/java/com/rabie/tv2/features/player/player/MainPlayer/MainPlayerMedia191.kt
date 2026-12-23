@@ -18,7 +18,7 @@ import androidx.recyclerview.widget.*;
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.core.common.contracts.XtreamCallback191;
+import com.rabie.tv2.features.sources.stalker.XtreamCallback191;
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import java.io.*;
 import java.util.*;

@@ -1,7 +1,7 @@
 package com.rabie.tv2.features.sources.stalker
 
-import com.rabie.tv2.core.common.contracts.PortalScreenPort191
-import com.rabie.tv2.core.common.contracts.PortalScreenSnapshot191
+import com.rabie.tv2.features.sources.stalker.PortalScreenPort191
+import com.rabie.tv2.features.sources.stalker.PortalScreenSnapshot191
 import com.rabie.tv2.portal.*
 import org.junit.Assert.*
 import org.junit.Test
