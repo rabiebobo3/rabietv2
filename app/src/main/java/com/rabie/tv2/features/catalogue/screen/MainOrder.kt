@@ -2,23 +2,8 @@ package com.rabie.tv2.features.catalogue.screen
 
 import com.rabie.tv2.features.catalogue.binding.MainOrderScope191
 
-import android.os.*;
-import android.view.*;
-import android.widget.*;
-import androidx.media3.common.*;
-import androidx.media3.exoplayer.*;
-import androidx.recyclerview.widget.*;
-import com.android.volley.*;
-import com.android.volley.toolbox.*;
-import com.google.android.gms.cast.framework.*;
-import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.domain.model.ServerRecord as Server;
-import java.io.*;
-import java.util.*;
-import org.json.JSONArray;
-import com.rabie.tv2.compat.catalogue.OrderPolicy156
-import com.rabie.tv2.domain.account.*
-import com.rabie.tv2.domain.catalogue.OrderRepository
+import com.rabie.tv2.domain.catalogue.OrderPolicy
+import com.rabie.tv2.domain.model.ChannelRecord as Ch
 
 // ═══════════════════════════════════════════════════════════════════
 // MainOrder.kt — حفظ وقراءة ترتيب الأقسام والقنوات (إصلاح v156)
@@ -37,7 +22,7 @@ internal fun MainOrderScope191.writeOrder156(legacy: String, visible: List<Strin
     orderRepository().write(sourceRuntime191.activeServerId, legacy, visible, catalogueRefreshState191.active)
 }
 
-internal fun MainOrderScope191.itemOrderKey156(c: Ch): String = OrderPolicy156.itemKey(c.id, c.n)
+internal fun MainOrderScope191.itemOrderKey156(c: Ch): String = OrderPolicy.itemKey(c.id, c.n)
 
 internal fun MainOrderScope191.saveCustomOrder() {
     if (catalogueScreenState.searchActive) return // filtered search results must not overwrite the full folder order

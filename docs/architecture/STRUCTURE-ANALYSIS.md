@@ -30,9 +30,9 @@
 الامتداد `dlnaStartProxy` المكرر ورد في تحليل سابق ورقعة اختيارية تاريخية. في المصدر الحالي لا يوجد أي تعريف له في ملفات الإنتاج، و`ArchitectureGuardsTest.noExtensionIsShadowedByAMemberOfMainActivity` يفرض قائمة استثناءات فارغة. لا تطبّق الرقعة القديمة مرة أخرى. أسماء حالة DLNA القديمة (`dlnaBusy` وغيرها) غير موجودة في MainActivity؛ انظر `DlnaControlTransport191` و`DlnaDiscovery191` و`DlnaCastService`.
 
 ## 5) واجهات التوافق (`app/compat/catalogue`)
-- `CatalogueStringRequest135`: مستدعٍ واحد (`MainStalkerCatalogue.kt`).
-- `OrderPolicy156`: مستدعيان (`MainBrowseProjection191.kt` و`MainOrder.kt`) واختباران (`OrderPolicyCompatibilityTest` و`LegacyOrderRegression156Test`).
-- لم يُحذف شيء.
+- `CatalogueStringRequest135` ما زال في مساحة التوافق القديمة، ويُستدعى من `MainStalkerCatalogue.kt`.
+- متابعة الهيكلة اللاحقة أزالت `OrderPolicy156` بعد تحويل `MainBrowseProjection191.kt` و`MainOrder.kt` والاختبار الانحداري إلى `domain.catalogue.OrderPolicy`؛ اختبار التكافؤ الذي اختبر الواجهة المحذوفة فقط أزيل، بينما اختبارات السياسة المستقلة باقية في `tests/unit/domain/java/com/rabie/tv2/domain/catalogue/OrderPolicyTest.java`.
+- جرى تحديث فهرس الملكية `docs/generated/PROJECT-FILES.tsv` ليطابق حذف ملف الإنتاج.
 
 ## 6) R8 والأعطال
 - Release: `minifyEnabled` مع `proguard-android-optimize.txt` وبلا `-dontobfuscate` أو `-repackageclasses`؛ أسماء الأصناف تُعتَّم داخل حزمها.

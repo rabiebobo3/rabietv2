@@ -2,7 +2,7 @@
 
 - `domain`: Kotlin/JDK rules, records and policies; cannot depend on Android, app, data, Gson or Firebase. Checked by `:domain:verifyDomainBoundary` and the actual independent JVM compile classpath.
 - `data`: source adapters, response decoding, network/disk work; depends on domain, Volley and Gson/Android platform. Cannot depend on app, feature UI, Activity or player/Firebase artifacts. Enforced by `verifyDataArchitecture`, `verifyDataModuleDependencies` and independent module compilation.
-- `app`: Android entry points, lifecycle, views, services and effect adapters; organized into named features or shared application/core/presentation/compat/castproxy owners. `verifyProjectOrganization` rejects unowned source and files absent from `docs/generated/PROJECT-FILES.tsv`.
+- `app`: Android entry points, lifecycle, views, services and effect adapters; organized into named features or shared application/core/presentation/castproxy owners. `verifyProjectOrganization` rejects unowned source and files absent from `docs/generated/PROJECT-FILES.tsv`.
 - Personal library rules remain in domain; preferences have explicit Android owners. Home row choice, subscription admission/date rules and prayer astronomy are independent policies. Home row rendering does not own navigation, files or source choice.
 - Source/voice/playback/DLNA stale-command ownership from r3 hardening remains enabled. Media3 ordering and source protocol parameters are regression contracts, not formatting targets.
 - Historical root class namespaces are intentionally retained for Android entry points and compatibility callers. A folder relocation does not rename persisted schemas or manifest components.

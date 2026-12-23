@@ -23,7 +23,6 @@
 ## تنظيم `app` (حسب الميزة)
 - `application/` — Composition Root لتجميع ميزات التطبيق (`composition/main/`)، CrashGuard، شاشة الأعطال، خدمة Firebase
 - `core/` — أدوات مشتركة: concurrency، diagnostics (`Diag`)، memory، navigation، network، storage، ui، updates
-- `compat/catalogue/` — واجهات توافق قصيرة للمستدعين القدامى
 - `presentation/` — `adapters/` (محوّلات القوائم) و`dialogs/` و`catalogue/` (حالة الفهرس)
 - `features/main` — MainActivity: `binding/` (11 screen contracts), `runtime/` (إقلاع، إدخال، دورة حياة، ريموت، ربط العروض) و`ui/` و`navigation/` و`util/`
 - `features/home`، `features/login`، `features/updates`، `features/guide`
@@ -40,7 +39,7 @@
 - خريطة كل ملفات الإنتاج والموارد: `docs/generated/PROJECT-FILES.tsv`؛ توليدها: `python tools/audit_project.py`.
 - تفاصيل الفصل والتنظيم الشامل الحالي: `docs/architecture/PROJECT-ORGANIZATION.md`.
 - `features/library` لربط المكتبة الشخصية، و`presentation/home` لرسم صفوف الرئيسية.
-- `domain/account` لقبول الدخول والاشتراك، و`domain/home` لاختيار الصفوف، و`domain/guide` لحساب الصلاة.
+- `domain/account` لقبول الدخول والاشتراك، و`domain/home` لاختيار الصفوف، و`domain/guide` لحساب الصلاة، و`domain/catalogue/OrderPolicy` لترتيب المجموعات والعناصر؛ مستهلكو ترتيب الكتالوج يستدعون السياسة مباشرة دون واجهة `OrderPolicy156` في App.
 - `data/home` للخلفيات، و`data/sources/CrossSourceSearch191` للبحث الاحتياطي.
 - البناء يتحقق من ملكية الملفات ولا يسمح بإضافة ملف إنتاج خارج الفهرس الموثّق.
 

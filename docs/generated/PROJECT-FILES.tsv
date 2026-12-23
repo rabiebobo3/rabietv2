@@ -12,7 +12,6 @@ app/src/main/java/com/rabie/tv2/application/composition/login/LoginScreenComposi
 app/src/main/java/com/rabie/tv2/application/composition/main/MainActivityEntryPoint191.kt	app / application
 app/src/main/java/com/rabie/tv2/castproxy/CastRelay143.java	app / castproxy
 app/src/main/java/com/rabie/tv2/castproxy/TsWindow143.java	app / castproxy
-app/src/main/java/com/rabie/tv2/compat/catalogue/OrderPolicy156.java	app / compat
 app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt	app / core
 app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidActivityHost191.kt	app / core
 app/src/main/java/com/rabie/tv2/core/storage/FirebaseValues191.kt	app / core

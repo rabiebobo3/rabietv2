@@ -4,7 +4,7 @@ import com.rabie.tv2.features.main.binding.MainBrowseProjection191Scope191
 
 import com.rabie.tv2.domain.catalogue.CatalogueBrowseProjection191;
 import com.rabie.tv2.domain.catalogue.RegionalGroupOrder;
-import com.rabie.tv2.compat.catalogue.OrderPolicy156
+import com.rabie.tv2.domain.catalogue.OrderPolicy
 import com.rabie.tv2.features.catalogue.screen.*
 import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.features.sources.stalker.*
@@ -17,5 +17,5 @@ internal fun MainBrowseProjection191Scope191.browseProjection191() = CatalogueBr
     { catalogueStore191.stalkerMovieCategories }, { catalogueStore191.stalkerSeriesCategories }, { catalogueStore191.stalkerGenres },
     { catalogueSnapshot136(it) }, { databaseSnapshot136() },
     { getT(it) }, { isAdultContent(it) }, { readOrder156(it) }, { itemOrderKey156(it) },
-    { groups, saved -> RegionalGroupOrder.arrange(OrderPolicy156.apply(groups, saved)) }
+    { groups, saved -> RegionalGroupOrder.arrange(OrderPolicy.apply(groups, saved)) }
 )
