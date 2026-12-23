@@ -940,3 +940,9 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - بقي محلل CSV المحايد واختبارات CSV في Domain. عُدّل الحارس ليؤكد بقاء اختبارات المحلل وعدم عودة جسر UI/Firebase غير الموصول، وحُدّث جرد دوال Main وتحقق فصل Server workflows.
 - أظهرت مراجعة مراجع الإنتاج أيضاً أن `logoutToLogin` و`showAccountCheckDialog` ودالتي M3U `getM3UAttr`/`addM3UItem` لا مستهلك لها؛ حُذفت، وأزيلت Actions الخاصة بإطلاق Login وحفظ موضع التشغيل التي لم يعد لها مستهلك. عُدّل scope inventory وحارس Server workflow لتثبيت عدم عودة هذه المسارات اليتيمة.
 - اجتازت الحراس المركزة ثم المجموعة المتكاملة كاملة (133 حارسًا)، عقود المعمارية 204، فحص الحزم 21 جذر مصدر، وفحص تقسيم Screen Graph 38 مزودًا/10 ملفات؛ الرسم lexical هبط من 149 إلى 148 حافة، صفر التباس، و`git diff --check` نظيف. فحص Gradle module graph: 24 وحدة، 49 اعتمادًا، صفر دورات. هذه نتائج ساكنة؛ لا ترجمة Android/Robolectric بسبب Java المفقود.
+
+## Continuation 159 — جعل حدود Gradle قواعد تنفيذية
+
+- عُدّل `architecture_module_graph191.py` ليكشف إضافة دورات وحدات أو اعتماد Feature إنتاجيًا على Feature شقيق/App/Data، واعتماد Core/Data/Playback للخارج؛ تظل تبعيات Data في نطاق الاختبارات مسموحة.
+- أُدرج هذا الفحص في `verify_r5_integrated_source.sh`، وأضيف `verify_gradle_module_boundary191.py` بحالات اختبار اصطناعية لكل اتجاه ممنوع وبحالة Data الاختبارية المسموحة.
+- الرسم الحالي يثبت 24 وحدة و49 اعتمادًا مباشرًا، صفر دورات وصفر حواف إنتاجية محظورة؛ يلزم إعادة المجموعة المتكاملة بعد الإضافة.

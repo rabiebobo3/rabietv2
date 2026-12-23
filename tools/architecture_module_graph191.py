@@ -80,6 +80,24 @@ def find_cycles(modules: list[str], edges: list[tuple[str, str, str]]) -> list[l
     return cycles
 
 
+def architecture_violations(edges: list[tuple[str, str, str]]) -> list[tuple[str, str, str, str]]:
+    violations: list[tuple[str, str, str, str]] = []
+    for source, target, configuration in edges:
+        if configuration.startswith("test"):
+            continue
+        if source.startswith(":feature:") and (target.startswith(":feature:") or target in {":app", ":data"}):
+            violations.append((source, target, configuration, "feature modules cannot depend on sibling features, App, or Data"))
+        elif source.startswith(":core") and (target.startswith(":feature:") or target in {":app", ":data"}):
+            violations.append((source, target, configuration, "Core cannot depend outward on features, App, or Data"))
+        elif source == ":domain":
+            violations.append((source, target, configuration, "Domain must remain framework/module independent"))
+        elif source == ":data" and (target.startswith(":feature:") or target == ":app"):
+            violations.append((source, target, configuration, "Data cannot depend outward on features or App"))
+        elif source == ":playback" and (target.startswith(":feature:") or target == ":app"):
+            violations.append((source, target, configuration, "Playback cannot depend outward on features or App"))
+    return violations
+
+
 def main() -> int:
     modules = configured_modules()
     if not modules:
@@ -87,6 +105,9 @@ def main() -> int:
     module_set = set(modules)
     edges = declared_edges(module_set)
     cycles = find_cycles(modules, edges)
+    violations = architecture_violations(edges)
+    for source, target, configuration, reason in violations:
+        print(f"GRADLE_MODULE_GRAPH_FAIL {source} -> {target} ({configuration}): {reason}")
     OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
     with OUT_CSV.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
@@ -102,6 +123,7 @@ def main() -> int:
         f"- Included Gradle modules: **{len(modules)}**",
         f"- Direct project dependency declarations: **{len(edges)}**",
         f"- Directed project-module cycles: **{len(cycles)}**",
+        f"- Forbidden production dependency edges: **{len(violations)}**",
         "",
         "## Modules",
         "",
@@ -113,7 +135,9 @@ def main() -> int:
         lines.extend(["", "## Cycles", ""])
         lines.extend(f"- `{' -> '.join(cycle)}`" for cycle in cycles)
     OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"GRADLE_MODULE_GRAPH_PASS modules={len(modules)} edges={len(edges)} cycles={len(cycles)}")
+    if violations:
+        return 1
+    print(f"GRADLE_MODULE_GRAPH_PASS modules={len(modules)} edges={len(edges)} cycles={len(cycles)} forbidden_production_edges=0")
     print(f"CSV: {OUT_CSV.relative_to(ROOT)}")
     print(f"Report: {OUT_MD.relative_to(ROOT)}")
     return 1 if cycles else 0
