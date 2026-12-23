@@ -6,6 +6,7 @@ app/src/main/java/com/rabie/tv2/application/CrashReportActivity.kt	app / applica
 app/src/main/java/com/rabie/tv2/application/CrashReportPresentation191.kt	app / application
 app/src/main/java/com/rabie/tv2/application/MyFirebaseMessagingService.kt	app / application
 app/src/main/java/com/rabie/tv2/application/SourceRequestAccess191.kt	app / application
+app/src/main/java/com/rabie/tv2/application/composition/ApplicationStartupComposition191.kt	app / application
 app/src/main/java/com/rabie/tv2/application/composition/catalogue/CatalogueContentComposition191.kt	app / application
 app/src/main/java/com/rabie/tv2/application/composition/home/HomeActivityEntryPoint191.kt	app / application
 app/src/main/java/com/rabie/tv2/application/composition/login/LoginScreenComposition191.kt	app / application

@@ -946,3 +946,11 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - عُدّل `architecture_module_graph191.py` ليكشف إضافة دورات وحدات أو اعتماد Feature إنتاجيًا على Feature شقيق/App/Data، واعتماد Core/Data/Playback للخارج؛ تظل تبعيات Data في نطاق الاختبارات مسموحة.
 - أُدرج هذا الفحص في `verify_r5_integrated_source.sh`، وأضيف `verify_gradle_module_boundary191.py` بحالات اختبار اصطناعية لكل اتجاه ممنوع وبحالة Data الاختبارية المسموحة.
 - الرسم الحالي يثبت 24 وحدة و49 اعتمادًا مباشرًا، صفر دورات وصفر حواف إنتاجية محظورة؛ يلزم إعادة المجموعة المتكاملة بعد الإضافة.
+
+## Continuation 160 — Startup composition boundary and catalogue-order policy
+
+- Moved process-wide Settings and Stalker response adapter registration out of `RabieTV2Application` into `application/composition/ApplicationStartupComposition191`; the manifest component and initialization order (`super.onCreate()` before installation) remain unchanged.
+- Tightened the architecture contract so production code outside the App composition roots cannot reference concrete Data adapters. `RabieTV2Application` is now a thin entrypoint; Data construction and installation are owned in application composition.
+- The preceding commit `068cb1b` removed the unused `OrderPolicy156` App facade and its facade-equivalence test; Catalogue/Main call the pure Domain policy directly. Updated the generated inventory, dependency graph, and architecture documentation; retained Domain policy coverage and the legacy-order regression test.
+- Verification: integrated source suite **137** Python audit/guard tools PASS; architecture contracts **204** PASS; project inventory **675** production files/resources with no unknown owners; Gradle module graph **24 modules / 49 direct project edges / 0 cycles / 0 forbidden production edges**; `git diff --check` PASS.
+- Local Android/Gradle/JUnit/Robolectric/Lint/R8/APK validation remains unavailable: this workspace has no JDK or Android SDK. GitHub Actions for `068cb1b` was blocked before starting by the repository billing/spending-limit restriction; no APK from this continuation is claimed.

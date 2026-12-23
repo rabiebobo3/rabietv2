@@ -534,16 +534,17 @@ for test in (
           f"duplicate App copy of owner regression test must be removed: {test}")
 
 # 4b) Data implementations may be referenced only by explicit App composition adapters.
-composition_root = ROOT / "app/src/main/java/com/rabie/tv2/di/composition"
-app_adapter_allowlist = {
-    "app/src/main/java/com/rabie/tv2/RabieTV2Application.kt",
-}
+composition_roots = (
+    ROOT / "app/src/main/java/com/rabie/tv2/di/composition",
+    ROOT / "app/src/main/java/com/rabie/tv2/application/composition",
+)
+app_adapter_allowlist: set[str] = set()
 actual_data_references: set[str] = set()
 source_roots = ("app/src/main/java/com/rabie/tv2", "core/src/main/java/com/rabie/tv2", "core/network/src/main/kotlin/com/rabie/tv2", "core/lifecycle/src/main/java/com/rabie/tv2", "core/screen-state/src/main/kotlin/com/rabie/tv2", "feature/cast/src/main/kotlin/com/rabie/tv2", "feature/catalogue/src/main/kotlin/com/rabie/tv2", "feature/sources/src/main/kotlin/com/rabie/tv2", "feature/guide/src/main/java/com/rabie/tv2", "feature/guide/src/main/kotlin/com/rabie/tv2", "feature/home/src/main/java/com/rabie/tv2", "feature/home/src/main/kotlin/com/rabie/tv2", "feature/login/src/main/java/com/rabie/tv2", "feature/login/src/main/kotlin/com/rabie/tv2", "feature/updates/src/main/kotlin/com/rabie/tv2", "feature/playback/src/main/java/com/rabie/tv2", "feature/history/src/main/kotlin/com/rabie/tv2", "feature/favorites/src/main/java/com/rabie/tv2", "feature/dlna/src/main/java/com/rabie/tv2", "playback/src/main/java/com/rabie/tv2")
 for root in source_roots:
     for source in sources_under(root):
         rel = source.relative_to(ROOT).as_posix()
-        if source.is_relative_to(composition_root):
+        if any(source.is_relative_to(root) for root in composition_roots):
             continue
         body = source.read_text(encoding="utf-8", errors="replace")
         if "com.rabie.tv2.data." in body:
@@ -643,9 +644,13 @@ check((ROOT / "tests/integration/app/kotlin/com/rabie/tv2/history/WatchHistoryIn
       "cross-layer integration test must exist")
 check("../tests/integration/app/kotlin" in app_gradle,
       "App integration tests must be part of the Gradle test source set")
-check("installRepositoryFactory" in read("app/src/main/java/com/rabie/tv2/RabieTV2Application.kt") and
-      "StalkerResponseLinkAccess191.install" in read("app/src/main/java/com/rabie/tv2/RabieTV2Application.kt"),
-      "Android Data adapters must be installed by Application before feature screens")
+application_entry = read("app/src/main/java/com/rabie/tv2/RabieTV2Application.kt")
+startup_composition = read("app/src/main/java/com/rabie/tv2/application/composition/ApplicationStartupComposition191.kt")
+check("super.onCreate()" in application_entry and "ApplicationStartupComposition191.install()" in application_entry and
+      "com.rabie.tv2.data." not in application_entry and
+      "installRepositoryFactory" in startup_composition and
+      "StalkerResponseLinkAccess191.install" in startup_composition,
+      "Application delegates startup Data adapter wiring to the dedicated composition root")
 check((ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/search/CrossSourceSearchPort191.kt").is_file(),
       "Playback cross-provider lookup must depend on a Domain-owned port")
 composition = sources_under("app/src/main/java/com/rabie/tv2/di/composition/main")
