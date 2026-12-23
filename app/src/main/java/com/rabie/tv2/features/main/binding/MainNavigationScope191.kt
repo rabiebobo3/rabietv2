@@ -5,8 +5,6 @@ import com.rabie.tv2.presentation.screen.MainViewBindings191
 import com.rabie.tv2.core.lifecycle.AndroidBindingContext191
 import com.rabie.tv2.core.lifecycle.AndroidScreenHost191
 import com.rabie.tv2.application.*
-import com.rabie.tv2.features.sources.servers.*
-import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.core.storage.ScreenPreferences191
 import com.rabie.tv2.domain.catalogue.CatalogueBrowseProjection191
 import com.rabie.tv2.domain.catalogue.CatalogueRefreshState191
@@ -17,7 +15,6 @@ import com.rabie.tv2.domain.model.ServerRecord
 import com.rabie.tv2.domain.screen.ScreenInputRouter191
 import com.rabie.tv2.domain.search.SearchSession191
 import com.rabie.tv2.domain.sources.StalkerSessionState191
-import com.rabie.tv2.features.sources.xtream.*
 import com.rabie.tv2.presentation.adapters.CatalogueGroupAdapter191
 import com.rabie.tv2.presentation.adapters.CatalogueItemAdapter191
 import com.rabie.tv2.core.presentation.CatalogueScreenState

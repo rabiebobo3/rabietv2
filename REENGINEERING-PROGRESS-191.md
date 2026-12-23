@@ -982,3 +982,9 @@ The production Xtream catalogue loader now admits one start per loader instance 
 - Follow-up audit found unused Sources-package wildcard imports remaining in Catalogue, Search, Cast and Downloads. Inspected matching source type references before removal; none were consumed by the feature files, and the operations required at runtime already flow through their binding action ports.
 - Removed 17 more imports across 14 files in Catalogue (10), Search (2), Cast (3) and Downloads (2). Generalized the feature-isolation guard to cover Player, Catalogue, Search, Cast and Downloads, all with zero direct Sources package references.
 - Re-ran integrated static verification: **140** tools PASS; architecture contracts **204** PASS; feature isolation **4/4**; local type-import audit **1,971 / 529**; Gradle graph **24 / 49 / 0 cycles / 0 forbidden edges**; `git diff --check` PASS. Runtime behavior still requires compilation/tests when a valid Android toolchain is available.
+
+## Continuation 165 — Main and DLNA feature boundary
+
+- Repository-wide sweep found unused Sources-package wildcards in Main and DLNA. Verified there were no corresponding Sources-owned type references in these files, then removed 28 unused imports (24 Main, 4 DLNA).
+- Expanded the independent isolation guard to seven adjacent feature areas: Player, Catalogue, Search, Cast, Downloads, DLNA and Main. All are now free of direct `features.sources` package references; capability/actions remain bound through their existing explicit seams.
+- Integrated static suite remains **140** tools PASS; architecture contracts **204** PASS; local type-import audit **1,971 / 529** PASS; Gradle graph **24 modules / 49 edges / 0 cycles / 0 forbidden production edges** PASS; source diff whitespace PASS. No compilation/build claim.

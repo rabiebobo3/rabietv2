@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FEATURES = ROOT / 'app/src/main/java/com/rabie/tv2/features'
-ISOLATED = ('player', 'catalogue', 'search', 'cast', 'downloads')
+ISOLATED = ('player', 'catalogue', 'search', 'cast', 'downloads', 'dlna', 'main')
 SCOPE = FEATURES / 'player/binding/MainPlayerScope191.kt'
 HEARTBEAT_SCOPE = FEATURES / 'player/binding/MainHeartbeat191Scope191.kt'
 SOURCE_RUNTIME = FEATURES / 'player/binding/PlaybackSourceRuntimeAccess191.kt'

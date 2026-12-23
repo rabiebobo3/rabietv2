@@ -31,8 +31,6 @@ import com.rabie.tv2.core.common.memory.MemoryManager
 import com.rabie.tv2.features.cast.ui.*
 import com.rabie.tv2.features.catalogue.screen.*
 import com.rabie.tv2.features.main.ui.*
-import com.rabie.tv2.features.sources.servers.*
-import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.settings.SettingsFeatureAccess191
 import com.rabie.tv2.features.main.navigation.*
@@ -40,8 +38,6 @@ import com.rabie.tv2.features.main.ui.MainUi.*
 import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.features.player.player.MainPlayer.*
 import com.rabie.tv2.features.player.recovery.*
-import com.rabie.tv2.features.sources.servers.MainFailover.*
-import com.rabie.tv2.features.sources.xtream.*
 
 /** Android startup effects; statement bodies retain their original order and catch boundaries. */
 internal fun MainBootstrap191Scope191.createBootstrap191(): ScreenBootstrap191 {

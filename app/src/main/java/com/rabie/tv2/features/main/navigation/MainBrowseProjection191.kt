@@ -7,7 +7,6 @@ import com.rabie.tv2.domain.catalogue.RegionalGroupOrder;
 import com.rabie.tv2.domain.catalogue.OrderPolicy
 import com.rabie.tv2.features.catalogue.screen.*
 import com.rabie.tv2.features.main.ui.*
-import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.features.main.util.*
 import com.rabie.tv2.core.common.ui.getT
 
