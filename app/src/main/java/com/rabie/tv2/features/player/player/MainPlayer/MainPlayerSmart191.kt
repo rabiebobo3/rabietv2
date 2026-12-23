@@ -6,7 +6,7 @@ import com.bumptech.glide.Glide;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import com.rabie.tv2.features.sources.stalker.XtreamCallback191;
+import com.rabie.tv2.core.common.contracts.XtreamCallback191;
 import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import org.json.JSONArray;
 

@@ -40,7 +40,7 @@ import com.rabie.tv2.features.player.binding.NovaRecoveryAdapter191Scope191
 import com.rabie.tv2.features.player.binding.NovaSourceAdapter191Scope191
 import com.rabie.tv2.features.player.binding.PlaybackStartAdapter191Scope191
 import com.rabie.tv2.application.*
-import com.rabie.tv2.features.sources.stalker.XtreamCallback191
+import com.rabie.tv2.core.common.contracts.XtreamCallback191
 import com.rabie.tv2.core.common.ui.BindingCache191
 import com.rabie.tv2.features.cast.ui.*
 import com.rabie.tv2.features.dlna.live.*
@@ -116,7 +116,7 @@ internal fun MainScreenComposition191.provideBinding_MainPlayer(): MainPlayerSco
             override fun createMedia3Preparation191(): com.rabie.tv2.playback.engine.Media3Preparation191 = binding_Media3PreparationAdapter191.createMedia3Preparation191()
             override fun createPlaybackStart191(): com.rabie.tv2.domain.playback.PlaybackStartCoordinator191<com.rabie.tv2.domain.model.ChannelRecord> = binding_PlaybackStartAdapter191.createPlaybackStart191()
             override fun failoverNext(reason: kotlin.String): kotlin.Unit = binding_MainFailover.failoverNext(reason = reason)
-            override fun fetchXtreamApi(action: kotlin.String?, params: kotlin.collections.MutableMap<kotlin.String, kotlin.String>?, callback: com.rabie.tv2.features.sources.stalker.XtreamCallback191): kotlin.Unit = binding_MainXtream.fetchXtreamApi(action = action, params = params, callback = callback)
+            override fun fetchXtreamApi(action: kotlin.String?, params: kotlin.collections.MutableMap<kotlin.String, kotlin.String>?, callback: com.rabie.tv2.core.common.contracts.XtreamCallback191): kotlin.Unit = binding_MainXtream.fetchXtreamApi(action = action, params = params, callback = callback)
             override fun handleLiveError136(): kotlin.Boolean = binding_MainLiveRecovery.handleLiveError136()
             override fun isAdultContent(c: com.rabie.tv2.domain.model.ChannelRecord): kotlin.Boolean = binding_MainDialogs.isAdultContent(c = c)
             override fun isStalkerServer(): kotlin.Boolean = binding_MainStalkerSession.isStalkerServer()

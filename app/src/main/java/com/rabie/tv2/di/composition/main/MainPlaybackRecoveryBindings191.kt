@@ -29,7 +29,7 @@ import com.rabie.tv2.features.player.binding.NovaRecoveryAdapter191Scope191
 import com.rabie.tv2.features.player.binding.NovaSourceAdapter191Scope191
 import com.rabie.tv2.features.player.binding.PlaybackStartAdapter191Scope191
 import com.rabie.tv2.features.sources.stalker.PortalScreenSnapshot191
-import com.rabie.tv2.features.sources.stalker.XtreamCallback191
+import com.rabie.tv2.core.common.contracts.XtreamCallback191
 import com.rabie.tv2.features.sources.stalker.Ultimate187Host
 import com.rabie.tv2.domain.model.ServerRecord
 import com.rabie.tv2.domain.playback.PlaybackStartCoordinator191
