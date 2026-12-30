@@ -1,24 +1,18 @@
 # RabieTV2 — هيكلة المشروع
 
-> **آخر متابعة للهيكلة:** أصبحت جلسات `:feature:history` و`:feature:playback` وحدات فعلية متصلة بالتركيب؛ بوابة Settings المشتركة في `:core`، وجذر App يركّب توجيه Catalogue بين ميزاته بدل اعتماد Feature على Feature. ما زالت موائمات وشاشات كثيرة في App، والتحقق الثابت لا يغني عن Android build. راجع [التدقيق المعماري](docs/architecture/FINAL-ARCHITECTURE-AUDIT-191-AR.md) للحالة والقيود.
+> **الحالة المعمارية الحالية:** يضم `settings.gradle` ‏24 وحدة Gradle فعلية تشمل `:app` وCore وData وDomain وPlayback ووحدات `:feature:*`. المرجع الدقيق والحدود وما تحقّق وما بقي موثق في [حالة الهيكلة الحالية](docs/architecture/STRUCTURE-4-CURRENT-STATUS-AR.md) و[رسم اعتماديات Gradle](docs/generated/GRADLE-MODULE-DEPENDENCIES.md). لم يُجرَ بناء Android في هذه المرحلة؛ سيؤجل إلى النسخة النهائية وفق طلب الاستمرار الحالي.
 
-> المرجع التنفيذي الشامل للحدود والملكية وخطوات التحقق: [REORGANIZATION-MASTER-191-AR.md](docs/architecture/REORGANIZATION-MASTER-191-AR.md).
+> يصف [REORGANIZATION-MASTER-191-AR.md](docs/architecture/REORGANIZATION-MASTER-191-AR.md) اتفاقًا وخط أساس سابقًا؛ لا تستخدم جدول وحداته القديم لوصف شجرة Gradle الحالية.
 
-> المرجع الحالي بعد إنهاء فصل الشاشة الرئيسية: [COMPLETE-SCREEN-ARCHITECTURE-191-AR.md](docs/architecture/COMPLETE-SCREEN-ARCHITECTURE-191-AR.md). وثائق الدفعات السابقة تسجل حالتها التاريخية، ولا تمثل تلقائيًا الحالة الحالية أو أرقام تحقق هذه النسخة.
-
-> فهرس التوثيق كاملًا (حالي/تاريخي/مُولَّد): [docs/README.md](docs/README.md) — ومراجعة تنظيم الهيكلة: [docs/architecture/STRUCTURE-REVIEW-R6-AR.md](docs/architecture/STRUCTURE-REVIEW-R6-AR.md).
+> فهرس التوثيق كاملًا (حالي/تاريخي/مُولَّد): [docs/README.md](docs/README.md). وثائق r3/r4.1/R6 تحفظ تاريخ المراحل ولا تعني أن أعمالها هي القياس الحالي.
 
 تطبيق Android (هاتف + Android TV) لعرض القنوات والأفلام والمسلسلات مع Cast وDLNA وتحميل للمشاهدة دون اتصال.
 
-## الموديولات
-| الموديول | المسؤولية | يعتمد على |
-|---|---|---|
-| `domain` | قواعد وسياسات ونماذج بلا Android (منها `domain/playback`: التشغيل الذكي وheartbeat وتنسيق السطح) | — |
-| `core:screen-state` | حالة العرض المؤقتة المشتركة للشاشة (القائمة/التنقل)، Kotlin/JVM بلا Android أو اعتماد على ميزة | مستقل؛ تستخدمه `app` و`feature:catalogue` |
-| `data` | الشبكة، فك الاستجابات، التخزين، تحويل بيانات المزوّد | `domain` |
-| `app` | الشاشات وجسور Android ودورة الحياة | `domain`, `data` |
+## الوحدات الحالية
 
-يمنع `gradle/architecture-boundaries.gradle` أن يستورد `data` أي شيء من `app`، ويمنع `domain` من الاعتماد على Android، ويمنع بروتوكولات M3U/Xtream/Stalker من تجاوز منافذها إلى Data. أزيلت مراجع Data المباشرة من Core وFeature وPlayback؛ الاستثناءات محصورة في ملفات تركيب App المعلنة في [خطة الهيكلة](docs/architecture/REORGANIZATION-MASTER-191-AR.md).
+قائمة الوحدات الفعلية واتجاه اعتمادها في [حالة الهيكلة الحالية](docs/architecture/STRUCTURE-4-CURRENT-STATUS-AR.md). الرسم المصدري يسجل 24 وحدة و49 اعتماد مشروع مباشر، بلا دورات أو حواف إنتاجية ممنوعة.
+
+`domain` يملك السياسات والنماذج المستقلة عن Android؛ `data` يملك محولات الشبكة والتخزين؛ `core` يملك العقود والمرافق المشتركة؛ و`app` يركب الوحدات وواجهات Android. وحدات الميزات Gradle فعلية، بينما تظل بعض مجلدات المصدر داخل `app` تقسيمات ملكية داخلية، ولا يعني اسم المجلد وحده أنه Module.
 
 ## تنظيم `app` (حسب الميزة)
 - `application/` — Composition Root لتجميع ميزات التطبيق (`composition/main/`)، CrashGuard، شاشة الأعطال، خدمة Firebase

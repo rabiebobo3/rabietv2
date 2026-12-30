@@ -5,17 +5,21 @@
 
 ## بنية المشروع
 
-| المسار | المحتوى |
-|---|---|
-| `domain/` | قواعد وسياسات ونماذج Kotlin/JDK فقط (بلا Android). |
-| `data/` | الشبكة وفك الاستجابات والتخزين وتحويل بيانات المزوّد؛ يعتمد على `domain` فقط. |
-| `app/` | الشاشات وجسور Android ودورة الحياة وجذر التركيب؛ مُنظَّم حسب الميزة (`features/*`). |
-| `gradle/architecture-boundaries.gradle` | مهام تحقق من حدود الموديولات وملكية الملفات (تعمل قبل البناء وفي `check`). |
-| `tools/` | أدوات فحص بايثون بلا اعتماديات — انظر [tools/README.md](tools/README.md). |
-| `docs/` | التوثيق — ابدأ من [docs/README.md](docs/README.md). |
-| `optional-patches/` | رقع اختيارية غير مطبّقة (كل رقعة بمجلدها وREADME). |
+يحتوي `settings.gradle` على 24 وحدة Gradle فعلية: `:app`, `:core` وفروعه، `:domain`, `:data`, `:playback`، و16 وحدة `:feature:*`. وجود بعض المجلدات داخل `app/src` يعبر عن ملكية مصدرية داخل المضيف، ولا يعني وحده وجود Gradle module مستقل.
 
-المرجع المعماري الحالي: [ARCHITECTURE.md](ARCHITECTURE.md) و[خطة الهيكلة الشاملة 191](docs/architecture/REORGANIZATION-MASTER-191-AR.md).
+| المجموعة | المحتوى |
+|---|---|
+| `app/` | مضيف Android وواجهات المنصة وComposition Root الذي يركب الميزات والبيانات. |
+| `core/`, `core/*/` | عقود ومرافق مشتركة، بما فيها lifecycle وnetwork وscreen-state. |
+| `domain/` | قواعد وسياسات ونماذج Kotlin/JVM مستقلة عن Android. |
+| `data/` | الشبكة وفك الاستجابات والتخزين ومستودعات البيانات؛ اعتماد الإنتاج على Domain وCore Network. |
+| `playback/`, `feature/*/` | ملكية وتشغيل المشاهدة، ووحدات Gradle لمجالات الميزات. |
+| `gradle/architecture-boundaries.gradle` | حراس حدود الموديولات وملكية الملفات. |
+| `tools/` | أدوات تحقق ساكنة — انظر [tools/README.md](tools/README.md). |
+| `docs/` | التوثيق؛ ابدأ من [docs/README.md](docs/README.md). |
+| `optional-patches/` | رقع اختيارية غير مطبقة. |
+
+المرجع المعماري الحالي: [ARCHITECTURE.md](ARCHITECTURE.md) و[حالة الهيكلة الحالية](docs/architecture/STRUCTURE-4-CURRENT-STATUS-AR.md). الرسم المصدري: [GRADLE-MODULE-DEPENDENCIES.md](docs/generated/GRADLE-MODULE-DEPENDENCIES.md).
 
 ## الإعداد المحلي
 

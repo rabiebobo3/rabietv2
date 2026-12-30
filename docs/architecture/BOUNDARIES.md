@@ -1,15 +1,18 @@
-# Current enforced project boundaries — 191 / r3
+# حدود المشروع الحالية — RabieTV2 / 191
 
-- `domain`: Kotlin/JDK rules, records and policies; cannot depend on Android, app, data, Gson or Firebase. Checked by `:domain:verifyDomainBoundary` and the actual independent JVM compile classpath.
-- `data`: source adapters, response decoding, network/disk work; depends on domain, Volley and Gson/Android platform. Cannot depend on app, feature UI, Activity or player/Firebase artifacts. Enforced by `verifyDataArchitecture`, `verifyDataModuleDependencies` and independent module compilation.
-- `app`: Android entry points, lifecycle, views, services and effect adapters; organized into named features or shared application/core/presentation/castproxy owners. `verifyProjectOrganization` rejects unowned source and files absent from `docs/generated/PROJECT-FILES.tsv`.
-- Personal library rules remain in domain; preferences have explicit Android owners. Home row choice, subscription admission/date rules and prayer astronomy are independent policies. Home row rendering does not own navigation, files or source choice.
-- Source/voice/playback/DLNA stale-command ownership from r3 hardening remains enabled. Media3 ordering and source protocol parameters are regression contracts, not formatting targets.
-- Historical root class namespaces are intentionally retained for Android entry points and compatibility callers. A folder relocation does not rename persisted schemas or manifest components.
+> هذا المرجع يصف حدود المصدر الحالية، لا خط أساس r3 التاريخي. قائمة وحدات Gradle الكاملة في [`STRUCTURE-4-CURRENT-STATUS-AR.md`](STRUCTURE-4-CURRENT-STATUS-AR.md) والرسم المصدري في `docs/generated/GRADLE-MODULE-DEPENDENCIES.md`.
 
-All build guards run at `preBuild` and `check`. Source guards supplement but do not replace compilation, behavioral tests or physical device/provider/receiver validation. The generated inventory covers all three modules' production source and resources, not build outputs.
+- `:domain`: سياسات ونماذج Kotlin/JVM؛ لا يعتمد على Android أو App أو Data أو Firebase أو UI. حراس الوحدة وحدود الإنتاج موصوفة في `domain/build.gradle` و`gradle/architecture-boundaries.gradle`.
+- `:data`: محولات الشبكة وفك الاستجابات والتخزين؛ يعتمد إنتاجيًا على `:domain` و`:core:network`، ولا يعتمد على `:app`.
+- `:core`, `:core:lifecycle`, `:core:network`, `:core:screen-state`: عقود ومرافق مشتركة بحدود Gradle منفصلة؛ لا تجعل Core مالكًا لتدفقات ميزة كاملة.
+- `:playback` و`:feature:playback`: ملكية جلسة التشغيل المشتركة وتكامل الميزة؛ حافظ على مالك اللاعب والأسطح ولا تنشئ مشغلًا ثانيًا عند التنقل.
+- `:feature:*`: وحدات فعلية تسجلها `settings.gradle`. كل وحدة تعلن تبعياتها واختباراتها في `build.gradle` الخاص بها؛ لا تستنتج استقلالها من اسمها، ولا تضف اعتمادًا بين ميزتين دون عقد واتجاه ملكية مبرر.
+- `:app`: مضيف Android وComposition Root لربط الوحدات والـadapters؛ لا يُسمح لـDomain أو Data بالاعتماد عليه.
+- `verifyProjectOrganization` يراجع ملكية ملفات الإنتاج وجردها. جرد `docs/generated/PROJECT-FILES.tsv` لا يثبت وحده صحة compilation أو السلوك.
 
-Older numbered checkpoints and counts are historical: see `history/BOUNDARIES-legacy-checkpoints.md`. Current deliverable proofs are in the delivery verification file, not those old documents.
+آخر تحليل لمصدر إعداد Gradle سجل 24 وحدة و49 تصريح اعتماد مشروع مباشر، بلا دورات أو حواف إنتاجية ممنوعة. هذا تحليل ساكن للتصريحات وليس resolved Gradle graph ولا نتيجة build. لم يُجرَ Android build في هذه المرحلة وفق طلب تأجيل البناء إلى النسخة النهائية.
+
+الحراس المصدرية تكمل compilation والاختبارات ولا تستبدلها. يبقى قبول الهاتف وAndroid TV والريموت وCast وDLNA شرطًا منفصلًا قبل إعلان النسخة النهائية.
 
 ## Catalogue search snapshot ownership (r3 repair)
 

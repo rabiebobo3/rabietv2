@@ -9,7 +9,9 @@
 | [`history/`](history/) | سجلات تاريخية (r3 وما قبلها، تجارب خاصة، نقل الملفات، موارد قديمة). أرقامها توثيق لزمنها وليست قياسًا حيًا. | **تاريخي** |
 
 ## نقاط البدء
-- خطة الهيكلة والملكية والحدود التنفيذية: [architecture/REORGANIZATION-MASTER-191-AR.md](architecture/REORGANIZATION-MASTER-191-AR.md)
+- **حالة الهيكلة الحالية ووحدات Gradle الفعلية:** [architecture/STRUCTURE-4-CURRENT-STATUS-AR.md](architecture/STRUCTURE-4-CURRENT-STATUS-AR.md)
+- رسم الاعتماديات المولّد من `settings.gradle` وتبعيات الوحدات: [generated/GRADLE-MODULE-DEPENDENCIES.md](generated/GRADLE-MODULE-DEPENDENCIES.md)
+- خطة الهيكلة والملكية والحدود التنفيذية (خط أساس سابق، راجع تنبيه الحالة في أولها): [architecture/REORGANIZATION-MASTER-191-AR.md](architecture/REORGANIZATION-MASTER-191-AR.md)
 - المرجع الحالي للشاشة الرئيسية: [architecture/COMPLETE-SCREEN-ARCHITECTURE-191-AR.md](architecture/COMPLETE-SCREEN-ARCHITECTURE-191-AR.md)
 - مراجعة تنظيم الهيكلة (إيجابيات/سلبيات/ما عُدِّل/المتبقي): [architecture/STRUCTURE-REVIEW-R6-AR.md](architecture/STRUCTURE-REVIEW-R6-AR.md)
 - الحدود المفروضة آليًا: [architecture/BOUNDARIES.md](architecture/BOUNDARIES.md)
