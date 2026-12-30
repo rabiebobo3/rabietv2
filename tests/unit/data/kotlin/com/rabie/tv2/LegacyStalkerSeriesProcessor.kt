@@ -4,9 +4,7 @@ import com.rabie.tv2.domain.model.ChannelRecord as Ch;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.json.JSONArray;
 import org.json.JSONObject;
-import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.data.sources.stalker.StalkerEpisodeMapper
-import com.rabie.tv2.features.main.navigation.*
 /** Frozen old series processor/folder methods; test-only. */
 class LegacyStalkerSeriesProcessor {
  val database = arrayListOf<Ch>()
