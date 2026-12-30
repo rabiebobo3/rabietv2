@@ -3,7 +3,7 @@ package com.rabie.tv2.features.sources.binding
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.sources.TextRequestTransport
 
-internal interface StalkerCatalogueDataPort191 {
+interface StalkerCatalogueDataPort191 {
     fun decodeCategories(response: String, kind: String, valid: () -> Boolean, target: () -> MutableMap<String, String>)
     fun decodeLive(response: String, basePath: String, genres: () -> Map<String, String>, resolveUrl: (String, String, String) -> String, nextOrder: () -> Int, allow: (ChannelRecord) -> Boolean, emit: (ChannelRecord) -> Unit)
     fun loadPage191(url: String, transport: TextRequestTransport, accept: (StalkerPayload191) -> Boolean, progress: () -> Unit, finish: (Boolean) -> Unit)

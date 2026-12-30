@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 root = Path(__file__).resolve().parents[1]
 feature = root / "app/src/main/java/com/rabie/tv2/features/sources"
+ports = root / "feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/binding"
 composition = root / "app/src/main/java/com/rabie/tv2/di/composition/main"
 errors = []
 for provider in ("xtream", "stalker"):
@@ -12,9 +13,23 @@ for provider in ("xtream", "stalker"):
         text = path.read_text(encoding="utf-8")
         if "com.rabie.tv2.data." in text or "import com.rabie.tv2.data" in text:
             errors.append(f"feature Data dependency: {path.relative_to(root)}")
-for name in ("XtreamDataPort191.kt", "StalkerDataPort191.kt"):
-    if not (feature / "binding" / name).is_file():
-        errors.append(f"missing feature port: {name}")
+if not (feature / "binding" / "XtreamDataPort191.kt").is_file():
+    errors.append("missing App composition aggregate: XtreamDataPort191.kt")
+module_contracts = (
+    "StalkerCatalogueDataPort191.kt", "StalkerDataPort191.kt", "StalkerPayload191.kt",
+    "StalkerSeriesDataPort191.kt", "StalkerSessionDataPort191.kt", "StalkerTransportPort191.kt",
+    "XtreamCataloguePort191.kt", "XtreamEpisodePort191.kt",
+)
+for name in module_contracts:
+    path = ports / name
+    if not path.is_file():
+        errors.append(f"missing feature-owned Sources contract: {name}")
+        continue
+    text = path.read_text(encoding="utf-8")
+    if "internal interface" in text or "internal data class" in text:
+        errors.append(f"Sources module contract must be visible to App composition: {name}")
+    if any(token in text for token in ("import android.", "import androidx.", "com.android.volley", "com.rabie.tv2.data.")):
+        errors.append(f"Sources module contract leaked host/transport implementation: {name}")
 for name in ("MainPortalComposition191Scope191.kt", "MainUltimate187MoviePlaybackScope191.kt"):
     text = (feature / "binding" / name).read_text(encoding="utf-8")
     if "com.rabie.tv2.data." in text:
@@ -24,11 +39,11 @@ for path in (feature / "stalker").rglob("*.kt"):
     if "org.json" in text or "com.android.volley" in text or "RequestQueue" in text:
         errors.append(f"Stalker feature leaks Data parser/Android transport types: {path.relative_to(root)}")
 for name in ("StalkerCatalogueDataPort191.kt", "StalkerSeriesDataPort191.kt", "StalkerTransportPort191.kt"):
-    text = (feature / "binding" / name).read_text(encoding="utf-8")
+    text = (ports / name).read_text(encoding="utf-8")
     if any(token in text for token in ("org.json", "com.android.volley", "RequestQueue")):
         errors.append(f"Stalker binding port leaks JSON/Volley types: {name}")
-if not (feature / "binding" / "StalkerPayload191.kt").is_file():
-    errors.append("missing opaque Stalker payload boundary type")
+if not (ports / "StalkerPayload191.kt").is_file():
+    errors.append("missing module-owned opaque Stalker payload boundary type")
 for name in ("XtreamDataPortAdapter191.kt", "StalkerDataPortAdapter191.kt"):
     if not (composition / name).is_file():
         errors.append(f"missing composition adapter: {name}")

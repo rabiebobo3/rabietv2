@@ -3,7 +3,7 @@ package com.rabie.tv2.features.sources.binding
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.sources.TextRequestTransport
 
-internal interface StalkerSeriesDataPort191 {
+interface StalkerSeriesDataPort191 {
     fun loadSeriesTree(transport: TextRequestTransport, urls: List<String>?, index: Int, process: (List<StalkerPayload191>, () -> Unit) -> Int, onLoaded: () -> Unit, onExhausted: () -> Unit)
     fun processSeries(items: List<StalkerPayload191>, resolveFolder: (String, String, String, String, Int) -> ChannelRecord, addNested: (List<StalkerPayload191>, ChannelRecord) -> Int, addEpisode: (StalkerPayload191, String, Int) -> Boolean, fetchSeason: (ChannelRecord, () -> Unit) -> Unit, onDone: () -> Unit): Int
     fun addEpisodes(items: List<StalkerPayload191>?, addEpisode: (StalkerPayload191, Int) -> Boolean): Int

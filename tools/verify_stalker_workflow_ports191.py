@@ -3,12 +3,16 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BINDING = ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/binding'
+BINDING = ROOT / 'feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/binding'
+APP_BINDING = ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/binding'
 COMPOSITION = ROOT / 'app/src/main/java/com/rabie/tv2/di/composition/main'
 FEATURE = ROOT / 'app/src/main/java/com/rabie/tv2/features/sources/stalker'
 
 def read(name):
     return (BINDING / name).read_text(encoding='utf-8')
+
+def read_app(name):
+    return (APP_BINDING / name).read_text(encoding='utf-8')
 
 checks = {
     'session contract does not inherit transport': ' : StalkerTransportPort191' not in read('StalkerSessionDataPort191.kt'),
@@ -18,10 +22,10 @@ checks = {
     'catalogue view composes transport and catalogue contract': 'StalkerCatalogueWorkflowPort191 : StalkerTransportPort191, StalkerCatalogueDataPort191' in read('StalkerDataPort191.kt'),
     'series view composes transport and series contract': 'StalkerSeriesWorkflowPort191 : StalkerTransportPort191, StalkerSeriesDataPort191' in read('StalkerDataPort191.kt'),
     'compatibility aggregate includes each workflow view': all(x in read('StalkerDataPort191.kt') for x in ['StalkerSessionWorkflowPort191,', 'StalkerCatalogueWorkflowPort191,', 'StalkerSeriesWorkflowPort191']),
-    'session scope exposes narrow view': 'stalkerDataPort191(): StalkerSessionWorkflowPort191' in read('MainStalkerSessionScope191.kt'),
-    'live-group scope exposes narrow session view': 'stalkerDataPort191(): StalkerSessionWorkflowPort191' in read('MainStalkerLiveGroupsScope191.kt'),
-    'catalogue scope exposes narrow view': 'stalkerDataPort191(): StalkerCatalogueWorkflowPort191' in read('MainStalkerCatalogueScope191.kt'),
-    'series scope exposes narrow view': 'stalkerDataPort191(): StalkerSeriesWorkflowPort191' in read('MainStalkerSeriesScope191.kt'),
+    'session scope exposes narrow view': 'stalkerDataPort191(): StalkerSessionWorkflowPort191' in read_app('MainStalkerSessionScope191.kt'),
+    'live-group scope exposes narrow session view': 'stalkerDataPort191(): StalkerSessionWorkflowPort191' in read_app('MainStalkerLiveGroupsScope191.kt'),
+    'catalogue scope exposes narrow view': 'stalkerDataPort191(): StalkerCatalogueWorkflowPort191' in read_app('MainStalkerCatalogueScope191.kt'),
+    'series scope exposes narrow view': 'stalkerDataPort191(): StalkerSeriesWorkflowPort191' in read_app('MainStalkerSeriesScope191.kt'),
     'feature transport contract has no Volley RequestQueue': 'RequestQueue' not in read('StalkerTransportPort191.kt'),
     'feature transport contract has no Android Volley import': 'com.android.volley' not in read('StalkerTransportPort191.kt'),
     'transport adapter owns RequestQueue dependency': 'import com.android.volley.RequestQueue' not in (COMPOSITION / 'StalkerDataPortAdapter191.kt').read_text(encoding='utf-8'),

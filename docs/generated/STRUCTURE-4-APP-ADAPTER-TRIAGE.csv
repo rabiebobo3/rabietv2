@@ -138,15 +138,7 @@ app/src/main/java/com/rabie/tv2/features/sources/binding/MainUltimate187MoviePla
 app/src/main/java/com/rabie/tv2/features/sources/binding/MainXtreamScope191.kt,sources,composition-contract-review,Android/AndroidX API reference; host composition/binding contract; Activity/screen lifecycle reference; screen/UI/composition path,76
 app/src/main/java/com/rabie/tv2/features/sources/binding/SourceCatalogueAccess191.kt,sources,composition-contract-review,host composition/binding contract; screen/UI/composition path,13
 app/src/main/java/com/rabie/tv2/features/sources/binding/SourceLoadAdapter191Scope191.kt,sources,composition-contract-review,Android/AndroidX API reference; host composition/binding contract; Activity/screen lifecycle reference; screen/UI/composition path,51
-app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerCatalogueDataPort191.kt,sources,composition-contract-review,host composition/binding contract; screen/UI/composition path,13
-app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerDataPort191.kt,sources,composition-contract-review,host composition/binding contract; screen/UI/composition path,12
-app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerPayload191.kt,sources,composition-contract-review,host composition/binding contract; screen/UI/composition path,4
-app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerSeriesDataPort191.kt,sources,composition-contract-review,host composition/binding contract; screen/UI/composition path,19
-app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerSessionDataPort191.kt,sources,composition-contract-review,host composition/binding contract; screen/UI/composition path,6
-app/src/main/java/com/rabie/tv2/features/sources/binding/StalkerTransportPort191.kt,sources,composition-contract-review,host composition/binding contract; screen/UI/composition path,12
-app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamCataloguePort191.kt,sources,composition-contract-review,host composition/binding contract; screen/UI/composition path,16
 app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamDataPort191.kt,sources,composition-contract-review,host composition/binding contract; screen/UI/composition path,5
-app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamEpisodePort191.kt,sources,composition-contract-review,host composition/binding contract; screen/UI/composition path,13
 app/src/main/java/com/rabie/tv2/features/sources/binding/XtreamRequestPort191.kt,sources,composition-contract-review,host composition/binding contract; screen/UI/composition path,14
 app/src/main/java/com/rabie/tv2/features/sources/m3u/MainM3u.kt,sources,composition-contract-review,Android/AndroidX API reference; host composition/binding contract; Activity/screen lifecycle reference; screen/UI/composition path,112
 app/src/main/java/com/rabie/tv2/features/sources/runtime/PortalComposition191.kt,sources,composition-contract-review,host composition/binding contract; screen/UI/composition path,52
