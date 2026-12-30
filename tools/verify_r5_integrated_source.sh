@@ -12,6 +12,7 @@ run() {
 run tools/audit_project.py
 run tools/r5_feature_dependency_graph.py
 run tools/architecture_module_graph191.py
+run tools/r5_app_adapter_triage191.py
 run tools/verify_server_workflow_split191.py
 run tools/verify_failover_channel_matcher191.py
 run tools/verify_failover_readiness_cancellation191.py
