@@ -22,7 +22,7 @@ checks = {
     "Cast, DLNA and Sources contracts no longer import the Data portal package": all("com.rabie.tv2.data." not in p.read_text(encoding="utf-8") for p in FILES),
     "redirect credential policy is also Domain-owned with no DLNA-to-Data edge": MEDIA_POLICY.is_file() and not DATA_MEDIA_POLICY.exists() and "import com.rabie.tv2.data." not in (ROOT / "feature/dlna/src/main/java/com/rabie/tv2/features/dlna/media/DlnaMediaHttp191.kt").read_text(encoding="utf-8"),
     "Domain tests cover header filtering, trusted/rescue behavior, stale handoffs and redirects": TEST.is_file() and MEDIA_TEST.is_file() and all(x in TEST.read_text(encoding="utf-8") for x in ("mediaContractStripsCredentialsAcrossOriginsAndForbiddenHeaders", "trustedOriginPreservesCredentialsButRescueDoesNot", "handoffRejectsStaleLeaseSelectionAndExpiredMedia")) and "crossOriginStripsCredentialsAndReferralHeaders" in MEDIA_TEST.read_text(encoding="utf-8"),
-    "Cast proxy has no direct DLNA service dependency": "import com.rabie.tv2.features.dlna" not in (ROOT / "app/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt").read_text(encoding="utf-8"),
+    "Cast proxy has no direct DLNA service dependency": "import com.rabie.tv2.features.dlna" not in (ROOT / "feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/service/CastProxyService143.kt").read_text(encoding="utf-8"),
 }
 for label, passed in checks.items():
     print(("PASS: " if passed else "FAIL: ") + label)

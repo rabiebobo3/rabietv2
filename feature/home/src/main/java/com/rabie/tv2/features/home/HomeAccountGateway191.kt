@@ -27,7 +27,7 @@ class HomeAccountGateway191 {
     }
 
     private fun value(c: com.google.firebase.database.DataSnapshot): String = try {
-        val value: Any? = c.getValue()
-        if (value == null) "" else java.util.Objects.toString(value).trim()
+        val raw: Any? = c.getValue()
+        if (raw == null) "" else java.util.Objects.toString(raw).trim()
     } catch (e: Exception) { Diag.swallowed(e); "" }
 }

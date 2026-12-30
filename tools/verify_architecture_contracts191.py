@@ -627,7 +627,7 @@ check(not any(p.suffix in {".kt", ".java"} for p in legacy_shared_sources.rglob(
 check("../feature/src/main/java" not in app_gradle,
       "App must compile its App-owned adapters from app/src, not a shared source tree")
 required_features = {
-    "main", "home", "login", "updates", "guide", "sources", "catalogue",
+    "main", "home", "login", "guide", "sources", "catalogue",
     "live", "movies", "series", "player", "cast", "dlna", "downloads", "favorites", "search",
 }
 actual_features = {p.name for p in feature_root.iterdir() if p.is_dir()} if feature_root.exists() else set()

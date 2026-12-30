@@ -3,7 +3,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULE = ROOT / "feature/login/src/main/kotlin/com/rabie/tv2/features/login"
+MODULE = ROOT / "feature/login/src/main/java/com/rabie/tv2/features/login"
 APP = ROOT / "app/src/main/java/com/rabie/tv2/features/login"
 BUILD = ROOT / "feature/login/build.gradle"
 provider = MODULE / "LoginAuthProviders191.kt"
@@ -20,7 +20,7 @@ checks = {
     "Firebase database and messaging provider has one feature:login owner": "object LoginAuthProviders191" in text and all(x in text for x in ("FirebaseDatabase", "FirebaseMessaging")) and not (APP / "LoginAuthProviders191.kt").exists(),
     "feature provider owns no Activity or View state": all(x not in text for x in ("Activity", "android.view", "android.widget")),
     "update result factory is a public feature contract": "fun interface LoginUpdateResultFactory191" in factory_text and "internal fun interface" not in factory_text,
-    "factory dependencies are declared by feature:login": "implementation project(':core:lifecycle')" in build and "implementation libs.firebase.database" in build and "implementation libs.firebase.messaging" in build,
+    "factory dependencies are declared by feature:login": ("implementation project(':core:lifecycle')" in build or "api project(':core:lifecycle')" in build) and ("implementation libs.firebase.database" in build or "api libs.firebase.database" in build) and "implementation libs.firebase.messaging" in build,
     "App presentation consumes feature provider and factory": all(x in presentation for x in ("LoginAuthProviders191.database()", "LoginUpdateResultFactory191")),
     "notification permission adapter belongs to feature:login": "class LoginNotifications191" in notification_text and not (APP / "LoginNotifications191.kt").exists(),
     "offline-entry port belongs to feature:login and remains public": "fun interface LoginOfflineEntryAccess191" in offline_access_text and not (APP / "LoginOfflineEntryAccess191.kt").exists(),

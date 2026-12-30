@@ -18,11 +18,12 @@ class CastProxyService143 : Service() {
         internal val sessionOwner191 = CastProxySessionOwner191()
         val active get() = sessionOwner191.active
         private val main = Handler(Looper.getMainLooper())
-        fun start(context: Context, url: String, live: Boolean, title: String, headers: Map<String, String>, callback: (String?, String?) -> Unit) {
+        fun start(context: Context, url: String, live: Boolean, title: String, headers: Map<String, String>, openIntent: PendingIntent?, callback: (String?, String?) -> Unit) {
             val ticket = sessionOwner191.begin(callback)
             val intent = Intent(context, CastProxyService143::class.java).setAction("START")
                 .putExtra("url", url).putExtra("live", live).putExtra("title", title).putExtra("generation", ticket)
                 .putExtra("headers", org.json.JSONObject(headers).toString())
+                .putExtra("open_intent", openIntent)
             try { if (Build.VERSION.SDK_INT >= 26) context.startForegroundService(intent) else context.startService(intent) }
             catch (e: Exception) { sessionOwner191.cancelIfCurrent(ticket); callback(null, "تعذر بدء خدمة Cast في الخلفية") }
         }
@@ -96,7 +97,7 @@ class CastProxyService143 : Service() {
         val id = intent.getIntExtra("generation", -1)
         if (!sessionOwner191.isCurrent(id)) { stopSelf(startId); return START_NOT_STICKY }
         ownedGeneration = id
-        try { startForeground(6150, notification(title)); sessionOwner191.markActive(id, true) }
+        try { startForeground(6150, notification(title, intent.getParcelableExtra("open_intent") as? PendingIntent)); sessionOwner191.markActive(id, true) }
         catch (e: Exception) { finishReady(id, null, "تعذر إظهار خدمة البث"); stopSelf(); return START_NOT_STICKY }
         try {
             if (wake == null) wake = (getSystemService(POWER_SERVICE) as PowerManager).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Rabie:cast-proxy").apply { setReferenceCounted(false) }
@@ -128,17 +129,16 @@ class CastProxyService143 : Service() {
     private fun finishReady(id: Int, url: String?, error: String?) {
         main.post { sessionOwner191.complete(id, url, error) }
     }
-    private fun notification(title: String): Notification {
+    private fun notification(title: String, openIntent: PendingIntent?): Notification {
         val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= 26) manager.createNotificationChannel(NotificationChannel("cast_proxy_143", "بث Chromecast", NotificationManager.IMPORTANCE_LOW))
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0)
         val stop = PendingIntent.getService(this, 6151, Intent(this, CastProxyService143::class.java).setAction("STOP"), flags)
-        val openIntent = Intent(this, CastProxyService143::class.java).setClassName(this, "com.rabie.tv2.features.main.MainActivity").addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
-        val open = PendingIntent.getActivity(this, 6152, openIntent, flags)
         val builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, "cast_proxy_143") else Notification.Builder(this)
-        return builder.setSmallIcon(android.R.drawable.ic_media_play).setContentTitle("Chromecast — بروكسي الهاتف يعمل")
-            .setContentText(title).setContentIntent(open).setOngoing(true)
-            .addAction(android.R.drawable.ic_media_pause, "إيقاف البروكسي", stop).build()
+        builder.setSmallIcon(android.R.drawable.ic_media_play).setContentTitle("Chromecast — بروكسي الهاتف يعمل")
+            .setContentText(title).setOngoing(true)
+        if (openIntent != null) builder.setContentIntent(openIntent)
+        return builder.addAction(android.R.drawable.ic_media_pause, "إيقاف البروكسي", stop).build()
     }
     override fun onDestroy() {
         // Retire only this instance's callback generation; a replacement service may already own

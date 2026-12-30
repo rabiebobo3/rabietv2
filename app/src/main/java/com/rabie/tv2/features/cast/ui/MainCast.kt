@@ -136,7 +136,10 @@ internal fun MainCastScope191.playOnCast(streamUrl: String, title: String, logo:
     // Release the upstream slot, not just the decoder: some providers allow only one connection.
     try { playbackResources191.exoPlayer?.stop() } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
     Toast.makeText(this, "جاري تجهيز بروكسي Chromecast...", Toast.LENGTH_SHORT).show()
-    CastProxyService143.start(this, source143, isLive, title, headers) { local, error ->
+    val entryFlags = android.app.PendingIntent.FLAG_UPDATE_CURRENT or
+        (if (Build.VERSION.SDK_INT >= 23) android.app.PendingIntent.FLAG_IMMUTABLE else 0)
+    val mainContentIntent = com.rabie.tv2.application.composition.main.MainActivityEntryPoint191.contentIntent(this, 6152, entryFlags)
+    CastProxyService143.start(this, source143, isLive, title, headers, mainContentIntent) { local, error ->
         if (!sourceRequests191.generations.isProxyCastCurrent(request)) return@start
         if (local == null || !session.isConnected) {
             CastProxyService143.stop(applicationContext)

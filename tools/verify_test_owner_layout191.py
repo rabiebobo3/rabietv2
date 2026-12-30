@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 moves = {
+    "XtreamEpisodeParserTest.kt": "data",
     "XtreamCatalogueParserTest.kt": "data",
     "XtreamCatalogueContent191Test.kt": "data",
     "LegacyXtreamParser.kt": "data",
