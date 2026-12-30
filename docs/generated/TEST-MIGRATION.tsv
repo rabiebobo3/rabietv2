@@ -241,3 +241,5 @@ old_path	new_path	size_bytes	sha256
 /mnt/data/rabie_work/RabieTV2/tests/unit/UpdatePolicy191Test.kt	tests/unit/domain/kotlin/com/rabie/tv2/domain/updates/UpdatePolicy191Test.kt	2025	6516daff752b6916a631b92af04dd78e907bb6658c066cafbc17b0197e0621ab
 /mnt/data/rabie_work/RabieTV2/tests/unit/UpdateSecurityTest.java	tests/unit/app/java/com/rabie/tv2/UpdateSecurityTest.java	3318	a533c53bacb91516185b3d71fecd14c8dc1b300bd91f3415e1c92431609c9c06
 tests/unit/app/java/com/rabie/tv2/features/dlna/control/DlnaRelay163Test.java	tests/unit/features/dlna/java/com/rabie/tv2/features/dlna/control/DlnaRelay163Test.java	13441	8c5db56cdde4a86f08b27cfb113d009ec838ae789d5e3f503801b59173b11e9a
+tests/unit/app/kotlin/com/rabie/tv2/XtreamEpisodeParserTest.kt	tests/unit/data/kotlin/com/rabie/tv2/XtreamEpisodeParserTest.kt	5334	ec686613944aa830cb3eea37086e304400ad18a3d8ffea3c9fe9e53dfeeedf00
+tests/unit/app/kotlin/com/rabie/tv2/LegacyXtreamEpisodeParser.kt	tests/unit/data/kotlin/com/rabie/tv2/LegacyXtreamEpisodeParser.kt	2429	8486b372cc27ffd37726437de85389ce608fda1ed29ffd29a20e93b833f1a250
