@@ -317,7 +317,8 @@ tasks.register('verifyFeatureSessionOwnership') {
         }
         ['tests/unit/data/java/com/rabie/tv2/data/repositories/catalogue/CatalogueStore145Test.java',
          'tests/unit/app/kotlin/com/rabie/tv2/SourceFeatureSession191Test.kt',
-         'tests/unit/app/kotlin/com/rabie/tv2/CatalogueFeatureSession191Test.kt',
+         'tests/unit/features/catalogue/kotlin/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191Test.kt',
+         'tests/unit/domain/kotlin/com/rabie/tv2/domain/catalogue/PortalPlaybackWaitingTest.kt',
          'tests/unit/app/kotlin/com/rabie/tv2/application/composition/catalogue/CatalogueContentDispatch191Test.kt',
          'tests/unit/features/catalogue/kotlin/com/rabie/tv2/features/catalogue/CatalogueFeatureOwnershipTest.kt',
          'tests/unit/features/sources/kotlin/com/rabie/tv2/features/sources/SourceProtocolFeatureSession191Test.kt',

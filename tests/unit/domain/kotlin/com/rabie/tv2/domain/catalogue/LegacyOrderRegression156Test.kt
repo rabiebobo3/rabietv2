@@ -1,8 +1,7 @@
-package com.rabie.tv2
+package com.rabie.tv2.domain.catalogue
 
 import org.junit.Assert.*;
 import org.junit.Test;
-import com.rabie.tv2.domain.catalogue.OrderPolicy
 
 class LegacyOrderRegression156Test {
     @Test fun reproducesOldLiteralVersusRegexBug() {
