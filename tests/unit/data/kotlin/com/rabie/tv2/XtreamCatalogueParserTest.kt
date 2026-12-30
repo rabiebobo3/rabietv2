@@ -4,7 +4,6 @@ import com.google.gson.Gson;
 import com.rabie.tv2.data.sources.xtream.XtreamCatalogueParser;
 import org.junit.Assert.*;
 import org.junit.Test;
-import com.rabie.tv2.features.main.ui.*
 import com.rabie.tv2.data.sources.*
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.data.sources.stalker.*

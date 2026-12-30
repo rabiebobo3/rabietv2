@@ -1,20 +1,15 @@
 package com.rabie.tv2
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonParser;
-import com.rabie.tv2.data.sources.xtream.XtreamCatalogueContent191;
-import com.rabie.tv2.data.sources.xtream.XtreamCatalogueParser;
-import com.rabie.tv2.domain.catalogue.CatalogueStore191;
-import com.rabie.tv2.domain.model.ChannelRecord;
-import com.rabie.tv2.domain.sources.XtreamSessionState191;
-import org.junit.Assert.*;
-import org.junit.Test;
-import com.rabie.tv2.features.main.runtime.*
-import com.rabie.tv2.features.main.ui.*
-import com.rabie.tv2.data.sources.*
-import com.rabie.tv2.data.sources.xtream.*
-import com.rabie.tv2.data.sources.stalker.*
-import com.rabie.tv2.data.repositories.*
+import com.google.gson.JsonElement
+import com.google.gson.JsonParser
+import com.rabie.tv2.data.sources.xtream.XtreamCatalogueContent191
+import com.rabie.tv2.data.sources.xtream.XtreamCatalogueParser
+import com.rabie.tv2.domain.catalogue.CatalogueStore191
+import com.rabie.tv2.domain.model.ChannelRecord
+import com.rabie.tv2.domain.sources.XtreamSessionState191
+import org.junit.Assert.*
+import org.junit.Test
+
 class XtreamCatalogueContent191Test {
     private class Frozen(val xtreamSessionState191: XtreamSessionState191,
         val store: CatalogueStore191<ChannelRecord>, val elements:(String?)->Sequence<JsonElement>,
