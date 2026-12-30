@@ -2,7 +2,7 @@
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 source = (root / 'data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerPageRepository.kt').read_text()
-tests = (root / 'tests/unit/app/kotlin/com/rabie/tv2/StalkerPageRepositoryTest.kt').read_text()
+tests = (root / 'tests/unit/data/kotlin/com/rabie/tv2/StalkerPageRepositoryTest.kt').read_text()
 load = source[source.index('    fun load('):source.index('    private fun items')]
 checks = {
     'legacy page callback has a one-shot claim': 'callbackClaimed.compareAndSet(false, true)' in load,

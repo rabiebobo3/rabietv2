@@ -255,3 +255,4 @@ tests/unit/app/kotlin/com/rabie/tv2/StalkerLiveRepositoryTest.kt	tests/unit/data
 tests/unit/app/kotlin/com/rabie/tv2/LegacyStalkerLive.kt	tests/unit/data/kotlin/com/rabie/tv2/LegacyStalkerLive.kt	1511	31ef1c618d73a629b93c203d940916f0e3221f6ede4b576e0a24c6d946bfdb18
 tests/unit/app/kotlin/com/rabie/tv2/StalkerExtractionTest.kt	tests/unit/data/kotlin/com/rabie/tv2/StalkerExtractionTest.kt	8873	a0a2fa82b0c36e34bec9f1b67d9785fb2ece9a03862df3ef369e703b91ab739f
 tests/unit/app/kotlin/com/rabie/tv2/LegacyStalkerDecoder.kt	tests/unit/data/kotlin/com/rabie/tv2/LegacyStalkerDecoder.kt	6973	8df08b030fe168363b96b6eb7e552afe65d582c5f2fefdef27fdda6154a4c30b
+tests/unit/app/kotlin/com/rabie/tv2/StalkerPageRepositoryTest.kt	tests/unit/data/kotlin/com/rabie/tv2/StalkerPageRepositoryTest.kt	28991	8fdf15497cc5f6cb2750aeb7f7234e0433ca56564f702a7972b089c99f30be36

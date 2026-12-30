@@ -2,7 +2,7 @@
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 data = root / 'data/src/main/java/com/rabie/tv2/data/sources/stalker/StalkerPageRepository.kt'
-test = root / 'tests/unit/app/kotlin/com/rabie/tv2/StalkerPageRepositoryTest.kt'
+test = root / 'tests/unit/data/kotlin/com/rabie/tv2/StalkerPageRepositoryTest.kt'
 s = data.read_text()
 t = test.read_text()
 checks = {

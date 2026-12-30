@@ -6,13 +6,8 @@ import com.rabie.tv2.data.sources.stalker.StalkerPageRepository;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
 import org.junit.Assert.*;
 import org.junit.Test;
-import com.rabie.tv2.features.login.*
-import com.rabie.tv2.features.main.runtime.*
-import com.rabie.tv2.features.main.ui.*
-import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.domain.catalogue.CataloguePageState
 import com.rabie.tv2.domain.model.ChannelRecord
-import com.rabie.tv2.features.main.ui.MainUi.*
 
 class StalkerPageRepositoryTest {
 
