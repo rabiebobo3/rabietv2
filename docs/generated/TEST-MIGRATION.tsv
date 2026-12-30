@@ -243,3 +243,4 @@ old_path	new_path	size_bytes	sha256
 tests/unit/app/java/com/rabie/tv2/features/dlna/control/DlnaRelay163Test.java	tests/unit/features/dlna/java/com/rabie/tv2/features/dlna/control/DlnaRelay163Test.java	13441	8c5db56cdde4a86f08b27cfb113d009ec838ae789d5e3f503801b59173b11e9a
 tests/unit/app/kotlin/com/rabie/tv2/XtreamEpisodeParserTest.kt	tests/unit/data/kotlin/com/rabie/tv2/XtreamEpisodeParserTest.kt	5334	ec686613944aa830cb3eea37086e304400ad18a3d8ffea3c9fe9e53dfeeedf00
 tests/unit/app/kotlin/com/rabie/tv2/LegacyXtreamEpisodeParser.kt	tests/unit/data/kotlin/com/rabie/tv2/LegacyXtreamEpisodeParser.kt	2429	8486b372cc27ffd37726437de85389ce608fda1ed29ffd29a20e93b833f1a250
+tests/unit/app/kotlin/com/rabie/tv2/PlaylistDownloaderTest.kt	tests/unit/data/kotlin/com/rabie/tv2/PlaylistDownloaderTest.kt	7569	92503471e1efeb587f12aaa743630547616ad0a83fcd71eacc64842478465bea
