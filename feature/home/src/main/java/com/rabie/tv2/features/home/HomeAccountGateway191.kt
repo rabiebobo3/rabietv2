@@ -1,12 +1,12 @@
 package com.rabie.tv2.features.home
-import com.rabie.tv2.core.storage.*
+import com.rabie.tv2.core.common.diagnostics.Diag
 
 
 /**
  * Read-only account access for the home screen. Exposes only the fields the screen presents;
  * no DatabaseReference escapes the data layer.
  */
-internal class HomeAccountGateway191 {
+class HomeAccountGateway191 {
     fun load(user: String, onResult: (com.rabie.tv2.features.home.AccountSnapshot191?, String?) -> Unit) {
         try {
             com.google.firebase.database.FirebaseDatabase.getInstance().getReference("users").child(user).get()
@@ -27,6 +27,10 @@ internal class HomeAccountGateway191 {
     }
 
     private fun value(c: com.google.firebase.database.DataSnapshot): String = try {
-        firebaseString191(c)
-    } catch (e: Exception) { "" }
+        val raw: Any? = c.getValue()
+        if (raw == null) "" else java.util.Objects.toString(raw).trim()
+    } catch (e: Exception) {
+        Diag.swallowed(e)
+        ""
+    }
 }

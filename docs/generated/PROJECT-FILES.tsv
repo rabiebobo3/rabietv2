@@ -75,7 +75,6 @@ app/src/main/java/com/rabie/tv2/features/favorites/binding/MainPersonalLibrary19
 app/src/main/java/com/rabie/tv2/features/favorites/binding/PersonalLibraryComposition191Scope191.kt	app / host-composition / favorites
 app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt	app / host-composition / guide
 app/src/main/java/com/rabie/tv2/features/home/HomeAccount191.kt	app / host-composition / home
-app/src/main/java/com/rabie/tv2/features/home/HomeAccountGateway191.kt	app / host-composition / home
 app/src/main/java/com/rabie/tv2/features/home/HomeActivity.kt	app / host-composition / home
 app/src/main/java/com/rabie/tv2/features/home/HomeChrome191.kt	app / host-composition / home
 app/src/main/java/com/rabie/tv2/features/home/HomeMatches191.kt	app / host-composition / home
@@ -389,6 +388,7 @@ feature/live/src/main/kotlin/com/rabie/tv2/features/live/LiveCatalogueFeature191
 feature/movies/src/main/kotlin/com/rabie/tv2/features/movies/MoviesCatalogueFeature191.kt	feature / movies
 feature/series/src/main/kotlin/com/rabie/tv2/features/series/SeriesCatalogueFeature191.kt	feature / series
 feature/home/src/main/AndroidManifest.xml	feature resources/configuration
+feature/home/src/main/java/com/rabie/tv2/features/home/HomeAccountGateway191.kt	feature / home
 feature/home/src/main/java/com/rabie/tv2/features/home/HomeBackgroundAccess191.kt	feature / home
 feature/home/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt	feature / home
 feature/home/src/main/java/com/rabie/tv2/features/home/PremiumMatchRow152.kt	feature / home

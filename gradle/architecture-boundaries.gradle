@@ -209,7 +209,7 @@ tasks.register('verifyFeatureOwnership') {
             def count = f.getText('UTF-8').readLines().size()
             if (count > cap) throw new GradleException(name + ' grew to ' + count + ' lines; split the feature instead of growing the screen (cap ' + cap + ')')
         }
-        def home = fileTree(base) { include 'features/home/*.kt' }.files.findAll { it.name != 'HomeAccountGateway191.kt' }
+        def home = fileTree(base) { include 'features/home/*.kt' }.files
         home.each { f ->
             def text = f.getText('UTF-8')
             if (text.contains('FirebaseDatabase')) throw new GradleException('Home screen reaches Firebase directly: ' + f)
@@ -225,10 +225,11 @@ tasks.register('verifyFeatureOwnership') {
         def updates = fileTree(base) { include 'features/updates/*.kt' }.files.collect { it.getText('UTF-8') }.join('\n')
         if (updates =~ /pendingNext:\s*Any\?/) throw new GradleException('Update continuation must stay typed as LoginContinuation191')
         if (updates =~ /\bsval\(/) throw new GradleException('Update scope must use the shared Firebase value adapter')
-        def owners = ['HomeChrome191.kt','HomePrayer191.kt','HomeMatches191.kt','HomeRows191.kt','HomeAccount191.kt','HomeAccountGateway191.kt']
+        def owners = ['HomeChrome191.kt','HomePrayer191.kt','HomeMatches191.kt','HomeRows191.kt','HomeAccount191.kt']
         owners.each { if (!new File(base, 'features/home/' + it).exists()) throw new GradleException('Missing home owner: ' + it) }
         if (!rootProject.file('feature/home/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt').isFile()) throw new GradleException('Missing Home preferences module owner')
-        logger.lifecycle('Feature ownership: Home App adapters split from module-owned preferences, login session preferences module-owned, updates typed PASS')
+        if (!rootProject.file('feature/home/src/main/java/com/rabie/tv2/features/home/HomeAccountGateway191.kt').isFile()) throw new GradleException('Missing Home account gateway module owner')
+        logger.lifecycle('Feature ownership: Home account gateway/preferences module-owned, UI adapters remain App-owned, login session preferences module-owned, updates typed PASS')
     }
 }
 tasks.named('preBuild') { dependsOn 'verifyFeatureOwnership' }

@@ -11,8 +11,8 @@ import com.rabie.tv2.domain.account.*
 import com.rabie.tv2.domain.account.SubscriptionExpiry191
 
 /**
- * Account dialog window policy. The account fields come from HomeAccountGateway191 in the data
- * layer; this class never holds a database reference.
+ * Account dialog window policy. The account fields come from the Home feature's gateway module;
+ * this screen adapter never holds a database reference.
  */
 internal class HomeAccount191(private val screen: HomePresentation191) {
     private var ticket = 0L

@@ -33,7 +33,6 @@ app/src/main/java/com/rabie/tv2/features/favorites/binding/MainPersonalLibrary19
 app/src/main/java/com/rabie/tv2/features/favorites/binding/PersonalLibraryComposition191Scope191.kt,favorites,composition-contract-review,Android/AndroidX API reference; host composition/binding contract; Activity/screen lifecycle reference; screen/UI/composition path,28
 app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt,guide,host-adapter-review,Android/AndroidX API reference; screen/UI/composition path,259
 app/src/main/java/com/rabie/tv2/features/home/HomeAccount191.kt,home,host-adapter-review,Android/AndroidX API reference; screen/UI/composition path,61
-app/src/main/java/com/rabie/tv2/features/home/HomeAccountGateway191.kt,home,host-adapter-review,Firebase integration reference; screen/UI/composition path,32
 app/src/main/java/com/rabie/tv2/features/home/HomeActivity.kt,home,host-adapter-review,Android/AndroidX API reference; Activity/screen lifecycle reference; App data/DI integration reference; screen/UI/composition path,22
 app/src/main/java/com/rabie/tv2/features/home/HomeChrome191.kt,home,host-adapter-review,Android/AndroidX API reference; Android resource reference; Activity/screen lifecycle reference; screen/UI/composition path,162
 app/src/main/java/com/rabie/tv2/features/home/HomeMatches191.kt,home,host-adapter-review,Android/AndroidX API reference; screen/UI/composition path,106

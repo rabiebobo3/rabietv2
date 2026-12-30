@@ -55,13 +55,13 @@
 | `HomeMatches191` | مباريات اليوم وتحليلها | 98 |
 | `HomeRows191` | صفوف المحتوى ومنتقي الأقسام | 95 |
 | `HomeAccount191` | نافذة الحساب وسياسة التذكرة | 54 |
-| `HomeAccountGateway191` | قراءة الحساب/السيرفر من Firebase | 31 |
+| `:feature:home` / `HomeAccountGateway191` | قراءة الحساب/السيرفر من Firebase | 36 سطرًا |
 | `HomePreferences191` | مالك مفاتيح `home_ui`/`fb_session` والملفات | 29 |
 
-- لا `FirebaseDatabase` ولا `getSharedPreferences` في أي ملف رئيسية خارج المالكين المذكورين، ولا اعتماد على `HomeActivity`.
+- لا يصل UI الخاص بالرئيسية مباشرةً إلى `FirebaseDatabase` أو يفتح `getSharedPreferences`؛ Gateway القراءة المخصص للحساب أصبح مملوكًا لـ`:feature:home` ولا يستقبل Activity أو Views.
 - الدخول: `LoginPresentation191` للربط في App؛ `LoginAuthController191` و`LoginPreferences191` في `:feature:login`، و`LoginAuthProviders191` في App هو المالك الوحيد لفتح Firebase/الإشعارات، مع `LoginNotifications191` للإشعارات.
 - التحديثات: `LoginUpdateState191.pendingNext` أصبح `LoginContinuation191?` صريحًا بدل `Any?`، و`LoginActivity.Next` حُذف.
-- بوابة جديدة `verifyFeatureOwnership`: سقف أسطر لكل شاشة (220 لملف التركيب، 320 للتحديثات)، ومنع Firebase/التفضيلات المباشرة خارج المالكين، ومنع `Any?` في التتابع، ووجود المالكين السبعة.
+- بوابة `verifyFeatureOwnership`: سقف أسطر لكل شاشة (220 لملف التركيب، 320 للتحديثات)، ومنع Firebase/التفضيلات المباشرة من واجهات App خارج المالكين، ومنع `Any?` في التتابع، والتحقق من وجود موائم الحساب داخل وحدة Home.
 
 ## حدود الادعاء
 
