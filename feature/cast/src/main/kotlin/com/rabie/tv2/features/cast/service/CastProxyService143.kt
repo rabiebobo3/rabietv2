@@ -2,7 +2,6 @@ package com.rabie.tv2.features.cast.service
 
 import com.rabie.tv2.domain.cast.CastProxySessionOwner191
 
-import com.rabie.tv2.R
 
 import android.app.*;
 import android.content.*;
@@ -13,13 +12,6 @@ import com.rabie.tv2.castproxy.CastRelay143;
 import java.net.Inet4Address;
 import java.net.NetworkInterface;
 import java.util.concurrent.Executors;
-import com.rabie.tv2.application.*
-import com.rabie.tv2.core.common.memory.*
-import com.rabie.tv2.application.composition.main.MainActivityEntryPoint191
-import com.rabie.tv2.core.common.diagnostics.Diag
-import com.rabie.tv2.core.storage.*
-import com.rabie.tv2.domain.account.*
-import com.rabie.tv2.domain.sources.*
 /** Cast-only lifetime owner. No references to or commands for DlnaCastService. */
 class CastProxyService143 : Service() {
     companion object {
@@ -141,7 +133,8 @@ class CastProxyService143 : Service() {
         if (Build.VERSION.SDK_INT >= 26) manager.createNotificationChannel(NotificationChannel("cast_proxy_143", "بث Chromecast", NotificationManager.IMPORTANCE_LOW))
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0)
         val stop = PendingIntent.getService(this, 6151, Intent(this, CastProxyService143::class.java).setAction("STOP"), flags)
-        val open = MainActivityEntryPoint191.contentIntent(this, 6152, flags)
+        val openIntent = Intent(this, CastProxyService143::class.java).setClassName(this, "com.rabie.tv2.features.main.MainActivity").addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        val open = PendingIntent.getActivity(this, 6152, openIntent, flags)
         val builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, "cast_proxy_143") else Notification.Builder(this)
         return builder.setSmallIcon(android.R.drawable.ic_media_play).setContentTitle("Chromecast — بروكسي الهاتف يعمل")
             .setContentText(title).setContentIntent(open).setOngoing(true)

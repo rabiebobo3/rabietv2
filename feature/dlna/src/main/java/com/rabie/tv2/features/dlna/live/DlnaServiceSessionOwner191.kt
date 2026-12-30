@@ -11,7 +11,7 @@ import com.rabie.tv2.features.dlna.live.DlnaProxyServer191
  * The Android Service remains responsible for foreground notifications and command delivery;
  * this owner centralizes the proxy and the two power resources without changing their policies.
  */
-internal class DlnaServiceSessionOwner191 {
+class DlnaServiceSessionOwner191 {
     val proxy = DlnaProxyServer191 { error -> Diag.swallowed(error) }
 
     var lastControlUrl: String = ""

@@ -66,8 +66,11 @@ guide_gradle = read("feature/guide/build.gradle")
 guide_policy = ROOT / "feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191.kt"
 home_gradle = read("feature/home/build.gradle")
 home_widget = ROOT / "feature/home/src/main/java/com/rabie/tv2/features/home/PremiumMatchRow152.kt"
-check("project(':domain')" not in guide_gradle and
-      "implementation project(':feature:guide')" in app_gradle and guide_policy.is_file(),
+check("implementation project(':domain')" in guide_gradle and
+      "implementation project(':core')" in guide_gradle and
+      "implementation project(':feature:guide')" in app_gradle and guide_policy.is_file() and
+      (ROOT / "feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerManager.kt").is_file() and
+      not (ROOT / "app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt").exists(),
       "Guide prayer presentation policy is feature-owned and composed by App")
 check("implementation project(':core')" in home_gradle and home_widget.is_file() and
       "import com.rabie.tv2.core.R" in home_widget.read_text(encoding="utf-8") and
@@ -129,7 +132,7 @@ guide_policy = ROOT / "feature/guide/src/main/kotlin/com/rabie/tv2/features/guid
 guide_policy_test = ROOT / "tests/unit/features/guide/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191Test.kt"
 check(guide_policy.is_file() and guide_policy_test.is_file() and
       "tests/unit/features/guide/kotlin" in guide_gradle and
-      "PrayerPresentationPolicy191.weatherDescription(code)" in read("app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt") and
+      "PrayerPresentationPolicy191.weatherDescription(code)" in read("feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerManager.kt") and
       "android." not in guide_policy.read_text(encoding="utf-8") and "java.net." not in guide_policy.read_text(encoding="utf-8"),
       "pure Guide weather/location policy must be feature-owned, Android-free, and unit tested")
 home_owner = ROOT / "feature/home/src/main/java/com/rabie/tv2/features/home/HomePreferences191.kt"
@@ -306,7 +309,7 @@ main_heartbeat_player = read("app/src/main/java/com/rabie/tv2/features/player/wa
 main_heartbeat_scope = read("app/src/main/java/com/rabie/tv2/features/player/binding/MainHeartbeat191Scope191.kt")
 main_playback_composition = read("app/src/main/java/com/rabie/tv2/di/composition/main/MainPlaybackRecoveryBindings191.kt")
 main_ui_composition = read("app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenUiPresentationGraph191.kt")
-guide_prayer_manager = read("app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt")
+guide_prayer_manager = read("feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerManager.kt")
 main_utils = read("app/src/main/java/com/rabie/tv2/features/main/util/MainUtils.kt")
 main_bootstrap = read("app/src/main/java/com/rabie/tv2/features/main/runtime/MainBootstrap191.kt")
 main_input = read("app/src/main/java/com/rabie/tv2/features/main/runtime/MainInput191.kt")

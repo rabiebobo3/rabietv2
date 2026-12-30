@@ -41,6 +41,27 @@ if not screen_state_test.is_file():
 if (ROOT / "tests/unit/app/kotlin/com/rabie/tv2/CatalogueScreenStateTest.kt").exists():
     errors.append("catalogue screen-state test remains under App")
 
+cast_test = ROOT / "tests/unit/features/cast/java/com/rabie/tv2/CastRelay143Test.java"
+if not cast_test.is_file():
+    errors.append("missing Cast relay regression test under feature:cast")
+if (ROOT / "tests/unit/app/java/com/rabie/tv2/CastRelay143Test.java").exists():
+    errors.append("Cast relay regression test remains under App")
+
+cast_module = ROOT / "feature/cast/src/main/java/com/rabie/tv2/castproxy/CastRelay143.java"
+if not cast_module.is_file() or (ROOT / "app/src/main/java/com/rabie/tv2/castproxy/CastRelay143.java").exists():
+    errors.append("Cast relay implementation is not owned by feature:cast")
+cast_service = ROOT / "feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/service/CastProxyService143.kt"
+if not cast_service.is_file() or (ROOT / "app/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt").exists():
+    errors.append("Cast proxy Android service is not owned by feature:cast")
+if (ROOT / "feature/cast/src/main/java/com/rabie/tv2/castproxy/TsWindow143.java").is_file() is False:
+    errors.append("Cast transport window is missing from feature:cast")
+
+dlna_test = ROOT / "tests/unit/features/dlna/kotlin/com/rabie/tv2/DlnaServiceSessionOwner191Test.kt"
+if not dlna_test.is_file():
+    errors.append("missing DLNA service-owner test under feature:dlna")
+if (ROOT / "tests/unit/app/kotlin/com/rabie/tv2/DlnaServiceSessionOwner191Test.kt").exists():
+    errors.append("DLNA service-owner test remains under App")
+
 for owner in ("data", "domain", "core/screen-state"):
     base = ROOT / "tests/unit" / owner / "kotlin"
     if not base.is_dir():
@@ -66,4 +87,4 @@ if errors:
     for error in errors:
         print("FAIL: " + error)
     raise SystemExit(1)
-print(f"TEST_OWNER_LAYOUT_191_PASS: {len(moves) + 1} owner paths, no upward imports")
+print(f"TEST_OWNER_LAYOUT_191_PASS: {len(moves) + 3} owner paths, no upward imports")

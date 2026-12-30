@@ -11,8 +11,6 @@ app/src/main/java/com/rabie/tv2/application/composition/catalogue/CatalogueConte
 app/src/main/java/com/rabie/tv2/application/composition/home/HomeActivityEntryPoint191.kt	app / application
 app/src/main/java/com/rabie/tv2/application/composition/login/LoginScreenComposition191.kt	app / application
 app/src/main/java/com/rabie/tv2/application/composition/main/MainActivityEntryPoint191.kt	app / application
-app/src/main/java/com/rabie/tv2/castproxy/CastRelay143.java	app / castproxy
-app/src/main/java/com/rabie/tv2/castproxy/TsWindow143.java	app / castproxy
 app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt	app / core
 app/src/main/java/com/rabie/tv2/core/lifecycle/AndroidActivityHost191.kt	app / core
 app/src/main/java/com/rabie/tv2/core/storage/FirebaseValues191.kt	app / core
@@ -42,8 +40,6 @@ app/src/main/java/com/rabie/tv2/di/composition/main/StalkerSeriesDataAdapter191.
 app/src/main/java/com/rabie/tv2/di/composition/main/StalkerSessionDecoderAdapter191.kt	app / di
 app/src/main/java/com/rabie/tv2/di/composition/main/XtreamDataPortAdapter191.kt	app / di
 app/src/main/java/com/rabie/tv2/features/cast/binding/MainCastScope191.kt	app / host-composition / cast
-app/src/main/java/com/rabie/tv2/features/cast/service/CastOptionsProvider.kt	app / host-composition / cast
-app/src/main/java/com/rabie/tv2/features/cast/service/CastProxyService143.kt	app / host-composition / cast
 app/src/main/java/com/rabie/tv2/features/cast/ui/MainCast.kt	app / host-composition / cast
 app/src/main/java/com/rabie/tv2/features/catalogue/binding/CatalogueSourceRuntimeAccess191.kt	app / host-composition / catalogue
 app/src/main/java/com/rabie/tv2/features/catalogue/binding/MainCatalogueSession158Scope191.kt	app / host-composition / catalogue
@@ -58,7 +54,6 @@ app/src/main/java/com/rabie/tv2/features/dlna/binding/MainDlnaScope191.kt	app / 
 app/src/main/java/com/rabie/tv2/features/dlna/binding/MainMediaHttp187Scope191.kt	app / host-composition / dlna
 app/src/main/java/com/rabie/tv2/features/dlna/binding/MainMovieDlna174Scope191.kt	app / host-composition / dlna
 app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaCastService.kt	app / host-composition / dlna
-app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaServiceSessionOwner191.kt	app / host-composition / dlna
 app/src/main/java/com/rabie/tv2/features/dlna/live/MainDlna.kt	app / host-composition / dlna
 app/src/main/java/com/rabie/tv2/features/dlna/media/MainMediaHttp187.kt	app / host-composition / dlna
 app/src/main/java/com/rabie/tv2/features/dlna/movie/MainMovieDlna174.kt	app / host-composition / dlna
@@ -73,7 +68,6 @@ app/src/main/java/com/rabie/tv2/features/downloads/ui/OfflineStyle149.kt	app / h
 app/src/main/java/com/rabie/tv2/features/favorites/MainPersonalLibrary191.kt	app / host-composition / favorites
 app/src/main/java/com/rabie/tv2/features/favorites/binding/MainPersonalLibrary191Scope191.kt	app / host-composition / favorites
 app/src/main/java/com/rabie/tv2/features/favorites/binding/PersonalLibraryComposition191Scope191.kt	app / host-composition / favorites
-app/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt	app / host-composition / guide
 app/src/main/java/com/rabie/tv2/features/home/HomeAccount191.kt	app / host-composition / home
 app/src/main/java/com/rabie/tv2/features/home/HomeActivity.kt	app / host-composition / home
 app/src/main/java/com/rabie/tv2/features/home/HomeChrome191.kt	app / host-composition / home
@@ -82,8 +76,6 @@ app/src/main/java/com/rabie/tv2/features/home/HomePrayer191.kt	app / host-compos
 app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt	app / host-composition / home
 app/src/main/java/com/rabie/tv2/features/home/HomeRows191.kt	app / host-composition / home
 app/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt	app / host-composition / login
-app/src/main/java/com/rabie/tv2/features/login/LoginNotifications191.kt	app / host-composition / login
-app/src/main/java/com/rabie/tv2/features/login/LoginOfflineEntryAccess191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/README.md	app resources/configuration
@@ -399,9 +391,12 @@ feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.
 feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthUi191.kt	feature / login
 feature/login/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt	feature / login
 feature/login/src/main/kotlin/com/rabie/tv2/features/login/LoginAuthProviders191.kt	feature / login
+feature/login/src/main/kotlin/com/rabie/tv2/features/login/LoginNotifications191.kt	feature / login
+feature/login/src/main/kotlin/com/rabie/tv2/features/login/LoginOfflineEntryAccess191.kt	feature / login
 feature/login/src/main/kotlin/com/rabie/tv2/features/login/LoginUpdateResultFactory191.kt	feature / login
 feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt	feature / updates
 feature/guide/src/main/AndroidManifest.xml	feature resources/configuration
+feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerManager.kt	feature / guide
 feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191.kt	feature / guide
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueModePolicy191.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/cache/CatalogueCachePolicy191.kt	feature / catalogue
@@ -422,7 +417,11 @@ feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/PortalScr
 feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/StalkerPagingPolicy191.kt	feature / sources
 feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/stalker/Ultimate187Host.kt	feature / sources
 feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/xtream/XtreamCachePolicy191.kt	feature / sources
+feature/cast/src/main/java/com/rabie/tv2/castproxy/CastRelay143.java	feature / CastRelay143.java
+feature/cast/src/main/java/com/rabie/tv2/castproxy/TsWindow143.java	feature / TsWindow143.java
 feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/live/LiveCast142.kt	feature / cast
+feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/service/CastOptionsProvider.kt	feature / cast
+feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/service/CastProxyService143.kt	feature / cast
 feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/session/CastFeatureSession191.kt	feature / cast
 feature/cast/src/main/kotlin/com/rabie/tv2/features/cast/ui/CastSessionOwner191.kt	feature / cast
 feature/playback/src/main/java/com/rabie/tv2/features/playback/session/PlaybackFeatureSession191.kt	feature / playback
@@ -442,6 +441,7 @@ feature/dlna/src/main/java/com/rabie/tv2/features/dlna/discovery/DlnaDiscovery19
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/live/DlnaLiveStream191.kt	feature / dlna
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/live/DlnaProxyServer191.java	feature / dlna
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/live/DlnaRelay163.java	feature / dlna
+feature/dlna/src/main/java/com/rabie/tv2/features/dlna/live/DlnaServiceSessionOwner191.kt	feature / dlna
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/media/DlnaMediaHttp191.kt	feature / dlna
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/movie/MovieDlnaRuntime191.kt	feature / dlna
 feature/dlna/src/main/java/com/rabie/tv2/features/dlna/movie/MovieRelay172.java	feature / dlna

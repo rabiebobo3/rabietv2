@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Emit a source-level review queue for feature files still compiled by App.
+"""Emit explicit ownership decisions for every feature source retained by App.
 
-This is deliberately a triage aid, not an automated permission to move code:
-Android/DI/resource and host-scope relationships need human review before a
-feature implementation can be transferred to a Gradle feature owner.
+App binding contracts and Android/Activity/Resource/DI adapters remain in the
+host; platform-neutral policies, protocols and feature owners live in their
+feature/domain/data modules. Sources with no host signal remain unresolved.
 """
 from __future__ import annotations
 
@@ -48,10 +48,21 @@ def collect() -> list[dict[str, str]]:
             classification = "host-adapter-review"
         else:
             classification = "manual-feature-ownership-review"
+        if classification == "composition-contract-review":
+            decision = "retain-in-app-composition"
+            rationale = "App binding/scope contract; moving it would invert the host-to-feature dependency and relocate screen composition into a feature."
+        elif classification == "host-adapter-review":
+            decision = "retain-in-app-host-adapter"
+            rationale = "Android lifecycle, resources, Activity/Service, Firebase or App composition adapter; keep platform wiring in the host and feature policy in its module."
+        else:
+            decision = "manual-review-required"
+            rationale = "No explicit App-host boundary signal; do not claim an owner decision until callers and dependencies are reviewed."
         rows.append({
             "path": rel,
             "feature_package": path.relative_to(FEATURE_ROOT).parts[0],
             "classification": classification,
+            "ownership_decision": decision,
+            "decision_rationale": rationale,
             "evidence": "; ".join(reasons) if reasons else "no host signal detected; inspect implementation and callers",
             "lines": str(len(text.splitlines())),
         })
@@ -62,12 +73,12 @@ def main() -> None:
     rows = collect()
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     with OUTPUT.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=["path", "feature_package", "classification", "evidence", "lines"], lineterminator="\n")
+        writer = csv.DictWriter(stream, fieldnames=["path", "feature_package", "classification", "ownership_decision", "decision_rationale", "evidence", "lines"], lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     counts = Counter(row["classification"] for row in rows)
     print(f"APP_FEATURE_ADAPTER_TRIAGE_PASS files={len(rows)} classifications={dict(sorted(counts.items()))}")
-    print(f"Review queue: {OUTPUT.relative_to(ROOT)}")
+    print(f"Ownership decision matrix: {OUTPUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

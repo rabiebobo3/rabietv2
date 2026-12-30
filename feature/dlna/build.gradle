@@ -24,4 +24,5 @@ dependencies {
     api project(':core')
     api project(':domain')
     testImplementation libs.junit
+    testImplementation libs.robolectric
 }

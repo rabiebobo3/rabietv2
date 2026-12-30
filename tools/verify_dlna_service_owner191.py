@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 service = (ROOT / 'app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaCastService.kt').read_text()
-owner = (ROOT / 'app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaServiceSessionOwner191.kt').read_text()
+owner = (ROOT / 'feature/dlna/src/main/java/com/rabie/tv2/features/dlna/live/DlnaServiceSessionOwner191.kt').read_text()
 
 def ordered(source: str, tokens: list[str], label: str) -> None:
     positions = [source.find(token) for token in tokens]
