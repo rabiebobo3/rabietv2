@@ -6,10 +6,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "app/src/main/java/com/rabie/tv2/features/sources"
 BINDINGS = SOURCES / "binding"
 COMPOSITION = ROOT / "app/src/main/java/com/rabie/tv2/di/composition/main/MainScreenComposition191.kt"
-PORT = BINDINGS / "SourceCatalogueAccess191.kt"
+PORT = ROOT / "feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/binding/SourceCatalogueAccess191.kt"
 PLAYER = ROOT / "app/src/main/java/com/rabie/tv2/features/player"
 PLAYER_BINDINGS = PLAYER / "binding"
-PLAYER_PORT = PLAYER_BINDINGS / "PlaybackCatalogueAccess191.kt"
+PLAYER_PORT = ROOT / "app/src/main/java/com/rabie/tv2/features/player/binding/PlaybackCatalogueAccess191.kt"
 
 
 def require(ok: bool, message: str) -> None:

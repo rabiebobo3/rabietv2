@@ -1,7 +1,7 @@
 package com.rabie.tv2.features.sources.binding
 
 /** Source-facing mutable screen values, adapted by App composition from Catalogue presentation state. */
-internal interface SourceCatalogueAccess191 {
+interface SourceCatalogueAccess191 {
     var mode: String
     var parentId: String
     var debugLog: StringBuilder
