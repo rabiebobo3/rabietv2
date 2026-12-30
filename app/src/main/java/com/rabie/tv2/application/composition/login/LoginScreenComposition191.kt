@@ -11,10 +11,10 @@ import com.google.firebase.database.DatabaseReference
 
 /** Composition owns the Login-to-Downloads entry adapter; Login itself depends on its own port. */
 object LoginScreenComposition191 {
-    fun offlineEntryAccess(context: Context): LoginOfflineEntryAccess191 =
+    internal fun offlineEntryAccess(context: Context): LoginOfflineEntryAccess191 =
         LoginOfflineEntryAccess191 { entry -> OfflineDownloads148.installEntry(context, entry) }
 
-    fun updateResultFactory191(): LoginUpdateResultFactory191 = LoginUpdateResultFactory191 { host, database ->
+    internal fun updateResultFactory191(): LoginUpdateResultFactory191 = LoginUpdateResultFactory191 { host, database ->
         val binding = LoginUpdateBinding191(host, LoginUpdateState191(), database)
         val deliver: (Int) -> Unit = { requestCode -> binding.result191(requestCode) }
         deliver

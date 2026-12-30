@@ -10,11 +10,19 @@ private object Ultimate187Workers {
     val executor = Executors.newFixedThreadPool(2) { job -> Thread(job, "portal187").apply { isDaemon = true } }
 }
 
+/** App-composition adapter supplies the concrete Data resolver; the feature owns the session
+ * and playback lifecycle while remaining independent of Data implementations. */
+fun interface PortalMediaResolverFactory191 {
+    fun create(sessions: PortalSessionStore, recovery: PortalRecoveryGate, worker: java.util.concurrent.Executor): PortalMediaResolver
+}
+
 /** Port-driven playback session and destination-neutral prepared media owner.
  * MAC catalogue retrieval is the148 Volley path, not this playback runtime. */
-class Ultimate187Host(private val port: PortalScreenPort191) {
+class Ultimate187Host(
+    private val port: PortalScreenPort191,
+    resolverFactory: PortalMediaResolverFactory191
+) {
     internal val sessions = PortalSessionStore()
-    private val http = JvmPortalHttp(Ultimate187Workers.executor)
     private var token = ""
     private var generation = Int.MIN_VALUE
     private val recovery: PortalRecoveryGate = PortalRecoveryGate(sessions, ::renewSession) { }
@@ -27,7 +35,7 @@ class Ultimate187Host(private val port: PortalScreenPort191) {
     private var dlnaControl = ""
     private val knownUrls = LinkedHashSet<String>()
     private val playback = PortalPlaybackRuntime(sessions,
-        UltimateMediaResolver(http, { sessions.current() }, System::currentTimeMillis, { 120000L }, recovery::recover),
+        resolverFactory.create(sessions, recovery, Ultimate187Workers.executor),
         PlaybackDestination.values().associateWith { destination -> PlaybackSink { media -> dispatch(destination, media) } },
         System::currentTimeMillis)
 

@@ -13,8 +13,8 @@ data class PortalOptions(
     val playerUserAgent: String = "Ultimate IPTV"
 )
 
-class SessionContext internal constructor(val options: PortalOptions, val lease: SessionLease, private val token: String) {
-    internal fun tokenParameter(): String = URLEncoder.encode(token, "UTF-8")
+class SessionContext(val options: PortalOptions, val lease: SessionLease, private val token: String) {
+    fun tokenParameter(): String = URLEncoder.encode(token, "UTF-8")
     fun apiHeaders(): Map<String, String> = headers(true)
     fun mediaHeaders(): Map<String, String> = headers(false)
     private fun headers(api: Boolean): Map<String, String> {

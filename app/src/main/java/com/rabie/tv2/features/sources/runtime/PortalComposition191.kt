@@ -40,5 +40,13 @@ internal fun MainPortalComposition191Scope191.createUltimate187Host191(): Ultima
                 else screen.dlnaMovie174(control, media.url, title, prepared187 = true)
             }
         }
+    }, PortalMediaResolverFactory191 { sessions, recovery, worker ->
+        UltimateMediaResolver(
+            JvmPortalHttp(worker),
+            { sessions.current() },
+            System::currentTimeMillis,
+            { 120000L },
+            recovery::recover
+        )
     })
 }

@@ -60,3 +60,11 @@ Measured by exact `import com.rabie.tv2.features.main.` lines outside `features/
 ## Continuation 106 Update
 - Removed **654** definitely unused explicit (non-wildcard) imports across **57** files in `app/src/main/java/com/rabie/tv2` (zero verifier failures; all `93/93` guards PASS).
 - Remaining 207 `features/* -> features.main` imports are wildcard/extension imports and require a real Kotlin compiler to dismantle safely.
+
+
+## Continuation 107 — 2026-12-20 local toolchain / verification update
+
+- Installed and verified local Gradle 8.5, JDK 17.0.20.1, Android SDK Platform 34, and Build Tools 34 under `$HOME/.cache/rabie-toolchain`; the Gradle 8.5 distribution checksum and ZIP integrity pass.
+- The first online `:app:assembleDebug` attempt stops at plugin resolution: `com.android.application:8.2.2` is unavailable from the configured Google Maven, Maven Central, and Gradle Plugin Portal repositories in this execution environment. No APK exists from the current source tree. Gradle/JUnit/Robolectric/Lint/R8 and device validations remain outstanding.
+- Source-only checks rerun successfully: 675 production/resource files with no unknown owners; 204 architecture contracts; 1,971 project-local type imports across 529 files; 24 Gradle modules, 49 declared project edges, no cycles/forbidden production edges; player/source isolation checks pass. The integrated static suite reports 140 guard scripts passing.
+- The ownership inventory still reports 175 feature App adapters (with 42 Main host/composition files); this does not meet the requested App-as-composition-only endpoint. Architecture refactoring is explicitly not complete.

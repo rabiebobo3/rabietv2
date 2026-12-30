@@ -11,7 +11,6 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
-private typealias Next = Runnable;
 import com.rabie.tv2.application.*
 import com.rabie.tv2.core.common.memory.*
 import com.rabie.tv2.core.common.ui.PremiumDialogBuilder152
@@ -21,6 +20,9 @@ import com.rabie.tv2.core.settings.updates.UpdateArchive
 import com.rabie.tv2.core.settings.updates.UpdateInput
 import com.rabie.tv2.core.settings.updates.UpdatePackageVerifier
 import com.rabie.tv2.domain.updates.UpdatePolicy191
+import com.rabie.tv2.features.updates.LoginContinuation191
+
+private typealias Next = LoginContinuation191
 // Update feature extracted without changing the original flow.
 internal fun LoginUpdateBinding191.checkForUpdate(next: Next) {
 try {

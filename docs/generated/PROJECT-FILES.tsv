@@ -510,9 +510,6 @@ data/src/main/java/com/rabie/tv2/portal/PortalCatalogueContract.kt	data / shared
 data/src/main/java/com/rabie/tv2/portal/PortalCatalogueCoordinator.kt	data / shared
 data/src/main/java/com/rabie/tv2/portal/PortalHttp.kt	data / shared
 data/src/main/java/com/rabie/tv2/portal/PortalNetworkRuntime.kt	data / shared
-data/src/main/java/com/rabie/tv2/portal/PortalPlaybackRuntime.kt	data / shared
-data/src/main/java/com/rabie/tv2/portal/PortalRecoveryGate.kt	data / shared
-data/src/main/java/com/rabie/tv2/portal/PortalSession.kt	data / shared
 data/src/main/java/com/rabie/tv2/portal/UltimateMediaResolver.kt	data / shared
 domain/src/main/java/com/rabie/tv2/domain/cast/CastSwitchPolicy191.java	domain / cast
 domain/src/main/java/com/rabie/tv2/domain/cast/LiveCastSourcePolicy191.java	domain / cast
@@ -674,3 +671,6 @@ domain/src/main/kotlin/com/rabie/tv2/domain/updates/UpdatePolicy191.kt	domain / 
 domain/src/main/kotlin/com/rabie/tv2/domain/workflow/Continuation191.kt	domain / workflow
 domain/src/main/kotlin/com/rabie/tv2/portal/MediaRequestPolicy.kt	domain / shared
 domain/src/main/kotlin/com/rabie/tv2/portal/PlaybackContract.kt	domain / shared
+domain/src/main/kotlin/com/rabie/tv2/portal/PortalPlaybackRuntime.kt	domain / shared
+domain/src/main/kotlin/com/rabie/tv2/portal/PortalRecoveryGate.kt	domain / shared
+domain/src/main/kotlin/com/rabie/tv2/portal/PortalSession.kt	domain / shared
