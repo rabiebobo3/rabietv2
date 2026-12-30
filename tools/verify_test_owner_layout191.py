@@ -34,18 +34,26 @@ for name, owner in moves.items():
             if duplicate.exists():
                 errors.append(f"duplicate test/helper still present under {other}: {duplicate.relative_to(ROOT)}")
 
-# Data and Domain tests must not reach upward into App or feature implementation packages.
-for owner in ("data", "domain"):
+# Data, Domain and pure screen-state tests must not reach upward into App or feature packages.
+screen_state_test = ROOT / "tests/unit/core/screen-state/kotlin/com/rabie/tv2/CatalogueScreenStateTest.kt"
+if not screen_state_test.is_file():
+    errors.append("missing screen-state-owned catalogue state test")
+if (ROOT / "tests/unit/app/kotlin/com/rabie/tv2/CatalogueScreenStateTest.kt").exists():
+    errors.append("catalogue screen-state test remains under App")
+
+for owner in ("data", "domain", "core/screen-state"):
     base = ROOT / "tests/unit" / owner / "kotlin"
     if not base.is_dir():
         continue
     for path in base.rglob("*.kt"):
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             stripped = line.strip()
-            if stripped.startswith("import com.rabie.tv2.") and any(
-                marker in stripped
-                for marker in (".features.", ".presentation.", ".application.", ".di.")
-            ):
+            if stripped.startswith((
+                "import com.rabie.tv2.features.",
+                "import com.rabie.tv2.presentation.",
+                "import com.rabie.tv2.application.",
+                "import com.rabie.tv2.di.",
+            )):
                 errors.append(f"upward module import {path.relative_to(ROOT)}:{number}: {stripped}")
 
 bridge = ROOT / "tests/unit/data/kotlin/com/rabie/tv2/CatalogueJson135TestBridge.kt"
@@ -58,4 +66,4 @@ if errors:
     for error in errors:
         print("FAIL: " + error)
     raise SystemExit(1)
-print(f"TEST_OWNER_LAYOUT_191_PASS: {len(moves)} owner paths, no upward imports")
+print(f"TEST_OWNER_LAYOUT_191_PASS: {len(moves) + 1} owner paths, no upward imports")

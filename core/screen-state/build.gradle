@@ -8,5 +8,12 @@ tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
     kotlinOptions.jvmTarget = '17'
 }
 
+sourceSets {
+    test.java.srcDirs = ['../../tests/unit/core/screen-state/java']
+}
+kotlin.sourceSets.test.kotlin.srcDirs = ['../../tests/unit/core/screen-state/kotlin']
+
+dependencies { testImplementation libs.junit }
+
 // Pure per-screen presentation state shared by app features and the catalogue session owner.
 // This module intentionally has no Android, domain, or feature dependencies.
