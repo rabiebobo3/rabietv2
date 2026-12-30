@@ -1,0 +1,12 @@
+{
+  "project": "RabieTV2",
+  "versionCode": 191,
+  "source_archive": "RabieTV2-191-R34-Xtream-Stalker-Separated-SOURCE.zip",
+  "repackaged_source_files": 147,
+  "moved_top_level_type_names": 88,
+  "source_files_compared": 581,
+  "missing_original_source_files": 0,
+  "non_import_body_differences_after_fqcn_normalization": 0,
+  "body_difference_files": [],
+  "build_or_gradle_tests_run": false
+}

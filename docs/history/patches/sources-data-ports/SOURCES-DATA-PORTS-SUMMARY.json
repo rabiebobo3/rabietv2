@@ -1,0 +1,13 @@
+{
+  "input_sha256": "34cad449cadd173c11c49f77e6d0e60c6589a42a233e917aaf278b83c8795a4d",
+  "application_id": "com.rabie.tv2",
+  "version_code": 191,
+  "build_performed": false,
+  "apk_created": false,
+  "lint_or_r8_run": false,
+  "device_tests_run": false,
+  "feature_sources_direct_data_references_before": 36,
+  "feature_sources_direct_data_references_after": 0,
+  "static_guard_scripts_passed": 15,
+  "original_archive_preserved": true
+}

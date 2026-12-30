@@ -1,0 +1,29 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.rabie.tv2.feature.favorites'
+    compileSdk 34
+    defaultConfig { minSdk 23 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+    sourceSets {
+        main.java.srcDirs = ['src/main/java']
+        test.java.srcDirs = ['../../tests/unit/features/favorites/java', '../../tests/unit/features/favorites/kotlin']
+    }
+    testOptions { unitTests.returnDefaultValues = true }
+    lint { abortOnError true; htmlReport true; xmlReport true; textReport true }
+}
+
+dependencies {
+    implementation project(':core')
+    api project(':domain')
+    testImplementation project(':data')
+    testImplementation libs.gson
+    testImplementation libs.junit
+}

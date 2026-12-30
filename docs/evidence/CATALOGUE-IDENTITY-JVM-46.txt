@@ -1,0 +1,6 @@
+Targeted Kotlin compilation:
+PASS — ChannelRecord.kt + CatalogueNameCleaning191.kt
+
+Executable JVM regression harness:
+PASS — two distinct ChannelRecord instances with equal/hashCode implementations were both normalized.
+PASS — a repeated reference to the same ChannelRecord instance was normalized once.

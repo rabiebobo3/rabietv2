@@ -1,0 +1,98 @@
+# RabieTV2 (191) — Architecture Organization Status (Continuation 105)
+
+## Verified Repository Counts
+- `app/src/main/java`: **288** Kotlin/Java production source files
+- `data/src/main`: **52** Kotlin/Java data adapter source files
+- `domain/src/main`: **132** pure-JVM domain source files
+- `tests/unit/domain`: **122** domain unit/concurrency test files
+- `tests/unit/app`: **119** app/adapter test files
+- `tools/verify_*.py`: **93** static architecture guard scripts (all passing)
+- `tools/audit_project.py`: **611** production files/resources assigned, 0 unknown owners
+
+## Domain Module Breakdown (`domain/src/main`)
+| Package | Files |
+|---|---|
+| `domain.sources` | 53 |
+| `domain.catalogue` | 19 |
+| `domain.playback` | 17 |
+| `domain.dlna` | 9 |
+| `domain.screen` | 7 |
+| `domain.offline` | 5 |
+| `domain.search` | 4 |
+| `domain.cast` | 3 |
+| `domain.model` | 3 |
+| `domain.account` | 2 |
+| `domain.guide` | 2 |
+| `domain.library` | 2 |
+| `domain.collections` | 1 |
+| `domain.compat` | 1 |
+| `domain.home` | 1 |
+| `domain.settings` | 1 |
+| `domain.storage` | 1 |
+| `domain.updates` | 1 |
+
+## Remaining Cross-Feature Coupling (`features/*` → `features.main`)
+Measured by exact `import com.rabie.tv2.features.main.` lines outside `features/main`:
+| Feature | Imports into `features.main` |
+|---|---|
+| `sources` | 81 |
+| `playback` | 60 |
+| `catalogue` | 30 |
+| `home` | 11 |
+| `cast` | 9 |
+| `dlna` | 7 |
+| `offline` | 5 |
+| `login` | 2 |
+| `guide` | 1 |
+| `updates` | 1 |
+
+## Highlights Completed Through Continuation 105
+- Pure-JVM domain policies extracted and tested across `sources` (Stalker/Xtream/M3U/Failover), `dlna` (endpoint, SOAP, control, movie XML/MIME, media redirects, SSDP discovery, relay headers, HLS playlist, send candidates), `cast` (source, switch, handoff, URL planner), `offline` (preflight, playback format, library status formatter), `library` (home picks), `updates` (metadata/Base64/version gate), and `guide` (match row formatting).
+- `MainStalkerCatalogue.kt` missing `import android.net.Uri` fixed (c84).
+- `MainUtils.kt` cleaned of dead Android/Media3/Volley/Cast/MainActivity imports (c105).
+- App identity preserved (`com.rabie.tv2`, `versionCode 191`, `versionName 10.9-mac148-complete-191`).
+
+## Honest Limits & Remaining Work
+- **Not executed in this VM**: Gradle compilation, `kotlinc`/`javac`, JUnit execution, Robolectric, Android Lint, R8/Release shrinking, APK signing/installation, and real-device Cast/DLNA/TV-remote validation (no Android SDK, Kotlin compiler, Gradle distribution, or outbound network available here).
+- **Still open architecturally**: Eliminating the remaining 207 cross-feature imports into `features.main` (especially `sources`: 81, `playback`: 60, `catalogue`: 30), moving remaining mutable screen state out of `MainActivity` / binding scopes, and end-to-end runtime verification on a real Android build environment.
+
+
+## Continuation 106 Update
+- Removed **654** definitely unused explicit (non-wildcard) imports across **57** files in `app/src/main/java/com/rabie/tv2` (zero verifier failures; all `93/93` guards PASS).
+- Remaining 207 `features/* -> features.main` imports are wildcard/extension imports and require a real Kotlin compiler to dismantle safely.
+
+
+## Continuation 107 — 2026-12-20 local toolchain / verification update
+
+- Installed and verified local Gradle 8.5, JDK 17.0.20.1, Android SDK Platform 34, and Build Tools 34 under `$HOME/.cache/rabie-toolchain`; the Gradle 8.5 distribution checksum and ZIP integrity pass.
+- The first online `:app:assembleDebug` attempt stops at plugin resolution: `com.android.application:8.2.2` is unavailable from the configured Google Maven, Maven Central, and Gradle Plugin Portal repositories in this execution environment. No APK exists from the current source tree. Gradle/JUnit/Robolectric/Lint/R8 and device validations remain outstanding.
+- Source-only checks rerun successfully: 675 production/resource files with no unknown owners; 204 architecture contracts; 1,971 project-local type imports across 529 files; 24 Gradle modules, 51 declared project edges, no cycles/forbidden production edges; player/source isolation checks pass. The integrated static suite reports 140 guard scripts passing.
+- The latest ownership inventory reports 166 feature App adapters (with 42 Main host/composition files) after Login contracts moved into `:feature:login`, `PrayerManager` moved into `:feature:guide`, DLNA resource/HTTP relay ownership and tests moved into `:feature:dlna`, and Home's Firebase account-read gateway moved into `:feature:home`; this does not meet the requested App-as-composition-only endpoint. Architecture refactoring is explicitly not complete.
+
+## Continuation 108 — Sources request-resource ownership
+
+- Moved `SourceRequests191.kt` into `:feature:sources` while keeping Android/Volley resource behavior and the screen-scoped owner intact; App composition now exposes the existing narrow sibling-feature capability through `SourceRequestAccessAdapter191`.
+- Updated all static guards and both source-ownership test readers to resolve the new feature module path. The Sources README now records the ownership and adapter boundary.
+- Static validation: integrated R5 suite **140/140** tools passed; project ownership audit **681** production files/resources assigned with no unknown owners; R5 graph **531** files, **600** symbols, **145** edges, no ambiguous symbols; Gradle module graph **23** modules, **51** edges, no cycles/forbidden production edges; architecture contracts **206** checks; Sources session **8/8**, Main source runtime access **5/5**, Stalker attempt owner **12/12**, request coordinator **8/8**, source cancellation boundary **10/10**, protocol completion **16/16**, protocol lease/cancellation checks passed.
+- Android validation remains unavailable in this execution: `./gradlew :app:compileDebugKotlin :feature:sources:testDebugUnitTest` exited before Gradle startup because neither `JAVA_HOME` nor a `java` executable is available. No Android compile or JUnit test result is claimed.
+- The repository-wide ownership refactor remains incomplete; this increment only closes the outstanding Sources request-owner path and its dependent checks.
+
+## Continuation 109 — Sources session owner moved to feature module
+
+- نقلت `SourceFeatureSession191` واختبارها من App إلى `:feature:sources`. أصبحت الميزة تملك إنشاء جلسة الشاشة التي تجمع Requests وServerScreenResources وحالات Stalker/Xtream/verification/runtime؛ App composition ما زال يحقن مجس Data وcallback تبديل المصدر ويغلق الجلسة ضمن دورة Main.
+- عُدلت مسارات حواجز Gradle/Python واختبارات App التي تقرأ المصدر، ونُقل اختبار الملكية إلى مصادر الاختبارات التابعة للميزة.
+- نتائج آخر التحقق الساكن بعد النقل: **140/140** أداة متكاملة، **206** عقد معمارية، **681** ملف إنتاج/مورد بلا مالك مجهول، رسم **531 ملفاً / 600 رمز / 145 حافة / 0 التباس**، ورسم وحدات **23 / 51 / 0 دورة / 0 حافة محظورة**. الحراس المركزة: session **8/8**، failover probe **9/9**، Main sessions **6/6**.
+- لا يوجد JDK أو `java` في بيئة التنفيذ؛ لم يُشغّل تجميع Android أو JUnit. كذلك لا تزال مراجعة App الأوسع واختبارات Release/R8 والجهاز مطلوبة؛ لا يُعلن اكتمال إعادة الهيكلة الكاملة.
+
+## Continuation 110 — Feature-owned request capabilities and strict graph exit
+
+- نُقل `CatalogueSourceRuntimeAccess191` إلى Sources لأنه يصف الموارد التي يملكها Sources؛ يستهلكه Catalogue عبر App composition دون اعتماد Gradle بين وحدتي الميزتين. ونُقل `PlaybackSourceRuntimeAccess191` إلى `:feature:playback` مع اعتماد Volley API اللازم لواجهة RequestQueue.
+- قُيّدت حواف graph المسموحة إلى capability الاسمي الدقيق لكل من Catalogue وPlayer، وصُحح exit code لأداة R5 حتى يفشل runner عند ظهور edge ممنوع بدلاً من نجاح صامت.
+- جُددت خريطة الهيكلة: App **203** ملف/ **145** host adapters؛ Sources **22** تنفيذًا و**6** اختبارات؛ Playback feature **2** تنفيذ. التحقق: integrated **140/140**، contracts **206**، import audit **1,983/535**، source graph **531/600/147/0 ambiguous**، Gradle **23/51/0 cycles/0 forbidden**.
+- لم يحدث Android compile أو JUnit run لغياب Java/JDK. بقي التحقق النهائي على Gradle/Android وRelease/R8 والأجهزة، ولا يزال App يحتفظ بواجهات المضيف والتركيب اللازمة.
+
+## Continuation 111 — Debug APK build attempt
+
+- أُحضرت Java 17 runtime من PyPI إلى cache وتحقق `java -version`؛ لكنها ليست JDK كاملاً إذ لا يوجد `javac`. لم يُعثر على Android SDK أو `android.jar`.
+- شُغّل `JAVA_HOME=<runtime> ./gradlew :app:assembleDebug`؛ فشل Wrapper عند تنزيل `gradle-8.5-bin.zip` من `services.gradle.org` بـ`SSLHandshakeException` قبل بدء Gradle أو أي compilation. لم يُنتج APK. تشغيل Actions الذي كان queued لم يكن نتيجة بناء لهذه التعديلات المحلية.
+- لا تزال نتائج 140 guard ساكنة فقط؛ لا JUnit أو Debug/Release build مثبت.

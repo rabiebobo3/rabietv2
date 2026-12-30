@@ -1,0 +1,25 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.rabie.tv2.core.lifecycle'
+    compileSdk 34
+    defaultConfig { minSdk 23 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+    sourceSets.test.java.srcDirs = ['../../tests/unit/core/lifecycle/java', '../../tests/unit/core/lifecycle/kotlin']
+    testOptions { unitTests.returnDefaultValues = true }
+}
+
+dependencies {
+    api libs.androidx.activity
+    api libs.androidx.lifecycle.runtime
+    api libs.androidx.annotation
+    api libs.gms.tasks
+    testImplementation libs.junit
+}
