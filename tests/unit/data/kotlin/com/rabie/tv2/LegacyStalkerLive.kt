@@ -2,7 +2,6 @@ package com.rabie.tv2
 
 import com.google.gson.JsonElement;
 import com.rabie.tv2.domain.model.ChannelRecord;
-import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.data.sources.stalker.StalkerResponseDecoder
 
 /** Frozen legacy body with explicit dependency seams; test-only. */

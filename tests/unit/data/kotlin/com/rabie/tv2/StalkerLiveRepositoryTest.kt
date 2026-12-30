@@ -5,15 +5,10 @@ import com.rabie.tv2.data.sources.stalker.StalkerLiveRepository;
 import com.rabie.tv2.domain.sources.TextRequestTransport;
 import org.junit.Assert.*;
 import org.junit.Test;
-import com.rabie.tv2.features.login.*
-import com.rabie.tv2.features.main.runtime.*
-import com.rabie.tv2.features.main.ui.*
-import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.data.sources.*
 import com.rabie.tv2.data.sources.CatalogueReplySource
 import com.rabie.tv2.data.sources.stalker.StalkerResponseDecoder
 import com.rabie.tv2.domain.model.ChannelRecord
-import com.rabie.tv2.features.sources.m3u.*
 import com.rabie.tv2.data.sources.stalker.*
 import com.rabie.tv2.data.repositories.*
 class StalkerLiveRepositoryTest {

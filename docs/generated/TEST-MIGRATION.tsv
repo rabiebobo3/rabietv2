@@ -251,3 +251,7 @@ tests/unit/app/kotlin/com/rabie/tv2/XtreamCatalogueParserTest.kt	tests/unit/data
 tests/unit/app/kotlin/com/rabie/tv2/LegacyXtreamParser.kt	tests/unit/data/kotlin/com/rabie/tv2/LegacyXtreamParser.kt	5872	41c8e9de6457856deed405f5e87c8048781555735cf4ba82428a88704590ecf2
 tests/unit/app/kotlin/com/rabie/tv2/XtreamCatalogueContent191Test.kt	tests/unit/data/kotlin/com/rabie/tv2/XtreamCatalogueContent191Test.kt	7584	516709aaf39881ac20f0e1bbc5af0823b6a8acf0b033ecdc809ca5906b94cabd
 tests/unit/app/kotlin/com/rabie/tv2/StalkerPageValidityTest.kt	tests/unit/data/kotlin/com/rabie/tv2/StalkerPageValidityTest.kt	4414	a4353ba563006304c614d561f31af4d13d4c6f39be511a7b3a0eece026f24927
+tests/unit/app/kotlin/com/rabie/tv2/StalkerLiveRepositoryTest.kt	tests/unit/data/kotlin/com/rabie/tv2/StalkerLiveRepositoryTest.kt	11416	1caddf2cd75792265295adc1d176e2036de394207ba7e2c2e7949a8cda595fd7
+tests/unit/app/kotlin/com/rabie/tv2/LegacyStalkerLive.kt	tests/unit/data/kotlin/com/rabie/tv2/LegacyStalkerLive.kt	1511	31ef1c618d73a629b93c203d940916f0e3221f6ede4b576e0a24c6d946bfdb18
+tests/unit/app/kotlin/com/rabie/tv2/StalkerExtractionTest.kt	tests/unit/data/kotlin/com/rabie/tv2/StalkerExtractionTest.kt	8873	a0a2fa82b0c36e34bec9f1b67d9785fb2ece9a03862df3ef369e703b91ab739f
+tests/unit/app/kotlin/com/rabie/tv2/LegacyStalkerDecoder.kt	tests/unit/data/kotlin/com/rabie/tv2/LegacyStalkerDecoder.kt	6973	8df08b030fe168363b96b6eb7e552afe65d582c5f2fefdef27fdda6154a4c30b

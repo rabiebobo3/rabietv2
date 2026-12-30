@@ -7,15 +7,10 @@ import com.rabie.tv2.domain.sources.StalkerSeasonIdentity;
 import org.json.JSONObject;
 import org.junit.Assert.*;
 import org.junit.Test;
-import com.rabie.tv2.core.common.ui.*
-import com.rabie.tv2.features.login.*
-import com.rabie.tv2.features.main.ui.*
-import com.rabie.tv2.features.sources.stalker.*
 import com.rabie.tv2.data.sources.*
 import com.rabie.tv2.data.sources.CatalogueReplySource
 import com.rabie.tv2.domain.model.ChannelRecord
 import com.rabie.tv2.domain.sources.*
-import com.rabie.tv2.features.main.navigation.*
 import com.rabie.tv2.data.sources.stalker.*
 import com.rabie.tv2.data.repositories.*
 
