@@ -293,9 +293,11 @@ check("LoginOfflineEntryAccess191" in login_presentation and
       not (ROOT / "app/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt").exists() and
       "implementation project(':domain')" in read("feature/login/build.gradle") and
       "implementation project(':core')" in read("feature/login/build.gradle") and
+      "implementation project(':core:lifecycle')" in read("feature/login/build.gradle") and
+      "implementation libs.firebase.messaging" in read("feature/login/build.gradle") and
       "authState191.configure(prefs, LoginAuthProviders191.database(), ::firebaseString191)" in login_presentation and
       "authState191.database()" in login_presentation,
-      "Login auth orchestration is feature-owned; App composes its Firebase normalization, Home, Downloads and Updates ports")
+      "Login auth orchestration/providers are feature-owned; App composes Firebase normalization, Home, Downloads and Updates ports")
 main_settings_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainSettingsDialogEvents191Scope191.kt")
 main_dialogs_scope = read("app/src/main/java/com/rabie/tv2/features/main/binding/MainDialogsScope191.kt")
 main_adapter_ui = read("app/src/main/java/com/rabie/tv2/features/main/ui/MainAdapterEvents191.kt")

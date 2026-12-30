@@ -40,11 +40,9 @@ app/src/main/java/com/rabie/tv2/features/home/HomePrayer191.kt,home,host-adapter
 app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt,home,host-adapter-review,Android/AndroidX API reference; Android resource reference; Activity/screen lifecycle reference; screen/UI/composition path,185
 app/src/main/java/com/rabie/tv2/features/home/HomeRows191.kt,home,host-adapter-review,Android/AndroidX API reference; screen/UI/composition path,102
 app/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt,login,host-adapter-review,Android/AndroidX API reference; Activity/screen lifecycle reference; screen/UI/composition path,23
-app/src/main/java/com/rabie/tv2/features/login/LoginAuthProviders191.kt,login,host-adapter-review,Firebase integration reference; screen/UI/composition path,16
 app/src/main/java/com/rabie/tv2/features/login/LoginNotifications191.kt,login,host-adapter-review,Android/AndroidX API reference; screen/UI/composition path,14
 app/src/main/java/com/rabie/tv2/features/login/LoginOfflineEntryAccess191.kt,login,host-adapter-review,Android/AndroidX API reference; screen/UI/composition path,8
 app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt,login,host-adapter-review,Android/AndroidX API reference; Firebase integration reference; Android resource reference; Activity/screen lifecycle reference; screen/UI/composition path,167
-app/src/main/java/com/rabie/tv2/features/login/LoginUpdateResultFactory191.kt,login,host-adapter-review,Firebase integration reference; screen/UI/composition path,12
 app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt,main,host-adapter-review,Android/AndroidX API reference; Activity/screen lifecycle reference; App data/DI integration reference; screen/UI/composition path,44
 app/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterComposition191Scope191.kt,main,composition-contract-review,Android/AndroidX API reference; host composition/binding contract; Activity/screen lifecycle reference; screen/UI/composition path,32
 app/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterEvents191Scope191.kt,main,composition-contract-review,Android/AndroidX API reference; host composition/binding contract; Activity/screen lifecycle reference; screen/UI/composition path,127

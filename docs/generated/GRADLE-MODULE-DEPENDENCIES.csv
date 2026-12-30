@@ -39,6 +39,7 @@ source_module,target_module,configuration
 :feature:home,:domain,implementation
 :feature:live,:domain,implementation
 :feature:login,:core,implementation
+:feature:login,:core:lifecycle,implementation
 :feature:login,:domain,implementation
 :feature:movies,:domain,implementation
 :feature:playback,:domain,api

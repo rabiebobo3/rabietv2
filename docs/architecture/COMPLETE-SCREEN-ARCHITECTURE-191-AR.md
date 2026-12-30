@@ -59,7 +59,7 @@
 | `HomePreferences191` | مالك مفاتيح `home_ui`/`fb_session` والملفات | 29 |
 
 - لا يصل UI الخاص بالرئيسية مباشرةً إلى `FirebaseDatabase` أو يفتح `getSharedPreferences`؛ Gateway القراءة المخصص للحساب أصبح مملوكًا لـ`:feature:home` ولا يستقبل Activity أو Views.
-- الدخول: `LoginPresentation191` للربط في App؛ `LoginAuthController191` و`LoginPreferences191` في `:feature:login`، و`LoginAuthProviders191` في App هو المالك الوحيد لفتح Firebase/الإشعارات، مع `LoginNotifications191` للإشعارات.
+- الدخول: `LoginPresentation191` للربط في App؛ `LoginAuthController191` و`LoginPreferences191` و`LoginAuthProviders191` و`LoginUpdateResultFactory191` مملوكة لـ`:feature:login`. `LoginNotifications191` يبقى في App لأنه يقرر طلب إذن Android من الشاشة الظاهرة.
 - التحديثات: `LoginUpdateState191.pendingNext` أصبح `LoginContinuation191?` صريحًا بدل `Any?`، و`LoginActivity.Next` حُذف.
 - بوابة `verifyFeatureOwnership`: سقف أسطر لكل شاشة (220 لملف التركيب، 320 للتحديثات)، ومنع Firebase/التفضيلات المباشرة من واجهات App خارج المالكين، ومنع `Any?` في التتابع، والتحقق من وجود موائم الحساب داخل وحدة Home.
 

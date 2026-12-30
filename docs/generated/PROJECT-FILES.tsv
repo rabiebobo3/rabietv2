@@ -82,11 +82,9 @@ app/src/main/java/com/rabie/tv2/features/home/HomePrayer191.kt	app / host-compos
 app/src/main/java/com/rabie/tv2/features/home/HomePresentation191.kt	app / host-composition / home
 app/src/main/java/com/rabie/tv2/features/home/HomeRows191.kt	app / host-composition / home
 app/src/main/java/com/rabie/tv2/features/login/LoginActivity.kt	app / host-composition / login
-app/src/main/java/com/rabie/tv2/features/login/LoginAuthProviders191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/login/LoginNotifications191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/login/LoginOfflineEntryAccess191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt	app / host-composition / login
-app/src/main/java/com/rabie/tv2/features/login/LoginUpdateResultFactory191.kt	app / host-composition / login
 app/src/main/java/com/rabie/tv2/features/main/MainActivity.kt	app / host-composition / main
 app/src/main/java/com/rabie/tv2/features/main/README.md	app resources/configuration
 app/src/main/java/com/rabie/tv2/features/main/binding/MainAdapterComposition191Scope191.kt	app / host-composition / main
@@ -400,6 +398,8 @@ feature/login/src/main/AndroidManifest.xml	feature resources/configuration
 feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt	feature / login
 feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthUi191.kt	feature / login
 feature/login/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt	feature / login
+feature/login/src/main/kotlin/com/rabie/tv2/features/login/LoginAuthProviders191.kt	feature / login
+feature/login/src/main/kotlin/com/rabie/tv2/features/login/LoginUpdateResultFactory191.kt	feature / login
 feature/updates/src/main/kotlin/com/rabie/tv2/features/updates/UpdateFeatureState191.kt	feature / updates
 feature/guide/src/main/AndroidManifest.xml	feature resources/configuration
 feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191.kt	feature / guide
