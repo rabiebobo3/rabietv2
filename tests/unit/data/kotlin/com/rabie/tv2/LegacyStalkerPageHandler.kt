@@ -1,10 +1,6 @@
 package com.rabie.tv2
 
-import com.rabie.tv2.domain.model.ChannelRecord as Ch;
-import com.rabie.tv2.features.main.runtime.*
-import com.rabie.tv2.features.main.ui.*
-import com.rabie.tv2.features.sources.stalker.*
-import com.rabie.tv2.features.main.ui.MainUi.*
+import com.rabie.tv2.domain.model.ChannelRecord as Ch
 
 /** Frozen original response handlers with test-only UI/state seams. */
 class LegacyStalkerPageHandler {
