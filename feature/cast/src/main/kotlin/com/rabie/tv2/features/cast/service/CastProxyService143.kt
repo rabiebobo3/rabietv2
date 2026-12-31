@@ -52,6 +52,7 @@ class CastProxyService143 : Service() {
     private var wake: PowerManager.WakeLock? = null
     private var wifi: WifiManager.WifiLock? = null
     private var diagnosticLive144 = false
+    private var notificationOpenIntent: PendingIntent? = null
     private var mediaClient144: com.google.android.gms.cast.framework.media.RemoteMediaClient? = null
     private val mediaCallback144 = object : com.google.android.gms.cast.framework.media.RemoteMediaClient.Callback() {
         override fun onMediaError(error: com.google.android.gms.cast.MediaError) {
@@ -61,7 +62,7 @@ class CastProxyService143 : Service() {
             val text = "Cast: " + code + " — " + reason
             val detail = text + " | مقاطع=" + (relay?.bufferedSegments() ?: 0) + " | إعادة اتصال=" + (relay?.reconnects() ?: 0)
             getSharedPreferences("cast_proxy_diagnostics", MODE_PRIVATE).edit().putString("last_error", detail).apply()
-            (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).notify(6150, notification(detail))
+            (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).notify(6150, notification(detail, notificationOpenIntent))
             android.widget.Toast.makeText(applicationContext, text, android.widget.Toast.LENGTH_LONG).show()
         }
     }
@@ -97,7 +98,8 @@ class CastProxyService143 : Service() {
         val id = intent.getIntExtra("generation", -1)
         if (!sessionOwner191.isCurrent(id)) { stopSelf(startId); return START_NOT_STICKY }
         ownedGeneration = id
-        try { startForeground(6150, notification(title, intent.getParcelableExtra("open_intent") as? PendingIntent)); sessionOwner191.markActive(id, true) }
+        notificationOpenIntent = intent.getParcelableExtra("open_intent") as? PendingIntent
+        try { startForeground(6150, notification(title, notificationOpenIntent)); sessionOwner191.markActive(id, true) }
         catch (e: Exception) { finishReady(id, null, "تعذر إظهار خدمة البث"); stopSelf(); return START_NOT_STICKY }
         try {
             if (wake == null) wake = (getSystemService(POWER_SERVICE) as PowerManager).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Rabie:cast-proxy").apply { setReferenceCounted(false) }
