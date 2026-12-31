@@ -119,6 +119,35 @@ check(refresh_snapshot.is_file() and refresh_snapshot_test.is_file() and
       "tests/unit/features/catalogue/kotlin" in read("feature/catalogue/build.gradle") and
       "tests/unit/features/sources/kotlin" in read("feature/sources/build.gradle"),
       "pure Catalogue and Sources models and tests must be owned by their feature modules")
+refresh_view_state = ROOT / "feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/screen/CatalogueRefreshViewState156.kt"
+refresh_view_state_test = ROOT / "tests/unit/features/catalogue/kotlin/com/rabie/tv2/features/catalogue/screen/CatalogueRefreshViewState156Test.kt"
+catalogue_session = read("feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt")
+main_view_bindings = read("app/src/main/java/com/rabie/tv2/presentation/screen/MainViewBindings191.kt")
+check(refresh_view_state.is_file() and refresh_view_state_test.is_file() and
+      "val refreshView = CatalogueRefreshViewState156()" in catalogue_session and
+      "refreshView156" not in main_view_bindings,
+      "catalogue refresh viewport snapshot state is screen-owned by feature:catalogue, not generic App view bindings")
+refresh_plan = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshPlanPolicy191.kt"
+refresh_plan_test = ROOT / "tests/unit/domain/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshPlanPolicy191Test.kt"
+refresh_adapter = read("app/src/main/java/com/rabie/tv2/features/catalogue/screen/MainRefresh.kt")
+check(refresh_plan.is_file() and refresh_plan_test.is_file() and
+      "CatalogueRefreshPlanPolicy191.route(server.id, assigned)" in refresh_adapter and
+      "CatalogueRefreshPlanPolicy191.expectedParts(" in refresh_adapter and
+      "tests/unit/domain/kotlin" in read("domain/build.gradle"),
+      "catalogue refresh route/provider-lane policy is Domain-owned, tested, and used by the App adapter")
+nova_guard_policy = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/recovery/NovaPlaybackGuardPolicy191.kt"
+nova_guard_test = ROOT / "tests/unit/domain/kotlin/com/rabie/tv2/domain/recovery/NovaPlaybackGuardPolicy191Test.kt"
+nova_guard_adapter = read("app/src/main/java/com/rabie/tv2/features/player/recovery/NovaRecoveryAdapter191.kt")
+check(nova_guard_policy.is_file() and nova_guard_test.is_file() and
+      all(f"NovaPlaybackGuardPolicy191.{name}(" in nova_guard_adapter for name in (
+          "bufferingExpired", "positionStalled", "maySeekBufferedPosition", "shouldRefill")),
+      "Nova watchdog timing/refill thresholds are Domain-owned, tested, and used by App")
+failover_url_policy = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/failover/FailoverTargetUrlPolicy191.kt"
+failover_url_test = ROOT / "tests/unit/domain/kotlin/com/rabie/tv2/domain/failover/FailoverTargetUrlPolicy191Test.kt"
+failover_adapter = read("app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt")
+check(failover_url_policy.is_file() and failover_url_test.is_file() and
+      "FailoverTargetUrlPolicy191.matchingBackup(target, getServersList())" in failover_adapter,
+      "failover target URL restoration is a tested Domain policy invoked by the App host")
 playback_catalogue_port = ROOT / "feature/catalogue/src/main/kotlin/com/rabie/tv2/features/player/binding/PlaybackCatalogueAccess191.kt"
 check(playback_catalogue_port.is_file() and
       not (ROOT / "app/src/main/java/com/rabie/tv2/features/player/binding/PlaybackCatalogueAccess191.kt").exists() and
@@ -305,6 +334,14 @@ check(all(not re.search(r"project\(['\"]:feature:", p.read_text(encoding="utf-8"
 
 # Cross-screen navigation is routed through App composition, not feature-to-feature imports.
 main_navigation = read("app/src/main/java/com/rabie/tv2/features/main/navigation/MainNavigation.kt")
+catalogue_lookup = read("domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueLookupPolicy191.kt")
+check("fun <T : ChannelRecord> hasChildren(" in catalogue_lookup and
+      "fun <T : ChannelRecord> findById(" in catalogue_lookup and
+      "fun findCategoryId(" in catalogue_lookup and
+      "CatalogueLookupPolicy191.hasChildren(id)" in main_navigation and
+      "CatalogueLookupPolicy191.findById(id, catalogueStore191.database)" in main_navigation and
+      "CatalogueLookupPolicy191.findCategoryId(categories, categoryName)" in main_navigation,
+      "framework-free catalogue lookup rules are owned by Domain and App supplies only current-state snapshots")
 main_settings = read("app/src/main/java/com/rabie/tv2/features/main/ui/MainSettingsDialogEvents191.kt")
 login_presentation = read("feature/login/src/main/java/com/rabie/tv2/features/login/LoginPresentation191.kt")
 login_presentation_host = read("app/src/main/java/com/rabie/tv2/features/login/LoginPresentationFeatureHost191.kt")

@@ -61,14 +61,20 @@ internal fun MainRefreshScope191.traceRefresh156(event: String) {
 internal fun MainRefreshScope191.captureRefreshView156() {
     val first156 = (screenViews191.rvI.layoutManager as? LinearLayoutManager)?.findFirstVisibleItemPosition() ?: 0
     val group156 = currentFocus?.let { rvOf(it) == screenViews191.rvG } ?: false
-    screenViews191.refreshView156 = RefreshView156(catalogueScreenState.mode, catalogueScreenState.category, catalogueScreenState.parentId, catalogueScreenState.history.toList(), first156.coerceAtLeast(0), group156)
+    catalogueRefreshViewState156.capture(
+        mode = catalogueScreenState.mode,
+        category = catalogueScreenState.category,
+        parentId = catalogueScreenState.parentId,
+        parents = catalogueScreenState.history,
+        firstItem = first156,
+        focusedGroup = group156
+    )
     traceRefresh156("begin_" + catalogueScreenState.mode)
     navigationDialogs191.dismissRoot()
 }
 
 internal fun MainRefreshScope191.restoreRefreshView156() {
-    val view156 = screenViews191.refreshView156
-    screenViews191.refreshView156 = null
+    val view156 = catalogueRefreshViewState156.take()
     if (view156 == null) { setModeAfterLoad(); return }
     navigationState191.refreshSettling156 = true
     try {
@@ -104,13 +110,7 @@ internal fun MainRefreshScope191.installRefreshListener151(){
             val uri=Uri.parse(request.url);val action=uri.getQueryParameter("action")?:""
             if (getServersList().firstOrNull { it.id == sourceRuntime191.activeServerId }?.type == getString(R.string.server_xtream)) return@addRequestFinishedListener
             val type=uri.getQueryParameter("type")?:""
-            val part=when(action){
-                "get_live_streams","get_all_channels"->"live"
-                "get_vod_streams"->"movie"
-                "get_series"->"series"
-                "get_categories"->if(type=="vod")"movie" else if(type=="series")"series" else ""
-                else->""
-            }
+            val part = com.rabie.tv2.domain.catalogue.CatalogueRefreshPartPolicy191.partFor(action, type)
             catalogueRefreshState191.recordPart191(part,
                 delivered = { request.hasHadResponseDelivered() },
                 hasDatabase = { catalogueStore191.database.isNotEmpty() }, finish = { finishRefresh151(it) })
@@ -120,7 +120,7 @@ internal fun MainRefreshScope191.installRefreshListener151(){
 
 internal fun MainRefreshScope191.finishRefresh151(success:Boolean) {
     catalogueRefreshState191.finish191(
-        success, activeServer = { sourceRuntime191.activeServerId }, clearView = { screenViews191.refreshView156 = null },
+        success, activeServer = { sourceRuntime191.activeServerId }, clearView = { catalogueRefreshViewState156.clear() },
         trace = { traceRefresh156(it) },
         succeeded = {
             navigationState191.loadedThisSession=true;smartPlayback191.watchdogArmed=false;saveSmartCache();restoreRefreshView156()
@@ -137,19 +137,21 @@ internal fun MainRefreshScope191.finishRefresh151(success:Boolean) {
 
 internal fun MainRefreshScope191.refreshPanelThenLoad151(server:Server,generation:Int){
     val assigned=(SettingsFeatureAccess191.readString(screenPreferences191.settingsPref, "assigned_ids", "")).split(",").map{it.trim()}
-    val synthetic=server.id.startsWith("fb_")
+    val refreshRoute = com.rabie.tv2.domain.catalogue.CatalogueRefreshPlanPolicy191.route(server.id, assigned)
     fun valid()=catalogueRefreshState191.valid191(generation, { sourceRuntime191.activeServerId }, { isFinishing })
     fun load(s:Server){
         if(!valid())return
         catalogueRefreshState191.expected.clear();catalogueRefreshState191.done.clear()
-        if(s.type==getString(R.string.server_mac) || s.type==getString(R.string.server_xtream))catalogueRefreshState191.expected.addAll(listOf("live","movie","series"))else catalogueRefreshState191.expected.add("playlist")
+        catalogueRefreshState191.expected.addAll(com.rabie.tv2.domain.catalogue.CatalogueRefreshPlanPolicy191.expectedParts(
+            s.type, getString(R.string.server_mac), getString(R.string.server_xtream)
+        ))
         val list=getServersList();val index=list.indexOfFirst{it.id==s.id}
         if(index>=0)list[index]=s else list.add(s)
         saveServersList(list)
         playbackResources191.skipSmartCacheOnce=true;navigationState191.forceReload=true;navigationState191.loadedThisSession=false;sourceRuntime191.failover.silent=false
         clearLinkCache();catalogueRefreshState191.providerStarted=true;loadData()
     }
-    if(!synthetic && !assigned.contains(server.id)){load(server);return}
+    if(refreshRoute == com.rabie.tv2.domain.catalogue.CatalogueRefreshPlanPolicy191.Route.LOAD_DIRECTLY){load(server);return}
     Thread {
         try {
             // Read the CURRENT account assignment, not the cached server_id from login.

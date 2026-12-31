@@ -314,10 +314,44 @@ tasks.register('verifyFeatureSessionOwnership') {
         if (liveProbe =~ /(?m)^\s*import\s+(android|androidx|com\.google\.firebase)\./) throw new GradleException('Sources failover probe coordinator must remain platform/Firebase independent')
         def failoverAppAdapter = source('app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt')
         if (failoverAppAdapter.contains('LiveFailoverProbePolicy191') || !failoverAppAdapter.contains('LiveFailoverProbeHost191')) throw new GradleException('App must bind, not own, Sources failover probe policy')
+        requireAll('domain/src/main/kotlin/com/rabie/tv2/domain/failover/FailoverTargetUrlPolicy191.kt', [
+            'object FailoverTargetUrlPolicy191', 'fun matchingBackup(', 'target.url.trim().isNotEmpty()', 'target.mac.trim().isEmpty()'
+        ])
+        if (!failoverAppAdapter.contains('FailoverTargetUrlPolicy191.matchingBackup(target, getServersList())')) throw new GradleException('Failover target URL restoration policy belongs to Domain')
+        requireAll('domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueLookupPolicy191.kt', [
+            'object CatalogueLookupPolicy191', 'fun <T : ChannelRecord> hasChildren(',
+            'fun <T : ChannelRecord> findById(', 'fun findCategoryId(', 'fun selectCategory('
+        ])
+        requireAll('domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshPartPolicy191.kt', [
+            'object CatalogueRefreshPartPolicy191', 'fun partFor(action: String, type: String)',
+            '"get_categories" -> when (type)'
+        ])
+        requireAll('domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshPlanPolicy191.kt', [
+            'object CatalogueRefreshPlanPolicy191', 'fun route(serverId: String, assignedIds: Collection<String>)',
+            'fun expectedParts(serverType: String?, macType: String, xtreamType: String)',
+            'RESOLVE_ASSIGNED_PANEL', 'listOf("live", "movie", "series")'
+        ])
+        def refreshAdapter = source('app/src/main/java/com/rabie/tv2/features/catalogue/screen/MainRefresh.kt')
+        if (!refreshAdapter.contains('CatalogueRefreshPlanPolicy191.route(server.id, assigned)') || !refreshAdapter.contains('CatalogueRefreshPlanPolicy191.expectedParts(')) throw new GradleException('Catalogue refresh adapter must delegate route and expected provider lanes to Domain')
+        requireAll('domain/src/main/kotlin/com/rabie/tv2/domain/recovery/NovaErrorRecoveryPolicy191.kt', [
+            'object NovaErrorRecoveryPolicy191', 'fun decide(', 'fun rateLimitDelayMillis('
+        ])
+        requireAll('domain/src/main/kotlin/com/rabie/tv2/domain/recovery/NovaRefillPolicy191.kt', [
+            'object NovaRefillPolicy191', 'fun decide(nowMillis: Long, lastRefillMillis: Long, refillCount: Int)',
+            'nowMillis - lastRefillMillis < 12000L', 'refillCount >= 4'
+        ])
+        requireAll('domain/src/main/kotlin/com/rabie/tv2/domain/recovery/NovaStallRecoveryPolicy191.kt', [
+            'object NovaStallRecoveryPolicy191', 'insideCloseCooldown(', 'nextStep(',
+            'Action.RECONNECT_AND_REFETCH', 'Action.DELAYED_REFETCH'
+        ])
+        requireAll('domain/src/main/kotlin/com/rabie/tv2/domain/recovery/NovaPlaybackGuardPolicy191.kt', [
+            'object NovaPlaybackGuardPolicy191', 'bufferingExpired(', 'positionStalled(',
+            'maySeekBufferedPosition(', 'shouldRefill('
+        ])
         requireAll('feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt', [
             'val store = CatalogueStore191', 'val screen = CatalogueScreenState',
             'val navigation = ScreenNavigationState191()', 'val refresh = CatalogueRefreshState191()',
-            'val stalkerScreen = StalkerScreenState191()', 'val search = SearchSession191',
+            'val stalkerScreen = StalkerScreenState191()', 'val refreshView = CatalogueRefreshViewState156()', 'val search = SearchSession191',
             'val personalLibrary = PersonalLibrary191'
         ])
         def catalogue = source('feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt')
@@ -374,7 +408,15 @@ tasks.register('verifyFeatureSessionOwnership') {
          'tests/unit/features/sources/kotlin/com/rabie/tv2/features/sources/session/SourceFeatureSession191Test.kt',
          'tests/unit/features/sources/kotlin/com/rabie/tv2/features/sources/servers/LiveFailoverProbeCoordinator191Test.kt',
          'tests/unit/features/catalogue/kotlin/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191Test.kt',
+         'tests/unit/features/catalogue/kotlin/com/rabie/tv2/features/catalogue/screen/CatalogueRefreshViewState156Test.kt',
          'tests/unit/domain/kotlin/com/rabie/tv2/domain/catalogue/PortalPlaybackWaitingTest.kt',
+         'tests/unit/domain/kotlin/com/rabie/tv2/domain/catalogue/CatalogueLookupPolicy191Test.kt',
+         'tests/unit/domain/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshPartPolicy191Test.kt',
+         'tests/unit/domain/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshPlanPolicy191Test.kt',
+         'tests/unit/domain/kotlin/com/rabie/tv2/domain/recovery/NovaErrorRecoveryPolicy191Test.kt',
+         'tests/unit/domain/kotlin/com/rabie/tv2/domain/recovery/NovaRefillPolicy191Test.kt',
+         'tests/unit/domain/kotlin/com/rabie/tv2/domain/recovery/NovaStallRecoveryPolicy191Test.kt',
+         'tests/unit/domain/kotlin/com/rabie/tv2/domain/recovery/NovaPlaybackGuardPolicy191Test.kt',
          'tests/unit/app/kotlin/com/rabie/tv2/application/composition/catalogue/CatalogueContentDispatch191Test.kt',
          'tests/unit/features/catalogue/kotlin/com/rabie/tv2/features/catalogue/CatalogueFeatureOwnershipTest.kt',
          'tests/unit/features/sources/kotlin/com/rabie/tv2/features/sources/SourceProtocolFeatureSession191Test.kt',

@@ -103,9 +103,11 @@ try {
 }
 }
 
-internal fun MainNavigationScope191.hasChildren(id: String): Boolean { if (id == null || id!!.isEmpty()) return false; for (item in databaseSnapshot136()) if (id!!.equals(item.pid)) return true; return false; }
+internal fun MainNavigationScope191.hasChildren(id: String): Boolean =
+    com.rabie.tv2.domain.catalogue.CatalogueLookupPolicy191.hasChildren(id) { databaseSnapshot136() }
 
-internal fun MainNavigationScope191.findChById(id: String): Ch? { if (id == null || id!!.isEmpty()) return null; synchronized (catalogueStore191.database) { for (c in databaseSnapshot136()) if (id!!.equals(c.id)) return c; }; return null; }
+internal fun MainNavigationScope191.findChById(id: String): Ch? =
+    com.rabie.tv2.domain.catalogue.CatalogueLookupPolicy191.findById(id, catalogueStore191.database) { databaseSnapshot136() }
 
 internal fun MainNavigationScope191.openFolder(c: Ch) {
     if (c == null || c.id == null) return
@@ -215,7 +217,7 @@ screenViews191.rvG.postDelayed({ ->  try { var vh: RecyclerView.ViewHolder? = sc
 } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }
 if (!groups.isEmpty()) {
 var lgM: String? = com.rabie.tv2.core.settings.SettingsFeatureAccess191.readString(screenPreferences191.settingsPref, "last_group_" + m, "")
-catalogueScreenState.category =(if ((!lgM!!.isEmpty() && groups.contains(lgM))) lgM else groups.get(0));
+catalogueScreenState.category = com.rabie.tv2.domain.catalogue.CatalogueLookupPolicy191.selectCategory(groups, lgM) ?: return
 if (isStalkerServer()) {
 if (m!!.equals(      "movie"      )) {
 var preM: MutableList<Ch> = catalogueStore191.movie.get(catalogueScreenState.category) ?: ArrayList<Ch>()
@@ -244,7 +246,8 @@ try { screenViews191.rvI.scrollToPosition(savedPos); var v: View? = screenViews1
 }, 100);
 }
 
-internal fun MainNavigationScope191.findCategoryId(categories: MutableMap<String, String>, categoryName: String): String? { for (eCat in categories.entries) if (eCat.value.equals(categoryName)) return eCat.key!!; return null; }
+internal fun MainNavigationScope191.findCategoryId(categories: MutableMap<String, String>, categoryName: String): String? =
+    com.rabie.tv2.domain.catalogue.CatalogueLookupPolicy191.findCategoryId(categories, categoryName)
 
 internal fun MainNavigationScope191.returnToHome() {
 if (catalogueRefreshState191.active || navigationState191.refreshSettling156) {

@@ -131,6 +131,7 @@ internal fun MainScreenComposition191.provideBinding_MainOrder(): MainOrderScope
 internal fun MainScreenComposition191.provideBinding_MainRefresh(): MainRefreshScope191 = bindings.get("MainRefresh") { MainRefreshScope191(host,
         com.rabie.tv2.data.repositories.sources.RealtimeAssignedPanelServerRepository191(),
         { catalogueRefreshState191 },
+        { catalogueFeatureSession191.refreshView },
         { catalogueScreenState },
         { catalogueStore191 },
         { navigationDialogs191 },

@@ -18,6 +18,7 @@ class CatalogueFeatureOwnershipTest {
 
         assertNotSame(first.store, second.store)
         assertNotSame(first.screen, second.screen)
+        assertNotSame(first.refreshView, second.refreshView)
         assertSame(channel, first.store.live["News"]!!.single())
         assertTrue(second.screen.items.isEmpty())
     }

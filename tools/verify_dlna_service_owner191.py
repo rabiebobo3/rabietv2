@@ -10,6 +10,8 @@ owner_test = ROOT / 'tests/unit/features/dlna/kotlin/com/rabie/tv2/DlnaServiceSe
 relay_path = ROOT / 'feature/dlna/src/main/java/com/rabie/tv2/features/dlna/live/DlnaRelay163.java'
 relay_test = ROOT / 'tests/unit/features/dlna/java/com/rabie/tv2/features/dlna/control/DlnaRelay163Test.java'
 module_gradle = (ROOT / 'feature/dlna/build.gradle').read_text()
+live_stream = (ROOT / 'feature/dlna/src/main/java/com/rabie/tv2/features/dlna/live/DlnaLiveStream191.kt').read_text()
+live_stream_test = ROOT / 'tests/unit/features/dlna/kotlin/com/rabie/tv2/DlnaLiveStream191Test.kt'
 if (ROOT / 'app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaServiceSessionOwner191.kt').exists():
     raise SystemExit('DLNA service owner remains duplicated in App')
 if (ROOT / 'app/src/main/java/com/rabie/tv2/features/dlna/live/DlnaRelay163.java').exists() or not relay_path.is_file():
@@ -35,6 +37,10 @@ if 'var wake:' in service or 'var wifi:' in service or 'private var wifi:' in se
     raise SystemExit('Wake/Wi-Fi lock state leaked back into the Service')
 if 'val proxy191 get() = sessionOwner191.proxy' not in service:
     raise SystemExit('DLNA proxy compatibility access does not resolve through the owner')
+if any(token in service for token in ('fun ensureProxy(', 'fun stopCast(', 'private fun openFollow(', 'private fun pipeHls(', 'private fun pipeRaw(')):
+    raise SystemExit('DLNA service still duplicates feature-owned stream transport')
+if 'class DlnaLiveStream191(' not in live_stream or not live_stream_test.is_file():
+    raise SystemExit('DLNA streaming implementation/tests must remain owned by :feature:dlna')
 
 ordered(service, [
     'sessionOwner191.releaseWifiLock()',

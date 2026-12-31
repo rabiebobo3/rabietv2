@@ -1,6 +1,5 @@
 package com.rabie.tv2.presentation.screen
 
-import com.rabie.tv2.features.catalogue.screen.RefreshView156
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -115,5 +114,4 @@ internal class MainViewBindings191 {
     lateinit var fullSideAdapter: com.rabie.tv2.presentation.adapters.CatalogueSideAdapter191<com.rabie.tv2.domain.model.ChannelRecord>
     val ready_fullSideAdapter get() = this::fullSideAdapter.isInitialized
     var zapCard116: android.widget.FrameLayout? = null
-    var refreshView156: RefreshView156? = null
 }

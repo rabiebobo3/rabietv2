@@ -54,35 +54,32 @@
 
 ## ما أُنجز وما تبقى من التنظيم الشامل
 
-جُدد `docs/generated/STRUCTURE-4-OWNERSHIP-INVENTORY.md` من المصدر في 2026-12-20: يسجل **192** ملف Kotlin/Java تحت App، منها **137** ملفًا ضمن `app/features/`؛ وتدقيق المحولات يصنفها **127** عقد/تركيب App و**10** مضيفات Android، بلا عناصر غير محسومة. منها 41 ملف Main و30 مضيفًا للشاشة/المشغل. لا توجد ملفات إنتاج باقية في جذر `feature/src/main` القديم. هذه الأعداد لا تعني أن كل منطق الميزات خرج من App؛ المتبقي هو فصل السياسات المختلطة عن Host bindings مع الحفاظ على التركيب في App، لا نقل محولات Android نقلاً شكليًا.
+جُدد `docs/generated/STRUCTURE-4-OWNERSHIP-INVENTORY.md` من المصدر في 2026-12-20: يسجل **193** ملف Kotlin/Java تحت App، منها **137** ملفًا ضمن `app/features/`؛ وتدقيق المحولات يصنفها **127** عقد/تركيب App و**10** مضيفات Android، بلا عناصر غير محسومة. منها 41 ملف Main و30 مضيفًا للشاشة/المشغل. لا توجد ملفات إنتاج باقية في جذر `feature/src/main` القديم. هذه الأعداد لا تعني أن كل منطق الميزات خرج من App؛ المتبقي هو فصل السياسات المختلطة عن Host bindings مع الحفاظ على التركيب في App، لا نقل محولات Android نقلاً شكليًا.
 
-ما تبقى من التنظيم ينقسم إلى عمل مصدر يمكن تنفيذه تدريجيًا، وبوابة Android لا يمكن إثباتها بالحراس الساكنة:
+أُنجزت مراجعة المصدر لهذه الدفعة المحلية (لم تُرفع ولم تُبنَ بعد): نقل لقطة موضع التصفح أثناء تحديث Catalogue من حافظة Views العامة إلى مالك جلسة Catalogue؛ نقل lookup واختيار المجموعة المحفوظة وتصنيف استجابات refresh وتوجيه direct/assigned-panel وتحديد lanes إلى سياسات Domain مع اختبارات؛ نقل قرارات Nova (مسار الخطأ، retries، cooldown/refill، مراحل stall، وعتبات watchdog) إلى سياسات Domain؛ ونقل قرار استعادة URL الهدف عند failover إلى Domain. أزيلت نسخ HTTP/HLS غير المستعملة من Android Service، بينما بقيت lifecycle وواجهات Android/Media3/Volley في App كـHost adapters. جرد الـ137 adapter بلا عناصر غير محسومة، وراجعت يدويًا الملفات المختلطة المذكورة أدناه؛ لا يوجد نقل شكلي إضافي مبرر دون compiler/runtime proof.
 
-1. إكمال مراجعة حدود App/feature على مستوى كل ملف، والتحقق أن كل منطق قابل للنقل له مالك واحد داخل Domain/Feature، بينما Activity/Service/Manifest/Resources تبقى Host adapters. مصفوفة المراجعة الحالية كاملة بلا unresolved، لكنها تعتمد على إشارات مصدرية؛ المطلوب مراجعة الأجزاء المختلطة يدويًا.
-2. مواصلة خفض التشابك داخل `Main` و`player` و`Sources` و`Catalogue`، خصوصًا الحدود بين الجلسة/المضيف وواجهات التمديد والـbinding؛ لا تكرر state أو Player أو تغيّر ترتيب مصادر المحتوى.
-3. استكمال نقل الاختبارات Android-bound إلى مالكيها أو إبقائها في App عندما تتطلب Activity/Manifest، ثم تشغيلها فعليًا بدل الاكتفاء بوجود ملفاتها أو نجاح حراس النص.
-4. تحديث هذه الوثيقة والجردات بعد كل دفعة. لا تُعد تسمية الأصناف المرقمة أو namespaces المخزنة ولا تغيّر مخطط Firebase كتنظيف شكلي.
-5. البوابة غير المنجزة: compile/test Gradle، Robolectric، Lint، R8/Release، APK/signature، ثم قبول الهاتف وAndroid TV وCast/DLNA. نجاح التحليل الساكن لا يثبت هذه البنود.
+**تنظيم المصدر لهذه الدفعة مكتمل**: تحقق من الملكية والحدود والاختبارات المصدرية، وحدّثت الجردات والوثائق. المتبقي الآن هو اتباع ترتيب المستخدم: دفع هذه الدفعة إلى الفرع الحالي أولًا، ثم تشغيل بوابة Android النهائية والاختبارات وRobolectric/Lint/R8، وإعداد APK نهائي والتحقق من التوقيع واختبار الهاتف وAndroid TV وCast/DLNA. لا تُعد تسمية الأصناف المرقمة أو namespaces المخزنة ولا تغيّر مخطط Firebase كتنظيف شكلي.
 
-### ملفات Host مختلطة تتطلب مراجعة حدود قبل أي نقل آخر
+### نتائج مراجعة ملفات Host المختلطة
 
-- `NovaRecoveryAdapter191.kt` (320 سطرًا): Android/Media3/Volley effects مع سياسات Recovery؛ لا يُنقل كاملًا، بل تستخرج قرارات السياسة إلى owners الحالية وراء ports واختبارات.
-- `MainNavigation.kt` (260): التنقل وعمليات الشاشة/Activity؛ يجب أن يبقى الربط في App مع تثبيت intent semantics.
-- `MainStalkerSession.kt` (233): adapters/Callbacks وجلسة screen مركبة؛ نُقل Android URI adapter منها إلى Sources، وباقي الملف يحتاج تقطيع حسب transport/session/UI.
-- `MainFailoverExecution191.kt` (240): execution منسق مع Playback lease وواجهة App؛ يحافظ على ownership/generation ولا يعاد إنشاء orchestration بالتوازي.
-- `MainRefresh.kt` (222): ربط تحديث Catalogue بالـActivity والموارد والجلسة؛ فصل policy دون نقل binding.
-- `DlnaCastService.kt` (159): Android Service وManifest bridge؛ يبقى service entrypoint في App، ويمكن فصل policy فقط عند وجود عقد اختبار مناسب.
+- `NovaRecoveryAdapter191.kt`: Android/Media3 adapter ما زال كبيرًا، لكنه الآن يفوض قرارات retry/refill/stall/watchdog إلى Domain؛ session/transport callbacks تظل Host-owned وتحتفظ بملكية generation والاختيارات المتأخرة.
+- `MainNavigation.kt`: بقي ربط التنقل وعرض الشاشات في App؛ نُقلت lookups واختيار المجموعة المحفوظة إلى Domain، وسياسات folder playback/browse projection قائمة في Domain. لم يُنقل UI/intent wiring.
+- `MainStalkerSession.kt`: يحتفظ بربط Volley وUI callbacks؛ bootstrap/content/reconnect orchestration وsession policies مفوضة إلى Domain، وAndroid URI/data adapters ملك `:feature:sources`.
+- `MainFailoverExecution191.kt`: يحتفظ بربط callbacks بين Activity وSources وPlayback؛ target selection/activation/readiness/playback leases وسياسة استعادة URL موزعة على Domain/feature owner.
+- `MainRefresh.kt`: يحتفظ بربط View/SharedPreferences/RequestQueue؛ viewport snapshot مملوك لـCatalogue، وتصنيف response وخطة refresh في Domain.
+- `DlnaCastService.kt`: Android Service/Manifest bridge لإدارة notification/locks/lifecycle؛ أزيلت handlers HTTP/HLS المكررة و`stopCast` غير المستخدم، وتدفق البث واختباراته في `:feature:dlna`.
 
-هذه قائمة أولويات وليست توجيهًا لنقل الملفات كاملة. عدم وجود compiler حاليًا يرفع مخاطر تعديل imports/extension dispatch وAGP wiring، لذا تُراجع كل نقطة منفردة ولا توصف بأنها مكتملة بمجرد نجاح regex guard.
+هذه الحدود مقصودة: النقل الإضافي يتطلب دليل compiler/runtime ولا يُجرى على callbacks أو state ملك Host لمجرد تقليل حجم الملف.
 
 ## التحقق والحالة — 2026-12-20
 
 - الرسم المصدري الحالي: **23 وحدة، 54 اعتمادًا مباشرًا، 0 دورات، 0 حواف إنتاج ممنوعة**.
-- الجرد: **697 ملف إنتاج/مورد** مصنفًا بلا مالك مجهول؛ تحليل الرموز: **547 ملفًا، 621 رمزًا، 141 حافة، 0 التباس**.
-- ملفات حراس Python: **137**؛ في جولة شاملة نجح **136/137**. المحول الوحيد غير الناجح هو شرط التحقق من كون `app/google-services.json` غير متتبع؛ الملف غائب من working tree لكن Git index ما زال يتتبعه، ولم أغيّر حالته اتباعًا للتوجيه. محولات App ضمن `features/`: **137** (**127** عقد/تركيب App و**10** مضيفات Android، **0** غير محسوم).
-- فحوص الدفعات الأخيرة شملت Home وLogin وDownloads وSettings وUpdates وملكية محولات App؛ `git diff --check` ناجح. هذه حواجز مصدرية وليست compile أو runtime proof.
-- لم يتوفر Java/JDK/`kotlinc` صالح للبناء في هذه الجلسة؛ لم تُشغّل Android/Gradle compile ولا JUnit/Robolectric/Lint/R8/APK أو اختبار جهاز.
-- فحص العقود الشامل متوقف عند شرط Firebase الذي يتطلب ملفًا حقيقيًا مهملاً/مستثنى من الأرشيف. لا تغيّر `app/google-services.json` دون توجيه؛ لم يُدّع نجاح الفحص الشامل.
+- الجرد الحالي: **708 ملف إنتاج/مورد** مصنف بلا مالك مجهول؛ تحليل الرموز: **558 ملفًا، 633 رمزًا، 140 حافة، 0 التباس**. وحدة `:feature:catalogue` تسجل 6 ملفات تنفيذ و6 اختبارات، وDomain لديه 157 اختبارًا وفق الجرد.
+- حراس Python: **140**؛ نجحت **139/140** عند استثناء بوابة Firebase المعروفة. هذا فحص مصدر فقط؛ لا يثبت Kotlin compilation أو سلوك Android.
+- آخر CI ناجح هو run `53003903569` على commit `821e78e` قبل الدفعة المحلية الحالية. تغييرات Catalogue/Navigation/Nova/DLNA الحالية محلية وغير مبنية عمدًا بناءً على طلب المستخدم؛ لم يُشغّل Gradle/Android build منذها.
+- التحقق الساكن المنفذ على الدفعة الحالية: حدود failover، سياسة Sources، Home، جلسة Catalogue، lookup وrefresh actions، Nova recovery وعتبات watchdog، وملكية DLNA service/stream؛ `git diff --check` ناجح.
+- فحص العقود الشامل ما زال يفشل فقط عند شرط Firebase الذي يتطلب وضع الملف ضمن استثناءات الأرشيف، وهذا لم يُغيّر. لا تغيّر `app/google-services.json` دون توجيه.
+- آخر CI سابق أنشأ APK Debug منفصلًا وRelease موقعًا بمفتاح CI مؤقت وإعداد Firebase غير إنتاجي؛ ليس إصدار إنتاج ولا تحقق جهاز. لن تُعاد هذه البوابة حتى اكتمال الهيكلة.
 
 ## مراجع حالية وتاريخية
 

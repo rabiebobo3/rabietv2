@@ -37,57 +37,77 @@ novaSession191.novaLastErr9 = nm + (if (httpC > 0) " · http=" + httpC else "")
 var nmC: String = (if (playbackResources191.channelReady && playbackResources191.currentCh.n != null) playbackResources191.currentCh.n else "")
 
 } catch (eD9: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eD9) }
-if (httpC == 458 || httpC == 401) {
-    if (novaRecoverSessionAfterLinkFailure9()) return
-    novaFail9("رفض السيرفر التشغيل بعد تجديد الجلسة")
-    return
-}
-if (httpC == 429 || httpC == 403) {
-if (novaSession191.novaQuick9 < 2) {
-var secs: Int = if (novaSession191.novaQuick9 == 0) 3 else 5
-novaSession191.novaQuick9++
-
-val my: Int = novaSession191.novaSeq9
-val selectedChannel: Ch? = novaSession191.novaCh9
-val commandGeneration: Long = playbackCommands191.generation()
-uiTasks191.handler.postDelayed({
-try {
-if (recoveryOwnerCurrent191(commandGeneration, my, selectedChannel) && novaSession191.novaQ9.isNotEmpty()) {
-novaSession191.novaPend9 = -1
-val uu: String = novaSession191.novaQ9[Math.min(novaSession191.novaCand9, novaSession191.novaQ9.size - 1)]
-novaStart9(uu)
-}
-} catch (eQ1: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eQ1) }
-}, secs * 1000L)
-return
-}
-novaSession191.novaQuick9 = 0
-novaFail9("السيرفر رفض الاتصال (" + httpC + ") — انتظر دقيقة ثم أعد المحاولة")
-return
-}
 var ioErr: Boolean = error.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED || error.errorCode == PlaybackException.ERROR_CODE_IO_UNSPECIFIED || error.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT || error.errorCode == PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS
-if (ioErr) {
-try { novaSession191.novaPhase9 = "انقطاع — طلب رابط بعد صبر الحرس" } catch (eP1: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eP1) }
-novaRefill9("انقطاع الاتصال")
-return }
-if (novaSession191.novaCand9 + 1 < novaSession191.novaQ9.size) { novaSession191.novaCand9++; novaResolve9(); return }
-if (novaRecoverSessionAfterLinkFailure9()) return
-novaFail9("فشل التشغيل")
+when (com.rabie.tv2.domain.recovery.NovaErrorRecoveryPolicy191.decide(
+    httpC,
+    ioErr,
+    novaSession191.novaCand9 + 1 < novaSession191.novaQ9.size,
+    novaSession191.novaQuick9
+)) {
+    com.rabie.tv2.domain.recovery.NovaErrorRecoveryPolicy191.Action.REQUIRE_SESSION_RENEWAL -> {
+        if (novaRecoverSessionAfterLinkFailure9()) return
+        novaFail9("رفض السيرفر التشغيل بعد تجديد الجلسة")
+        return
+    }
+    com.rabie.tv2.domain.recovery.NovaErrorRecoveryPolicy191.Action.RETRY_RATE_LIMIT -> {
+        val delayMillis = com.rabie.tv2.domain.recovery.NovaErrorRecoveryPolicy191.rateLimitDelayMillis(novaSession191.novaQuick9)!!
+        novaSession191.novaQuick9++
+        val my: Int = novaSession191.novaSeq9
+        val selectedChannel: Ch? = novaSession191.novaCh9
+        val commandGeneration: Long = playbackCommands191.generation()
+        uiTasks191.handler.postDelayed({
+            try {
+                if (recoveryOwnerCurrent191(commandGeneration, my, selectedChannel) && novaSession191.novaQ9.isNotEmpty()) {
+                    novaSession191.novaPend9 = -1
+                    val uu: String = novaSession191.novaQ9[Math.min(novaSession191.novaCand9, novaSession191.novaQ9.size - 1)]
+                    novaStart9(uu)
+                }
+            } catch (eQ1: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eQ1) }
+        }, delayMillis)
+        return
+    }
+    com.rabie.tv2.domain.recovery.NovaErrorRecoveryPolicy191.Action.RATE_LIMIT_EXHAUSTED -> {
+        novaSession191.novaQuick9 = 0
+        novaFail9("السيرفر رفض الاتصال (" + httpC + ") — انتظر دقيقة ثم أعد المحاولة")
+        return
+    }
+    com.rabie.tv2.domain.recovery.NovaErrorRecoveryPolicy191.Action.REFILL_LINK -> {
+        try { novaSession191.novaPhase9 = "انقطاع — طلب رابط بعد صبر الحرس" } catch (eP1: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eP1) }
+        novaRefill9("انقطاع الاتصال")
+        return
+    }
+    com.rabie.tv2.domain.recovery.NovaErrorRecoveryPolicy191.Action.NEXT_CANDIDATE -> {
+        novaSession191.novaCand9++
+        novaResolve9()
+        return
+    }
+    com.rabie.tv2.domain.recovery.NovaErrorRecoveryPolicy191.Action.TRY_SESSION_RENEWAL -> {
+        if (novaRecoverSessionAfterLinkFailure9()) return
+        novaFail9("فشل التشغيل")
+    }
+}
 } catch (eNE: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eNE) }
 }
 
-/** refill8453 حرفياً: تجديد الوصلة قبل النفاد — تهدئة 12ث · حد 3 · صفر عند النجاح */
+/** refill8453 حرفياً: تجديد الوصلة قبل النفاد — تهدئة 12ث · حد أربع طلبات */
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal fun NovaRecoveryAdapter191Scope191.novaRefill9(why: String) {
 try {
 if (novaSession191.novaCh9 == null || novaSession191.novaRefillBusy9) return
 var now: Long = System.currentTimeMillis()
-if (now - novaSession191.novaRefillAt9 < 12000L) return
-if (novaSession191.novaRefillN9 >= 4) { try { novaFail9("تعذّر التشغيل بعد كل المحاولات") } catch (eRF9: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eRF9) } ; return }
-novaSession191.novaRefillBusy9 = true
-novaSession191.novaRefillAt9 = now
-novaSession191.novaRefillN9++
-novaFetchLink9(novaSession191.novaCh9!!, true)
+when (com.rabie.tv2.domain.recovery.NovaRefillPolicy191.decide(now, novaSession191.novaRefillAt9, novaSession191.novaRefillN9)) {
+    com.rabie.tv2.domain.recovery.NovaRefillPolicy191.Action.COOLDOWN -> return
+    com.rabie.tv2.domain.recovery.NovaRefillPolicy191.Action.EXHAUSTED -> {
+        try { novaFail9("تعذّر التشغيل بعد كل المحاولات") } catch (eRF9: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eRF9) }
+        return
+    }
+    com.rabie.tv2.domain.recovery.NovaRefillPolicy191.Action.REQUEST -> {
+        novaSession191.novaRefillBusy9 = true
+        novaSession191.novaRefillAt9 = now
+        novaSession191.novaRefillN9++
+        novaFetchLink9(novaSession191.novaCh9!!, true)
+    }
+}
 } catch (eNF: Exception) { novaSession191.novaRefillBusy9 = false }
 }
 
@@ -98,17 +118,31 @@ var ownedAttempt: Long = -1L
 try {
 if (novaSession191.novaRecoverBusy9) return
 if (novaSession191.novaCh9 == null) return
-var sinceR: Long = if (novaSession191.novaClosedAt9 > 0L) System.currentTimeMillis() - novaSession191.novaClosedAt9 else 60001L
-if (sinceR < 60000L) { try { novaSession191.novaPhase9 = "صبر الحرس قبل أي محاولة…" } catch (ePR: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(ePR) }; novaFetchLink9(novaSession191.novaCh9!!, true); return }
-novaSession191.novaStallStep9 = (novaSession191.novaStallStep9 % 3) + 1
-var step: Int = novaSession191.novaStallStep9
-if (step == 1) {
-if (novaSession191.novaCand9 + 1 < novaSession191.novaQ9.size) { novaSession191.novaCand9++; novaResolve9() }
-else { novaSession191.novaStallStep9 = 2; novaRecover9("لا بديل") }
-} else if (step == 2) {
-try { reconnectStalkerIfNeeded() } catch (eR4: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eR4) }
-novaFetchLink9(novaSession191.novaCh9!!, true)
-} else {
+val recoveryNow = System.currentTimeMillis()
+if (com.rabie.tv2.domain.recovery.NovaStallRecoveryPolicy191.insideCloseCooldown(recoveryNow, novaSession191.novaClosedAt9)) {
+    try { novaSession191.novaPhase9 = "صبر الحرس قبل أي محاولة…" } catch (ePR: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(ePR) }
+    novaFetchLink9(novaSession191.novaCh9!!, true)
+    return
+}
+val stallDecision = com.rabie.tv2.domain.recovery.NovaStallRecoveryPolicy191.nextStep(
+    novaSession191.novaStallStep9,
+    novaSession191.novaCand9 + 1 < novaSession191.novaQ9.size
+)
+novaSession191.novaStallStep9 = stallDecision.step
+when (stallDecision.action) {
+    com.rabie.tv2.domain.recovery.NovaStallRecoveryPolicy191.Action.NEXT_CANDIDATE -> {
+        novaSession191.novaCand9++
+        novaResolve9()
+    }
+    com.rabie.tv2.domain.recovery.NovaStallRecoveryPolicy191.Action.NO_CANDIDATE -> {
+        novaSession191.novaStallStep9 = 2
+        novaRecover9("لا بديل")
+    }
+    com.rabie.tv2.domain.recovery.NovaStallRecoveryPolicy191.Action.RECONNECT_AND_REFETCH -> {
+        try { reconnectStalkerIfNeeded() } catch (eR4: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eR4) }
+        novaFetchLink9(novaSession191.novaCh9!!, true)
+    }
+    com.rabie.tv2.domain.recovery.NovaStallRecoveryPolicy191.Action.DELAYED_REFETCH -> {
 val my: Int = novaSession191.novaSeq9
 val c3: Ch? = novaSession191.novaCh9
 val commandGeneration: Long = playbackCommands191.generation()
@@ -227,15 +261,15 @@ if (pictureFrozen135() && recoverLive135()) { uiTasks191.handler.postDelayed(thi
 var st: Int = p.getPlaybackState()
 if (st == androidx.media3.common.Player.STATE_BUFFERING) {
 if (novaSession191.novaBufFrom9 == 0L) novaSession191.novaBufFrom9 = now
-else if (now - novaSession191.novaBufFrom9 > 12000L) { novaSession191.novaBufFrom9 = 0L; if (!recoverLive135()) novaRecover9("تجميع طويل") }
+else if (com.rabie.tv2.domain.recovery.NovaPlaybackGuardPolicy191.bufferingExpired(now, novaSession191.novaBufFrom9)) { novaSession191.novaBufFrom9 = 0L; if (!recoverLive135()) novaRecover9("تجميع طويل") }
 } else novaSession191.novaBufFrom9 = 0L
 if (st == androidx.media3.common.Player.STATE_READY && p.isPlaying()) {
 var pos: Long = try { p.getCurrentPosition() } catch (eG1: Exception) { 0L }
 if (pos != novaSession191.novaPosVal9) { novaSession191.novaPosVal9 = pos; novaSession191.novaPosAt9 = now }
-else if (novaSession191.novaPosAt9 != 0L && now - novaSession191.novaPosAt9 > 3500L) {
+else if (com.rabie.tv2.domain.recovery.NovaPlaybackGuardPolicy191.positionStalled(now, novaSession191.novaPosAt9)) {
 novaSession191.novaPosAt9 = 0L
 if (recoverLive135()) { uiTasks191.handler.postDelayed(this, 1000); return }
-if (novaSession191.novaJumpN9 < 2 && now - novaSession191.novaJumpAt9 > 15000L) {
+if (com.rabie.tv2.domain.recovery.NovaPlaybackGuardPolicy191.maySeekBufferedPosition(now, novaSession191.novaJumpAt9, novaSession191.novaJumpN9)) {
 novaSession191.novaJumpN9++; novaSession191.novaJumpAt9 = now
 try {
 var tgt: Long = p.getBufferedPosition() - 1200L
@@ -246,7 +280,7 @@ p.seekTo(tgt); p.setPlayWhenReady(true); p.play()
 }
 } else if (st == androidx.media3.common.Player.STATE_READY && !p.isPlaying()) {
 if (novaSession191.novaPosAt9 == 0L) { novaSession191.novaPosAt9 = now; novaSession191.novaPosVal9 = -2 }
-else if (novaSession191.novaPosVal9 == -2L && now - novaSession191.novaPosAt9 > 3500L) {
+else if (novaSession191.novaPosVal9 == -2L && com.rabie.tv2.domain.recovery.NovaPlaybackGuardPolicy191.positionStalled(now, novaSession191.novaPosAt9)) {
 novaSession191.novaPosVal9 = -1; novaSession191.novaPosAt9 = 0L
 try { p.setPlayWhenReady(true); p.play() } catch (eG3: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eG3) }
 }
@@ -254,7 +288,7 @@ try { p.setPlayWhenReady(true); p.play() } catch (eG3: Exception) { com.rabie.tv
 try {
 if (st == androidx.media3.common.Player.STATE_READY && p.isPlaying()) {
 var buf: Long = p.getBufferedPosition() - p.getCurrentPosition()
-if (buf < 4000L && novaSession191.novaRefillN9 < 3 && novaSession191.novaPosAt9 > 0L && now - novaSession191.novaPosAt9 > 2500L) { novaRefill9("المخزن على وشك النفاد") }
+if (com.rabie.tv2.domain.recovery.NovaPlaybackGuardPolicy191.shouldRefill(buf, novaSession191.novaRefillN9, novaSession191.novaPosAt9, now)) { novaRefill9("المخزن على وشك النفاد") }
 }
 } catch (eG4: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eG4) }
 } catch (eG5: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eG5) }

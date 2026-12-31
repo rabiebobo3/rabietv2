@@ -1,6 +1,7 @@
 package com.rabie.tv2.features.catalogue.session
 
 import com.rabie.tv2.domain.catalogue.CatalogueRefreshState191
+import com.rabie.tv2.features.catalogue.screen.CatalogueRefreshViewState156
 import com.rabie.tv2.domain.catalogue.CatalogueStore191
 import com.rabie.tv2.domain.favorites.PersonalLibrary191
 import com.rabie.tv2.domain.history.WatchHistory191
@@ -28,6 +29,7 @@ class CatalogueFeatureSession191(
     val screen = CatalogueScreenState<ChannelRecord>()
     val navigation = ScreenNavigationState191()
     val refresh = CatalogueRefreshState191()
+    val refreshView = CatalogueRefreshViewState156()
     val stalkerScreen = StalkerScreenState191()
     val search = SearchSession191(diagnostics)
     val personalLibrary = PersonalLibrary191<ChannelRecord>(

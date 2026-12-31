@@ -402,6 +402,7 @@ feature/guide/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt	featur
 feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191.kt	feature / guide
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/CatalogueModePolicy191.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/cache/CatalogueCachePolicy191.kt	feature / catalogue
+feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/screen/CatalogueRefreshViewState156.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/screen/RefreshView156.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt	feature / catalogue
 feature/catalogue/src/main/kotlin/com/rabie/tv2/features/player/binding/PlaybackCatalogueAccess191.kt	feature / player
@@ -560,8 +561,11 @@ domain/src/main/kotlin/com/rabie/tv2/domain/cast/CastProxySessionOwner191.kt	dom
 domain/src/main/kotlin/com/rabie/tv2/domain/cast/LiveCastUrlPlanner191.kt	domain / cast
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueBrowseProjection191.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueFolderPlaybackPolicy191.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueLookupPolicy191.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueNameCleaning191.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CataloguePageCoordinator.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshPartPolicy191.kt	domain / catalogue
+domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshPlanPolicy191.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueRefreshState191.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueSessionCoordinator.kt	domain / catalogue
 domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueStore191.kt	domain / catalogue
@@ -595,6 +599,7 @@ domain/src/main/kotlin/com/rabie/tv2/domain/failover/FailoverReadinessPoller.kt	
 domain/src/main/kotlin/com/rabie/tv2/domain/failover/FailoverRetryGate.kt	domain / failover
 domain/src/main/kotlin/com/rabie/tv2/domain/failover/FailoverState.kt	domain / failover
 domain/src/main/kotlin/com/rabie/tv2/domain/failover/FailoverTargetSelector.kt	domain / failover
+domain/src/main/kotlin/com/rabie/tv2/domain/failover/FailoverTargetUrlPolicy191.kt	domain / failover
 domain/src/main/kotlin/com/rabie/tv2/domain/favorites/HomePicksPolicy191.kt	domain / favorites
 domain/src/main/kotlin/com/rabie/tv2/domain/favorites/MapDefaults.kt	domain / favorites
 domain/src/main/kotlin/com/rabie/tv2/domain/favorites/PersonalLibrary191.kt	domain / favorites
@@ -624,6 +629,10 @@ domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveFailoverProbePolicy191.
 domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveFailureBudget136.kt	domain / recovery
 domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveRecovery151.kt	domain / recovery
 domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveRecoveryWindow191.kt	domain / recovery
+domain/src/main/kotlin/com/rabie/tv2/domain/recovery/NovaErrorRecoveryPolicy191.kt	domain / recovery
+domain/src/main/kotlin/com/rabie/tv2/domain/recovery/NovaPlaybackGuardPolicy191.kt	domain / recovery
+domain/src/main/kotlin/com/rabie/tv2/domain/recovery/NovaRefillPolicy191.kt	domain / recovery
+domain/src/main/kotlin/com/rabie/tv2/domain/recovery/NovaStallRecoveryPolicy191.kt	domain / recovery
 domain/src/main/kotlin/com/rabie/tv2/domain/recovery/RecoveryAttemptOwner191.kt	domain / recovery
 domain/src/main/kotlin/com/rabie/tv2/domain/screen/LiveWatch191.kt	domain / screen
 domain/src/main/kotlin/com/rabie/tv2/domain/screen/ScreenBootstrap191.kt	domain / screen

@@ -114,9 +114,8 @@ com.rabie.tv2.domain.failover.FailoverActivationCoordinator(
             sourceCatalogueAccess191.forceReload = true; sourceCatalogueAccess191.loadedThisSession = false; playbackResources191.skipSmartCacheOnce = true
         }
         override fun restoreTargetUrl(target: Server) {
-            if ((target.url == null || target.url!!.trim().isEmpty()) && target.mac != null && !target.mac!!.trim().isEmpty()) {
-                val allS = getServersList()
-                for (sx in allS) if (sx.id.equals(target.id)) { target.url = sx.url; break }
+            com.rabie.tv2.domain.failover.FailoverTargetUrlPolicy191.matchingBackup(target, getServersList())?.let {
+                target.url = it.url
             }
         }
         override fun activate(target: Server) {

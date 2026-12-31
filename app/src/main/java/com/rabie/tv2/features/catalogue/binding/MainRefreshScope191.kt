@@ -48,6 +48,7 @@ internal class MainRefreshScope191(
     host: AndroidScreenHost191,
     internal val assignedPanelServerRepository191: com.rabie.tv2.domain.sources.AssignedPanelServerRepository191,
     private val provide_catalogueRefreshState191: () -> com.rabie.tv2.domain.catalogue.CatalogueRefreshState191,
+    private val provide_catalogueRefreshViewState156: () -> com.rabie.tv2.features.catalogue.screen.CatalogueRefreshViewState156,
     private val provide_catalogueScreenState: () -> com.rabie.tv2.core.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_catalogueStore191: () -> com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord>,
     private val provide_navigationDialogs191: () -> com.rabie.tv2.presentation.dialogs.ScreenNavigationDialogs191,
@@ -64,6 +65,7 @@ internal class MainRefreshScope191(
     private val actions: MainRefreshScope191Actions
 ) : AndroidBindingContext191(host) {
     internal val catalogueRefreshState191: com.rabie.tv2.domain.catalogue.CatalogueRefreshState191 get() = provide_catalogueRefreshState191()
+    internal val catalogueRefreshViewState156: com.rabie.tv2.features.catalogue.screen.CatalogueRefreshViewState156 get() = provide_catalogueRefreshViewState156()
     internal val catalogueScreenState: com.rabie.tv2.core.presentation.CatalogueScreenState<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueScreenState()
     internal val catalogueStore191: com.rabie.tv2.domain.catalogue.CatalogueStore191<com.rabie.tv2.domain.model.ChannelRecord> get() = provide_catalogueStore191()
     internal val navigationDialogs191: com.rabie.tv2.presentation.dialogs.ScreenNavigationDialogs191 get() = provide_navigationDialogs191()
