@@ -8,7 +8,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
-import com.rabie.tv2.core.common.ui.PremiumDialogBuilder152
 import com.rabie.tv2.core.common.diagnostics.Diag
 import com.rabie.tv2.core.settings.updates.UpdateArchive
 import com.rabie.tv2.core.settings.updates.UpdateInput
@@ -52,7 +51,7 @@ var body: String = UpdatePolicy191.formatUpdateDialogMessage(
     "سيتم التحميل والتثبيت بعد موافقتك. إذا سُئلت عن السماح اختر «السماح».",
     "سيتم فتح رابط التحميل."
 )
-PremiumDialogBuilder152(this)
+AlertDialog.Builder(this)
 .setTitle("📥 تحديث جديد متوفر")
 .setMessage(body)
 .setPositiveButton("📥 تحديث الآن", { d, w -> if (inApp) homeDownloadInstall(parts); else Toast.makeText(this, "ℹ️ لا يوجد رابط خارجي — التحديث داخلي", Toast.LENGTH_LONG).show() })
@@ -68,7 +67,7 @@ var box = LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL); var p: 
 var pb = android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal); pb.setMax(100); pb.setProgress(0)
 var st = TextView(this); st.setText("جاري تجهيز التحميل..."); st.setTextColor(0xFFF2F6FC.toInt()); st.setTextSize(14f); st.setPadding(0, p / 2, 0, 0)
 box.addView(pb); box.addView(st)
-var dlg: AlertDialog = PremiumDialogBuilder152(this).setTitle("📥 جاري تحميل التحديث").setView(box).setCancelable(false).create()
+var dlg: AlertDialog = AlertDialog.Builder(this).setTitle("📥 جاري تحميل التحديث").setView(box).setCancelable(false).create()
 dlg.show()
 var gzOut: java.io.FileOutputStream = java.io.FileOutputStream(java.io.File(getCacheDir(), "rabie_update.gz"))
 Thread(object : Runnable { public override fun run() {
