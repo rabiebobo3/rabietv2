@@ -88,3 +88,9 @@
 - الحدود: `docs/architecture/BOUNDARIES.md`.
 - قبول الإصدار والجهاز: `docs/guides/DEVICE-ACCEPTANCE-191.md`.
 - وثائق `docs/r6/` و`STRUCTURE-REVIEW-R6-AR.md` ونسخ r3/r4.1 تسجل خط أساس أو تاريخ مراحل سابقة؛ لا تستخدم أعدادها لوصف وحدات Gradle الحالية.
+
+## تحديث تحقق أحدث ومراجعة الاكتمال
+
+هذه الإضافة أحدث من ملاحظات «لا يوجد بناء» أعلاه، التي تصف حالة ما قبل تشغيل CI. على commit `0113dbb` نجح Android CI run `53056229116` في إنشاء أرشيف مصدر منقوص Firebase، وبناء Debug وRelease/R8، واختبارات الوحدة التي يحددها الـworkflow، وAndroid Lint. لا تمثل النتيجة اختبار جهاز أو تحققًا من شهادة الإنتاج الأصلية؛ توقيع Release في CI مؤقت، وDebug يستخدم حزمة اختبار `.ci`.
+
+لا تُعلن الهيكلة الشاملة مكتملة: مصادر الميزات التي فُحصت لا تستخدم `ViewModel` أو `StateFlow`، ولا توجد وحدة `:feature:settings`، كما أن جرد Repository/Domain/Data وربط Main Composition بحاجة إلى مراجعة ونقل مسؤوليات فعلي إضافي. شهادة توقيع الإنتاج غير موجودة في الشجرة، وحارس `verify_architecture_contracts191.py` يستمر في الفشل عند شرط استثناء Firebase الحقيقي؛ لم يُغيّر Firebase. التفاصيل ومسارات الملفات في [مراجعة الاكتمال](../../ARCHITECTURE-COMPLETION-STATUS-191.md).

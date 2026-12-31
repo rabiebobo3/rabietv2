@@ -1,6 +1,6 @@
 # RabieTV2 — خريطة الهيكلة الحالية
 
-> **الحالة في 2026-12-20:** مالكية المصدر مُراجعة ساكنًا حتى هذا التحديث: 724 ملف إنتاج/مورد بلا مالك مجهول؛ 23 وحدة Gradle/54 اعتمادًا مباشرًا/0 دورات/0 حواف ممنوعة. App يضم 193 ملف Kotlin/Java، منها 137 تحت `app/features` (127 عقود تركيب و10 مضيفات Android مصنفة؛ لا عنصر غير مصنف). لا يوجد مصدر إنتاجي تحت جذر `feature/src/main/java` القديم. لم ينجح بناء Android بعد: محاولة `./gradlew :app:assembleDebug` توقفت قبل Gradle لغياب Java، وحارس عقود العمارة يتوقف على شرط Firebase المتعمد. لا يُعلن اكتمال validation أو تشغيل APK. تفصيل التحقق والمهام المتبقية في [حالة الهيكلة الحالية](docs/architecture/STRUCTURE-4-CURRENT-STATUS-AR.md).
+> **الحالة:** آخر تحقق CI على `0113dbb` (run `53056229116`) نجح في Debug، اختبارات الوحدة المحددة، Release/R8 وAndroid Lint. هذا لا يعني اكتمال الهيكلة الشاملة أو تحقق الجهاز/توقيع الإنتاج؛ فجوات MVVM/StateFlow وSettings ownership والمراجعة الكاملة لحدود Repository موثقة في [مراجعة الاكتمال](ARCHITECTURE-COMPLETION-STATUS-191.md). سجل حدود المصدر الحالي: 23 وحدة Gradle/54 اعتمادًا مباشرًا/0 دورات/0 حواف إنتاج ممنوعة. الجرد التفصيلي والحدود في [حالة الهيكلة الحالية](docs/architecture/STRUCTURE-4-CURRENT-STATUS-AR.md).
 
 هذا الملف هو نقطة البداية لفهم الشجرة الحالية؛ التقارير التاريخية محفوظة في `docs/history/` ولا تُستخدم لتمثيل أرقام الوحدات الحالية.
 
@@ -77,7 +77,7 @@ bash tools/verify_r5_integrated_source.sh
 - فحوص المشروع: `./gradlew check`
 - Release/R8/Lint واختبارات Android يجب تشغيلها ضمن CI/بيئة كاملة مع أسرار التوقيع المناسبة؛ لا تضع keystore أو كلمات مرور في المستودع.
 
-في بيئة التعديل الحالية لا توجد أوامر `java` أو `javac` أو `kotlinc` متاحة. لم يُشغّل بناء Gradle/Android أو اختبارات JVM في هذه الجلسة؛ لذلك لا يوجد ادعاء بنجاح Debug/Release أو اختبارات Gradle، ولا بأن أي APK محلي حديث.
+بيئة التعديل المحلية لا تحتوي JDK/Android SDK، لكن التحقق الفعلي متاح عبر CI: run `53056229116` نجح على commit `0113dbb` في بناء Debug وRelease/R8 واختبارات Gradle التي يحددها workflow وLint. الـAPK artifacts موقعة بمفتاح CI مؤقتة (Debug بحزمة `.ci`، وRelease ليس تحديثًا للإنتاج). لم يُتحقق من شهادة الإنتاج أو التشغيل على جهاز حقيقي. حارس Python `verify_architecture_contracts191.py` ما زال يفشل بشرط Firebase المعروف؛ لم يُغيّر إعداد Firebase. اقرأ [مراجعة الاكتمال](ARCHITECTURE-COMPLETION-STATUS-191.md) قبل اعتبار أي تسليم مكتملًا.
 
 ## مراجع الصيانة
 

@@ -29,16 +29,20 @@ jobs:
           # The historical base contains the project Firebase config already used by the old app.
           fetch-depth: 0
 
-      - name: Package sanitized source archive
+      - name: Package sanitized source archive and SHA-256
         run: |
-          archive="$RUNNER_TEMP/RabieTV2-source-${GITHUB_SHA}.zip"
-          git archive --format=zip --prefix="RabieTV2-source-${GITHUB_SHA}/" --output="$archive" HEAD . ':(exclude)app/google-services.json'
+          archive="$RUNNER_TEMP/RabieTV2-191-FINAL-COMPLETE-ARCHITECTURE.zip"
+          git archive --format=zip --prefix="RabieTV2-191-FINAL-COMPLETE-ARCHITECTURE/" --output="$archive" HEAD . ':(exclude)app/google-services.json'
+          sha256sum "$archive" > "$archive.sha256"
+          cat "$archive.sha256"
 
-      - name: Upload source archive
+      - name: Upload source archive and checksum
         uses: actions/upload-artifact@v7
         with:
-          name: RabieTV2-source
-          path: ${{ runner.temp }}/RabieTV2-source-${{ github.sha }}.zip
+          name: RabieTV2-191-FINAL-COMPLETE-ARCHITECTURE
+          path: |
+            ${{ runner.temp }}/RabieTV2-191-FINAL-COMPLETE-ARCHITECTURE.zip
+            ${{ runner.temp }}/RabieTV2-191-FINAL-COMPLETE-ARCHITECTURE.zip.sha256
           if-no-files-found: error
           retention-days: 90
 
