@@ -15,13 +15,13 @@ import com.rabie.tv2.core.settings.updates.UpdateInput
 import com.rabie.tv2.core.settings.updates.UpdatePackageVerifier
 import com.rabie.tv2.domain.updates.UpdatePolicy191
 
-private typealias Next = LoginContinuation191
+private typealias UpdateNext191 = LoginContinuation191
 
 private fun updateFirebaseString191(snapshot: com.google.firebase.database.DataSnapshot): String =
     try { snapshot.getValue()?.toString()?.trim().orEmpty() }
     catch (error: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(error); "" }
 // Update feature extracted without changing the original flow.
-internal fun LoginUpdateBinding191.checkForUpdate(next: Next) {
+internal fun LoginUpdateBinding191.checkForUpdate(next: UpdateNext191) {
 try {
 var vc: Int = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode
 // القراءة المباشرة عبر HTTPS — لا كاش ولا طبقات وسيطة
@@ -52,7 +52,7 @@ if (!handled) runOnUiThread({ try { sdkUpdateCheck(vc, next) } catch (e: Excepti
 } catch (e: Exception) { try { next.run(); } catch (e2: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e2) } }
 }
 
-internal fun LoginUpdateBinding191.showUpdateDialog(latest: Int, size: Long, parts: Int, msg: String, next: Next) {
+internal fun LoginUpdateBinding191.showUpdateDialog(latest: Int, size: Long, parts: Int, msg: String, next: UpdateNext191) {
 var inApp: Boolean = UpdatePolicy191.isInAppPartsValid(parts)
 var body: String = UpdatePolicy191.formatUpdateDialogMessage(
     latest,
@@ -71,7 +71,7 @@ themedDialogBuilder()
 .show();
 }
 
-internal fun LoginUpdateBinding191.sdkUpdateCheck(vc: Int, next: Next) {
+internal fun LoginUpdateBinding191.sdkUpdateCheck(vc: Int, next: UpdateNext191) {
 try {
 // سند احتياطي عبر SDK إن فشلت القراءة المباشرة
 db!!.child(      "updates"      ).child(      "rabie_tv2"      ).get().addOnSuccessListener({ s ->
@@ -92,7 +92,7 @@ next.run();
 } catch (e: Exception) { next.run(); }
 }
 
-internal fun LoginUpdateBinding191.downloadAndInstall(next: Next) {
+internal fun LoginUpdateBinding191.downloadAndInstall(next: UpdateNext191) {
 var box = android.widget.LinearLayout(this)
 box.setOrientation(android.widget.LinearLayout.VERTICAL);
 var p: Int = (18 * getResources().getDisplayMetrics().density).toInt()
@@ -145,9 +145,9 @@ runOnUiThread({ try { st.setText(      "✅ اكتمل — جاري التثبي
 } }).start();
 }
 
-internal fun LoginUpdateBinding191.downloadPart(i: Int, total: Int, acc: java.io.ByteArrayOutputStream, dlg: AlertDialog, pb: android.widget.ProgressBar, st: android.widget.TextView, next: Next) { downloadPart(i, total, acc, dlg, pb, st, next, 0); }
+internal fun LoginUpdateBinding191.downloadPart(i: Int, total: Int, acc: java.io.ByteArrayOutputStream, dlg: AlertDialog, pb: android.widget.ProgressBar, st: android.widget.TextView, next: UpdateNext191) { downloadPart(i, total, acc, dlg, pb, st, next, 0); }
 
-internal fun LoginUpdateBinding191.downloadPart(i: Int, total: Int, acc: java.io.ByteArrayOutputStream, dlg: AlertDialog, pb: android.widget.ProgressBar, st: android.widget.TextView, next: Next, attempt: Int) {
+internal fun LoginUpdateBinding191.downloadPart(i: Int, total: Int, acc: java.io.ByteArrayOutputStream, dlg: AlertDialog, pb: android.widget.ProgressBar, st: android.widget.TextView, next: UpdateNext191, attempt: Int) {
 try {
 db!!.child(      "updates"      ).child(      "rabie_tv2"      ).child(      "part_"       + i).get()
 .addOnSuccessListener({ s ->
@@ -180,7 +180,7 @@ next.run();
 } catch (e: Exception) { try { dlg.dismiss(); } catch (e: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(e) }; next.run(); }
 }
 
-internal fun LoginUpdateBinding191.installApkFile(gzFile: java.io.File, next: Next) {
+internal fun LoginUpdateBinding191.installApkFile(gzFile: java.io.File, next: UpdateNext191) {
 try {
 var out = java.io.File(getCacheDir(), "rabie_update.apk")
 if (out.exists()) out.delete();
@@ -197,7 +197,7 @@ installFromFile(out, next)
 } catch (e: Exception) { Toast.makeText(this, "⚠️ فشل تجهيز التثبيت: " + e.message, Toast.LENGTH_LONG).show(); next.run() }
 }
 
-internal fun LoginUpdateBinding191.installApk(acc: java.io.ByteArrayOutputStream, next: Next) {
+internal fun LoginUpdateBinding191.installApk(acc: java.io.ByteArrayOutputStream, next: UpdateNext191) {
 try {
 var out = java.io.File(getCacheDir(),       "rabie_update.apk"      )
 if (out.exists()) out.delete();
@@ -217,7 +217,7 @@ installFromFile(out, next);
 } catch (e: Exception) { Toast.makeText(this,       "⚠️ فشل تجهيز التثبيت: "       + e.message, Toast.LENGTH_LONG).show(); next.run(); }
 }
 
-internal fun LoginUpdateBinding191.installFromFile(out: java.io.File?, next: Next?) {
+internal fun LoginUpdateBinding191.installFromFile(out: java.io.File?, next: UpdateNext191?) {
 try {
 com.rabie.tv2.core.settings.updates.UpdatePackageVerifier.verify(this, out)
 
@@ -258,7 +258,7 @@ showInstallReadyDialog(out, next);
 } catch (e: Exception) { Toast.makeText(this,       "⚠️ فشل تجهيز التثبيت: "       + e.message, Toast.LENGTH_LONG).show(); if (next != null) next.run(); }
 }
 
-internal fun LoginUpdateBinding191.showInstallReadyDialog(out: java.io.File?, next: Next?) {
+internal fun LoginUpdateBinding191.showInstallReadyDialog(out: java.io.File?, next: UpdateNext191?) {
 try {
 themedDialogBuilder()
 .setTitle(      "📦 التحديث جاهز للتثبيت"      )
