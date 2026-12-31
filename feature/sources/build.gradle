@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.rabie.tv2.feature.sources'
+    compileSdk 34
+    defaultConfig { minSdk 23 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+    sourceSets {
+        main.java.srcDirs = ['src/main/java', 'src/main/kotlin']
+        test.java.srcDirs = ['../../tests/unit/features/sources/java', '../../tests/unit/features/sources/kotlin']
+    }
+    testOptions { unitTests.returnDefaultValues = true }
+    lint { abortOnError true; htmlReport true; xmlReport true; textReport true }
+}
+
+dependencies {
+    implementation project(':core')
+    api project(':domain')
+    api libs.androidx.activity
+    api libs.androidx.appcompat
+    api libs.volley
+    testImplementation libs.junit
+}

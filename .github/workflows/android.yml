@@ -1,0 +1,345 @@
+name: Android CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # مفتاح TMDB: السر RABIE_TMDB_KEY مفضّل، والاسم القديم TMDB_API_KEY ما زال مقبولًا (توافق). بدونهما يتوقف جلب الوصف فقط
+      RABIE_TMDB_KEY: ${{ secrets.RABIE_TMDB_KEY || secrets.TMDB_API_KEY }}
+      # اختياري: محتوى app/google-services.json كسر (Secret) إن لم يكن الملف ضمن المستودع
+      GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+      # Optional Firebase config for the separate com.rabie.tv2.ci test app.
+      GOOGLE_SERVICES_CI_JSON: ${{ secrets.GOOGLE_SERVICES_CI_JSON }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The historical base contains the project Firebase config already used by the old app.
+          fetch-depth: 0
+
+      - name: Restore google-services.json from secret (only when the secret is set)
+        if: env.GOOGLE_SERVICES_JSON != ''
+        run: printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+
+      - name: Use non-production Firebase configuration for compile checks when no secret is provided
+        if: env.GOOGLE_SERVICES_JSON == ''
+        run: cp app/google-services.json.example app/google-services.json
+
+      - name: Prepare standalone APK with the existing Firebase project config
+        run: |
+          mkdir -p app/src/debug
+          python3 - <<'PY'
+          import copy
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+
+          raw_config = os.environ.get('GOOGLE_SERVICES_CI_JSON', '')
+          source = 'CI app secret'
+          if not raw_config:
+              raw_config = os.environ.get('GOOGLE_SERVICES_JSON', '')
+              source = 'existing app secret'
+          if raw_config:
+              config = json.loads(raw_config)
+          else:
+              # Reuse the exact Firebase project config tracked at the branch base
+              # for the already-working app; do not fabricate a demo Firebase APK.
+              result = subprocess.run(
+                  ['git', 'show', 'c31dd9f252c87aa46d5c18f6eff0d7a496cf463e:app/google-services.json'],
+                  check=True, capture_output=True, text=True,
+              )
+              config = json.loads(result.stdout)
+              source = 'existing project config from Git history'
+
+          project = config.get('project_info', {})
+          expected_url = 'https://rabiepro-bb7e9-default-rtdb.firebaseio.com'
+          if project.get('project_id') != 'rabiepro-bb7e9' or project.get('firebase_url') != expected_url:
+              raise SystemExit('Firebase config does not match the existing RabiePro dashboard project')
+
+          clients = config.get('client', [])
+          selected = next((
+              client for client in clients
+              if client.get('client_info', {}).get('android_client_info', {}).get('package_name')
+              == 'com.rabie.tv2.ci'
+          ), None)
+          if selected is None:
+              source_client = next((
+                  client for client in clients
+                  if client.get('client_info', {}).get('android_client_info', {}).get('package_name')
+                  == 'com.rabie.tv2'
+              ), None)
+              if source_client is None:
+                  raise SystemExit('Firebase config has no RabieTV Android client')
+              selected = copy.deepcopy(source_client)
+              selected['client_info']['android_client_info']['package_name'] = 'com.rabie.tv2.ci'
+          config['client'] = [selected]
+          output = Path('app/src/debug/google-services.json')
+          output.write_text(json.dumps(config, indent=2) + '\n')
+          print(f'Prepared standalone debug Firebase config from {source}.')
+          PY
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v4.0.4
+
+      - name: Install SDK 34
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      # توقيع مؤقت لبناء CI فقط. هذا ليس مفتاحك الأصلي، ولا يصلح لتحديث نسخة مثبّتة بمفتاحك.
+      - name: Create throwaway CI keystore (CI builds only)
+        run: |
+          keytool -genkeypair -v -keystore "$RUNNER_TEMP/ci.keystore" -storepass cipass123 \
+            -keypass cipass123 -alias ci -keyalg RSA -keysize 2048 -validity 10 \
+            -dname "CN=CI Test, O=CI, C=US"
+          echo "RABIE_KEYSTORE=$RUNNER_TEMP/ci.keystore" >> "$GITHUB_ENV"
+          echo "RABIE_STORE_PASSWORD=cipass123" >> "$GITHUB_ENV"
+          echo "RABIE_KEY_ALIAS=ci" >> "$GITHUB_ENV"
+          echo "RABIE_KEY_PASSWORD=cipass123" >> "$GITHUB_ENV"
+
+      # Build and upload the requested test APK before broader checks, so it remains available
+      # even when a later test, R8, or lint task fails.
+      - name: Build debug APK
+        id: debug_build
+        run: |
+          set -o pipefail
+          : > "$RUNNER_TEMP/gradle-debug-build.log"
+          for attempt in 1 2 3; do
+            attempt_log="$RUNNER_TEMP/gradle-debug-build-attempt-$attempt.log"
+            set +e
+            ./gradlew -PciStandalone=true :app:assembleDebug --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$attempt_log"
+            build_status=${PIPESTATUS[0]}
+            set -e
+            cat "$attempt_log" >> "$RUNNER_TEMP/gradle-debug-build.log"
+            if [ "$build_status" -eq 0 ]; then exit 0; fi
+            if [ "$attempt" -lt 3 ] && grep -Eqi 'Could not resolve|Could not find|Could not parse POM|UnknownHostException|Connect timed out|status code 50[0-9]' "$attempt_log"; then
+              echo "Gradle dependency resolution failed transiently; retrying ($attempt/3)."
+              sleep $((attempt * 15))
+            else
+              exit "$build_status"
+            fi
+          done
+
+      # Preserve a short, actionable error excerpt in the check annotations when Gradle fails.
+      # This helps diagnose CI failures even when the Actions log archive is temporarily unavailable.
+      - name: Report debug build failure excerpt
+        if: ${{ failure() && steps.debug_build.outcome == 'failure' }}
+        run: |
+          python3 - "$RUNNER_TEMP/gradle-debug-build.log" <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          log = pathlib.Path(sys.argv[1]).read_text(errors="replace").splitlines()
+          diagnostics = [line for line in log if re.search(
+              r"(^e: |error:|FAILURE:|What went wrong|Execution failed|> Task .* FAILED|Could not|FAILED|Exception|AssertionError|NoSuchMethodError|Caused by:)",
+              line,
+              re.IGNORECASE,
+          )]
+          excerpt = "\n".join([
+              "--- compiler/build diagnostics ---",
+              *diagnostics[-120:],
+              "--- final Gradle output ---",
+              *log[-20:],
+          ])
+          excerpt = excerpt.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+          print(f"::error title=Gradle debug build failure excerpt::{excerpt[:50000]}")
+          PY
+
+      - name: Verify debug APK is a standalone package
+        run: |
+          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk \
+            | grep -F "package: name='com.rabie.tv2.ci'"
+
+      - name: Upload debug APK for device testing
+        uses: actions/upload-artifact@v7
+        with:
+          name: RabieTV2-debug-CI-standalone
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Unit tests (debug + release)
+        id: unit_tests
+        run: |
+          set -o pipefail
+          ./gradlew -PciStandalone=true :domain:check :core:testDebugUnitTest :core:network:test :core:lifecycle:testDebugUnitTest :data:check :feature:live:check :feature:movies:check :feature:series:check :feature:home:testDebugUnitTest :feature:login:testDebugUnitTest :feature:guide:check :feature:catalogue:check :feature:sources:check :feature:cast:testDebugUnitTest :feature:playback:testDebugUnitTest :feature:history:test :feature:dlna:testDebugUnitTest :feature:downloads:testDebugUnitTest :feature:favorites:testDebugUnitTest :feature:search:check :playback:testDebugUnitTest :app:testDebugUnitTest :app:testReleaseUnitTest --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$RUNNER_TEMP/gradle-unit-tests.log"
+
+      - name: Report unit test failure excerpt
+        if: ${{ failure() && steps.unit_tests.outcome == 'failure' }}
+        run: |
+          python3 - "$RUNNER_TEMP/gradle-unit-tests.log" <<'PY'
+          import pathlib
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+
+          log_path = pathlib.Path(sys.argv[1])
+          failures = []
+          for report in pathlib.Path('.').glob('**/build/test-results/**/TEST-*.xml'):
+              try:
+                  root = ET.parse(report).getroot()
+                  for case in root.iter('testcase'):
+                      failure = case.find('failure')
+                      if failure is None:
+                          failure = case.find('error')
+                      if failure is not None:
+                          detail = (failure.get('message') or '').strip()
+                          trace = (failure.text or '').strip().splitlines()
+                          failures.append(f"{case.get('classname')}#{case.get('name')}: {detail}" + chr(10) + chr(10).join(trace[:20]))
+              except Exception as error:
+                  failures.append(f'Unable to parse {report}: {error}')
+          if failures:
+              for failure in failures:
+                  detail = failure.replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A')
+                  print(f'::warning title=JUnit testcase failure::{detail[:3500]}')
+              excerpt = f'{len(failures)} test case failure details are listed above.'
+          else:
+              try:
+                  lines = log_path.read_text(errors='replace').splitlines()
+              except Exception as error:
+                  lines = [f'Unable to read Gradle unit-test log at {log_path}: {error}']
+              diagnostic_pattern = re.compile(
+                  r'(?i)(^\s*(?:e:|FAILURE:|Execution failed|What went wrong:|Caused by:|> Task .* FAILED)|'
+                  r'error:|cannot find symbol|package .* does not exist|daemon|timed out|no tests found|'
+                  r'exception|assertionerror|could not|failed with an exception)'
+              )
+              diagnostic = [line for line in lines if diagnostic_pattern.search(line)]
+              # Preserve the tail as well: Gradle failures such as a vanished daemon or a
+              # test worker crash may not include the usual compiler/task markers.
+              selected = list(dict.fromkeys(diagnostic[-24:] + lines[-45:]))
+              excerpt = chr(10).join(line[:500] for line in selected[-65:])
+          excerpt = excerpt.replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A')
+          print(f'::warning title=Unit test failure summary::{excerpt[:3500]}')
+          PY
+
+      # Release مع R8: موقّع بمفتاح CI المؤقت (ليس مفتاحك الأصلي)
+      - name: Build release APK (R8 + mapping)
+        id: release_build
+        run: |
+          set -o pipefail
+          ./gradlew :app:assembleRelease --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$RUNNER_TEMP/gradle-release.log"
+
+      - name: Report release build failure excerpt
+        if: ${{ failure() && steps.release_build.outcome == 'failure' }}
+        run: |
+          python3 - "$RUNNER_TEMP/gradle-release.log" <<'PY'
+          import pathlib
+          import sys
+
+          lines = pathlib.Path(sys.argv[1]).read_text(errors='replace').splitlines()
+          markers = ('FAILURE:', 'What went wrong', 'Execution failed', 'R8', 'Missing class', 'MissingClasses', 'ERROR', '> Task ', 'Caused by:')
+          selected = [line for line in lines if any(marker in line for marker in markers)]
+          excerpt = chr(10).join(selected[-60:] if selected else lines[-100:])
+          excerpt = excerpt.replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A')
+          print(f'::error title=Release/R8 build failure excerpt::{excerpt[:24000]}')
+          PY
+
+      # Lint بـ continue-on-error فقط ليُرفع تقريره والمخرجات؛ الخطوة الأخيرة تُفشل الـ job إن فشل Lint، فلا يُعدّ البناء ناجحًا مع Lint فاشل
+      - name: Android Lint (debug)
+        id: lint
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          ./gradlew -PciStandalone=true :app:lintDebug :app:lintRelease :data:lintDebug --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$RUNNER_TEMP/gradle-lint.log"
+
+      - name: Upload release APK and R8 mapping
+        if: success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: RabieTV2-release-CI-SIGNED-not-an-update
+          path: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/mapping/release/mapping.txt
+            app/build/outputs/mapping/release/seeds.txt
+            app/build/outputs/mapping/release/usage.txt
+          if-no-files-found: error
+
+      - name: Upload lint report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lint-report
+          path: |
+            app/build/reports/lint-results-debug.html
+            app/build/reports/lint-results-debug.txt
+            app/build/reports/lint-results-debug.xml
+            app/build/reports/lint-results-release.*
+            data/build/reports/lint-results-*.*
+          if-no-files-found: ignore
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: |
+            **/build/reports/tests/**
+            **/build/test-results/**
+          if-no-files-found: ignore
+
+      - name: Report Android Lint findings
+        if: steps.lint.outcome == 'failure'
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import xml.etree.ElementTree as ET
+
+          reports = list(pathlib.Path('.').glob('**/build/reports/lint-results-*.xml'))
+          findings = []
+          for report in reports:
+              try:
+                  root = ET.parse(report).getroot()
+                  findings.append(f'{report}: report attributes {root.attrib}')
+                  for issue in root.iter('issue'):
+                      location = issue.find('location')
+                      file_name = location.get('file', '') if location is not None else ''
+                      line = location.get('line', '') if location is not None else ''
+                      findings.append(f"{report}: {issue.get('severity', '?')} {issue.get('id', '?')} {file_name}:{line} {issue.get('message', '')}")
+              except Exception as error:
+                  findings.append(f'Unable to parse {report}: {error}')
+          if not findings:
+              for report in pathlib.Path('.').glob('**/build/reports/lint-results-*.txt'):
+                  findings.extend(report.read_text(errors='replace').splitlines()[-100:])
+          if not findings:
+              findings = ['Lint failed but no XML or text report was produced.']
+          log = pathlib.Path(__import__('os').environ.get('RUNNER_TEMP', '/tmp')) / 'gradle-lint.log'
+          if log.is_file():
+              lines = log.read_text(errors='replace').splitlines()
+              needles = ('What went wrong', 'Execution failed', 'FAILED', 'Lint found', 'error:', 'Errors:')
+              indexes = [i for i, line in enumerate(lines) if any(needle.lower() in line.lower() for needle in needles)]
+              selected = []
+              for index in indexes[-20:]:
+                  selected.extend(lines[max(0, index - 2):min(len(lines), index + 5)])
+              excerpt = chr(10).join(dict.fromkeys(selected) if selected else lines[-100:])
+              excerpt = excerpt.replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A')
+              print(f'::warning title=Gradle Lint task output::{excerpt[:12000]}')
+          for finding in findings[:80]:
+              message = finding.replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A')
+              print(f'::warning title=Android Lint finding::{message[:3500]}')
+          PY
+
+      - name: Fail job if lint failed
+        if: steps.lint.outcome == 'failure'
+        run: |
+          echo "::error::Android Lint failed. See the lint-report artifact and findings above. The job is intentionally marked failed."
+          exit 1

@@ -1,0 +1,34 @@
+plugins { id 'org.jetbrains.kotlin.jvm' }
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    kotlinOptions.jvmTarget = '17'
+}
+sourceSets {
+    test.java.srcDirs = ['../tests/unit/domain/java', '../tests/unit/domain/kotlin']
+}
+kotlin.sourceSets.test.kotlin.srcDirs = ['../tests/unit/domain/kotlin', '../tests/unit/domain/java']
+
+dependencies { testImplementation libs.junit }
+
+// Domain is intentionally Kotlin/JDK-only. Keep tests out of this production boundary.
+tasks.register('verifyDomainBoundary') {
+    doLast {
+        def forbidden = configurations.compileClasspath.resolvedConfiguration.resolvedArtifacts.findAll {
+            !(it.moduleVersion.id.group in ['org.jetbrains.kotlin', 'org.jetbrains'])
+        }
+        if (!forbidden.isEmpty()) throw new GradleException('Domain must not gain framework dependencies: ' + forbidden)
+        def sources = fileTree('src/main') { include '**/*.kt', '**/*.java' }.files
+        if (sources.isEmpty()) throw new GradleException('Domain module unexpectedly empty')
+        sources.each { f ->
+            def text = f.getText('UTF-8')
+            if (text =~ /(?m)^import (android\.|androidx\.|com\.google\.firebase\.|com\.google\.gson\.|com\.rabie\.tv2\.data\.|com\.rabie\.tv2\.MainActivity)/) {
+                throw new GradleException('Forbidden domain dependency in ' + f.name)
+            }
+        }
+    }
+}
+tasks.named('check') { dependsOn 'verifyDomainBoundary' }

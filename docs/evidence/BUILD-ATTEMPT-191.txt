@@ -1,0 +1,20 @@
+Attempted command:
+./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleRelease --no-daemon
+
+Result:
+Gradle wrapper could not download the pinned Gradle 8.5 distribution because DNS/network access to services.gradle.org is unavailable.
+Exception: java.net.UnknownHostException: services.gradle.org
+
+Environment:
+- Java 21 available.
+- kotlinc available; all Domain production Kotlin sources compiled successfully with JVM target 17.
+- Android SDK environment variables are not configured.
+
+Not executed / not verified:
+- Android app compilation
+- Robolectric / JUnit Gradle test tasks
+- Android instrumentation tests
+- Lint
+- Release/R8
+- APK packaging and signing identity comparison
+- Real phone / Android TV device tests

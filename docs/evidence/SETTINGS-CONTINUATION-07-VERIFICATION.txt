@@ -1,0 +1,33 @@
+RabieTV2 191 — Settings continuation 07 verification
+
+Input archive:
+  RabieTV2-191-settings-domain-continuation-06.zip
+  size: 2,996,212 bytes
+  SHA-256: a34f4a8f320c82de3ce28a874fd1250ec48a4c9b228b1c25abfb090d75e884cb
+  unzip -t: PASS
+  extraction: PASS
+
+Production-source checks:
+  Settings boundary guard: PASS (15 checks)
+  Project organization audit: PASS (570 production files/resources assigned)
+  Integrated R5 static verification: PASS (36 Python audit/architecture guards)
+  Domain production Kotlin compile: PASS (kotlinc)
+  Domain test-source compile: PASS against minimal JUnit API stubs
+  Direct invocation of 4 Domain test methods: PASS against minimal assertion stubs; not JUnit discovery
+  Domain executable smoke harness: PASS
+  Data adapter compile: PASS against minimal SharedPreferences API stub
+  Data adapter executable smoke harness: PASS; covers type round-trip, unrelated legacy values, observation and unregistration, key-local removal
+  Identity inspection: namespace/applicationId com.rabie.tv2, versionCode 191, versionName 10.9-mac148-complete-191 unchanged
+
+Gradle attempt:
+  ./gradlew :domain:test --no-daemon
+  BLOCKED before Gradle startup while fetching Gradle 8.5:
+  java.net.UnknownHostException: services.gradle.org
+
+Not run / not claimed:
+  Gradle JUnit discovery, Robolectric, Android app/data compilation, Lint,
+  Release/R8, signing, APK assembly, Android phone tests, Android TV tests.
+
+Important limitation:
+  Static and targeted JVM checks do not establish Android compilation or runtime correctness.
+  Settings extraction remains partial; see docs/REENGINEERING-SETTINGS-CONTINUATION-07.md.

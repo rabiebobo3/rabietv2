@@ -1,0 +1,38 @@
+package com.rabie.tv2.features.main.ui
+import com.rabie.tv2.features.main.binding.MainSettingsDialogEvents191Scope191
+
+import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
+import com.rabie.tv2.presentation.dialogs.ScreenSettingsDialogs191;
+import com.rabie.tv2.presentation.dialogs.SettingsDialogEvents191;
+import com.rabie.tv2.application.*
+import com.rabie.tv2.application.composition.home.HomeActivityEntryPoint191
+import com.rabie.tv2.core.common.diagnostics.Diag
+import com.rabie.tv2.features.main.runtime.*
+
+internal fun MainSettingsDialogEvents191Scope191.settingsDialogs191(): ScreenSettingsDialogs191 {
+    val screen = this
+    return ScreenSettingsDialogs191(screen, object : SettingsDialogEvents191 {
+        override val isKidsMode get() = screen.navigationState191.isKidsMode
+        override val isCasting get() = screen.isCasting191
+        override val kidsPin get() = screen.kidsModePin191()
+        override fun select(which: Int) { with(screen) {
+
+if (which == 0) { try { HomeActivityEntryPoint191.open(this, openRowsPicker = true, reuseExisting = true) } catch (eH: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eH) } }
+else if (which == 1) showManageContentDialog();
+else if (which == 2) showHiddenGroupsDialog();
+else if (which == 3) showBackgroundSelector();
+else if (which == 4) showKidsPinDialog(!navigationState191.isKidsMode);
+else if (which == 5) { if (playbackResources191.channelReady) castCurrent(); else Toast.makeText(this,       "اختر قناة أولاً ثم فعل الكاست"      , Toast.LENGTH_SHORT).show(); }
+else if (which == 6) showUnifiedExitDialog();
+else if (which == 7) openOfflineLibrary148();
+else if (which == 8) { if(playbackResources191.channelReady) askDownload148(playbackResources191.currentCh) else Toast.makeText(this,"اختر فيلمًا أو حلقة أولًا",Toast.LENGTH_SHORT).show() }
+        } }
+        override fun setKidsMode(enable: Boolean) {
+            screen.navigationState191.isKidsMode = enable
+            screen.setKidsMode191(enable)
+        }
+        override fun reloadData() { screen.loadData() }
+        override fun beforeShow(dialog: AlertDialog) { screen.animateDialogShow(dialog) }
+    })
+}
