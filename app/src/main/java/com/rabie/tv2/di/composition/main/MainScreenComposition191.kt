@@ -268,7 +268,7 @@ private val featureSessions191: MainFeatureSessions191 = MainFeatureSessions191(
         session.verification.sourceChanged()
     }
 )
-private val catalogueFeatureSession191 get() = featureSessions191.catalogue
+internal val catalogueFeatureSession191 get() = featureSessions191.catalogue
 private val playbackFeatureSession191 get() = featureSessions191.playback
 private val dlnaFeatureSession191 get() = featureSessions191.dlna
 private val castFeatureSession191 get() = featureSessions191.cast
