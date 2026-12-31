@@ -349,8 +349,8 @@ tasks.register('verifyFeatureSessionOwnership') {
         if (!stalkerSessionAdapter.contains('StalkerReconnectEndpoint.prepare(rawUrl, server.mac)') || stalkerSessionAdapter.contains('val queryIndex = base.indexOf')) throw new GradleException('Stalker reconnect endpoint normalization must remain Domain-owned')
         if (!rootProject.file('tests/unit/domain/kotlin/com/rabie/tv2/StalkerReconnectEndpointTest.kt').isFile()) throw new GradleException('Stalker reconnect endpoint normalization requires Domain regression tests')
         requireAll('domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueLookupPolicy191.kt', [
-            'object CatalogueLookupPolicy191', 'fun isFolderNode(', 'fun <T : ChannelRecord> hasChildren('
-            'fun <T : ChannelRecord> findById(', 'fun findCategoryId(', 'fun selectCategory('
+            'object CatalogueLookupPolicy191', 'fun isFolderNode(', 'fun <T : ChannelRecord> hasChildren(',
+            'fun <T : ChannelRecord> findById(', 'fun findCategoryId(', 'fun selectCategory(',
         ])
         def catalogueItemEventsAdapter = source('app/src/main/java/com/rabie/tv2/features/main/ui/MainAdapterEvents191.kt')
         if (!catalogueItemEventsAdapter.contains('CatalogueLookupPolicy191.isFolderNode(c.isF) { hasChildren(c.id) }')) throw new GradleException('Catalogue folder-node classification belongs to Lookup Domain policy')
