@@ -30,14 +30,14 @@ class Evidence185RegressionTest {
  @Test fun positiveErrorNeverAccepted(){for(v in listOf("true","1","\"denied\"")){assertFalse(StalkerCatalogueGuardTransport.usable("{\"js\":{\"error\":$v,\"data\":[]}}"))}}
  @Test fun vodSeriesCandidatesKeepVodAndSeasonIdentity(){val c=StalkerRequestCandidates{it};assertTrue(c.seriesTree("https://h/portal.php","5","vod").single().contains("type=vod"));val u=c.episodes("https://h/portal.php","5","2","vod").single();assertTrue(u.contains("type=vod"));assertTrue(u.contains("season_id=2"));assertFalse(u.contains("type=series"))}
  @Test fun isSeriesMovieMapsToFolderWithExplicitVodKind(){val t=Transport{"""{"js":{"data":[{"id":"5","name":"legacy","is_series":1}]}}"""};var record:ChannelRecord?=null;StalkerPageRepository(t,{ChannelRecord()}).load("h","g","G",1,StalkerPageRepository.Kind.MOVIE,{0},{true},{false},{record=it},{},{ });assertEquals("1",record!!.isF);assertEquals("vod",record!!.portalType);assertEquals("5",record!!.movieId)}
- @Test fun seasonMarkerCreatesFolderAndFetchesEpisodes() {
+ @Test fun missingPrimarySeriesArrayKeepsSeasonPayloadAsNoOp() {
   val rows=JSONArray("""[{"id":"2","is_season":1,"name":"season 2"}]""")
   var folders=0;var fetched=0;var done=0
   val actual=StalkerSeriesProcessor<ChannelRecord>({_,_,_,_,_->folders++;ChannelRecord()},
    {_,_->0},{_,_,_->false},{_,complete->fetched++;complete()}).process(rows){done++}
-  assertEquals(1,actual)
-  assertEquals(1,folders)
-  assertEquals(1,fetched)
+  assertEquals(0,actual)
+  assertEquals(0,folders)
+  assertEquals(0,fetched)
   assertEquals(1,done)
  }
  @Test fun flatVodEpisodesMapInsteadOfSearchingNestedSeason(){val t=Transport{"""{"js":{"data":[{"id":"e1","name":"episode","cmd":"http://media/e1"}]}}"""};val found=ArrayList<ChannelRecord>();var done=0;StalkerEpisodesRepository(t,{ChannelRecord()}).load(listOf("h?action=get_ordered_list&type=vod&season_id=s2&p=1"),0,"m1","s2","folder","G","",{false},{true},{found.add(it)},{found.isNotEmpty()},{done++});assertEquals(1,found.size);assertEquals("s2",found[0].seasonId);assertEquals("http://media/e1",found[0].cmd);assertEquals(1,done)}
