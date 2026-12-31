@@ -180,14 +180,22 @@ tasks.register('verifyActivityBoundaries') {
         if (login =~ /SearchView|EditText\s+\w+\s*[,)]/) throw new GradleException('Login service/controller receives a view')
         def home = fileTree(base) { include 'features/home/*.kt' }.files.findAll { it.name != 'HomeActivity.kt' }.collect { it.getText('UTF-8') }.join('\n')
         if (home =~ /\\bHomeActivity\\b/) throw new GradleException('Home feature still depends on its Activity type')
-        def updates = fileTree(base) { include 'features/updates/*.kt' }.files.collect { it.getText('UTF-8') }.join('\n')
+        def homeUpdateBinding = file('../feature/home/src/main/java/com/rabie/tv2/features/home/HomeUpdateBinding191.kt').getText('UTF-8')
+        def homeUpdateState = file('../feature/home/src/main/java/com/rabie/tv2/features/home/HomeUpdateState191.kt').getText('UTF-8')
+        def homeUpdateUi = file('../feature/home/src/main/java/com/rabie/tv2/features/home/HomeActivityUpdates.kt').getText('UTF-8')
+        def loginUpdateBinding = file('../feature/login/src/main/java/com/rabie/tv2/features/login/LoginUpdateBinding191.kt').getText('UTF-8')
+        def loginUpdateState = file('../feature/login/src/main/java/com/rabie/tv2/features/login/LoginUpdateState191.kt').getText('UTF-8')
+        def loginUpdateUi = file('../app/src/main/java/com/rabie/tv2/features/login/LoginActivityUpdates.kt').getText('UTF-8')
+        def updates = [homeUpdateBinding, homeUpdateState, homeUpdateUi, loginUpdateBinding, loginUpdateState, loginUpdateUi].join('\n')
         if (updates =~ /\b(?:HomeActivity|LoginActivity)\b/) throw new GradleException('Update scope depends on a whole screen Activity')
-        if (!updates.contains('internal class HomeUpdateBinding191') || !updates.contains('internal class LoginUpdateBinding191')) throw new GradleException('Typed update state/providers missing')
+        if (!homeUpdateBinding.contains('class HomeUpdateBinding191') || !homeUpdateState.contains('class HomeUpdateState191') ||
+            !loginUpdateBinding.contains('class LoginUpdateBinding191') || !loginUpdateState.contains('class LoginUpdateState191') ||
+            !loginUpdateState.contains('LoginContinuation191?')) throw new GradleException('Feature-owned typed update state/providers missing')
         def auth = file('../feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthController191.kt').getText('UTF-8')
         if (auth =~ /\b(?:Activity|AppCompatActivity|EditText|Button|TextView|ProgressBar|AlertDialog)\b/) throw new GradleException('Auth controller depends on Android views/Activity')
         def authPort = file('../feature/login/src/main/java/com/rabie/tv2/features/login/LoginAuthUi191.kt').getText('UTF-8')
         if (!authPort.contains('interface LoginAuthUi191') || ['android.', 'Firebase', 'Activity', 'View'].any { authPort.contains(it) } || !auth.contains('class LoginAuthState191') || !auth.contains('snapshotText191') || !file('../feature/login/build.gradle').getText('UTF-8').contains("implementation project(':domain')")) throw new GradleException('Feature-owned authentication workflow/state, injectable value adapter, or dependencies missing')
-        def offline = file('../app/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloads148.kt').getText('UTF-8')
+        def offline = file('../feature/downloads/src/main/java/com/rabie/tv2/features/downloads/core/OfflineDownloads148.kt').getText('UTF-8')
         if (offline =~ /fun\s+\w+\(\s*a:\s*Activity/) throw new GradleException('Offline downloads require an Activity')
         logger.lifecycle('Activity lifecycle boundary: ' + checked.size() + ' entry points forward only; auth/update/offline dependencies explicit PASS')
     }
@@ -201,13 +209,17 @@ tasks.register('verifyFeatureOwnership') {
     description = 'Caps screen file size, forbids direct Firebase/preferences access outside owners, and requires typed update continuations.'
     doLast {
         def base = file('../app/src/main/java/com/rabie/tv2')
-        def caps = ['features/home/HomePresentation191.kt':220, 'features/login/LoginPresentation191.kt':220,
-                    'features/updates/LoginActivityUpdates.kt':320, 'features/updates/HomeActivityUpdates.kt':200]
-        caps.each { name, cap ->
-            def f = new File(base, name)
-            if (!f.exists()) throw new GradleException('Missing owner file: ' + name)
+        def caps = [
+            [name: 'features/home/HomePresentation191.kt', file: new File(base, 'features/home/HomePresentation191.kt'), cap: 220],
+            [name: 'features/login/LoginPresentation191.kt', file: new File(base, 'features/login/LoginPresentation191.kt'), cap: 220],
+            [name: 'feature/home/HomeActivityUpdates.kt', file: file('../feature/home/src/main/java/com/rabie/tv2/features/home/HomeActivityUpdates.kt'), cap: 200],
+            [name: 'features/login/LoginActivityUpdates.kt', file: new File(base, 'features/login/LoginActivityUpdates.kt'), cap: 320],
+        ]
+        caps.each { item ->
+            def f = item.file
+            if (!f.exists()) throw new GradleException('Missing owner file: ' + item.name)
             def count = f.getText('UTF-8').readLines().size()
-            if (count > cap) throw new GradleException(name + ' grew to ' + count + ' lines; split the feature instead of growing the screen (cap ' + cap + ')')
+            if (count > item.cap) throw new GradleException(item.name + ' grew to ' + count + ' lines; split the feature instead of growing the screen (cap ' + item.cap + ')')
         }
         def home = fileTree(base) { include 'features/home/*.kt' }.files
         home.each { f ->
@@ -227,9 +239,15 @@ tasks.register('verifyFeatureOwnership') {
             if (!new File(loginModule, name).isFile()) throw new GradleException('Login module owner missing: ' + name)
             if (new File(base, 'features/login/' + name).exists()) throw new GradleException('Login module source remains duplicated in App: ' + name)
         }
-        def updates = fileTree(base) { include 'features/updates/*.kt' }.files.collect { it.getText('UTF-8') }.join('\n')
+        def updates = [
+            file('../feature/home/src/main/java/com/rabie/tv2/features/home/HomeActivityUpdates.kt'),
+            file('../app/src/main/java/com/rabie/tv2/features/login/LoginActivityUpdates.kt'),
+            file('../feature/home/src/main/java/com/rabie/tv2/features/home/HomeUpdateState191.kt'),
+            file('../feature/login/src/main/java/com/rabie/tv2/features/login/LoginUpdateState191.kt'),
+        ].collect { it.getText('UTF-8') }.join('\n')
         if (updates =~ /pendingNext:\s*Any\?/) throw new GradleException('Update continuation must stay typed as LoginContinuation191')
         if (updates =~ /\bsval\(/) throw new GradleException('Update scope must use the shared Firebase value adapter')
+        if (file('../feature/updates').exists()) throw new GradleException('Obsolete standalone Updates feature module remains')
         def owners = ['HomeChrome191.kt','HomePrayer191.kt','HomeMatches191.kt','HomeRows191.kt','HomeAccount191.kt']
         owners.each { if (!new File(base, 'features/home/' + it).exists()) throw new GradleException('Missing home owner: ' + it) }
         def homeModule = rootProject.file('feature/home/src/main/java/com/rabie/tv2/features/home')
