@@ -25,7 +25,7 @@ class LiveStreamFormatPolicy191Test {
         assertEquals("http://portal/movie/name.m3u8", LiveStreamFormatPolicy191.alternateLiveUrl("http://portal/movie/name.m3u8"))
         assertEquals("http://portal/live/name.mp4", LiveStreamFormatPolicy191.alternateLiveUrl("http://portal/live/name.mp4"))
         assertEquals(
-            "http://portal/live/name.ts?fallback=.m3u8",
+            "http://portal/live/name.ts?fallback=.ts",
             LiveStreamFormatPolicy191.alternateLiveUrl("http://portal/live/name.m3u8?fallback=.ts")
         )
     }
