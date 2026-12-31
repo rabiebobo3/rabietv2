@@ -124,7 +124,7 @@ jobs:
         run: |
           set -o pipefail
           : > "$RUNNER_TEMP/gradle-debug-build.log"
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4 5; do
             attempt_log="$RUNNER_TEMP/gradle-debug-build-attempt-$attempt.log"
             set +e
             ./gradlew -PciStandalone=true :app:assembleDebug --stacktrace --console=plain -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=512m" 2>&1 | tee "$attempt_log"
@@ -132,9 +132,9 @@ jobs:
             set -e
             cat "$attempt_log" >> "$RUNNER_TEMP/gradle-debug-build.log"
             if [ "$build_status" -eq 0 ]; then exit 0; fi
-            if [ "$attempt" -lt 3 ] && grep -Eqi 'Could not resolve|Could not find|Could not parse POM|UnknownHostException|Connect timed out|status code 50[0-9]' "$attempt_log"; then
-              echo "Gradle dependency resolution failed transiently; retrying ($attempt/3)."
-              sleep $((attempt * 15))
+            if [ "$attempt" -lt 5 ] && grep -Eqi 'Could not resolve|Could not find|Could not parse POM|UnknownHostException|Connect timed out|status code 429|Too Many Requests|status code 50[0-9]' "$attempt_log"; then
+              echo "Gradle dependency resolution failed transiently; retrying ($attempt/5)."
+              sleep $((attempt * 20))
             else
               exit "$build_status"
             fi
