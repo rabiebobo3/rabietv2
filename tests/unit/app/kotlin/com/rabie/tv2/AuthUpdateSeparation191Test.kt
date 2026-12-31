@@ -91,7 +91,7 @@ class AuthUpdateSeparation191Test {
     }
 
     @Test fun installResultCodesKeepTheirExistingDefaults() {
-        val binding = LoginUpdateBinding191(Host(), LoginUpdateState191()) { null }
+        val binding = LoginUpdateBinding191(Host(), LoginUpdateState191(), database = { null })
         binding.state.pendingNext = LoginContinuation191 { }
         binding.result191(7001)
         binding.result191(7002)
