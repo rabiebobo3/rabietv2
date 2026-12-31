@@ -29,6 +29,19 @@ jobs:
           # The historical base contains the project Firebase config already used by the old app.
           fetch-depth: 0
 
+      - name: Package sanitized source archive
+        run: |
+          archive="$RUNNER_TEMP/RabieTV2-source-${GITHUB_SHA}.zip"
+          git archive --format=zip --prefix="RabieTV2-source-${GITHUB_SHA}/" --output="$archive" HEAD . ':(exclude)app/google-services.json'
+
+      - name: Upload source archive
+        uses: actions/upload-artifact@v7
+        with:
+          name: RabieTV2-source
+          path: ${{ runner.temp }}/RabieTV2-source-${{ github.sha }}.zip
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Restore google-services.json from secret (only when the secret is set)
         if: env.GOOGLE_SERVICES_JSON != ''
         run: printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
