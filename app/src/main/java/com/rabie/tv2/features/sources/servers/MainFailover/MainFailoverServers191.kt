@@ -95,7 +95,7 @@ for (s2 in sourceRuntime191.failover.servers) if (s2.id.equals(id)) { exists = t
 if (!exists) {
 srvRef.child(id).get().addOnSuccessListener({ ss ->
 try {
-var m: java.util.Map<String, Any> = ss.getValue() as java.util.Map<String, Any>
+val m = ss.getValue() as? Map<String, *>
 if (m != null) {
 val resolved = com.rabie.tv2.domain.sources.AssignedFailoverServerPolicy191.fromRemoteFields(id, m)
 var s3: Server = Server()
@@ -122,7 +122,8 @@ sourceRuntime191.failover.servers = ord2;
 var csvA: String = com.rabie.tv2.domain.sources.AssignedFailoverServerPolicy191.idsCsv(ids); SettingsFeatureAccess191.write(screenPreferences191.settingsPref, "assigned_ids", com.rabie.tv2.domain.settings.SettingValue191.Text(csvA))
 val selection = com.rabie.tv2.domain.sources.AssignedFailoverSelectionPolicy191.select(ord2, sourceRuntime191.activeServerId)
 sourceRuntime191.failover.index = selection.index
-if (selection.shouldSwitch && selection.selectedServerId != null) { var first: Server = ord2.get(selection.index); sourceRuntime191.activeServerId = selection.selectedServerId; SettingsFeatureAccess191.write(screenPreferences191.serverPref, "active_server", com.rabie.tv2.domain.settings.SettingValue191.Text(sourceRuntime191.activeServerId)); var allS: MutableList<Server> = getServersList(); for (x in allS) x.isActive = (if (x.id.equals(sourceRuntime191.activeServerId)) "1" else "0"); saveServersList(allS); sourceCatalogueAccess191.forceReload = true; addDebug("🔒 الالتزام بسرفر الحساب: " + first.name); try { loadData() } catch (eL9: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eL9) } }
+val selectedId = selection.selectedServerId
+if (selection.shouldSwitch && selectedId != null) { var first: Server = ord2.get(selection.index); sourceRuntime191.activeServerId = selectedId; SettingsFeatureAccess191.write(screenPreferences191.serverPref, "active_server", com.rabie.tv2.domain.settings.SettingValue191.Text(selectedId)); var allS: MutableList<Server> = getServersList(); for (x in allS) x.isActive = (if (x.id.equals(selectedId)) "1" else "0"); saveServersList(allS); sourceCatalogueAccess191.forceReload = true; addDebug("🔒 الالتزام بسرفر الحساب: " + first.name); try { loadData() } catch (eL9: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(eL9) } }
 addDebug("Failover list: " + ord2.size + " servers")
 } else {
     inlinePanelServer(id)
