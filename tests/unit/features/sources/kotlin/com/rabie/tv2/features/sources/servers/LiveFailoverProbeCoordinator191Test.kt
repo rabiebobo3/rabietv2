@@ -100,10 +100,10 @@ class LiveFailoverProbeCoordinator191Test {
         host.ui.single().run()
         assertTrue(host.activations.isEmpty())
     }
+}
 
-    private fun server(id: String, url: String) = ServerRecord().apply {
-        this.id = id
-        this.url = url
-        this.name = id
-    }
+private fun server(id: String, url: String) = ServerRecord().apply {
+    this.id = id
+    this.url = url
+    this.name = id
 }
