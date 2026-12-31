@@ -193,6 +193,7 @@ app/src/main/java/com/rabie/tv2/presentation/adapters/RowEvents191.kt	app / pres
 app/src/main/java/com/rabie/tv2/presentation/adapters/UiMutationQueue191.kt	app / presentation
 app/src/main/java/com/rabie/tv2/presentation/dialogs/ScreenNavigationDialogs191.kt	app / presentation
 app/src/main/java/com/rabie/tv2/presentation/dialogs/ScreenSettingsDialogs191.kt	app / presentation
+app/src/main/java/com/rabie/tv2/presentation/home/HomeRowRenderer191.kt	app / presentation
 app/src/main/java/com/rabie/tv2/presentation/screen/MainViewBindings191.kt	app / presentation
 app/tv/res/color/premium_button_text152.xml	app resources/configuration
 app/tv/res/drawable/app_banner.xml	app resources/configuration
