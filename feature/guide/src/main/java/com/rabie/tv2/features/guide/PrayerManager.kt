@@ -2,6 +2,7 @@ package com.rabie.tv2.features.guide
 
 import com.rabie.tv2.domain.guide.MatchPolicy153
 
+import android.annotation.SuppressLint
 import com.rabie.tv2.core.settings.SettingsFeatureAccess191
 import android.content.Context;
 import android.media.MediaPlayer;
@@ -100,6 +101,7 @@ object PrayerManager {
     }
 
     // 📍 موقع تلقائي (آخر معروف GPS/شبكة)
+    @SuppressLint("MissingPermission")
     fun autoLocate(c: Context): Boolean {
         try {
             val lm = c.getSystemService(Context.LOCATION_SERVICE) as android.location.LocationManager
@@ -125,6 +127,7 @@ object PrayerManager {
     }
 
     // 📍 تحديد ذكي: إحداثيات GPS/الشبكة + اسم المدينة بالعربي دائماً (Geocoder عربي → IP عربي → أقرب مدينة)
+    @SuppressLint("MissingPermission")
     fun smartLocate(c: Context, onDone: (Boolean, String) -> Unit) {
         Thread(object : Runnable { public override fun run() {
             var ok: Boolean = false
