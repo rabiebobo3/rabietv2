@@ -23,9 +23,7 @@ class LoginActivity : androidx.appcompat.app.AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) { screen.onCreate(savedInstanceState) { setTheme(LoginPresentationResourcesAdapter191.theme); super.onCreate(savedInstanceState) } }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        screen.onActivityResult(requestCode, resultCode, data) { super.onActivityResult(requestCode, resultCode, data) }
-    }
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) { screen.onActivityResult(requestCode, resultCode, data) { super.onActivityResult(requestCode, resultCode, data) } }
     override fun onResume() { screen.onResume() { super.onResume() } }
     override fun onWindowFocusChanged(hasFocus: Boolean) { screen.onWindowFocusChanged(hasFocus) { super.onWindowFocusChanged(hasFocus) } }
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean { return screen.onKeyDown(keyCode, event) { super.onKeyDown(keyCode, event) } }
