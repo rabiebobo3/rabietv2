@@ -1,0 +1,3 @@
+# Favorites feature
+
+`:feature:favorites` owns the feature-facing `PersonalLibraryPreferences191` facade and its integration regression test. The facade depends only on the Domain `PersonalLibraryPersistence191` port; it contains no Android SharedPreferences or Gson code. `data` owns `SharedPreferencesPersonalLibraryStore191`, including legacy keys, JSON mapping, optional WatchHistory database delegation, and existing `apply()` transaction boundaries. App constructs the Data adapter at the composition root. The feature module depends on Data only in its test configuration to verify the real adapter end-to-end.

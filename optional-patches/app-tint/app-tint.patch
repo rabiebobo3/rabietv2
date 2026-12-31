@@ -1,0 +1,78 @@
+--- a/app/tv/res/layout/activity_home.xml
++++ b/app/tv/res/layout/activity_home.xml
+@@ -1,5 +1,6 @@
+ <?xml version='1.0' encoding='utf-8'?>
+-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#050D20">
++<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#050D20">
+   <ImageView android:id="@+id/iv_home_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/bg_pack_1" android:contentDescription="خلفية" />
+   <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/overlay_scrim" />
+   <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingLeft="20dp" android:paddingRight="20dp" android:paddingTop="8dp" android:paddingBottom="12dp">
+@@ -60,12 +61,12 @@
+     </ScrollView>
+     <LinearLayout android:layout_width="match_parent" android:layout_height="54dp" android:layout_weight="0" android:orientation="horizontal">
+       <LinearLayout android:id="@+id/btn_home_account" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="9dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/premium_tile152" android:focusable="true" android:clickable="true">
+-        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_home_account" android:tint="#F5C542" android:contentDescription="حسابي" />
++        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_home_account" app:tint="#F5C542" android:contentDescription="حسابي" />
+         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="حسابي" android:textColor="#D1DAE9" android:textSize="14sp" android:textStyle="bold" android:layout_marginTop="6dp" />
+       </LinearLayout>
+       <TextView android:id="@+id/btn_offline_entry150" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="9dp" android:gravity="center" android:text="↓ تنزيلاتي" android:textColor="#D1DAE9" android:textSize="14sp" android:textStyle="bold" android:background="@drawable/premium_tile152" android:focusable="true" android:clickable="true" android:contentDescription="تنزيلاتي والمشاهدة دون إنترنت" />
+       <LinearLayout android:id="@+id/btn_home_change" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/premium_tile152" android:focusable="true" android:clickable="true">
+-        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_home_changelist" android:tint="#F5C542" android:contentDescription="تغيير القائمة" />
++        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_home_changelist" app:tint="#F5C542" android:contentDescription="تغيير القائمة" />
+         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="تغيير القائمة" android:textColor="#D1DAE9" android:textSize="14sp" android:textStyle="bold" android:layout_marginTop="6dp" />
+       </LinearLayout>
+     </LinearLayout>
+--- a/app/tv/res/layout/activity_main.xml
++++ b/app/tv/res/layout/activity_main.xml
+@@ -18,7 +18,7 @@
+         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔍" android:textSize="14sp" android:layout_marginRight="4dp" />
+         <EditText android:id="@+id/edt_search_main" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@android:color/transparent" android:hint="بحث..." android:textColor="#FFFFFF" android:textColorHint="#88FFFFFF" android:textSize="13sp" android:singleLine="true" android:imeOptions="actionSearch" />
+         <TextView android:id="@+id/btn_voice_search" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🎤" android:textSize="16sp" android:padding="4dp" android:focusable="true" android:background="?android:attr/selectableItemBackground" />
+-        <ImageButton android:id="@+id/btn_clear_search" android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/round_btn" android:src="@android:drawable/ic_menu_close_clear_cancel" android:tint="#FFFFFF" android:visibility="gone" />
++        <ImageButton android:id="@+id/btn_clear_search" android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/round_btn" android:src="@android:drawable/ic_menu_close_clear_cancel" app:tint="#FFFFFF" android:visibility="gone" />
+       </LinearLayout>
+       <Button android:id="@+id/tab_live" android:layout_width="wrap_content" android:layout_height="38dp" android:text="القنوات" android:textColor="#D1DAE9" android:textSize="12sp" android:layout_marginLeft="3dp" android:focusable="true" android:background="@drawable/tab_button_style" />
+       <Button android:id="@+id/tab_movie" android:layout_width="wrap_content" android:layout_height="38dp" android:text="الأفلام" android:textColor="#D1DAE9" android:textSize="12sp" android:layout_marginLeft="4dp" android:focusable="true" android:background="@drawable/tab_button_style" />
+--- a/app/tv/res/layout/player_full_shared150.xml
++++ b/app/tv/res/layout/player_full_shared150.xml
+@@ -4,7 +4,7 @@
+   <LinearLayout android:id="@+id/side_panel_full" android:layout_width="360dp" android:layout_height="match_parent" android:layout_gravity="right|end" android:orientation="vertical" android:background="@drawable/side_panel_bg" android:visibility="gone" android:elevation="16dp" android:padding="8dp">
+     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
+       <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="📺 القائمة" android:textColor="#F5C542" android:textSize="15sp" android:textStyle="bold" />
+-      <ImageButton android:id="@+id/btn_close_side_panel" android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/round_btn" android:src="@android:drawable/ic_menu_close_clear_cancel" android:tint="#FFFFFF" android:focusable="true" />
++      <ImageButton android:id="@+id/btn_close_side_panel" android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/round_btn" android:src="@android:drawable/ic_menu_close_clear_cancel" app:tint="#FFFFFF" android:focusable="true" />
+     </LinearLayout>
+     <Spinner android:id="@+id/spinner_full_groups" android:layout_width="match_parent" android:layout_height="44dp" android:background="@drawable/bg_search_crystal" android:popupBackground="#111625" android:layout_marginBottom="8dp" />
+     <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_full_side_channels" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="#050D20" android:padding="3dp" />
+@@ -19,10 +19,10 @@
+         <TextView android:id="@+id/full_ch_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#B0B0B0" android:textSize="11sp" android:maxLines="1" />
+         <TextView android:id="@+id/full_resume_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textColor="#4CAF50" android:textSize="11sp" android:textStyle="bold" />
+       </LinearLayout>
+-      <ImageButton android:id="@+id/btn_show_side_panel" android:layout_width="46dp" android:layout_height="46dp" android:src="@android:drawable/ic_menu_sort_by_size" android:background="@drawable/ctrl_btn" android:tint="#FFFFFF" android:layout_marginRight="8dp" android:focusable="true" />
+-      <ImageButton android:id="@+id/btn_dlna" android:layout_width="46dp" android:layout_height="46dp" android:src="@android:drawable/ic_menu_share" android:background="@drawable/ctrl_btn" android:tint="#FFFFFF" android:layout_marginRight="8dp" android:focusable="true" />
++      <ImageButton android:id="@+id/btn_show_side_panel" android:layout_width="46dp" android:layout_height="46dp" android:src="@android:drawable/ic_menu_sort_by_size" android:background="@drawable/ctrl_btn" app:tint="#FFFFFF" android:layout_marginRight="8dp" android:focusable="true" />
++      <ImageButton android:id="@+id/btn_dlna" android:layout_width="46dp" android:layout_height="46dp" android:src="@android:drawable/ic_menu_share" android:background="@drawable/ctrl_btn" app:tint="#FFFFFF" android:layout_marginRight="8dp" android:focusable="true" />
+       <TextView android:id="@+id/btn_aspect" android:layout_width="46dp" android:layout_height="46dp" android:text="⛶" android:gravity="center" android:textColor="#D1DAE9" android:textSize="17sp" android:textStyle="bold" android:background="@drawable/ctrl_btn" android:layout_marginRight="8dp" android:focusable="true" android:clickable="true" />
+-      <ImageButton android:id="@+id/full_fav_btn" android:layout_width="46dp" android:layout_height="46dp" android:src="@android:drawable/btn_star_big_off" android:background="@drawable/ctrl_btn" android:tint="#FFFFFF" android:layout_marginRight="8dp" android:focusable="true" />
++      <ImageButton android:id="@+id/full_fav_btn" android:layout_width="46dp" android:layout_height="46dp" android:src="@android:drawable/btn_star_big_off" android:background="@drawable/ctrl_btn" app:tint="#FFFFFF" android:layout_marginRight="8dp" android:focusable="true" />
+       <androidx.mediarouter.app.MediaRouteButton android:id="@+id/media_route_button" android:layout_width="46dp" android:layout_height="46dp" android:focusable="true" android:background="@drawable/ctrl_btn" />
+       <TextView android:id="@+id/btn_quality" android:layout_width="46dp" android:layout_height="46dp" android:text="🎬" android:gravity="center" android:textColor="#D1DAE9" android:textSize="17sp" android:background="@drawable/ctrl_btn" android:layout_marginLeft="8dp" android:focusable="true" android:clickable="true" />
+       <TextView android:id="@+id/btn_tools" android:layout_width="46dp" android:layout_height="46dp" android:text="⚡" android:gravity="center" android:textColor="#D1DAE9" android:textSize="17sp" android:background="@drawable/ctrl_btn" android:layout_marginLeft="8dp" android:focusable="true" android:clickable="true" />
+@@ -32,11 +32,11 @@
+       <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp">
+         <TextView android:id="@+id/txt_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00 / 00:00" android:textColor="#FFF" android:textSize="14sp" android:textStyle="bold" android:layout_centerVertical="true" android:layout_alignParentLeft="true" />
+         <LinearLayout android:id="@+id/control_buttons" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_centerInParent="true" android:gravity="center_vertical">
+-          <ImageButton android:id="@+id/btn_prev_item" android:layout_width="46dp" android:layout_height="46dp" android:src="@android:drawable/ic_media_previous" android:background="@drawable/ctrl_btn" android:tint="#FFFFFF" android:layout_marginRight="12dp" android:focusable="true" />
+-          <ImageButton android:id="@+id/btn_rew" android:layout_width="52dp" android:layout_height="52dp" android:src="@android:drawable/ic_media_rew" android:background="@drawable/ctrl_btn" android:tint="#FFFFFF" android:layout_marginRight="12dp" android:focusable="true" />
+-          <ImageButton android:id="@+id/btn_play_pause" android:layout_width="66dp" android:layout_height="66dp" android:src="@android:drawable/ic_media_pause" android:background="@drawable/round_btn_orange" android:tint="#000000" android:focusable="true" />
+-          <ImageButton android:id="@+id/btn_ffwd" android:layout_width="52dp" android:layout_height="52dp" android:src="@android:drawable/ic_media_ff" android:background="@drawable/ctrl_btn" android:tint="#FFFFFF" android:layout_marginLeft="12dp" android:focusable="true" />
+-          <ImageButton android:id="@+id/btn_next_item" android:layout_width="46dp" android:layout_height="46dp" android:src="@android:drawable/ic_media_next" android:background="@drawable/ctrl_btn" android:tint="#FFFFFF" android:layout_marginLeft="12dp" android:focusable="true" />
++          <ImageButton android:id="@+id/btn_prev_item" android:layout_width="46dp" android:layout_height="46dp" android:src="@android:drawable/ic_media_previous" android:background="@drawable/ctrl_btn" app:tint="#FFFFFF" android:layout_marginRight="12dp" android:focusable="true" />
++          <ImageButton android:id="@+id/btn_rew" android:layout_width="52dp" android:layout_height="52dp" android:src="@android:drawable/ic_media_rew" android:background="@drawable/ctrl_btn" app:tint="#FFFFFF" android:layout_marginRight="12dp" android:focusable="true" />
++          <ImageButton android:id="@+id/btn_play_pause" android:layout_width="66dp" android:layout_height="66dp" android:src="@android:drawable/ic_media_pause" android:background="@drawable/round_btn_orange" app:tint="#000000" android:focusable="true" />
++          <ImageButton android:id="@+id/btn_ffwd" android:layout_width="52dp" android:layout_height="52dp" android:src="@android:drawable/ic_media_ff" android:background="@drawable/ctrl_btn" app:tint="#FFFFFF" android:layout_marginLeft="12dp" android:focusable="true" />
++          <ImageButton android:id="@+id/btn_next_item" android:layout_width="46dp" android:layout_height="46dp" android:src="@android:drawable/ic_media_next" android:background="@drawable/ctrl_btn" app:tint="#FFFFFF" android:layout_marginLeft="12dp" android:focusable="true" />
+         </LinearLayout>
+       </RelativeLayout>
+     </LinearLayout>

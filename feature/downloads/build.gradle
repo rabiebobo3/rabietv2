@@ -1,0 +1,31 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.rabie.tv2.feature.downloads'
+    compileSdk 34
+    defaultConfig { minSdk 23 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+    sourceSets {
+        main.java.srcDirs = ['src/main/java']
+        test.java.srcDirs = ['../../tests/unit/features/downloads/java', '../../tests/unit/features/downloads/kotlin']
+    }
+    testOptions { unitTests.returnDefaultValues = true }
+}
+
+dependencies {
+    api project(':core:lifecycle')
+    implementation project(':core')
+    implementation project(':domain')
+    implementation libs.androidx.appcompat
+    api libs.media3.exoplayer
+    implementation libs.media3.ui
+    testImplementation libs.junit
+    testImplementation libs.robolectric
+}

@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+}
+android {
+    namespace 'com.rabie.tv2.data'
+    compileSdk 34
+    defaultConfig { minSdk 23 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+    sourceSets {
+        main.java.srcDirs = ['src/main/java']
+        test.java.srcDirs = ['../tests/unit/data/java']
+    }
+    kotlin.sourceSets.test.kotlin.srcDirs = ['../tests/unit/data/kotlin']
+    testOptions { unitTests.returnDefaultValues = true }
+    lint { abortOnError true; htmlReport true; xmlReport true; textReport true }
+}
+dependencies {
+    implementation project(':domain')
+    implementation project(':core:network')
+    implementation libs.volley
+    implementation libs.gson
+    testImplementation libs.junit
+    testImplementation libs.json
+    testImplementation libs.mockwebserver
+    testImplementation libs.robolectric
+}
+tasks.withType(Test).configureEach {
+    maxHeapSize = '384m'
+    maxParallelForks = 1
+}
+// There is deliberately NO :app project dependency or UI/Firebase/player dependency here.
+tasks.register('verifyDataModuleDependencies') {
+    group = 'verification'
+    doLast {
+        def projects = configurations.implementation.dependencies.withType(ProjectDependency).collect { it.dependencyProject.path }
+        if (projects.toSet() != [':domain', ':core:network'] as Set) throw new GradleException('Data project dependencies must be Domain + Core Network only: ' + projects)
+        def forbidden = configurations.releaseCompileClasspath.resolvedConfiguration.resolvedArtifacts.findAll {
+            def g = it.moduleVersion.id.group
+            g.startsWith('com.google.firebase') || g.startsWith('androidx.media3') || g.startsWith('com.google.android.gms') || g.startsWith('androidx.appcompat')
+        }
+        if (!forbidden.isEmpty()) throw new GradleException('Unexpected UI/player/backend dependency in data: ' + forbidden)
+        fileTree('src/main') { include '**/*.kt', '**/*.java' }.each { source ->
+            def imports = source.getText('UTF-8') =~ /(?m)^\s*import\s+(?:static\s+)?([\w.]+)/
+            imports.each { match ->
+                def name = match[1]
+                if (name.startsWith('com.rabie.tv2.') &&
+                    !(name.startsWith('com.rabie.tv2.domain.') || name.startsWith('com.rabie.tv2.data.') || name.startsWith('com.rabie.tv2.portal.') || name.startsWith('com.rabie.tv2.core.network.'))) {
+                    throw new GradleException('Data must not import an app/screen class: ' + source.name + ': ' + name)
+                }
+            }
+        }
+    }
+}
+tasks.named('check') { dependsOn 'verifyDataModuleDependencies', ':domain:verifyDomainBoundary' }
+tasks.named('preBuild') { dependsOn 'verifyDataModuleDependencies', ':domain:verifyDomainBoundary' }

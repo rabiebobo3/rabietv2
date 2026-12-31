@@ -1,0 +1,11 @@
+Settings continuation 06 verification evidence
+
+PASS: tools/verify_settings_feature_boundary191.py — 12 checks
+PASS: tools/verify_offline_feature_boundaries191.py — 16 checks
+PASS: tools/audit_project.py — 570 production files/resources assigned
+PASS: 36 Python audit/guard scripts completed in integrated static sweep before optional Domain compile
+PASS: targeted SettingsFeatureSession191 kotlinc + runtime smoke harness
+PASS: targeted SharedPreferencesSettingsRepository191 kotlinc with minimal Android API stub + fake-preferences runtime smoke harness
+NOT RUN: Gradle/JUnit/Robolectric/Android compilation/Lint/Release-R8/signing/device tests
+BLOCKED: ./gradlew :domain:test — Gradle 8.5 wrapper download failed with UnknownHostException for services.gradle.org
+NOT CLAIMED: full Domain Kotlin compilation; integrated runner reached optional compile and was terminated by execution timeout

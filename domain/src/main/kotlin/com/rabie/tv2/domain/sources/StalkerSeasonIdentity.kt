@@ -1,0 +1,6 @@
+package com.rabie.tv2.domain.sources
+
+/** Legacy portal season matching policy; independent of Android and JSON. */
+object StalkerSeasonIdentity {
+fun matches(wantedSeasonId: String, returnedId: String, returnedSeasonId: String, returnedSeasonNumber: String): Boolean { if (wantedSeasonId == null || wantedSeasonId.trim().isEmpty()) return true; var wanted: String = wantedSeasonId.trim(); if (wanted.equals(returnedId)) return true; if (wanted.equals(returnedSeasonId)) return true; if (wanted.equals(returnedSeasonNumber)) return true; if (wanted.contains(      ":"      )) { var wantedNumber: String = wanted.substring(wanted.lastIndexOf(      ":"      ) + 1); if (wantedNumber.equals(returnedSeasonNumber)) return true; if (returnedId.endsWith(      ":"       + wantedNumber)) return true; if (returnedSeasonId.endsWith(      ":"       + wantedNumber)) return true; }; if (returnedId.contains(      ":"      )) { var returnedNumber: String = returnedId.substring(returnedId.lastIndexOf(      ":"      ) + 1); if (wanted.equals(returnedNumber)) return true; }; if (returnedSeasonId.contains(      ":"      )) { var returnedNumber: String = returnedSeasonId.substring(returnedSeasonId.lastIndexOf(      ":"      ) + 1); if (wanted.equals(returnedNumber)) return true; }; return false; }
+}
