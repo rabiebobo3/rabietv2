@@ -307,6 +307,13 @@ tasks.register('verifyFeatureSessionOwnership') {
             'val requests = SourceRequests191()', 'val screenResources = ServerScreenResources191()',
             'SourceProtocolFeatureSession191 { onSourceChanged(this) }'
         ])
+        def liveProbe = requireAll('feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/servers/LiveFailoverProbeCoordinator191.kt', [
+            'class LiveFailoverProbeCoordinator191', 'LiveFailoverProbePolicy191.nextMirror(',
+            'LiveFailoverProbePolicy191.primaryProbeUrl(', 'fun startMirrorRace()', 'fun tryReturnToPrimary()'
+        ])
+        if (liveProbe =~ /(?m)^\s*import\s+(android|androidx|com\.google\.firebase)\./) throw new GradleException('Sources failover probe coordinator must remain platform/Firebase independent')
+        def failoverAppAdapter = source('app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt')
+        if (failoverAppAdapter.contains('LiveFailoverProbePolicy191') || !failoverAppAdapter.contains('LiveFailoverProbeHost191')) throw new GradleException('App must bind, not own, Sources failover probe policy')
         requireAll('feature/catalogue/src/main/kotlin/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191.kt', [
             'val store = CatalogueStore191', 'val screen = CatalogueScreenState',
             'val navigation = ScreenNavigationState191()', 'val refresh = CatalogueRefreshState191()',
@@ -365,6 +372,7 @@ tasks.register('verifyFeatureSessionOwnership') {
         }
         ['tests/unit/data/java/com/rabie/tv2/data/repositories/catalogue/CatalogueStore145Test.java',
          'tests/unit/features/sources/kotlin/com/rabie/tv2/features/sources/session/SourceFeatureSession191Test.kt',
+         'tests/unit/features/sources/kotlin/com/rabie/tv2/features/sources/servers/LiveFailoverProbeCoordinator191Test.kt',
          'tests/unit/features/catalogue/kotlin/com/rabie/tv2/features/catalogue/session/CatalogueFeatureSession191Test.kt',
          'tests/unit/domain/kotlin/com/rabie/tv2/domain/catalogue/PortalPlaybackWaitingTest.kt',
          'tests/unit/app/kotlin/com/rabie/tv2/application/composition/catalogue/CatalogueContentDispatch191Test.kt',

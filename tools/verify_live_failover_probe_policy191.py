@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Ensure live mirror and primary probes use the platform-free Domain policy."""
+"""Ensure Domain owns probe decisions and the Sources feature owns probe workflows."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = ROOT / "domain/src/main/kotlin/com/rabie/tv2/domain/recovery/LiveFailoverProbePolicy191.kt"
-ADAPTER = ROOT / "app/src/main/java/com/rabie/tv2/features/sources/servers/MainFailover/MainFailoverExecution191.kt"
-TEST = ROOT / "tests/unit/domain/kotlin/com/rabie/tv2/domain/recovery/LiveFailoverProbePolicy191Test.kt"
+COORDINATOR = ROOT / "feature/sources/src/main/kotlin/com/rabie/tv2/features/sources/servers/LiveFailoverProbeCoordinator191.kt"
+DOMAIN_TEST = ROOT / "tests/unit/domain/kotlin/com/rabie/tv2/domain/recovery/LiveFailoverProbePolicy191Test.kt"
+FEATURE_TEST = ROOT / "tests/unit/features/sources/kotlin/com/rabie/tv2/features/sources/servers/LiveFailoverProbeCoordinator191Test.kt"
 
 
 def require(ok: bool, message: str) -> None:
@@ -15,21 +16,30 @@ def require(ok: bool, message: str) -> None:
 
 
 def main() -> None:
-    policy, adapter, test = [p.read_text(encoding="utf-8") for p in (POLICY, ADAPTER, TEST)]
+    policy = POLICY.read_text(encoding="utf-8")
+    coordinator = COORDINATOR.read_text(encoding="utf-8")
+    domain_test = DOMAIN_TEST.read_text(encoding="utf-8")
+    feature_test = FEATURE_TEST.read_text(encoding="utf-8")
     require("object LiveFailoverProbePolicy191" in policy
             and "fun nextMirror(" in policy
             and "fun primaryProbeUrl(" in policy
             and "android." not in policy,
             "Domain owns Android-free live mirror and primary probe decisions")
-    require("LiveFailoverProbePolicy191.nextMirror(" in adapter
-            and "LiveFailoverProbePolicy191.primaryProbeUrl(primary)" in adapter
-            and "smart_race_" not in adapter
-            and 'startsWith("http", ignoreCase = true)' not in adapter,
-            "Sources failover adapter delegates probe selection and URL rules")
-    require("mirrorSelectionAdvancesOneSlotAndBuildsUniqueQueryWithoutChangingExistingQuery" in test
-            and "mirrorIndexAdvancesEvenWhenSlotIsActiveOrHasNoAddressAndDoesNotScanAhead" in test
-            and "primaryProbePrefersUrlThenMacAndPreservesBroadHttpPrefixRule" in test,
+    require("LiveFailoverProbePolicy191.nextMirror(" in coordinator
+            and "LiveFailoverProbePolicy191.primaryProbeUrl(" in coordinator
+            and 'host.probe(url, "HEAD", 5000, 5000)' in coordinator
+            and 'host.probe(url, "GET", 4000, 4000)' in coordinator,
+            "Sources feature coordinates probes through the Domain policy and narrow host port")
+    require("mirrorSelectionAdvancesOneSlotAndBuildsUniqueQueryWithoutChangingExistingQuery" in domain_test
+            and "mirrorIndexAdvancesEvenWhenSlotIsActiveOrHasNoAddressAndDoesNotScanAhead" in domain_test
+            and "primaryProbePrefersUrlThenMacAndPreservesBroadHttpPrefixRule" in domain_test,
             "Domain tests lock legacy mirror rotation and primary URL behavior")
+    require(all(name in feature_test for name in (
+                "mirrorRaceAdvancesOneSlotAndPublishesOnlyForCurrentSource",
+                "primaryProbeUsesLegacyGetAndRequiresCurrentOpenScreen",
+                "primaryProbeActivatesWhenReachableAndCurrent",
+                "primaryProbeDoesNotActivateOnFailureOrStaleSource")),
+            "Sources tests lock probe order, HTTP method, stale-source and lifecycle behavior")
     print("LIVE_FAILOVER_PROBE_POLICY_191_PASS")
 
 
