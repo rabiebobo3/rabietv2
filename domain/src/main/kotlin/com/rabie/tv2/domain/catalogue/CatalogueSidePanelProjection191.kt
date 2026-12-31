@@ -65,7 +65,7 @@ object CatalogueSidePanelProjection191 {
                 if (channel.parentMatches(parentId) && !channel.isDeleted && allowed(channel)) result.add(channel)
             }
         } else {
-            if (category in deletedGroups) return CatalogueSidePanelResult(emptyList(), clearExpandedId, deletedCategory = true)
+            if (category in deletedGroups) return CatalogueSidePanelResult191(emptyList(), clearExpandedId, deletedCategory = true)
             val source = when (mode) {
                 "movie" -> movieMap()[category]
                 "series" -> seriesMap()[category]
