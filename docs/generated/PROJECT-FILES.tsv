@@ -389,8 +389,6 @@ feature/login/src/main/java/com/rabie/tv2/features/login/LoginPreferences191.kt	
 feature/login/src/main/java/com/rabie/tv2/features/login/LoginUpdateBinding191.kt	feature / login
 feature/login/src/main/java/com/rabie/tv2/features/login/LoginUpdateResultFactory191.kt	feature / login
 feature/login/src/main/java/com/rabie/tv2/features/login/LoginUpdateState191.kt	feature / login
-feature/login/src/main/kotlin/com/rabie/tv2/features/login/LoginOfflineEntryAccess191.kt	feature / login
-feature/login/src/main/kotlin/com/rabie/tv2/features/login/LoginUpdateResultFactory191.kt	feature / login
 feature/guide/src/main/AndroidManifest.xml	feature resources/configuration
 feature/guide/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt	feature / guide
 feature/guide/src/main/kotlin/com/rabie/tv2/features/guide/PrayerPresentationPolicy191.kt	feature / guide

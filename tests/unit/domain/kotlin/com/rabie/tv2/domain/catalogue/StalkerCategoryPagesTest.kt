@@ -1,5 +1,7 @@
 package com.rabie.tv2.domain.catalogue
 
+import com.rabie.tv2.domain.sources.SourceActivationScope
+import com.rabie.tv2.domain.sources.StalkerCategoryPages
 import org.junit.Assert.*;
 import org.junit.Test;
 

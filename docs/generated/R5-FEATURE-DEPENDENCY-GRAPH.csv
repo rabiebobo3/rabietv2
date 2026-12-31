@@ -518,7 +518,6 @@ feature:guide,domain,11,feature/guide/src/main/java/com/rabie/tv2/features/guide
 feature:guide,domain,11,feature/guide/src/main/java/com/rabie/tv2/features/guide/PrayerManager.kt,PrayerTimes191,domain/src/main/kotlin/com/rabie/tv2/domain/guide/PrayerTimes191.kt
 feature:history,domain,5,feature/history/src/main/kotlin/com/rabie/tv2/features/history/session/WatchHistoryFeatureSession191.kt,WatchHistory191,domain/src/main/kotlin/com/rabie/tv2/domain/history/WatchHistory191.kt
 feature:history,domain,5,feature/history/src/main/kotlin/com/rabie/tv2/features/history/session/WatchHistoryFeatureSession191.kt,ChannelRecord,domain/src/main/kotlin/com/rabie/tv2/domain/model/ChannelRecord.kt
-feature:home,app-root,1,feature/home/src/main/java/com/rabie/tv2/features/home/HomeActivityUpdates.kt,PremiumDialogBuilder152,app/src/main/java/com/rabie/tv2/core/common/ui/PremiumDialogBuilder152.kt
 feature:home,core,31,feature/home/src/main/java/com/rabie/tv2/features/home/HomeAccountGateway191.kt,Diag,core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java
 feature:home,core,31,feature/home/src/main/java/com/rabie/tv2/features/home/HomeActivityUpdates.kt,Diag,core/src/main/java/com/rabie/tv2/core/common/diagnostics/Diag.java
 feature:home,core,31,feature/home/src/main/java/com/rabie/tv2/features/home/HomeActivityUpdates.kt,UpdateArchive,core/src/main/java/com/rabie/tv2/core/settings/updates/UpdateArchive.java

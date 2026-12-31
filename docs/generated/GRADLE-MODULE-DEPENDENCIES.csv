@@ -48,5 +48,6 @@ source_module,target_module,configuration
 :feature:playback,:playback,api
 :feature:search,:domain,implementation
 :feature:series,:domain,implementation
+:feature:sources,:core,implementation
 :feature:sources,:domain,api
 :playback,:domain,api
