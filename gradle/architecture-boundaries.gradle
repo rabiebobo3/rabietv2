@@ -420,8 +420,9 @@ tasks.register('verifyFeatureSessionOwnership') {
             'fun isAdultContent(name: String?, group: String?)', 'adultContentTerms.any { normalized.contains(it) }'
         ])
         def sidePanel = source('app/src/main/java/com/rabie/tv2/features/main/ui/MainUi/MainUiSidePanel191.kt')
+        def sidePanelGroupPolicy = source('domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueSidePanelGroupPolicy191.kt')
         def browseProjection = source('domain/src/main/kotlin/com/rabie/tv2/domain/catalogue/CatalogueBrowseProjection191.kt')
-        if (!sidePanel.contains('CatalogueContentSafetyPolicy191.isAdultGroupName(g, includeArabicKeyword = false)') || !browseProjection.contains('CatalogueContentSafetyPolicy191.isAdultGroupName(g, includeArabicKeyword = true)')) throw new GradleException('Catalogue Kids-mode group safety must delegate to Domain while preserving surface-specific legacy terms')
+        if (!sidePanel.contains('CatalogueSidePanelGroupPolicy191.groups(') || !sidePanelGroupPolicy.contains('CatalogueContentSafetyPolicy191.isAdultGroupName(group, includeArabicKeyword = false)') || !browseProjection.contains('CatalogueContentSafetyPolicy191.isAdultGroupName(g, includeArabicKeyword = true)')) throw new GradleException('Catalogue Kids-mode group safety must delegate to Domain while preserving surface-specific legacy terms')
         def adultContentAdapter = source('app/src/main/java/com/rabie/tv2/features/main/ui/MainDialogs.kt')
         if (!adultContentAdapter.contains('CatalogueContentSafetyPolicy191.isAdultContent(c.n, c.g)') || adultContentAdapter.contains('var adultKeywords')) throw new GradleException('App adult-content classifier must delegate keyword policy to Domain')
         if (!rootProject.file('tests/unit/domain/kotlin/com/rabie/tv2/domain/catalogue/CatalogueContentSafetyPolicy191Test.kt').isFile()) throw new GradleException('Catalogue content safety policy requires Domain regression tests')
