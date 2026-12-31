@@ -95,7 +95,7 @@ internal class HomePresentationFeatureHost191(
     )
     override fun chromeScreenOpen(): Boolean = !screen.isFinishing && !screen.isDestroyed
     override fun setChromeSystemUiVisibility(visibility: Int) {
-        try { screen.window.decorView.systemUiVisibility = visibility }
+        try { screen.getWindow().getDecorView().setSystemUiVisibility(visibility) }
         catch (error: Exception) { com.rabie.tv2.core.common.diagnostics.Diag.swallowed(error) }
     }
     override fun <T : View> findChromeView(id: Int): T? = screen.findViewById(id)
